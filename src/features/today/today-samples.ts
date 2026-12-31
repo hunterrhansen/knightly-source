@@ -1,4 +1,6 @@
+import type { Deck } from '../../lib/api/practice-contract';
 import type { DailyReview } from '../../lib/api/today-contract';
+import type { OpeningsToday } from '../openings/opening-progress';
 import type { Tonight } from './today-screen';
 import { type TodayState, todayState } from './today-state';
 
@@ -285,3 +287,68 @@ export const sampleTonight = {
   back: 'Thursday',
   stoppedLabels: ['Loose piece'],
 } satisfies Tonight;
+
+/** What this device adds to the review: openings, the master game and the
+ * lesson's next position and answers, before the day starts and after it. */
+export const sampleSession = {
+  ready: {
+    openings: {
+      started: true,
+      answered: 0,
+      left: 9,
+      next: {
+        id: 'modern-black',
+        title: 'Modern Defense',
+        side: 'b',
+        fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+      },
+      returning: [],
+    },
+    gamePly: 0,
+    deck: {
+      card: {
+        game_id: 42,
+        ply: 13,
+        reviews: 1,
+        fen_before:
+          'r1bqkb1r/pp2pp1p/2n2np1/1N1p4/3P1B2/8/PPP2PPP/R2QKBNR w KQkq - 0 7',
+        color: 'white',
+        san: 'Nc7+',
+        uci: 'b5c7',
+        move_number: 7,
+        classification: 'miss',
+        opponent: 'dragonfly88',
+        line_key: 'b5c7',
+      },
+      results: [],
+    },
+  },
+  done: {
+    openings: {
+      started: true,
+      answered: 9,
+      left: 0,
+      returning: [{ due: '2026-10-18', title: 'Modern Defense', count: 9 }],
+    },
+    gamePly: 500,
+    deck: {
+      card: null,
+      results: Array.from({ length: 10 }, (_, i) => ({
+        game_id: 42,
+        ply: 2 * i + 1,
+        correct: i > 1,
+        mark: i > 1 ? 'found' : 'missed',
+        san: 'Nc7+',
+        opponent: 'dragonfly88',
+        due: i > 1 ? '2026-10-29' : '2026-10-15',
+      })),
+    },
+  },
+} satisfies Record<
+  string,
+  {
+    openings: OpeningsToday;
+    gamePly: number;
+    deck: Pick<Deck, 'card' | 'results'>;
+  }
+>;

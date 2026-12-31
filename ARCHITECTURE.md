@@ -170,7 +170,7 @@ accounts. The integration consumes `/api/config`, `/api/me` and the existing Che
 lookup/account/import/status/Games and deck/answer/hint endpoints.
 `src/features/openings/` owns the bundled openings and their Learn/Practice/Review
 workflow. It grades answers and saves progress on the device, needing neither the
-backend nor an account; its public `opening-progress.ts` supplies Today's count.
+backend nor an account; its public `opening-progress.ts` supplies Today's step.
 `src/lib/fsrs.ts` is the on-device port of the backend's scheduler. See
 [opening repertoires](docs/opening-repertoires.md).
 `src/features/practice/` owns daily sessions, correlated board attempts, hints,

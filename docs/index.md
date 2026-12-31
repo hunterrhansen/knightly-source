@@ -37,7 +37,7 @@ Start with [README](../README.md) and [agent instructions](../AGENTS.md).
 | [Today daily review](specs/2026-10-13-today-daily-review-design.md) | Released daily review: daily lesson, streaks, freezes, reminders and backend summary |
 | [Your watch](specs/2026-10-18-watch-time-anchor-design.md) | Learner-chosen watch time and "After I …" anchor, onboarding/settings, once-a-day reminders with back-off |
 | [The watch story](specs/2026-10-18-watch-story-design.md) | Plain lesson layout, character-free explanations and chess wording |
-| [The path home](specs/2026-10-19-path-home-design.md) | Direct practice/review home, recovery states and navigation |
+| [The path home](specs/2026-10-19-path-home-design.md) | Today as one daily session: its steps, finish screen and layout |
 | [The ward path](specs/2026-10-20-ward-path-design.md) | Teaching sequence compatibility without journey, posts or ranks |
 | [The watch kit](specs/2026-10-18-watch-kit-design.md) | Proposed: every sprite, scene, effect and sound addressed by role in one manifest so art is swappable; contract tests and the staged build plan for the watch |
 | [Move grading parity](specs/2026-10-20-move-grading-parity-design.md) | Implemented in the backend, not deployed: rating-matched severity (fitted curve), a narrower Miss and Great in any position, so grades read as Chess.com's; reference set and production drift review open |

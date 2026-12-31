@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Body, Page } from '../../ui';
-import { TodayScreen, todaySamples } from '../today/today-api';
+import { sampleSession, TodayScreen, todaySamples } from '../today/today-api';
 import { AppShell } from './app-shell';
 
 function Preview() {
@@ -12,6 +12,7 @@ function Preview() {
       {path === '/' ? (
         <TodayScreen
           state={todaySamples.Ready}
+          {...sampleSession.ready}
           actions={{ open: setPath, connectGames: () => {}, retry: () => {} }}
         />
       ) : (

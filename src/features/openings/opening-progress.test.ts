@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import {
-  countToday,
   type Opening,
   type OpeningStep,
   openings,
+  openingsToday,
   ready,
 } from './opening-library';
 import {
@@ -66,14 +66,23 @@ test('a hint counts as forgetting', async () => {
 test('all openings share ten new moves a day, and due reviews are never held back', async () => {
   const today = '2027-01-04';
   const petrov = positions(opening('petrov-black'));
-  expect(countToday(await progress(), today)).toBe(10);
+  expect(openingsToday(await progress(), today)).toMatchObject({
+    started: false,
+    left: 0,
+  });
   for (const step of petrov.slice(0, 9))
     await answerOpening(step, { uci: 'a7a6', ...quick }, day(4));
   const london = opening('london-white');
   expect(ready(london, await progress(), today).fresh).toHaveLength(1);
-  expect(countToday(await progress(), today)).toBe(1);
+  const now = openingsToday(await progress(), today);
+  expect(now).toMatchObject({ answered: 9, left: 1 });
+  // Another opening's moves wait until the learner starts it.
+  expect(now.next?.id).toBe('petrov-black');
+  expect(now.returning).toEqual([
+    { due: '2027-01-05', title: 'Petrov Defense', count: 9 },
+  ]);
   // Tomorrow the nine missed moves are due beside ten new ones.
-  expect(countToday(await progress(), '2027-01-05')).toBe(19);
+  expect(openingsToday(await progress(), '2027-01-05').left).toBe(19);
 });
 
 test('an unreadable entry does not block the rest', async () => {

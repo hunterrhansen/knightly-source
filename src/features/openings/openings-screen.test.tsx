@@ -1,9 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { BoardProps } from '../../chess/board';
+import { openings } from './opening-library';
+import { answerOpening } from './opening-progress';
 import { OpeningsScreen } from './openings-screen';
 
+let mockParams = {};
 jest.mock('expo-router', () => ({
+  useLocalSearchParams: () => mockParams,
   router: { back: jest.fn(), canGoBack: () => true, replace: jest.fn() },
   useRouter: () => ({ canGoBack: () => true }),
   Stack: { Screen: () => null },
@@ -89,4 +93,37 @@ test('an answer the device could not save can be saved again', async () => {
   press('Try saving again');
   expect(await screen.findByText('Correct')).toBeOnTheScreen();
   expect(await saved()).toBe(1);
+});
+
+test('today’s practice reviews each started opening in turn, then returns', async () => {
+  const { router } = jest.requireMock('expo-router');
+  const answer = async (id: string) => {
+    const opening = openings().find((item) => item.id === id);
+    const step = opening?.lines[0]?.steps.find((item) => item.card);
+    if (!step?.card) throw new Error('no position');
+    await answerOpening(
+      { ...step, card: step.card },
+      { uci: '0000', hinted: true, seconds: 1 },
+      new Date(Date.now() - 86_400_000),
+    );
+  };
+  await answer('petrov-black');
+  await answer('london-white');
+  mockParams = { today: '1' };
+  render(<OpeningsScreen />);
+  const titles = new Set<string>();
+  // Two due moves and ten new ones, whichever opening they come from.
+  for (let i = 0; i < 12; i++) {
+    const title = await screen.findByText(/ · Review$/);
+    titles.add(String(title.props.children[0]));
+    expect(screen.queryByRole('button', { name: 'Learn' })).toBeNull();
+    await act(async () => press('Show solution'));
+    press('Next move');
+    const next = screen.queryByRole('button', { name: /^Next: / });
+    if (next) fireEvent.press(next);
+  }
+  expect(titles).toEqual(new Set(['Petrov Defense', 'London System']));
+  press('Back to today’s practice');
+  expect(router.back).toHaveBeenCalledTimes(1);
+  mockParams = {};
 });

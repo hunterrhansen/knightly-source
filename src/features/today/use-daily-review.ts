@@ -14,6 +14,16 @@ export function useDailyReview(
   });
 }
 
+/** The lesson's deck: its next position, today's answers and when each comes
+ * back. The same cache entry practice and Progress use. */
+export function useLessonDeck() {
+  const { scope } = useSessionScope();
+  return useQuery({
+    queryKey: [...scope.meKey, 'deck'],
+    queryFn: ({ signal }) => scope.api.deck(signal),
+  });
+}
+
 /** Learn more: raises today's new-position limit, then refreshes today's plan and
  * deck so the new positions are served. `onAdded` runs only when some were added. */
 export function useLearnMore(onAdded: () => void) {

@@ -1,0 +1,312 @@
+import { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { createStyles, useTheme } from '../../theme/theme';
+import { Button, Check, PositionThumbnail } from '../../ui';
+import type { DailySession, Preview, SessionStep } from './daily-session';
+
+const BOARD_MAX = 480;
+/** Ranks shown above the list, where a whole board would push it off screen. */
+const CROPPED_RANKS = 6;
+
+/** Today's practice: the position it starts from, its steps and one button. */
+export function SessionCard({
+  session,
+  wide,
+  urgent,
+  onOpen,
+}: {
+  session: DailySession;
+  /** Room for the whole board beside the list. */
+  wide: boolean;
+  /** The streak ends today unless practice starts. */
+  urgent: boolean;
+  onOpen: (step: SessionStep) => void;
+}) {
+  const styles = useStyles();
+  const { active, steps, started, minutes } = session;
+  const preview =
+    active?.preview ?? steps.find((step) => step.preview)?.preview;
+  return (
+    <View style={wide ? styles.split : styles.card}>
+      {preview && <Board preview={preview} whole={wide} />}
+      <View style={wide ? styles.side : styles.body}>
+        <View style={styles.heading}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.title, wide && styles.wideTitle]}
+          >
+            Today’s practice
+          </Text>
+          <Text style={styles.quiet}>
+            {minutes} min{started ? ' left' : ''}
+          </Text>
+        </View>
+        <View>
+          {steps.map((step, index) => (
+            <Step
+              key={step.key}
+              step={step}
+              number={index + 1}
+              active={step === active}
+              onOpen={onOpen}
+            />
+          ))}
+        </View>
+        {urgent && (
+          <Text style={styles.quiet}>
+            There’s still time to extend your streak today.
+          </Text>
+        )}
+        {active && (
+          <Button
+            variant={urgent ? 'gold' : 'primary'}
+            onPress={() => onOpen(active)}
+          >
+            {started ? 'Continue' : 'Start'}
+          </Button>
+        )}
+      </View>
+    </View>
+  );
+}
+
+function Board({ preview, whole }: { preview: Preview; whole: boolean }) {
+  const styles = useStyles();
+  const [width, setWidth] = useState(0);
+  // Whole pixels per square, so no seams show between them.
+  const size = Math.ceil(width / 8) * 8;
+  return (
+    <View
+      style={whole ? styles.wholeBoard : styles.croppedBoard}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+    >
+      {size > 0 && (
+        <PositionThumbnail fen={preview.fen} from={preview.side} size={size} />
+      )}
+    </View>
+  );
+}
+
+function Step({
+  step,
+  number,
+  active,
+  onOpen,
+}: {
+  step: SessionStep;
+  number: number;
+  active: boolean;
+  onOpen: (step: SessionStep) => void;
+}) {
+  const styles = useStyles();
+  const { theme } = useTheme();
+  const [focused, setFocused] = useState(false);
+  const minutes = step.minutes ? `${Math.ceil(step.minutes)} min` : '';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[
+        step.title,
+        step.detail,
+        step.done ? 'Done' : minutes,
+      ]
+        .filter(Boolean)
+        .join('. ')}
+      accessibilityState={{ disabled: !step.action }}
+      disabled={!step.action}
+      onPress={() => onOpen(step)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={({ pressed }) => [
+        styles.step,
+        pressed && styles.pressed,
+        focused && styles.focused,
+      ]}
+    >
+      <View
+        style={[
+          styles.marker,
+          active && styles.activeMarker,
+          step.done && styles.doneMarker,
+        ]}
+      >
+        {step.done ? (
+          <Check size={18} color={theme.colors.onBrand} />
+        ) : (
+          <Text style={[styles.number, active && styles.activeNumber]}>
+            {number}
+          </Text>
+        )}
+      </View>
+      <View style={styles.words}>
+        <Text style={[styles.name, step.done && styles.doneName]}>
+          {step.title}
+        </Text>
+        <Text
+          style={[
+            styles.detail,
+            step.optional && step.action && styles.invitation,
+          ]}
+        >
+          {step.detail}
+        </Text>
+      </View>
+      {!!minutes && <Text style={styles.detail}>{minutes}</Text>}
+    </Pressable>
+  );
+}
+
+/** The day is finished: how it went, and when each answer comes back. */
+export function SessionDone({
+  session,
+  streak,
+}: {
+  session: DailySession;
+  streak?: { count: number; safe_today: boolean };
+}) {
+  const styles = useStyles();
+  const { score, returning } = session;
+  const lines = [
+    score &&
+      `${score.right} of ${score.total} ${score.total === 1 ? 'position' : 'positions'} right.`,
+    streak?.safe_today &&
+      streak.count > 1 &&
+      `You kept your ${streak.count}-day streak.`,
+  ].filter(Boolean);
+  return (
+    <>
+      <View style={styles.finish}>
+        <Text accessibilityRole="header" style={styles.finishTitle}>
+          Done for today
+        </Text>
+        <Text style={styles.finishText}>
+          {lines.join(' ') || 'Your next reviews are scheduled.'}
+        </Text>
+      </View>
+      {returning.length > 0 && (
+        <View style={[styles.card, styles.returning]}>
+          <Text accessibilityRole="header" style={styles.returningTitle}>
+            When you’ll see these again
+          </Text>
+          {returning.map(({ when, what }) => (
+            <View key={`${when} ${what}`} style={styles.return}>
+              <Text style={[styles.name, styles.when]}>{when}</Text>
+              <Text style={styles.what}>{what}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </>
+  );
+}
+
+const useStyles = createStyles((theme) => {
+  const text = (size: number, lineHeight: number) => ({
+    fontFamily: theme.typography.body,
+    fontSize: size,
+    lineHeight,
+    color: theme.colors.inkMuted,
+  });
+  const heading = (size: number, lineHeight: number) => ({
+    fontFamily: theme.typography.heading,
+    fontSize: size,
+    lineHeight,
+    color: theme.colors.ink,
+  });
+  return {
+    card: {
+      backgroundColor: theme.colors.surface,
+      borderRadius: theme.radius.panel,
+      overflow: 'hidden',
+    },
+    body: { padding: 20, gap: 12 },
+    split: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.spacing.xxl,
+    },
+    side: { flex: 1, minWidth: 0, gap: 20 },
+    croppedBoard: {
+      width: '100%',
+      aspectRatio: 8 / CROPPED_RANKS,
+      overflow: 'hidden',
+    },
+    wholeBoard: {
+      flex: 1,
+      minWidth: 0,
+      maxWidth: BOARD_MAX,
+      aspectRatio: 1,
+      borderRadius: 12,
+      overflow: 'hidden',
+    },
+    heading: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      columnGap: theme.spacing.md,
+    },
+    title: heading(24, 30),
+    wideTitle: { fontSize: 32, lineHeight: 40 },
+    quiet: text(15, 20),
+    step: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      minHeight: 60,
+      paddingVertical: theme.spacing.sm,
+      borderRadius: theme.radius.inset,
+      borderWidth: 2,
+      borderColor: 'transparent',
+      // The focus ring sits outside the text column.
+      marginHorizontal: -6,
+      paddingHorizontal: 4,
+    },
+    pressed: { backgroundColor: theme.colors.surfaceMuted },
+    focused: { borderColor: theme.colors.focus },
+    marker: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      borderWidth: 2,
+      borderColor: theme.colors.inkMuted,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    activeMarker: { borderColor: theme.colors.brand },
+    doneMarker: {
+      borderColor: theme.colors.brand,
+      backgroundColor: theme.colors.brand,
+    },
+    number: {
+      fontFamily: theme.typography.bold,
+      fontSize: 14,
+      color: theme.colors.inkMuted,
+    },
+    activeNumber: { color: theme.colors.brandText },
+    words: { flex: 1, minWidth: 0 },
+    name: {
+      fontFamily: theme.typography.bold,
+      fontSize: 16,
+      lineHeight: 22,
+      color: theme.colors.ink,
+    },
+    doneName: { color: theme.colors.inkMuted },
+    detail: text(14, 19),
+    invitation: { color: theme.colors.brandText },
+    finish: { gap: 6, paddingHorizontal: 4 },
+    finishTitle: heading(36, 42),
+    finishText: text(17, 24),
+    returning: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 8 },
+    returningTitle: { ...heading(20, 26), marginBottom: 12 },
+    return: {
+      flexDirection: 'row',
+      gap: theme.spacing.md,
+      paddingVertical: 14,
+      borderTopWidth: 1,
+      borderColor: theme.colors.line,
+    },
+    when: { width: 92 },
+    what: { ...text(16, 22), flex: 1 },
+  };
+});

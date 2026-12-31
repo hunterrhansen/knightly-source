@@ -4,6 +4,7 @@ import { Platform, Pressable, Text, View } from 'react-native';
 import { useFoundationStyles } from '../../ui';
 import { AccountLayout, AccountSettingsPage } from '../account/account-api';
 import {
+  sampleSession,
   type TodayActions,
   TodayScreen,
   todaySamples,
@@ -104,8 +105,8 @@ export function ShellLabScreen() {
               })
         }
       />
-      {/* The one screen with sample data: the path, its top bar and the
-          Games and Progress tiles; their links show here as a note. */}
+      {/* The one screen with sample data: the day's session; its links show
+          here as a note. */}
       <View style={{ flex: 1 }}>
         <View style={{ padding: 16, gap: 8 }}>
           <Text style={foundationStyles.quiet}>
@@ -162,7 +163,9 @@ export function ShellLabScreen() {
                       })
                   : actions.open(href),
             }}
-            accountName="Alex Morgan"
+            // The samples' day, so their return dates are still ahead.
+            now={new Date(2026, 9, 14, 12)}
+            {...sampleSession[name === 'All done' ? 'done' : 'ready']}
           />
         </View>
       </View>

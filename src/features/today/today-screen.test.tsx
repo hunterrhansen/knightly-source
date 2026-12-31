@@ -1,61 +1,112 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { todaySamples } from './today-samples';
+import { dailyGame, replay } from './master-study';
+import { sampleSession, todaySamples } from './today-samples';
 import { TodayScreen } from './today-screen';
+import type { TodayState } from './today-state';
 
 jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useRouter: () => ({ canGoBack: () => true }),
   Link: ({ children }: { children: React.ReactNode }) => children,
 }));
-const actions = () => ({
-  open: jest.fn(),
-  connectGames: jest.fn(),
-  retry: jest.fn(),
-});
-
-test('daily practice and the latest game review open directly from home', () => {
-  const act = actions();
-  render(<TodayScreen state={todaySamples.Ready} actions={act} />);
-  expect(screen.getByText('Study a full game')).toBeTruthy();
-  expect(screen.getByText(/30 min ·/)).toBeTruthy();
-  expect(screen.getByText(/15 minutes on puzzles/)).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Start practice' }));
-  expect(act.open).toHaveBeenLastCalledWith('/practice?mode=lesson');
-  fireEvent.press(
-    screen.getByRole('button', { name: 'Review your latest game' }),
-  );
-  expect(act.open).toHaveBeenLastCalledWith('/review/42');
-  fireEvent.press(screen.getByRole('button', { name: 'Study the game' }));
-  expect(act.open).toHaveBeenLastCalledWith('/master-study');
-  expect(screen.queryByTestId('home-path')).toBeNull();
-});
-
-test('an unfinished daily session continues and a completed session offers the remaining review', () => {
-  const act = actions();
+// The samples' day.
+const now = new Date(2026, 9, 14, 12);
+const gameLength = replay(dailyGame(now)).moves.length;
+const { ready, done } = sampleSession;
+const setup = (
+  state: TodayState,
+  session: Partial<Parameters<typeof TodayScreen>[0]> = ready,
+) => {
+  const actions = {
+    open: jest.fn(),
+    connectGames: jest.fn(),
+    retry: jest.fn(),
+  };
   const view = render(
-    <TodayScreen state={todaySamples.Returning} actions={act} />,
+    <TodayScreen state={state} actions={actions} now={now} {...session} />,
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Continue practice' }));
-  expect(act.open).toHaveBeenLastCalledWith('/practice?mode=lesson');
-  view.rerender(<TodayScreen state={todaySamples.Done} actions={act} />);
-  expect(screen.getByText('Your results are saved')).toBeTruthy();
-  fireEvent.press(screen.getByRole('button', { name: 'Review your game' }));
-  expect(act.open).toHaveBeenLastCalledWith('/review/42');
-  fireEvent.press(screen.getByRole('button', { name: 'Study the game' }));
-  expect(act.open).toHaveBeenLastCalledWith('/master-study');
+  return { actions, view };
+};
+const press = (name: string | RegExp) =>
+  fireEvent.press(screen.getByRole('button', { name }));
+
+test('one button starts with the positions from your games, and each step opens directly', () => {
+  const { actions } = setup(todaySamples.Ready);
+  press('Start');
+  expect(actions.open).toHaveBeenLastCalledWith('/practice?mode=lesson');
+  press(/^Openings\. Modern Defense, 9 moves\./);
+  expect(actions.open).toHaveBeenLastCalledWith('/openings?today=1');
+  press(/^Master game\./);
+  expect(actions.open).toHaveBeenLastCalledWith('/master-study');
 });
 
-test('new accounts can connect games and failed loading can retry', () => {
-  const act = actions();
-  const view = render(<TodayScreen state={todaySamples.New} actions={act} />);
-  fireEvent.press(screen.getByRole('button', { name: 'Connect your games' }));
-  expect(act.connectGames).toHaveBeenCalledTimes(1);
+test('Continue goes to the first unfinished step', () => {
+  const lessonDone = todaySamples.Done;
+  const { actions, view } = setup(lessonDone);
+  expect(
+    screen.getByRole('button', { name: /^Your mistakes.*Done$/ }),
+  ).toBeTruthy();
+  press('Continue');
+  expect(actions.open).toHaveBeenLastCalledWith('/openings?today=1');
   view.rerender(
     <TodayScreen
-      state={{ kind: 'error', message: 'Connection lost' }}
-      actions={act}
+      state={lessonDone}
+      actions={actions}
+      now={now}
+      {...done}
+      gamePly={gameLength - 1}
     />,
   );
-  fireEvent.press(screen.getByRole('button', { name: 'Retry' }));
-  expect(act.retry).toHaveBeenCalledTimes(1);
+  press('Continue');
+  expect(actions.open).toHaveBeenLastCalledWith('/master-study');
+});
+
+test('a finished day says how it went and when each answer comes back', () => {
+  const { actions } = setup(todaySamples.Done, {
+    ...done,
+    gamePly: gameLength,
+  });
+  expect(screen.getByText('Done for today')).toBeTruthy();
+  expect(
+    screen.getByText('8 of 10 positions right. You kept your 13-day streak.'),
+  ).toBeTruthy();
+  const rows = screen
+    .getAllByText(/you missed|you found|Modern Defense/)
+    .map((row) => row.props.children);
+  expect(rows).toEqual([
+    '2 positions you missed',
+    '9 moves, Modern Defense',
+    '8 positions you found',
+  ]);
+  expect(screen.getByText('Tomorrow')).toBeTruthy();
+  press('Review your latest game');
+  expect(actions.open).toHaveBeenLastCalledWith('/review/42');
+});
+
+test('openings and the master game stay available without games or a connection', () => {
+  const unstarted = { started: false, answered: 0, left: 0, returning: [] };
+  const { actions, view } = setup(todaySamples.New, {
+    openings: unstarted,
+    gamePly: 0,
+  });
+  press(/^Your mistakes\. Connect your games/);
+  expect(actions.connectGames).toHaveBeenCalledTimes(1);
+  press(/^Openings\. Choose one to learn/);
+  expect(actions.open).toHaveBeenLastCalledWith('/openings');
+  // Invitations never hold up the day.
+  press('Start');
+  expect(actions.open).toHaveBeenLastCalledWith('/master-study');
+  view.rerender(
+    <TodayScreen
+      state={todaySamples.Error}
+      actions={actions}
+      now={now}
+      {...ready}
+      deck={undefined}
+    />,
+  );
+  press('Retry');
+  expect(actions.retry).toHaveBeenCalledTimes(1);
+  press('Start');
+  expect(actions.open).toHaveBeenLastCalledWith('/openings?today=1');
 });

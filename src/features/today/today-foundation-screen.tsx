@@ -6,14 +6,21 @@ import { EXTRA_WATCH_HREF } from '../practice/practice-api';
 import { TodayScreen } from './today-screen';
 import { todayState } from './today-state';
 import { LiveStreakHistory } from './today-streak-calendar';
-import { useDailyReview, useLearnMore } from './use-daily-review';
+import {
+  useDailyReview,
+  useLearnMore,
+  useLessonDeck,
+} from './use-daily-review';
+import { useGameProgress, useToday } from './use-study-progress';
 
 export function TodayFoundationScreen() {
   const review = useDailyReview();
-  const openingMoves = useOpeningsToday();
+  const deck = useLessonDeck();
+  const openings = useOpeningsToday();
   const { progress } = useImportProgress();
   const more = useLearnMore(() => router.push(EXTRA_WATCH_HREF));
-  const { account } = useFoundation();
+  const { study } = useFoundation();
+  const gamePly = useGameProgress(study?.owner, useToday());
   const { unavailable } = useLocalSearchParams();
   const state = todayState(
     {
@@ -33,7 +40,9 @@ export function TodayFoundationScreen() {
     <LiveStreakHistory>
       <TodayScreen
         state={state}
-        openingMoves={openingMoves}
+        openings={openings}
+        gamePly={gamePly}
+        deck={deck.data}
         actions={{
           open: (href) => router.push(href as Href),
           connectGames: () => router.push('/connect-games'),
@@ -45,7 +54,6 @@ export function TodayFoundationScreen() {
           error: more.error?.message,
         }}
         notice={unavailable ? 'That feature is not available yet' : undefined}
-        accountName={account ?? undefined}
       />
     </LiveStreakHistory>
   );

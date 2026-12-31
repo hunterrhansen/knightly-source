@@ -23,7 +23,7 @@ export type Opening = {
   cards: readonly string[];
 };
 /** What scheduling needs to know about a position already answered. */
-type Scheduled = { due: string; firstDay: string };
+type Scheduled = { due: string; firstDay: string; lastDay: string };
 export type Schedule = ReadonlyMap<string, Scheduled>;
 
 type Move = [
@@ -103,14 +103,64 @@ export function findCard(opening: Opening, card: string) {
   return undefined;
 }
 
-/** How much there is to answer today, over all openings. */
-export function countToday(schedule: Schedule, today: string) {
+export type OpeningsToday = {
+  /** Whether any opening has been started; new moves come only from those. */
+  started: boolean;
+  answered: number;
+  left: number;
+  /** The opening to answer next, and its first position. */
+  next?: Pick<Opening, 'id' | 'title' | 'side'> & { fen: string };
+  /** When the moves answered today come back, soonest first. */
+  returning: { due: string; title: string; count: number }[];
+};
+
+/** Today's opening practice, over the openings the learner has started. */
+export function openingsToday(
+  schedule: Schedule,
+  today: string,
+): OpeningsToday {
+  let answered = 0;
   let due = 0;
   let fresh = 0;
+  let started = false;
+  let next: { opening: Opening; card: string; due: boolean } | undefined;
+  const returning: OpeningsToday['returning'] = [];
   for (const opening of openings()) {
+    if (!opening.cards.some((card) => schedule.has(card))) continue;
+    started = true;
     const now = ready(opening, schedule, today);
     due += now.due.length;
     fresh += now.fresh.length;
+    // Moves due for review come before another opening's new ones.
+    const card = now.due[0] ?? now.fresh[0];
+    if (card && (!next || (now.due.length > 0 && !next.due)))
+      next = { opening, card, due: now.due.length > 0 };
+    const days = new Map<string, number>();
+    for (const card of opening.cards) {
+      const saved = schedule.get(card);
+      if (saved?.lastDay !== today) continue;
+      answered += 1;
+      if (saved.due > today)
+        days.set(saved.due, (days.get(saved.due) ?? 0) + 1);
+    }
+    for (const [due, count] of days)
+      returning.push({ due, title: opening.title, count });
   }
-  return due + Math.min(fresh, newLeft(schedule, today));
+  const at = next && findCard(next.opening, next.card);
+  const fen = at && next?.opening.lines[at.line]?.steps[at.ply]?.fen;
+  return {
+    started,
+    answered,
+    left: due + Math.min(fresh, newLeft(schedule, today)),
+    next:
+      next && fen
+        ? {
+            id: next.opening.id,
+            title: next.opening.title,
+            side: next.opening.side,
+            fen,
+          }
+        : undefined,
+    returning: returning.sort((a, b) => a.due.localeCompare(b.due)),
+  };
 }

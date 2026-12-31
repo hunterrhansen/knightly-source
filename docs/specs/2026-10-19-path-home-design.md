@@ -1,23 +1,42 @@
 # Daily practice home
 
-Accepted. Home focuses on the chess learning loop, following
-[Knightly direction](../knightly-direction.md).
+Accepted. Today is one daily session, following
+[Knightly direction](../knightly-direction.md): a curriculum built from the
+learner's own games and repeated on a spaced schedule.
 
-Show the streak and account controls, the daily session with completed/total
-positions and estimated duration, and a direct Start/Continue practice button.
-When the plan recommends a game, open its review directly. Keep Practice
-reminders available without a path-node sheet. Games and Progress live in the
-main navigation, without duplicate buttons on Today. A completed session shows
-saved status, the next remaining review and optional additional practice.
-New accounts can connect games; processing, empty, loading and failed states
-remain explicit and recoverable.
+## The session
+
+One card shows the position practice starts from, the total minutes, the steps in
+order and one button. The steps, from `daily-session.ts`:
+
+1. **Your mistakes**: the daily lesson's due and new positions, naming the skill it
+   leans toward. On a day without positions, a new game to review takes its place.
+2. **Openings**: due and new moves of openings the learner has started
+   ([behavior](../opening-repertoires.md)).
+3. **Master game**: the day's full game, resumed where it was left.
+
+What is due comes first, so a short day still covers it. Puzzles join the list
+once the app can serve them again. Each step says why it is there; a finished one
+shows a check. The button opens the first unfinished step (Start, then Continue),
+and pressing any step opens it directly. A streak at risk turns the button gold.
+
+Connecting games and choosing a first opening are invitations: they are offered
+in the list but never hold up the day. Openings and the master game stay available
+while games are being analyzed, not connected or failing to load.
+
+## Finished
+
+"Done for today" shows how many positions were right, the streak, and when each
+answer comes back. One quiet button continues: a game waiting for review, more new
+positions, or mate-in-one puzzles. The streak itself still follows the lesson alone.
+
+## Layout and scope
+
+Below 1000 px the card is one column, at most 480 px wide, with the top six ranks
+of the board. Wider, the whole board sits beside the list. Native uses the shared
+page header with the streak and account in its toolbar; web shows the streak in the
+page. Games, Progress and reminder settings live in their own places, not on Today.
 
 No journey map, castles, posts, ranks, locks, character or landscape is part of
-home. Old `/node` links return home. The backend's plan, teaching sequence and
-learning history remain authoritative; this presentation change does not reset
-progress or alter answer submission.
-
-Native uses the shared page header and existing streak/account toolbar controls.
-Web shows the streak in the page and the account action in the shared shell.
-Home is scrollable for narrow screens and larger text. Games and Progress are
-peer tabs; Account retains its modal navigation and return behavior.
+home. Old `/node` links return home. The daily review's plan, schedule and saved
+history remain authoritative; the page only arranges them.

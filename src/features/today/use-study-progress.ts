@@ -1,3 +1,4 @@
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import {
@@ -8,7 +9,7 @@ import {
   type StudyIdentity,
   totals,
 } from '../../lib/api/study-sync';
-import { updateStudy } from '../../lib/study-store';
+import { readStudy, updateStudy } from '../../lib/study-store';
 
 export function localDay(date: Date) {
   return [
@@ -18,11 +19,51 @@ export function localDay(date: Date) {
   ].join('-');
 }
 
+/** The calendar day, kept current while a screen stays open. */
+export function useToday() {
+  const [day, setDay] = useState(() => localDay(new Date()));
+  useEffect(() => {
+    const refresh = () => setDay(localDay(new Date()));
+    const timer = setInterval(refresh, 10000);
+    const sub = AppState.addEventListener('change', refresh);
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, []);
+  return day;
+}
+
+const storeKey = (owner?: string) => `knightly.study.v1.${owner ?? 'guest'}`;
+
+/** Moves of the day's game followed on this device, read again whenever the
+ * screen returns; undefined until the first read. */
+export function useGameProgress(owner: string | undefined, day: string) {
+  const [read, setRead] = useState<{ key: string; ply: number }>();
+  const key = `${storeKey(owner)}/${day}`;
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      const show = (ply: number) => active && setRead({ key, ply });
+      readStudy(storeKey(owner))
+        .then((old) =>
+          show(totals(mergeRuns([], old ? JSON.parse(old) : []), day).ply),
+        )
+        // Unreadable progress only means the game starts from its first move.
+        .catch(() => show(0));
+      return () => {
+        active = false;
+      };
+    }, [key, owner, day]),
+  );
+  return read?.key === key ? read.ply : undefined;
+}
+
 export function useStudyProgress(
   identity: StudyIdentity | undefined,
   day: string,
 ) {
-  const key = `knightly.study.v1.${identity?.owner ?? 'guest'}`;
+  const key = storeKey(identity?.owner);
   const [rows, setRows] = useState<Run[]>([]);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);

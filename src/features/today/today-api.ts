@@ -9,7 +9,7 @@ export {
   type StreakExtension,
 } from './session-end-beats';
 export { TimezoneSync } from './timezone-sync';
-export { todaySamples } from './today-samples';
+export { sampleSession, todaySamples } from './today-samples';
 export { type TodayActions, TodayScreen } from './today-screen';
 export { TodayStreakBadge } from './today-streak-badge';
 export { useStreakHistory } from './today-streak-calendar';

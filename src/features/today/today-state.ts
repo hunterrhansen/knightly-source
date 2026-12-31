@@ -22,7 +22,7 @@ export type TodayStart =
 const LESSON_HREF = '/practice?mode=lesson';
 const EXTRA_HREF = '/practice?mode=extra';
 
-const focusNames = {
+export const focusNames = {
   safety: 'missed threats',
   tactics: 'missed tactics',
   calculation: 'failed forcing lines',

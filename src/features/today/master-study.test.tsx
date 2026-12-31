@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { router } from 'expo-router';
 import type { BoardProps } from '../../chess/board';
 import {
   dailyGame,
@@ -11,7 +10,7 @@ import {
 import { MasterStudyScreen } from './master-study-screen';
 
 jest.mock('expo-router', () => ({
-  router: { replace: jest.fn() },
+  router: {},
   Stack: { Screen: () => null },
   useRouter: () => ({ canGoBack: () => true }),
 }));
@@ -51,7 +50,17 @@ test('each game has two legal decisions on the repertoire side', () => {
   }
 });
 test('switch repertoires, replay, guess, retry and finish', () => {
-  render(<MasterStudyScreen />);
+  const finish = jest.fn();
+  render(
+    <MasterStudyScreen
+      saved={{
+        resume: 0,
+        record: () => {},
+        finish: { label: 'Back to today’s practice', onPress: finish },
+        exit: () => {},
+      }}
+    />,
+  );
   const press = (name: string) =>
     fireEvent.press(screen.getByRole('button', { name }));
   const board = () => screen.getByTestId('board');
@@ -85,6 +94,6 @@ test('switch repertoires, replay, guess, retry and finish', () => {
   advance(17);
   expect(board().props.position.id).toBe('47');
   expect(screen.getByText(/Carlsen won/)).toBeTruthy();
-  press('Practice puzzles · 15 min');
-  expect(router.replace).toHaveBeenCalledWith('/practice?mode=lesson');
+  press('Back to today’s practice');
+  expect(finish).toHaveBeenCalledTimes(1);
 });

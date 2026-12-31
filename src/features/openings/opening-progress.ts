@@ -1,9 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { z } from 'zod';
 import { schedule } from '../../lib/fsrs';
-import { countToday, type OpeningStep, type Schedule } from './opening-library';
+import {
+  type OpeningStep,
+  openingsToday,
+  type Schedule,
+} from './opening-library';
+
+export type { OpeningsToday } from './opening-library';
 
 /** A remembered answer this quick, without a hint, spaces out faster. */
 const EASY_SECONDS = 10;
@@ -53,6 +59,7 @@ function parse(stored: string | null): Saved | undefined {
 const summary = ({ due, reviews }: Saved) => ({
   due,
   firstDay: reviews[0]?.day ?? due,
+  lastDay: reviews.at(-1)?.day ?? due,
 });
 
 type State = { schedule?: Schedule; error?: string };
@@ -165,8 +172,9 @@ export function useOpeningProgress() {
   return current;
 }
 
-/** Today's opening moves to answer, once this device's progress is read. */
+/** Today's opening practice, once this device's progress is read. */
 export function useOpeningsToday() {
   const { schedule: saved } = useOpeningProgress();
-  return saved && countToday(saved, localDay(new Date()));
+  const today = localDay(new Date());
+  return useMemo(() => saved && openingsToday(saved, today), [saved, today]);
 }

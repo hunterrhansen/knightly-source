@@ -18,9 +18,12 @@ export function Page({
   safeArea = false,
   avoidKeyboard = false,
   bounces = true,
+  width,
   onBack,
 }: PropsWithChildren<{
   title: string;
+  /** The content's width limit; reading unless a layout has two columns. */
+  width?: 'reading' | 'wide';
   safeArea?: boolean;
   avoidKeyboard?: boolean;
   /** false: no iOS bounce when the content already fits on screen. */
@@ -47,6 +50,7 @@ export function Page({
         <ScreenHeader
           title={title}
           titleMode="flex"
+          width={width}
           startAction={
             onBack && {
               label: 'Back',
@@ -60,7 +64,7 @@ export function Page({
       ) : (
         <NavigationHeader title={title} />
       )}
-      <ScreenContent style={styles.content}>
+      <ScreenContent width={width} style={styles.content}>
         <PageEntrance>{children}</PageEntrance>
       </ScreenContent>
     </Screen>

@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Chessboard, type MoveAttempt } from '../../chess/board';
@@ -10,6 +10,7 @@ import {
   newLeft,
   type Opening,
   openings,
+  openingsToday,
   ready,
   type Schedule,
 } from './opening-library';
@@ -25,7 +26,9 @@ import {
 const REVEAL = '0000';
 type Mode = 'learn' | 'practice' | 'review';
 
+/** `?today=1`, from Today's practice, goes straight to the day's reviews. */
 export function OpeningsScreen() {
+  const { today } = useLocalSearchParams<{ today?: string }>();
   const { schedule, error } = useOpeningProgress();
   const [selected, select] = useState<{ opening: Opening; mode: Mode }>();
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -52,6 +55,8 @@ export function OpeningsScreen() {
           schedule={schedule}
           start={selected.mode}
         />
+      ) : today ? (
+        <DailyReviews schedule={schedule} finish={back} />
       ) : (
         <Library
           schedule={schedule}
@@ -59,6 +64,40 @@ export function OpeningsScreen() {
         />
       )}
     </Page>
+  );
+}
+
+/** The day's reviews, one started opening after another. */
+function DailyReviews({
+  schedule,
+  finish,
+}: {
+  schedule: Schedule;
+  finish: () => void;
+}) {
+  const { next } = openingsToday(schedule, localDay(new Date()));
+  const [id, show] = useState(next?.id);
+  const opening = openings().find((item) => item.id === id);
+  if (!opening)
+    return (
+      <Notice
+        title="Openings done for today"
+        action="Back to today’s practice"
+        onAction={finish}
+      />
+    );
+  return (
+    <Lesson
+      key={opening.id}
+      opening={opening}
+      schedule={schedule}
+      start="review"
+      daily={
+        next
+          ? { label: `Next: ${next.title}`, onPress: () => show(next.id) }
+          : { label: 'Back to today’s practice', onPress: finish }
+      }
+    />
   );
 }
 
@@ -125,10 +164,13 @@ function Lesson({
   opening,
   schedule,
   start,
+  daily,
 }: {
   opening: Opening;
   schedule: Schedule;
   start: Mode;
+  /** Part of the day's practice: reviews only, then this. */
+  daily?: { label: string; onPress: () => void };
 }) {
   const styles = useStyles();
   const place = (mode: Mode, line: number) => {
@@ -219,24 +261,26 @@ function Lesson({
           : `Line ${lineIndex + 1} of ${opening.lines.length}`}
       </Body>
       {mode !== 'review' && <Body>{line.name}</Body>}
-      <View style={styles.row}>
-        {(
-          [
-            ['learn', 'Learn'],
-            ['practice', 'Practice'],
-            ['review', 'Review'],
-          ] as const
-        ).map(([value, label]) => (
-          <Button
-            key={value}
-            disabled={pending}
-            variant={mode === value ? 'primary' : 'secondary'}
-            onPress={() => begin(value)}
-          >
-            {label}
-          </Button>
-        ))}
-      </View>
+      {!daily && (
+        <View style={styles.row}>
+          {(
+            [
+              ['learn', 'Learn'],
+              ['practice', 'Practice'],
+              ['review', 'Review'],
+            ] as const
+          ).map(([value, label]) => (
+            <Button
+              key={value}
+              disabled={pending}
+              variant={mode === value ? 'primary' : 'secondary'}
+              onPress={() => begin(value)}
+            >
+              {label}
+            </Button>
+          ))}
+        </View>
+      )}
       <View style={styles.board}>
         <Chessboard
           position={{ id: positionId, fen }}
@@ -330,6 +374,8 @@ function Lesson({
         <Notice
           title="Reviews complete"
           message="Nothing else in this opening is due today."
+          action={daily?.label}
+          onAction={daily?.onPress}
         />
       ) : (
         <Notice title="Line complete" />

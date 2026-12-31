@@ -1,7 +1,7 @@
 # Opening repertoires
 
 Twelve openings ship inside the app. They need no server, connection or account:
-`/openings` opens from Today, and from sign-in when signed out or when Knightly
+`/openings` (`?today=1` for the day's reviews) opens from Today, and from sign-in when signed out or when Knightly
 cannot be reached.
 
 | White | Black |

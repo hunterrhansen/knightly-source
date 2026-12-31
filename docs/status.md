@@ -30,8 +30,8 @@ the deletion has not been found. Sections below describe hosting before the outa
   of an offline-first move to Supabase. The main account is loaded into
   Supabase staging; production is not. The app shows its games and saved
   analysis from the device, and practices due positions and threats with streaks.
-  Checked offline in Chromium with the rescued records; practice has not run on an
-  iPhone, and two real signed-in devices are not tested. See the [data move](specs/2026-12-30-supabase-data-move-design.md).
+  Checked offline in Chromium and the iPhone simulator with the rescued records; a real
+  iPhone and two real signed-in devices are not tested. See the [data move](specs/2026-12-30-supabase-data-move-design.md).
 
 ## Offline study (development branch)
 
@@ -39,6 +39,13 @@ Local full-game replay and mate-in-one practice are available via Study offline.
 Before release, verify native SQLite across restarts and VoiceOver, configure
 a separate Supabase project with Clerk, test two signed-in devices, and verify
 the web cache on the deployment host. See [deployment](deploy.md#offline-study).
+
+## Daily session (unreleased)
+
+Today is one session: your mistakes, openings and the master game in one list with
+one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-design.md)).
+Puzzles join once the app serves them again. Checked with sample data in a browser at
+phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
 ## Web controller input (unreleased)
 
@@ -68,7 +75,7 @@ accessibility on devices.
 
 ## Master study (iOS beta build 73)
 
-Today pairs a full game (30 minutes) with a 15-minute mixed practice goal.
+The day's full game (30 minutes) is a step of Today's session and resumes where it stopped.
 The 70-game library alternates daily colors. Check the signed-in route, board
 input, narrow screens, large text and spoken accessibility on web and native.
 The game records are public in the build's source; their redistribution terms are
@@ -76,16 +83,15 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **75** (0.1.0), from `93ebaf2` on `claude/interesting-mestorf-1a87bd`
-(the `staging` profile), is uploaded to App Store Connect; TestFlight availability is
-not confirmed. Its source is published as
-[ios-build-75](https://github.com/hunterrhansen/knightly-source/tree/ios-build-75).
-It shows saved games and analysis from Supabase staging and includes openings; daily
-practice, streaks and imports are not available in it yet. It shares its app ID with
-the beta, so it replaces build 73 on a phone. A real sign-in and first download of
-804 games work (about 9 s). Check games with networking off. The web staging site is newer: its first
-download fetches several pages at once, and it opens saved data after 1 s instead of 4 s when
-sign-in is slow, and it has daily practice and streaks, offline included. Build 75 lacks these.
+Standalone build **77** (0.1.0), from `62f55fb` (the `staging` profile), is uploaded to
+App Store Connect; TestFlight availability is not confirmed. Its source is published as
+[ios-build-77](https://github.com/hunterrhansen/knightly-source/tree/ios-build-77).
+It has saved games and analysis from Supabase staging, openings, and daily practice with
+streaks, offline included; imports, puzzles and practice settings are not available in it.
+The web staging site runs the same code. It shares its app ID with the beta, so it
+replaces build 73 on a phone. Practice, its engine grading and answers surviving a
+relaunch were checked in the iPhone simulator with the rescued records. Still to check:
+practice on a real iPhone, signed-in practice on staging, and syncing two real devices.
 
 ## Current iOS beta
 

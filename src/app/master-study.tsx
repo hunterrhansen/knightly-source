@@ -1,1 +1,1 @@
-export { MasterStudyScreen as default } from '../features/today/master-study-screen';
+export { DailyGameScreen as default } from '../features/today/daily-game-screen';

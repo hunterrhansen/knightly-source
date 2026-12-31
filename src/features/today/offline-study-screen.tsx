@@ -10,20 +10,11 @@ import { Body, Button, Card, Page } from '../../ui';
 import { dailyGame, studySide } from './master-study';
 import { MasterStudyScreen } from './master-study-screen';
 import mates from './mates.json';
-import { localDay, useStudyProgress } from './use-study-progress';
+import { useStudyProgress, useToday } from './use-study-progress';
 
 export function OfflineStudyScreen() {
   const { study, phase } = useFoundation();
-  const [day, setDay] = useState(() => localDay(new Date()));
-  useEffect(() => {
-    const refresh = () => setDay(localDay(new Date()));
-    const timer = setInterval(refresh, 10000);
-    const sub = AppState.addEventListener('change', refresh);
-    return () => {
-      clearInterval(timer);
-      sub.remove();
-    };
-  }, []);
+  const day = useToday();
   return (
     <Study
       key={JSON.stringify([study?.owner, day])}
@@ -57,12 +48,15 @@ function Study({
   if (mode === 'game')
     return (
       <MasterStudyScreen
-        offline={{
+        saved={{
           exit: menu,
           status: progress.status,
           resume: progress.ply,
           record: (ply) => progress.record({ ply }),
-          puzzles: () => open('mates'),
+          finish: {
+            label: 'Practice puzzles · 15 min',
+            onPress: () => open('mates'),
+          },
         }}
       />
     );
