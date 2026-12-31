@@ -1,0 +1,37 @@
+title: 1.e4 Other Defenses
+side: w
+prefer: e4 d4 Nf3 Nc3 Be2 Bd3 O-O
+skip: e4 e5
+reach: 0.002
+
+[Sicilian: c3 against ...Nf6] e4 c5 c3 {Prepare d4 so you can recapture with a pawn. One setup against every Sicilian.} Nf6 e5 {Gain time on the knight.} Nd5 d4 cxd4 Nf3 {Develop first. The pawn on d4 can wait.} Nc6 cxd4 d6 Bc4 {Hit the knight in the center.} Nb6 Bb5 {Pin the knight that attacks e5.} dxe5 Nxe5 Bd7 Nxd7 Qxd7 Nc3 {You have the bishop pair and easy development.}
+[Sicilian: c3 against ...d5] e4 c5 c3 d5 exd5 Qxd5 d4 {With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center.} Nc6 Nf3 Bg4 Be2 {Break the pin quietly.} e6 h3 Bh5 O-O Nf6 Be3 {Threaten to take on c5, so Black must decide.} cxd4 cxd4 {Now c3 is free for the knight, with gain of time on the queen.}
+[Sicilian: c3 against ...Nc6] e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e5 Nc3 {Develop with tempo on the queen.} Bb4 Bd2 {Unpin and renew the threat to the queen.}
+[Sicilian: c3 against ...d6] e4 c5 c3 d6 d4 Nf6 Bd3 {Protect e4 and get ready to castle.} g6 Nf3 Bg7 O-O
+[Sicilian: c3 against ...e6] e4 c5 c3 e6 d4 d5 e5 {This is now your French Advance.}
+[Sicilian: c3 against ...g6] e4 c5 c3 g6 d4 cxd4 cxd4 d5 e5 {Shut in the bishop that is coming to g7.}
+[Sicilian: c3 against ...e5] e4 c5 c3 e5 Nf3 Nc6 Bc4 {...e5 has left d5 weak, and the bishop also eyes f7.}
+[French: Advance with ...Qb6] e4 e6 d4 d5 e5 {Take space. Black's light-squared bishop is stuck behind its own pawns.} c5 c3 {Support the center.} Nc6 Nf3 Qb6 a3 {Prepare b4 to take queenside space.} c4 Nbd2 {The queenside is closed, so your play is on the other wing.}
+[French: Advance with ...Nh6] e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2 {Guard d4 a third time.}
+[French: Advance with ...Bd7] e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Nge7 O-O
+[French: early ...cxd4] e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Bb4+ Nc3 Nc6 Nf3 Nge7 Bd3 {Aim at h7. Watch for Bxh7+ ideas once Black castles.}
+[French: 2...c5] e4 e6 d4 c5 c3 {Same answer as always. If ...d5 comes, push e5 and you are back in your French.} d5 e5
+[Caro-Kann: Advance with ...Bf5] e4 c6 d4 d5 e5 {Space again, with a setup like your French.} Bf5 Nf3 {Calm development instead of chasing the bishop.} e6 Be2 c5 Be3 {Support d4 and invite Black to release the tension.} cxd4 Nxd4 {The knight also attacks the bishop on f5.} Ne7 O-O
+[Caro-Kann: Advance with ...Nd7] e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2
+[Caro-Kann: Advance with ...c5] e4 c6 d4 d5 e5 c5 dxc5 {Black has moved the c-pawn twice, so take it and make Black work to regain it.} Nc6 Nf3 Bg4 Bb5 {Pin the knight that attacks e5.}
+[Scandinavian: ...Qa5] e4 d5 exd5 Qxd5 Nc3 {Develop with tempo.} Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 {Set up a discovered attack on the queen.} e6 Nd5 {The knight moves and the bishop hits the queen.} Qd8 Nxf6+ Qxf6 Qe2 {Castle long next, with a lead in development.}
+[Scandinavian: ...Qd6] e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 {Plan Bf4, hitting the queen again.}
+[Scandinavian: ...Qd8] e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 {Ask the bishop at once.} Bxf3 Qxf3 c6 Be3
+[Scandinavian: ...Qe5+] e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 {Block and develop. The queen will be chased again.} c6 Nf3 Qc7 d4
+[Scandinavian: ...Nf6] e4 d5 exd5 Nf6 d4 {Let the pawn go and take the center.} Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 h3 {Keep ...Bg4 out, because it would pressure d4.}
+[Pirc: Be3 and Qd2] e4 d6 d4 Nf6 Nc3 g6 Be3 {The simple plan: Qd2, castle long, then Bh6 and h4.} Bg7 Qd2 O-O O-O-O
+[Pirc: queens off with ...e5] e4 d6 d4 Nf6 Nc3 e5 dxe5 dxe5 Qxd8+ Kxd8 Bc4 {Black's king has lost the right to castle and f7 is a target.}
+[Philidor by ...d6 and ...e5] e4 d6 d4 e5 Nf3 {This is the Philidor from your Italian and Ruy Lopez.} exd4 Nxd4
+[Modern: ...g6] e4 g6 d4 Bg7 Nc3 d6 Be3 {The same plan as against the Pirc.} a6 Qd2 b5 f3 {Hold e4 firmly before attacking.}
+[Alekhine: ...Bg4] e4 Nf6 e5 {Chase the knight.} Nd5 d4 d6 Nf3 {Solid. There is no need for the big four-pawn center.} Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3
+[Alekhine: ...dxe5] e4 Nf6 e5 Nd5 d4 d6 Nf3 dxe5 Nxe5 {A strong knight that eyes f7.} c6 Be2
+[Alekhine: ...Ng8] e4 Nf6 e5 Ng8 d4 {You have the whole center for free.}
+[Nimzowitsch: ...Nc6 and ...d5] e4 Nc6 d4 d5 e5 Bf5 c3 {Hold d4 before developing.} e6 Nf3
+[Nimzowitsch: ...Nc6 and ...e5] e4 Nc6 d4 e5 dxe5 Nxe5 Nf3
+[Owen: ...b6] e4 b6 d4 Bb7 Bd3 {Protect e4, the bishop's target.} e6 Nf3 c5 c3 {Keep the center intact.}
+[St George: ...a6] e4 a6 d4 b5 Bd3 Bb7 Nf3 e6 O-O {Normal development gives you a lasting space advantage.}

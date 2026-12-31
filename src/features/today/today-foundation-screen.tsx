@@ -1,6 +1,7 @@
 import { type Href, router, useLocalSearchParams } from 'expo-router';
 import { useFoundation } from '../../lib/auth/auth-provider';
 import { useImportProgress } from '../games/games-api';
+import { useOpeningsToday } from '../openings/opening-progress';
 import { EXTRA_WATCH_HREF } from '../practice/practice-api';
 import { TodayScreen } from './today-screen';
 import { todayState } from './today-state';
@@ -9,6 +10,7 @@ import { useDailyReview, useLearnMore } from './use-daily-review';
 
 export function TodayFoundationScreen() {
   const review = useDailyReview();
+  const openingMoves = useOpeningsToday();
   const { progress } = useImportProgress();
   const more = useLearnMore(() => router.push(EXTRA_WATCH_HREF));
   const { account } = useFoundation();
@@ -31,6 +33,7 @@ export function TodayFoundationScreen() {
     <LiveStreakHistory>
       <TodayScreen
         state={state}
+        openingMoves={openingMoves}
         actions={{
           open: (href) => router.push(href as Href),
           connectGames: () => router.push('/connect-games'),

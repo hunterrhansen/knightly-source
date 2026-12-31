@@ -1,0 +1,294 @@
+[Event "Main line: Bd3 and c4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. d4 { Played in 26% of games here. } 5... d5 { Support the knight on e4. } 6. Bd3 { Played in 81% of games here. } 6... Nc6 { Develop and eye d4. } 7. O-O { Played in 82% of games here. } 7... Be7 { Stockfish's first choice (-0.3 for you). } 8. c4 { Played in 25% of games here. } 8... Nb4 { Hit the bishop that attacks your knight. } 9. Be2 O-O { A sound move (-0.4 for you). } 10. Nc3 Bf5 { Your last minor piece joins in, and you have castled. } *
+
+[Event "Main line: Re1"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. d4 { Played in 26% of games here. } 5... d5 { Support the knight on e4. } 6. Bd3 { Played in 81% of games here. } 6... Nc6 { Develop and eye d4. } 7. O-O { Played in 82% of games here. } 7... Be7 { Stockfish's first choice (-0.3 for you). } 8. Re1 { Played in 42% of games here. } 8... Bg4 { Pin the knight that guards d4. } 9. c3 f5 { Hold the knight on e4. } *
+
+[Event "Modern: Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. Nc3 { Played in 15% of games here. } 5... Nxc3 { Trade before White gains time on the knight. } 6. dxc3 { Played in 91% of games here. } 6... Be7 { Stockfish's first choice (-0.1 for you). } 7. Be3 { Played in 31% of games here. } 7... Nc6 { A sound move (-0.3 for you). } 8. Qd2 Be6 { A sound move (-0.4 for you). } 9. O-O-O Qd7 { Castle long as well and keep the king safe. } *
+
+[Event "Quiet: Qe2"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. Qe2 { Played in 31% of games here. } 5... Qe7 { Block the e-file. The knight is attacked but the queens face each other. } 6. d3 { Played in 84% of games here. } 6... Nf6 { Stockfish's first choice (-0.1 for you). } 7. Bg5 { Played in 41% of games here. } 7... Qxe2+ { Trade queens and the position is level. } 8. Bxe2 { Played in 100% of games here. } 8... Be7 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Quiet: d3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. d3 { Played in 11% of games here. } 5... Nf6 { Stockfish's first choice (-0.2 for you). } 6. d4 { Played in 25% of games here. } 6... d5 { A symmetrical position with easy development. } 7. Bd3 { Played in 31% of games here. } 7... Bd6 { The usual move (-0.2 for you). } 8. O-O { Played in 65% of games here. } 8... O-O { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Kaufmann: c4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. c4 { Played in 1% of games here. } 5... Be7 { Castle soon. White has weakened d4. } 6. d4 O-O { A sound move (-0.4 for you). } *
+
+[Event "Cochrane Gambit: Nxf7"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nxf7 { Played in 8% of games here. This is a mistake: you are now +1.0. } 4... Kxf7 { Take the knight. White gets two pawns and an attack. } 5. d4 { Played in 39% of games here. } 5... g6 { Make a safe square on g7. } 6. Nc3 Kg7 { The king is tucked away, a piece ahead for two pawns. } *
+
+[Event "Cochrane: Bc4+"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nxf7 { Played in 8% of games here. This is a mistake: you are now +1.0. } 4... Kxf7 { Take the knight. White gets two pawns and an attack. } 5. Bc4+ { Played in 49% of games here. } 5... d5 { Block the check and open lines for your pieces. } 6. exd5 { Played in 83% of games here. } 6... Bd6 { Stockfish's first choice (+2.1 for you). } *
+
+[Event "Knight retreat: Nc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nc4 { Played in 5% of games here. } 4... Nxe4 { Stockfish's first choice (-0.1 for you). } 5. d4 { Played in 6% of games here. } 5... d5 { Gain time on the knight. } 6. Ne3 Be6 { A sound move (-0.2 for you). } *
+
+[Event "Knight retreat: Nd3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nd3 { Played in 2% of games here. } 4... Nxe4 { Stockfish's first choice (-0.1 for you). } 5. Qe2 { Played in 60% of games here. } 5... Qe7 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Steinitz: d4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d4 { Played in 8% of games here. } 3... Nxe4 { Take the pawn. } 4. Bd3 { Played in 17% of games here. } 4... d5 { The usual move (-0.3 for you). } 5. Nxe5 { Played in 63% of games here. } 5... Nd7 { Challenge White's strong knight. } 6. Nxd7 Bxd7 { Stockfish's first choice (-0.3 for you). } 7. O-O Bd6 { Stockfish's first choice (-0.3 for you). } 8. c4 c6 { Keep d5 firmly supported. } *
+
+[Event "Steinitz: dxe5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d4 { Played in 8% of games here. } 3... Nxe4 { Take the pawn. } 4. dxe5 { Played in 45% of games here. } 4... d5 { The knight is safe on e4. } 5. Nbd2 { Played in 5% of games here. } 5... Nxd2 { Stockfish's first choice (-0.2 for you). } 6. Bxd2 Be7 { A sound move (-0.2 for you). } *
+
+[Event "Three Knights: Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nc3 { Played in 35% of games here. } 3... Bb4 { Put pressure on the knight that defends e4. } 4. Nxe5 { Played in 14% of games here. } 4... O-O { Castle first. The e4 pawn will fall. } 5. Nd3 { Played in 9% of games here. } 5... Bxc3 { Stockfish's first choice (-0.4 for you). } 6. dxc3 Nxe4 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Italian try: Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Nxe5 { Played in 39% of games here. } 4... d5 { Hit the bishop and open your own. } *
+
+[Event "Boden-Kieseritzky Gambit"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Nc3 { Played in 6% of games here. } 4... Nc6 { Give the pawn back rather than defend it nervously. } 5. Nxe4 { Played in 54% of games here. } 5... d5 { Fork the bishop and knight. } *
+
+[Event "Bc4 and d3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. d3 { Played in 9% of games here. } 4... Nf6 { The usual move (+0.2 for you). } 5. Nxe5 { Played in 42% of games here. } 5... d5 { Stockfish's first choice (+0.3 for you). } 6. Bb3 { Played in 100% of games here. } 6... Bd6 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Quiet: 3.d3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d3 { Played in 7% of games here. } 3... Nc6 { Defend e5. White is in no hurry, so just develop. } 4. Be2 { Played in 30% of games here. } 4... d5 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Bishop's Opening: 2.Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. d3 { Played in 42% of games here. } 3... c6 { Prepare ...d5 to gain time on the bishop. } 4. Nf3 { Played in 26% of games here. } 4... d5 { Stockfish's first choice (+0.0 for you). } 5. Bb3 { Played in 10% of games here. } 5... Bd6 { A sound move (-0.0 for you). } *
+
+[Event "Vienna Gambit"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nc3 { Played in 7% of games here. } 2... Nf6 { Stockfish's first choice (-0.1 for you). } 3. f4 { Played in 34% of games here. } 3... d5 { Strike back in the center. Taking on f4 lets White play e5. } 4. fxe5 { Played in 77% of games here. } 4... Nxe4 { Stockfish's first choice (+0.1 for you). } 5. Nf3 { Played in 27% of games here. } 5... Be7 { A sound move (+0.0 for you). } *
+
+[Event "Vienna: Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nc3 { Played in 7% of games here. } 2... Nf6 { Stockfish's first choice (-0.1 for you). } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { If White recaptures, ...d5 forks two pieces. } 4. Qh5 { Played in 9% of games here. } 4... Nd6 { Guard f7 and hit the bishop. } 5. Bb3 { Played in 60% of games here. } 5... Be7 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "Vienna: g3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nc3 { Played in 7% of games here. } 2... Nf6 { Stockfish's first choice (-0.1 for you). } 3. g3 { Played in 3% of games here. } 3... d5 { White is slow, so take space. } 4. exd5 { Played in 56% of games here. } 4... Nxd5 { Stockfish's first choice (-0.1 for you). } 5. Bg2 { Played in 89% of games here. } 5... Nxc3 { Stockfish's first choice (-0.1 for you). } 6. bxc3 { Played in 100% of games here. } 6... Bd6 { A sound move (-0.2 for you). } *
+
+[Event "King's Gambit: Nf3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. exd5 { Played in 63% of games here. } 4... Nf6 { Attack d5 and prepare to castle. } *
+
+[Event "King's Gambit: Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Bc4 { Played in 6% of games here. } 3... Nf6 { A sound move (+0.3 for you). } 4. Nc3 { Played in 52% of games here. } 4... c6 { Prepare ...d5 with gain of time. } *
+
+[Event "Center Game: Qxd4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. d4 { Played in 6% of games here. } 2... exd4 { Stockfish's first choice (+0.1 for you). } 3. Qxd4 { Played in 29% of games here. } 3... Nc6 { Gain time on the queen. } 4. Qe3 { Played in 41% of games here. } 4... Nf6 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Danish Gambit: c3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. d4 { Played in 6% of games here. } 2... exd4 { Stockfish's first choice (+0.1 for you). } 3. c3 { Played in 38% of games here. } 3... d5 { Decline in the center and develop easily. } 4. exd5 { Played in 36% of games here. } 4... Qxd5 { Stockfish's first choice (+0.1 for you). } 5. cxd4 { Played in 51% of games here. } 5... Nc6 { Stockfish's first choice (+0.1 for you). } 6. Nf3 { Played in 78% of games here. } 6... Bg4 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Early queen: Qh5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Qh5 { Played in 1% of games here. } 2... Nc6 { Defend e5 first. } 3. Bc4 { Played in 90% of games here. } 3... g6 { Stop the mate on f7 and chase the queen. } 4. Qf3 { Played in 96% of games here. } 4... Nf6 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Petrov's Defense: Three Knights Game, 4.Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nc3 { Played in 35% of games here. } 3... Bb4 { Put pressure on the knight that defends e4. } 4. Bc4 { Played in 21% of games here. } 4... d6 { A sound move (-0.3 for you). } *
+
+[Event "Petrov's Defense: Three Knights Game, 4.d3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nc3 { Played in 35% of games here. } 3... Bb4 { Put pressure on the knight that defends e4. } 4. d3 { Played in 41% of games here. } 4... d6 { A sound move (-0.0 for you). } 5. Bd2 { Played in 41% of games here. } 5... O-O { Stockfish's first choice (+0.2 for you). } *
+
+[Event "King's Gambit Accepted: Modern Defense, 4.e5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. e5 { Played in 28% of games here. This is a mistake: you are now +2.7. } 4... g5 { Stockfish's first choice (+2.7 for you). } *
+
+[Event "King's Gambit Accepted: Abbazia Defense, 5.c4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. exd5 { Played in 63% of games here. } 4... Nf6 { Attack d5 and prepare to castle. } 5. c4 { Played in 39% of games here. } 5... Be7 { A sound move (-0.3 for you). } *
+
+[Event "Petrov's Defense: Italian Variation, 4.O-O"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. O-O { Played in 18% of games here. } 4... d5 { Stockfish's first choice (+0.8 for you). } 5. Bb3 { Played in 80% of games here. } 5... Nc6 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Petrov's Defense: Italian Variation, 5.Bb3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Nxe5 { Played in 39% of games here. } 4... d5 { Hit the bishop and open your own. } 5. Bb3 { Played in 31% of games here. } 5... Qg5 { Stockfish's first choice (+1.7 for you). } *
+
+[Event "Petrov's Defense: Modern Attack, 4.Nxe5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d4 { Played in 8% of games here. } 3... Nxe4 { Take the pawn. } 4. Nxe5 { Played in 24% of games here. } 4... Nf6 { A sound move (-0.5 for you). } *
+
+[Event "Petrov's Defense, 5.Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. Bc4 { Played in 8% of games here. } 5... Nf6 { A sound move (-0.2 for you). } *
+
+[Event "Petrov's Defense: Cozio Attack, 7.Qxe7+"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. Qe2 { Played in 31% of games here. } 5... Qe7 { Block the e-file. The knight is attacked but the queens face each other. } 6. d3 { Played in 84% of games here. } 6... Nf6 { Stockfish's first choice (-0.1 for you). } 7. Qxe7+ { Played in 29% of games here. } 7... Bxe7 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Petrov's Defense: Italian Variation, 5.Qf3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Nxe5 { Played in 39% of games here. } 4... d5 { Hit the bishop and open your own. } 5. Qf3 { Played in 28% of games here. } 5... Nf6 { The usual move (+0.3 for you). } *
+
+[Event "Petrov's Defense: Modern Attack, 5.exd6"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d4 { Played in 8% of games here. } 3... Nxe4 { Take the pawn. } 4. dxe5 { Played in 45% of games here. } 4... d5 { The knight is safe on e4. } 5. exd6 { Played in 44% of games here. } 5... Bxd6 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Vienna Game: Vienna Gambit, Bardeleben Variation, 5.Qf3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nc3 { Played in 7% of games here. } 2... Nf6 { Stockfish's first choice (-0.1 for you). } 3. f4 { Played in 34% of games here. } 3... d5 { Strike back in the center. Taking on f4 lets White play e5. } 4. fxe5 { Played in 77% of games here. } 4... Nxe4 { Stockfish's first choice (+0.1 for you). } 5. Qf3 { Played in 53% of games here. } 5... f5 { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Petrov's Defense: Modern Attack, 5.Bd3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d4 { Played in 8% of games here. } 3... Nxe4 { Take the pawn. } 4. dxe5 { Played in 45% of games here. } 4... d5 { The knight is safe on e4. } 5. Bd3 { Played in 40% of games here. } 5... Nc5 { A sound move (-0.1 for you). } *
+
+[Event "Petrov's Defense, 5.exd5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d3 { Played in 7% of games here. } 3... Nc6 { Defend e5. White is in no hurry, so just develop. } 4. Be2 { Played in 30% of games here. } 4... d5 { Stockfish's first choice (+0.2 for you). } 5. exd5 { Played in 69% of games here. } 5... Nxd5 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Vienna Game: Frankenstein-Dracula Variation, 3.Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. Nc3 { Played in 19% of games here. } 3... Nxe4 { If White recaptures, ...d5 forks two pieces. } 4. Nxe4 { Played in 45% of games here. } 4... d5 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Petrov's Defense: Three Knights Game, 4.a3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nc3 { Played in 35% of games here. } 3... Bb4 { Put pressure on the knight that defends e4. } 4. a3 { Played in 7% of games here. } 4... Bxc3 { Stockfish's first choice (-0.1 for you). } 5. dxc3 { Played in 56% of games here. } 5... d6 { The usual move (-0.1 for you). } *
+
+[Event "Petrov's Defense: Italian Variation, 4.Bxf7+"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Bxf7+ { Played in 9% of games here. This is a mistake: you are now +6.0. } 4... Kxf7 { Stockfish's first choice (+6.0 for you). } 5. Nxe5+ { Played in 95% of games here. } 5... Kg8 { Stockfish's first choice (+5.6 for you). } *
+
+[Event "Petrov's Defense, 4.Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d3 { Played in 7% of games here. } 3... Nc6 { Defend e5. White is in no hurry, so just develop. } 4. Nc3 { Played in 19% of games here. } 4... d6 { A sound move (-0.2 for you). } *
+
+[Event "Bishop's Opening: Ponziani Gambit, 3.d4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. d4 { Played in 8% of games here. } 3... exd4 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "King's Gambit Accepted: Abbazia Defense, 5.Bc4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. exd5 { Played in 63% of games here. } 4... Nf6 { Attack d5 and prepare to castle. } 5. Bc4 { Played in 19% of games here. } 5... Be7 { A sound move (+0.1 for you). } *
+
+[Event "King's Gambit Accepted: Abbazia Defense, 5.d4"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. exd5 { Played in 63% of games here. } 4... Nf6 { Attack d5 and prepare to castle. } 5. d4 { Played in 18% of games here. } 5... Nxd5 { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Bishop's Opening: Paulsen Defense, 4.Bg5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. d3 { Played in 42% of games here. } 3... c6 { Prepare ...d5 to gain time on the bishop. } 4. Bg5 { Played in 18% of games here. } 4... d6 { A sound move (+0.1 for you). } *
+
+[Event "Scotch Game: Schmidt Variation, 3.Nf3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. d4 { Played in 6% of games here. } 2... exd4 { Stockfish's first choice (+0.1 for you). } 3. Nf3 { Played in 21% of games here. } 3... Nc6 { The usual move (-0.1 for you). } 4. Nxd4 { Played in 58% of games here. } 4... Nf6 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Bishop's Opening: Paulsen Defense, 4.Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. d3 { Played in 42% of games here. } 3... c6 { Prepare ...d5 to gain time on the bishop. } 4. Nc3 { Played in 17% of games here. } 4... d6 { A sound move (-0.0 for you). } *
+
+[Event "King's Gambit Accepted: Abbazia Defense, 5.Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. f4 { Played in 8% of games here. } 2... exf4 { Accept it. } 3. Nf3 { Played in 91% of games here. } 3... d5 { Return the pawn to develop fast. } 4. exd5 { Played in 63% of games here. } 4... Nf6 { Attack d5 and prepare to castle. } 5. Nc3 { Played in 17% of games here. } 5... Be7 { A sound move (+0.0 for you). } *
+
+[Event "Vienna Game: Frankenstein-Dracula Variation, 4.Bxf7+"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. Nc3 { Played in 19% of games here. } 3... Nxe4 { If White recaptures, ...d5 forks two pieces. } 4. Bxf7+ { Played in 40% of games here. } 4... Kxf7 { Stockfish's first choice (+0.6 for you). } 5. Nxe4 { Played in 93% of games here. } 5... d5 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Petrov's Defense, 4.Bg5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. d3 { Played in 7% of games here. } 3... Nc6 { Defend e5. White is in no hurry, so just develop. } 4. Bg5 { Played in 16% of games here. } 4... d6 { A sound move (-0.1 for you). } *
+
+[Event "Petrov's Defense: Cozio Attack, 7.Nc3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Nxe5 { Played in 29% of games here. } 3... d6 { Chase the knight first. Taking on e4 at once runs into Qe2. } 4. Nf3 { Played in 84% of games here. } 4... Nxe4 { Now it is safe to win the pawn back. } 5. Qe2 { Played in 31% of games here. } 5... Qe7 { Block the e-file. The knight is attacked but the queens face each other. } 6. d3 { Played in 84% of games here. } 6... Nf6 { Stockfish's first choice (-0.1 for you). } 7. Nc3 { Played in 17% of games here. } 7... d5 { A sound move (-0.3 for you). } *
+
+[Event "Petrov's Defense: Italian Variation, 4.Qe2"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Nf3 { Played in 62% of games here. } 2... Nf6 { Attack e4 instead of defending e5. } 3. Bc4 { Played in 17% of games here. } 3... Nxe4 { White left e4 hanging. } 4. Qe2 { Played in 14% of games here. } 4... d5 { Stockfish's first choice (+1.0 for you). } 5. Bb3 { Played in 45% of games here. } 5... Nc6 { Stockfish's first choice (+1.3 for you). } *
+
+[Event "Bishop's Opening: Berlin Defense, 3.Qf3"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. Qf3 { Played in 6% of games here. } 3... d6 { A sound move (+0.1 for you). } *
+
+[Event "Bishop's Opening: Paulsen Defense, 5.exd5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. d3 { Played in 42% of games here. } 3... c6 { Prepare ...d5 to gain time on the bishop. } 4. Nf3 { Played in 26% of games here. } 4... d5 { Stockfish's first choice (+0.0 for you). } 5. exd5 { Played in 90% of games here. } 5... cxd5 { Stockfish's first choice (+0.2 for you). } 6. Bb3 { Played in 61% of games here. } 6... Nc6 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Center Game: Normal Variation, 4.Qd1"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. d4 { Played in 6% of games here. } 2... exd4 { Stockfish's first choice (+0.1 for you). } 3. Qxd4 { Played in 29% of games here. } 3... Nc6 { Gain time on the queen. } 4. Qd1 { Played in 35% of games here. } 4... Nf6 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Vienna Game: Stanley Variation, Monster Declined, 4.Qh5"]
+[Result "*"]
+
+1. e4 e5 { Take your share of the center. } 2. Bc4 { Played in 11% of games here. } 2... Nf6 { The same idea: attack e4. } 3. Nc3 { Played in 19% of games here. } 3... Nxe4 { If White recaptures, ...d5 forks two pieces. } 4. Qh5 { Played in 9% of games here. } 4... Nd6 { Guard f7 and hit the bishop. } 5. Bb3 { Played in 60% of games here. } 5... Be7 { Stockfish's first choice (-0.0 for you). } *

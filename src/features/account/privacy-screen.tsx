@@ -29,6 +29,11 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
         Lichess accounts supply public games for import and analysis. The
         backend stores your practice and review progress.
       </Body>
+      <Body>
+        Opening practice saves your answers and review dates on this device
+        only. Everyone using this device profile shares them, and signing out
+        keeps them.
+      </Body>
       {contact && <Body>Questions: {contact}</Body>}
       <Body>
         Full product privacy information will be finalized before public

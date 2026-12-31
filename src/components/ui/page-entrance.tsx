@@ -31,13 +31,14 @@ import { tokens } from '../../theme/tokens';
 export function PageEntrance({ children }: { children: ReactNode }) {
   const blocks: { key: string; node: ReactElement }[] = [];
   const collect = (nodes: ReactNode, path: string) => {
-    Children.forEach(nodes, (node, index) => {
-      if (!isValidElement(node)) return;
-      const slot = `${path}${node.key ?? index}`;
+    // toArray's keys keep list keys and positions apart, so they never collide.
+    for (const node of Children.toArray(nodes)) {
+      if (!isValidElement(node)) continue;
+      const slot = `${path}${node.key}`;
       if (node.type === Fragment)
         collect((node.props as { children?: ReactNode }).children, `${slot}.`);
       else blocks.push({ key: slot, node });
-    });
+    }
   };
   collect(children, '');
   const opened = useRef(false);

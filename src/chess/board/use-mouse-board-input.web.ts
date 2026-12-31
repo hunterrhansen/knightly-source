@@ -29,6 +29,12 @@ export function useMouseBoardInput({
     };
     const hover = (event: PointerEvent) => {
       if (active || event.pointerType !== 'mouse') return;
+      if (
+        (event.target as HTMLElement).closest('[data-testid="controller-help"]')
+      ) {
+        cursor('');
+        return;
+      }
       const p = point(event);
       cursor(latest.current.callbacks.grabbable(p.x, p.y) ? 'grab' : '');
     };
@@ -48,7 +54,8 @@ export function useMouseBoardInput({
       if (
         event.pointerType !== 'mouse' ||
         event.button !== 0 ||
-        !event.isPrimary
+        !event.isPrimary ||
+        (event.target as HTMLElement).closest('[data-testid="controller-help"]')
       )
         return;
       stop(event);

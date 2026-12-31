@@ -1,0 +1,429 @@
+[Event "Sicilian: c3 against ...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nf6 { Played in 10% of games here. } 3. e5 { Gain time on the knight. } 3... Nd5 { Played in 99% of games here. } 4. d4 { The usual move (+0.1 for you). } 4... cxd4 { Played in 81% of games here. } 5. Nf3 { Develop first. The pawn on d4 can wait. } 5... Nc6 { Played in 43% of games here. } 6. cxd4 { Stockfish's first choice (+0.1 for you). } 6... d6 { Played in 71% of games here. } 7. Bc4 { Hit the knight in the center. } 7... Nb6 { Played in 71% of games here. } 8. Bb5 { Pin the knight that attacks e5. } 8... dxe5 9. Nxe5 { Stockfish's first choice (+0.1 for you). } 9... Bd7 10. Nxd7 { Stockfish's first choice (+0.1 for you). } 10... Qxd7 11. Nc3 { You have the bishop pair and easy development. } *
+
+[Event "Sicilian: c3 against ...d5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d5 { Played in 16% of games here. } 3. exd5 { Stockfish's first choice (+0.3 for you). } 3... Qxd5 { Played in 93% of games here. } 4. d4 { With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center. } 4... Nc6 { Played in 22% of games here. } 5. Nf3 { Stockfish's first choice (+0.3 for you). } 5... Bg4 { Played in 41% of games here. } 6. Be2 { Break the pin quietly. } 6... e6 { Played in 27% of games here. } 7. h3 { Stockfish's first choice (+0.5 for you). } 7... Bh5 8. O-O { A sound move (+0.2 for you). } 8... Nf6 9. Be3 { Threaten to take on c5, so Black must decide. } 9... cxd4 10. cxd4 { Now c3 is free for the knight, with gain of time on the queen. } *
+
+[Event "Sicilian: c3 against ...Nc6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d5 { Played in 39% of games here. } 5. exd5 { Stockfish's first choice (+0.4 for you). } 5... Qxd5 { Played in 99% of games here. } 6. Nf3 { Stockfish's first choice (+0.4 for you). } 6... e5 { Played in 7% of games here. } 7. Nc3 { Develop with tempo on the queen. } 7... Bb4 8. Bd2 { Unpin and renew the threat to the queen. } *
+
+[Event "Sicilian: c3 against ...d6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d6 { Played in 14% of games here. } 3. d4 { Stockfish's first choice (+0.6 for you). } 3... Nf6 { Played in 5% of games here. } 4. Bd3 { Protect e4 and get ready to castle. } 4... g6 { Played in 11% of games here. } 5. Nf3 { Stockfish's first choice (+0.7 for you). } 5... Bg7 6. O-O { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Sicilian: c3 against ...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } *
+
+[Event "Sicilian: c3 against ...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... g6 { Played in 4% of games here. } 3. d4 { Stockfish's first choice (+0.5 for you). } 3... cxd4 { Played in 80% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... d5 { Played in 30% of games here. } 5. e5 { Shut in the bishop that is coming to g7. } *
+
+[Event "Sicilian: c3 against ...e5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e5 { Played in 5% of games here. } 3. Nf3 { Stockfish's first choice (+0.4 for you). } 3... Nc6 { Played in 72% of games here. } 4. Bc4 { ...e5 has left d5 weak, and the bishop also eyes f7. } *
+
+[Event "French: Advance with ...Qb6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... e6 { Played in 11% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 72% of games here. } 3. e5 { Take space. Black's light-squared bishop is stuck behind its own pawns. } 3... c5 { Played in 85% of games here. } 4. c3 { Support the center. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Qb6 { Played in 49% of games here. } 6. a3 { Prepare b4 to take queenside space. } 6... c4 { Played in 10% of games here. } 7. Nbd2 { The queenside is closed, so your play is on the other wing. } *
+
+[Event "French: Advance with ...Nh6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... e6 { Played in 11% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 72% of games here. } 3. e5 { Take space. Black's light-squared bishop is stuck behind its own pawns. } 3... c5 { Played in 85% of games here. } 4. c3 { Support the center. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Qb6 { Played in 49% of games here. } 6. a3 { Prepare b4 to take queenside space. } 6... Nh6 { Played in 13% of games here. } 7. b4 { The usual move (+0.2 for you). } 7... cxd4 { Played in 70% of games here. } 8. cxd4 { Stockfish's first choice (+0.2 for you). } 8... Nf5 { Played in 91% of games here. } 9. Bb2 { Guard d4 a third time. } *
+
+[Event "French: Advance with ...Bd7"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... e6 { Played in 11% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 72% of games here. } 3. e5 { Take space. Black's light-squared bishop is stuck behind its own pawns. } 3... c5 { Played in 85% of games here. } 4. c3 { Support the center. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Bd7 { Played in 19% of games here. } 6. Be2 { Stockfish's first choice (+0.3 for you). } 6... Nge7 { Played in 24% of games here. } 7. O-O { Stockfish's first choice (+0.3 for you). } *
+
+[Event "French: early ...cxd4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... e6 { Played in 11% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 72% of games here. } 3. e5 { Take space. Black's light-squared bishop is stuck behind its own pawns. } 3... c5 { Played in 85% of games here. } 4. c3 { Support the center. } 4... cxd4 { Played in 12% of games here. } 5. cxd4 { Stockfish's first choice (+0.4 for you). } 5... Bb4+ { Played in 13% of games here. } 6. Nc3 { Stockfish's first choice (+1.1 for you). } 6... Nc6 { Played in 20% of games here. } 7. Nf3 { The usual move (+1.0 for you). } 7... Nge7 { Played in 69% of games here. } 8. Bd3 { Aim at h7. Watch for Bxh7+ ideas once Black castles. } *
+
+[Event "French: 2...c5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... e6 { Played in 11% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... c5 { Played in 6% of games here. } 3. c3 { Same answer as always. If ...d5 comes, push e5 and you are back in your French. } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } *
+
+[Event "Caro-Kann: Advance with ...Bf5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... Bf5 { Played in 60% of games here. } 4. Nf3 { Calm development instead of chasing the bishop. } 4... e6 { Played in 87% of games here. } 5. Be2 { Stockfish's first choice (+0.3 for you). } 5... c5 { Played in 47% of games here. } 6. Be3 { Support d4 and invite Black to release the tension. } 6... cxd4 { Played in 14% of games here. } 7. Nxd4 { The knight also attacks the bishop on f5. } 7... Ne7 8. O-O { A sound move (+0.2 for you). } *
+
+[Event "Caro-Kann: Advance with ...Nd7"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... Bf5 { Played in 60% of games here. } 4. Nf3 { Calm development instead of chasing the bishop. } 4... e6 { Played in 87% of games here. } 5. Be2 { Stockfish's first choice (+0.3 for you). } 5... Nd7 { Played in 20% of games here. } 6. O-O { Stockfish's first choice (+0.5 for you). } 6... Ne7 { Played in 16% of games here. } 7. Nbd2 { A sound move (+0.4 for you). } *
+
+[Event "Caro-Kann: Advance with ...c5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... c5 { Played in 32% of games here. } 4. dxc5 { Black has moved the c-pawn twice, so take it and make Black work to regain it. } 4... Nc6 { Played in 65% of games here. } 5. Nf3 { The usual move (+0.5 for you). } 5... Bg4 { Played in 91% of games here. } 6. Bb5 { Pin the knight that attacks e5. } *
+
+[Event "Scandinavian: ...Qa5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qa5 { Played in 38% of games here. } 4. d4 { Stockfish's first choice (+0.7 for you). } 4... Nf6 { Played in 32% of games here. } 5. Nf3 { The usual move (+0.6 for you). } 5... c6 { Played in 28% of games here. } 6. Bc4 { Stockfish's first choice (+0.8 for you). } 6... Bf5 { Played in 27% of games here. } 7. Bd2 { Set up a discovered attack on the queen. } 7... e6 { Played in 75% of games here. } 8. Nd5 { The knight moves and the bishop hits the queen. } 8... Qd8 9. Nxf6+ { Stockfish's first choice (+0.8 for you). } 9... Qxf6 10. Qe2 { Castle long next, with a lead in development. } *
+
+[Event "Scandinavian: ...Qd6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qd6 { Played in 5% of games here. } 4. d4 { Stockfish's first choice (+0.7 for you). } 4... Nf6 { Played in 41% of games here. } 5. Nf3 { Stockfish's first choice (+0.7 for you). } 5... a6 { Played in 34% of games here. } 6. g3 { Plan Bf4, hitting the queen again. } *
+
+[Event "Scandinavian: ...Qd8"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qd8 { Played in 39% of games here. } 4. d4 { The usual move (+0.7 for you). } 4... Nf6 { Played in 39% of games here. } 5. Nf3 { Stockfish's first choice (+0.8 for you). } 5... Bg4 { Played in 27% of games here. } 6. h3 { Ask the bishop at once. } 6... Bxf3 { Played in 44% of games here. } 7. Qxf3 { Stockfish's first choice (+1.2 for you). } 7... c6 { Played in 89% of games here. } 8. Be3 { The usual move (+0.7 for you). } *
+
+[Event "Scandinavian: ...Qe5+"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qe5+ { Played in 8% of games here. } 4. Be2 { Block and develop. The queen will be chased again. } 4... c6 { Played in 9% of games here. } 5. Nf3 { The usual move (+0.9 for you). } 5... Qc7 { Played in 70% of games here. } 6. d4 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Scandinavian: ...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Nxd5 { Played in 56% of games here. } 4. Nf3 { Stockfish's first choice (+0.8 for you). } 4... g6 { Played in 6% of games here. } 5. c4 { The usual move (+0.9 for you). } 5... Nb6 { Played in 33% of games here. } 6. Nc3 { Stockfish's first choice (+0.9 for you). } 6... Bg7 7. h3 { Keep ...Bg4 out, because it would pressure d4. } *
+
+[Event "Pirc: Be3 and Qd2"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... Nf6 { Played in 54% of games here. } 3. Nc3 { Stockfish's first choice (+0.4 for you). } 3... g6 { Played in 59% of games here. } 4. Be3 { The simple plan: Qd2, castle long, then Bh6 and h4. } 4... Bg7 { Played in 87% of games here. } 5. Qd2 { Stockfish's first choice (+0.7 for you). } 5... O-O { Played in 55% of games here. } 6. O-O-O { Stockfish's first choice (+0.9 for you). } *
+
+[Event "Pirc: queens off with ...e5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... Nf6 { Played in 54% of games here. } 3. Nc3 { Stockfish's first choice (+0.4 for you). } 3... e5 { Played in 7% of games here. } 4. dxe5 { The usual move (+0.3 for you). } 4... dxe5 { Played in 99% of games here. } 5. Qxd8+ { Stockfish's first choice (+0.3 for you). } 5... Kxd8 { Played in 100% of games here. } 6. Bc4 { Black's king has lost the right to castle and f7 is a target. } *
+
+[Event "Philidor by ...d6 and ...e5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... e5 { Played in 7% of games here. } 3. Nf3 { This is the Philidor from your Italian and Ruy Lopez. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Modern: ...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... g6 { Played in 3% of games here. } 2. d4 { Stockfish's first choice (+0.6 for you). } 2... Bg7 { Played in 91% of games here. } 3. Nc3 { Stockfish's first choice (+0.6 for you). } 3... d6 { Played in 44% of games here. } 4. Be3 { The same plan as against the Pirc. } 4... a6 { Played in 9% of games here. } 5. Qd2 { The usual move (+0.6 for you). } 5... b5 { Played in 67% of games here. } 6. f3 { Hold e4 firmly before attacking. } *
+
+[Event "Alekhine: ...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nf6 { Played in 1% of games here. } 2. e5 { Chase the knight. } 2... Nd5 { Played in 91% of games here. } 3. d4 { Stockfish's first choice (+0.7 for you). } 3... d6 { Played in 67% of games here. } 4. Nf3 { Solid. There is no need for the big four-pawn center. } 4... Bg4 { Played in 36% of games here. } 5. Be2 { A sound move (+0.8 for you). } 5... e6 { Played in 33% of games here. } 6. O-O { The usual move (+0.8 for you). } 6... Be7 7. c4 { A sound move (+0.9 for you). } 7... Nb6 8. Nc3 { A sound move (+0.7 for you). } *
+
+[Event "Alekhine: ...dxe5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nf6 { Played in 1% of games here. } 2. e5 { Chase the knight. } 2... Nd5 { Played in 91% of games here. } 3. d4 { Stockfish's first choice (+0.7 for you). } 3... d6 { Played in 67% of games here. } 4. Nf3 { Solid. There is no need for the big four-pawn center. } 4... dxe5 { Played in 21% of games here. } 5. Nxe5 { A strong knight that eyes f7. } 5... c6 { Played in 50% of games here. } 6. Be2 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Alekhine: ...Ng8"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nf6 { Played in 1% of games here. } 2. e5 { Chase the knight. } 2... Ng8 { Played in 4% of games here. } 3. d4 { You have the whole center for free. } *
+
+[Event "Nimzowitsch: ...Nc6 and ...d5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nc6 { Played in 1% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... d5 { Played in 38% of games here. } 3. e5 { Stockfish's first choice (+0.5 for you). } 3... Bf5 { Played in 64% of games here. } 4. c3 { Hold d4 before developing. } 4... e6 { Played in 61% of games here. } 5. Nf3 { A sound move (+0.3 for you). } *
+
+[Event "Nimzowitsch: ...Nc6 and ...e5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nc6 { Played in 1% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... e5 { Played in 37% of games here. } 3. dxe5 { A sound move (+0.5 for you). } 3... Nxe5 { Played in 90% of games here. } 4. Nf3 { The usual move (+0.4 for you). } *
+
+[Event "Owen: ...b6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... b6 { Played in 2% of games here. } 2. d4 { Stockfish's first choice (+0.8 for you). } 2... Bb7 { Played in 92% of games here. } 3. Bd3 { Protect e4, the bishop's target. } 3... e6 { Played in 47% of games here. } 4. Nf3 { Stockfish's first choice (+1.0 for you). } 4... c5 { Played in 8% of games here. } 5. c3 { Keep the center intact. } *
+
+[Event "St George: ...a6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... a6 2. d4 { Stockfish's first choice (+0.5 for you). } 2... b5 { Played in 51% of games here. } 3. Bd3 { A sound move (+0.9 for you). } 3... Bb7 { Played in 100% of games here. } 4. Nf3 { Stockfish's first choice (+0.9 for you). } 4... e6 { Played in 48% of games here. } 5. O-O { Normal development gives you a lasting space advantage. } *
+
+[Event "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense, 6...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... c5 { Played in 32% of games here. } 4. dxc5 { Black has moved the c-pawn twice, so take it and make Black work to regain it. } 4... Nc6 { Played in 65% of games here. } 5. Nf3 { The usual move (+0.5 for you). } 5... Bg4 { Played in 91% of games here. } 6. Bb5 { Pin the knight that attacks e5. } 6... e6 { Played in 81% of games here. } 7. b4 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Barmen Defense, 4...cxd4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d5 { Played in 16% of games here. } 3. exd5 { Stockfish's first choice (+0.3 for you). } 3... Qxd5 { Played in 93% of games here. } 4. d4 { With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center. } 4... cxd4 { Played in 31% of games here. } 5. Nf3 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense, 4...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... c5 { Played in 32% of games here. } 4. dxc5 { Black has moved the c-pawn twice, so take it and make Black work to regain it. } 4... e6 { Played in 28% of games here. } 5. Nf3 { A sound move (+0.2 for you). } 5... Bxc5 { Played in 100% of games here. } 6. Nc3 { A sound move (+0.1 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Smith-Morra Declined, 5...d6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nf6 { Played in 10% of games here. } 3. e5 { Gain time on the knight. } 3... Nd5 { Played in 99% of games here. } 4. d4 { The usual move (+0.1 for you). } 4... cxd4 { Played in 81% of games here. } 5. Nf3 { Develop first. The pawn on d4 can wait. } 5... d6 { Played in 41% of games here. } 6. Be2 { A sound move (-0.1 for you). } *
+
+[Event "Scandinavian Defense: Mieses-Kotrč Variation, 3...Qe6+"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qe6+ { Played in 8% of games here. } 4. Be2 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Short Variation, 5...h6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... Bf5 { Played in 60% of games here. } 4. Nf3 { Calm development instead of chasing the bishop. } 4... e6 { Played in 87% of games here. } 5. Be2 { Stockfish's first choice (+0.3 for you). } 5... h6 { Played in 11% of games here. } 6. Nc3 { A sound move (+0.2 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 3...cxd4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 57% of games here. } 4. cxd4 { Stockfish's first choice (+0.3 for you). } 4... d5 { Played in 45% of games here. } 5. e5 { Stockfish's first choice (+0.4 for you). } 5... Nc6 { Played in 63% of games here. } 6. Nf3 { The usual move (+0.4 for you). } *
+
+[Event "Modern Defense: Standard Line, 3...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... g6 { Played in 3% of games here. } 2. d4 { Stockfish's first choice (+0.6 for you). } 2... Bg7 { Played in 91% of games here. } 3. Nc3 { Stockfish's first choice (+0.6 for you). } 3... e6 { Played in 21% of games here. } 4. Nf3 { The usual move (+0.9 for you). } 4... Ne7 { Played in 78% of games here. } 5. h4 { Stockfish's first choice (+1.6 for you). } *
+
+[Event "Scandinavian Defense: Main Line, 4...c6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qa5 { Played in 38% of games here. } 4. d4 { Stockfish's first choice (+0.7 for you). } 4... c6 { Played in 47% of games here. } 5. Nf3 { The usual move (+0.7 for you). } 5... Bg4 { Played in 38% of games here. } 6. Bd2 { A sound move (+1.0 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Short Variation, 6...c5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c6 { Played in 9% of games here. } 2. d4 { Stockfish's first choice (+0.3 for you). } 2... d5 { Played in 94% of games here. } 3. e5 { Space again, with a setup like your French. } 3... Bf5 { Played in 60% of games here. } 4. Nf3 { Calm development instead of chasing the bishop. } 4... e6 { Played in 87% of games here. } 5. Be2 { Stockfish's first choice (+0.3 for you). } 5... Nd7 { Played in 20% of games here. } 6. O-O { Stockfish's first choice (+0.5 for you). } 6... c5 { Played in 48% of games here. } 7. c4 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...Bg7"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... g6 { Played in 4% of games here. } 3. d4 { Stockfish's first choice (+0.5 for you). } 3... cxd4 { Played in 80% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... Bg7 { Played in 66% of games here. } 5. Nf3 { The usual move (+0.6 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 3...cxd4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d6 { Played in 14% of games here. } 3. d4 { Stockfish's first choice (+0.6 for you). } 3... cxd4 { Played in 86% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... e6 { Played in 19% of games here. } 5. Nf3 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Modern Defense: Two Knights Variation, 2...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... g6 { Played in 11% of games here. } 3. Nf3 { Stockfish's first choice (+0.7 for you). } 3... Bg7 { Played in 84% of games here. } 4. Nc3 { A sound move (+0.6 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...d6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d6 { Played in 15% of games here. } 5. d5 { Stockfish's first choice (+1.4 for you). } 5... Ne5 { Played in 80% of games here. } 6. f4 { Stockfish's first choice (+2.1 for you). } 6... Ng6 { Played in 62% of games here. } 7. Nf3 { Stockfish's first choice (+2.6 for you). } *
+
+[Event "Pirc Defense, 2...c6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... c6 { Played in 9% of games here. } 3. Nf3 { A sound move (+0.8 for you). } *
+
+[Event "Scandinavian Defense: Valencian Variation, 5...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qd8 { Played in 39% of games here. } 4. d4 { The usual move (+0.7 for you). } 4... Nf6 { Played in 39% of games here. } 5. Nf3 { Stockfish's first choice (+0.8 for you). } 5... e6 { Played in 36% of games here. } 6. Be2 { A sound move (+0.6 for you). } *
+
+[Event "Scandinavian Defense: Valencian Variation, 4...c6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qd8 { Played in 39% of games here. } 4. d4 { The usual move (+0.7 for you). } 4... c6 { Played in 14% of games here. } 5. Nf3 { The usual move (+0.9 for you). } *
+
+[Event "Owen Defense, 4...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... b6 { Played in 2% of games here. } 2. d4 { Stockfish's first choice (+0.8 for you). } 2... Bb7 { Played in 92% of games here. } 3. Bd3 { Protect e4, the bishop's target. } 3... e6 { Played in 47% of games here. } 4. Nf3 { Stockfish's first choice (+1.0 for you). } 4... Nf6 { Played in 38% of games here. } 5. Qe2 { A sound move (+1.2 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange, 6...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d5 { Played in 39% of games here. } 5. exd5 { Stockfish's first choice (+0.4 for you). } 5... Qxd5 { Played in 99% of games here. } 6. Nf3 { Stockfish's first choice (+0.4 for you). } 6... Bg4 { Played in 61% of games here. } 7. Nc3 { Stockfish's first choice (+0.4 for you). } 7... Bxf3 { Played in 27% of games here. } 8. Nxd5 { The usual move (+0.4 for you). } *
+
+[Event "Scandinavian Defense: Valencian Variation, 4...Bf5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qd8 { Played in 39% of games here. } 4. d4 { The usual move (+0.7 for you). } 4... Bf5 { Played in 13% of games here. } 5. Qf3 { A sound move (+1.2 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... e6 { Played in 26% of games here. } 5. Nf3 { The usual move (+0.4 for you). } 5... d5 { Played in 49% of games here. } 6. Nc3 { A sound move (+0.2 for you). } 6... dxe4 { Played in 48% of games here. } 7. Nxe4 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Owen Defense, 3...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... b6 { Played in 2% of games here. } 2. d4 { Stockfish's first choice (+0.8 for you). } 2... Bb7 { Played in 92% of games here. } 3. Bd3 { Protect e4, the bishop's target. } 3... g6 { Played in 17% of games here. } 4. Nf3 { A sound move (+0.9 for you). } 4... Bg7 { Played in 98% of games here. } 5. Nc3 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Scandinavian Defense: Modern Variation, 3...Qxd5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Qxd5 { Played in 13% of games here. } 4. Nf3 { The usual move (+0.3 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Barmen Defense, 4...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d5 { Played in 16% of games here. } 3. exd5 { Stockfish's first choice (+0.3 for you). } 3... Qxd5 { Played in 93% of games here. } 4. d4 { With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center. } 4... e6 { Played in 11% of games here. } 5. Nf3 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d6 { Played in 14% of games here. } 3. d4 { Stockfish's first choice (+0.6 for you). } 3... cxd4 { Played in 86% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... g6 { Played in 15% of games here. } 5. Nf3 { The usual move (+0.7 for you). } 5... Bg7 { Played in 91% of games here. } 6. Nc3 { The usual move (+0.7 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line, 4...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d5 { Played in 16% of games here. } 3. exd5 { Stockfish's first choice (+0.3 for you). } 3... Qxd5 { Played in 93% of games here. } 4. d4 { With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center. } 4... Nf6 { Played in 27% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Bg4 { Played in 41% of games here. } 6. Be2 { The usual move (+0.3 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange, 7...Qd8"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d5 { Played in 39% of games here. } 5. exd5 { Stockfish's first choice (+0.4 for you). } 5... Qxd5 { Played in 99% of games here. } 6. Nf3 { Stockfish's first choice (+0.4 for you). } 6... Bg4 { Played in 61% of games here. } 7. Nc3 { Stockfish's first choice (+0.4 for you). } 7... Qd8 { Played in 24% of games here. This is a mistake: you are now +4.5. } 8. d5 { Stockfish's first choice (+4.5 for you). } *
+
+[Event "Rat Defense: Small Center Defense, 2...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... e6 { Played in 7% of games here. } 3. Nf3 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d6 { Played in 14% of games here. } 3. d4 { Stockfish's first choice (+0.6 for you). } 3... cxd4 { Played in 86% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... Nf6 { Played in 45% of games here. } 5. Nc3 { Stockfish's first choice (+0.8 for you). } 5... g6 { Played in 32% of games here. } 6. Nf3 { Stockfish's first choice (+0.9 for you). } 6... Bg7 { Played in 88% of games here. } 7. Be2 { A sound move (+0.7 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...g6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... g6 { Played in 10% of games here. This is a mistake: you are now +1.8. } 5. d5 { Stockfish's first choice (+1.8 for you). } 5... Nb8 { Played in 54% of games here. } 6. Qd4 { Stockfish's first choice (+1.8 for you). } *
+
+[Event "Nimzowitsch Defense: Kennedy Variation, Paulsen Attack, 4...Nxf3+"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... Nc6 { Played in 1% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... e5 { Played in 37% of games here. } 3. dxe5 { A sound move (+0.5 for you). } 3... Nxe5 { Played in 90% of games here. } 4. Nf3 { The usual move (+0.4 for you). } 4... Nxf3+ { Played in 56% of games here. } 5. Qxf3 { The usual move (+0.7 for you). } *
+
+[Event "Scandinavian Defense: Modern Variation, Gipslis Variation, 4...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Nxd5 { Played in 56% of games here. } 4. Nf3 { Stockfish's first choice (+0.8 for you). } 4... Bg4 { Played in 39% of games here. } 5. Be2 { The usual move (+0.8 for you). } 5... e6 { Played in 48% of games here. } 6. O-O { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 6...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d5 { Played in 39% of games here. } 5. exd5 { Stockfish's first choice (+0.4 for you). } 5... Qxd5 { Played in 99% of games here. } 6. Nf3 { Stockfish's first choice (+0.4 for you). } 6... e6 { Played in 13% of games here. } 7. Nc3 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Scandinavian Defense: Mieses-Kotrč Variation, 4...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qe5+ { Played in 8% of games here. } 4. Be2 { Block and develop. The queen will be chased again. } 4... Bg4 { Played in 60% of games here. } 5. d4 { Stockfish's first choice (+1.0 for you). } 5... Bxe2 { Played in 75% of games here. } 6. Ngxe2 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 6...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... d5 { Played in 39% of games here. } 5. exd5 { Stockfish's first choice (+0.4 for you). } 5... Qxd5 { Played in 99% of games here. } 6. Nf3 { Stockfish's first choice (+0.4 for you). } 6... Nf6 { Played in 12% of games here. This is a mistake: you are now +1.8. } 7. Nc3 { Stockfish's first choice (+1.8 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 3...d6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e5 { Played in 5% of games here. } 3. Nf3 { Stockfish's first choice (+0.4 for you). } 3... d6 { Played in 25% of games here. } 4. d4 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Modern Defense: Mongredien Defense, with Nc3, 3...b6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... g6 { Played in 3% of games here. } 2. d4 { Stockfish's first choice (+0.6 for you). } 2... Bg7 { Played in 91% of games here. } 3. Nc3 { Stockfish's first choice (+0.6 for you). } 3... b6 { Played in 9% of games here. } 4. Nf3 { The usual move (+1.0 for you). } 4... Bb7 { Played in 96% of games here. } 5. Be3 { Stockfish's first choice (+1.2 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 5...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d6 { Played in 14% of games here. } 3. d4 { Stockfish's first choice (+0.6 for you). } 3... cxd4 { Played in 86% of games here. } 4. cxd4 { Stockfish's first choice (+0.6 for you). } 4... Nf6 { Played in 45% of games here. } 5. Nc3 { Stockfish's first choice (+0.8 for you). } 5... e6 { Played in 23% of games here. } 6. Nf3 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Pterodactyl Defense: Eastern, Anhanguera, 3...c5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... g6 { Played in 3% of games here. } 2. d4 { Stockfish's first choice (+0.6 for you). } 2... Bg7 { Played in 91% of games here. } 3. Nc3 { Stockfish's first choice (+0.6 for you). } 3... c5 { Played in 8% of games here. } 4. Be3 { Stockfish's first choice (+0.9 for you). } *
+
+[Event "Scandinavian Defense: Portuguese Gambit, Classical Variation, 3...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Bg4 { Played in 16% of games here. } 4. Nf3 { A sound move (+0.5 for you). } 4... Qxd5 { Played in 56% of games here. } 5. Nc3 { A sound move (+0.3 for you). } *
+
+[Event "Lion Defense, 3...Nbd7"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... Nf6 { Played in 54% of games here. } 3. Nc3 { Stockfish's first choice (+0.4 for you). } 3... Nbd7 { Played in 10% of games here. } 4. Nf3 { The usual move (+0.6 for you). } *
+
+[Event "Scandinavian Defense: Marshall Variation, 4...Bf5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Nxd5 { Played in 56% of games here. } 4. Nf3 { Stockfish's first choice (+0.8 for you). } 4... Bf5 { Played in 16% of games here. } 5. Bd3 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Owen Defense, 3...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... b6 { Played in 2% of games here. } 2. d4 { Stockfish's first choice (+0.8 for you). } 2... Bb7 { Played in 92% of games here. } 3. Bd3 { Protect e4, the bishop's target. } 3... Nf6 { Played in 17% of games here. } 4. Nc3 { The usual move (+0.8 for you). } 4... e6 { Played in 65% of games here. } 5. Nf3 { The usual move (+0.7 for you). } *
+
+[Event "Scandinavian Defense: Marshall Variation, 4...Nc6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Nxd5 { Played in 56% of games here. } 4. Nf3 { Stockfish's first choice (+0.8 for you). } 4... Nc6 { Played in 21% of games here. } 5. c4 { Stockfish's first choice (+1.1 for you). } 5... Nf6 { Played in 73% of games here. } 6. Nc3 { Stockfish's first choice (+1.2 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 5...Ne5"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... Nc6 { Played in 32% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 89% of games here. } 4. cxd4 { Stockfish's first choice (+0.5 for you). } 4... g6 { Played in 10% of games here. This is a mistake: you are now +1.8. } 5. d5 { Stockfish's first choice (+1.8 for you). } 5... Ne5 { Played in 41% of games here. This is a mistake: you are now +5.9. } 6. f4 { Stockfish's first choice (+5.9 for you). } *
+
+[Event "Sicilian Defense: Delayed Alapin Variation, 5...e6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... d5 { Played in 16% of games here. } 3. exd5 { Stockfish's first choice (+0.3 for you). } 3... Qxd5 { Played in 93% of games here. } 4. d4 { With c3 played, Black's queen cannot be chased by Nc3 yet, but you own the center. } 4... Nf6 { Played in 27% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... e6 { Played in 29% of games here. } 6. Be2 { The usual move (+0.3 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...Nf6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e5 { Played in 5% of games here. } 3. Nf3 { Stockfish's first choice (+0.4 for you). } 3... Nc6 { Played in 72% of games here. } 4. Bc4 { ...e5 has left d5 weak, and the bishop also eyes f7. } 4... Nf6 { Played in 29% of games here. } 5. d4 { A sound move (+0.1 for you). } *
+
+[Event "Scandinavian Defense: Modern Variation, Gipslis Variation, 5...Nc6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Nf6 { Played in 25% of games here. } 3. d4 { Let the pawn go and take the center. } 3... Nxd5 { Played in 56% of games here. } 4. Nf3 { Stockfish's first choice (+0.8 for you). } 4... Bg4 { Played in 39% of games here. } 5. Be2 { The usual move (+0.8 for you). } 5... Nc6 { Played in 38% of games here. } 6. O-O { The usual move (+0.8 for you). } *
+
+[Event "Czech Defense, 3...c6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d6 { Played in 4% of games here. } 2. d4 { Stockfish's first choice (+0.5 for you). } 2... Nf6 { Played in 54% of games here. } 3. Nc3 { Stockfish's first choice (+0.4 for you). } 3... c6 { Played in 18% of games here. } 4. Nf3 { The usual move (+0.7 for you). } 4... Qa5 { Played in 49% of games here. } 5. Bd2 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Sicilian Defense: Alapin Variation, 4...a6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... cxd4 { Played in 57% of games here. } 4. cxd4 { Stockfish's first choice (+0.3 for you). } 4... a6 { Played in 12% of games here. } 5. Nf3 { Stockfish's first choice (+0.9 for you). } *
+
+[Event "Scandinavian Defense: Lasker Variation, 5...Bg4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... d5 { Played in 10% of games here. } 2. exd5 { Stockfish's first choice (+0.7 for you). } 2... Qxd5 { Played in 66% of games here. } 3. Nc3 { Develop with tempo. } 3... Qa5 { Played in 38% of games here. } 4. d4 { Stockfish's first choice (+0.7 for you). } 4... Nf6 { Played in 32% of games here. } 5. Nf3 { The usual move (+0.6 for you). } 5... Bg4 { Played in 46% of games here. } 6. h3 { Stockfish's first choice (+1.1 for you). } 6... Bh5 { Played in 53% of games here. } 7. g4 { Stockfish's first choice (+1.4 for you). } *
+
+[Event "French Defense: Advance Variation, Main Line, 4...Nc6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Qb6 { Played in 49% of games here. } 6. a3 { Prepare b4 to take queenside space. } 6... c4 { Played in 10% of games here. } 7. Nbd2 { The queenside is closed, so your play is on the other wing. } *
+
+[Event "French Defense: Advance Variation, Euwe Variation, 5...Bd7"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Bd7 { Played in 19% of games here. } 6. Be2 { Stockfish's first choice (+0.3 for you). } 6... Nge7 { Played in 24% of games here. } 7. O-O { Stockfish's first choice (+0.3 for you). } *
+
+[Event "French Defense: Advance Variation, Lputian Variation, 6...Nh6"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } 4... Nc6 { Played in 67% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... Qb6 { Played in 49% of games here. } 6. a3 { Prepare b4 to take queenside space. } 6... Nh6 { Played in 13% of games here. } 7. b4 { The usual move (+0.2 for you). } 7... cxd4 { Played in 70% of games here. } 8. cxd4 { Stockfish's first choice (+0.2 for you). } 8... Nf5 { Played in 91% of games here. } 9. Bb2 { Guard d4 a third time. } *
+
+[Event "French Defense: Advance Variation, 4...cxd4"]
+[Result "*"]
+
+1. e4 { Stockfish's first choice (+0.2 for you). } 1... c5 { Played in 18% of games here. } 2. c3 { Prepare d4 so you can recapture with a pawn. One setup against every Sicilian. } 2... e6 { Played in 16% of games here. } 3. d4 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 25% of games here. } 4. e5 { This is now your French Advance. } 4... cxd4 { Played in 12% of games here. } 5. cxd4 { Stockfish's first choice (+0.4 for you). } 5... Bb4+ { Played in 13% of games here. } 6. Nc3 { Stockfish's first choice (+1.1 for you). } 6... Nc6 { Played in 20% of games here. } 7. Nf3 { The usual move (+1.0 for you). } 7... Nge7 { Played in 69% of games here. } 8. Bd3 { Aim at h7. Watch for Bxh7+ ideas once Black castles. } *

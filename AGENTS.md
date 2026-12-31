@@ -66,7 +66,7 @@ configuration, platform or shared UI changes, also run the relevant checks:
 
 ```sh
 npm run verify:full # verify plus Expo checks, Storybook build and platform exports
-npm run test:runtime # seven focused board/app/production browser smoke tests
+npm run test:runtime # nine focused board/app/production browser smoke tests
 ```
 
 Use `npm run format` deliberately; review its diff. Documentation-only changes
@@ -108,7 +108,7 @@ browser input/focus checks; mocks cannot prove them. Before adding a browser tes
 identify the core journey it protects and why a unit/component test is insufficient.
 Add a focused regression only when a vital journey needs it; do not recreate the
 removed comprehensive suites. Use the three smoke files under `e2e/` and one
-`playwright.config.ts`; `test:runtime` runs all seven tests, `test:board` runs five.
+`playwright.config.ts`; `test:runtime` runs all nine tests, `test:board` runs seven.
 
 ## Unit and component test strategy
 

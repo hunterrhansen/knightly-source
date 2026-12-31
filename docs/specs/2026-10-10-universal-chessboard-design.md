@@ -286,6 +286,33 @@ form/replay controls. Visible focus is distinct from selected-piece highlighting
 like `:focus-visible`, appears for keyboard focus but not after a click or tap.
 Provide concise discoverable instructions.
 
+### Web controller input
+
+Standard-mapped controllers use the browser Gamepad API on HTTPS or localhost.
+Connect the controller, press a button to expose it to the browser, then choose
+**Use controller** in the board's dismissible connection prompt (or focus a board
+square). The prompt stays within fitted/clipped boards and disappears when used.
+The D-pad/left
+stick moves a visible cursor in displayed orientation without edge wrapping.
+The physical bottom face button (A / cross) selects a piece or destination;
+the right face button (B / circle) cancels. The same move policy, attempt gate
+and promotion state machine validate controller attempts, identified as
+`controller` input. Illegal destinations retain selection, as keyboard input does.
+
+Controller commands belong only to the focused board or its promotion chooser;
+they cannot trigger background boards, page navigation or unrelated dialogs.
+Blur/backgrounding, reconnecting and entering promotion require neutral input
+before accepting another command. Direction holds repeat after a delay; face
+buttons never repeat. Stick drift below the dead zone is ignored. Disconnecting
+the active controller cancels temporary selection/promotion without submitting.
+In promotion, directions move through choices in visual order, A/cross chooses,
+and B/circle dismisses; normal focus restoration still applies.
+
+This first version covers board input, not controller-only app navigation or
+lesson actions such as Retry/Continue. Nonstandard mappings, rumble and native
+iOS/Android adapters remain follow-up work; browser support does not prove native
+support. Hardware/browser combinations still require real-controller checks.
+
 ### Native
 
 Expose individually discoverable squares labeled with coordinate and contents,

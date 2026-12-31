@@ -1,0 +1,19 @@
+title: Caro-Kann Defense
+side: b
+prefer: c6 d5 Bf5 e6 Nf6 Nd7 Nc6 c5
+
+[Classical main line: h4] e4 c6 {Prepare ...d5 with a pawn behind it.} d4 d5 {Challenge e4 at once.} Nc3 dxe4 {Give up the center to free your light-squared bishop.} Nxe4 Bf5 {Bishop out before ...e6. That is the point of the Caro-Kann.} Ng3 Bg6 h4 h6 {Make an escape square on h7.} Nf3 Nd7 {Cover e5 so the knight cannot jump in.} h5 Bh7 Bd3 Bxd3 Qxd3 e6 {Solid, with no weaknesses. ...Ngf6 and castling come next.}
+[Classical: quiet development] e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bc4 e6
+[Classical: Nc5] e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 b6 {Kick the knight.} Nb3 e6
+[Nd2 instead of Nc3] e4 c6 d4 d5 Nd2 dxe4 {The same position as after Nc3.} Nxe4 Bf5
+[Advance: Nf3 and Be2] e4 c6 d4 d5 e5 Bf5 {The bishop gets outside the pawn chain, unlike in the French.} Nf3 e6 Be2 c5 {Hit the base of White's center.} Be3 cxd4 Nxd4 Ne7 {Guard the bishop and make room for ...Nbc6.}
+[Advance: g4 attack] e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 {Answer a flank attack in the center.}
+[Advance: h4] e4 c6 d4 d5 e5 Bf5 h4 h5 {Stop g4 and h5 from trapping the bishop.}
+[Advance: Bd3] e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 {A good trade: White's better bishop is gone.} Qxd3 e6
+[Exchange: Bd3] e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 {Active development before ...e6.} Qb3 Qd7 {Covers b7.}
+[Panov Attack: c4] e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 {Hold d5 firmly.} Nf3 Bb4 {Pin the knight that presses on d5.}
+[Fantasy: f3] e4 c6 d4 d5 f3 e6 {Stay solid. f3 has loosened White's own king.} Nc3 Bb4
+[Two Knights: Nc3 and Nf3] e4 c6 Nc3 d5 Nf3 Bg4 {With no pawn on d4, pin the knight.} h3 Bxf3 Qxf3 e6
+[Accelerated Panov: c4] e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 {Win the pawn back with a developed piece.} Nc3 Nxd5
+[King's Indian Attack: d3] e4 c6 d3 d5 Nd2 e5 {White is slow, so take the center yourself.} Ngf3 Bd6
+[Early Bc4] e4 c6 Bc4 d5 {Gain time on the bishop.} exd5 cxd5 Bb3 Nf6

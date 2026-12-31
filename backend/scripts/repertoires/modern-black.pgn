@@ -1,0 +1,154 @@
+[Event "Main line with ...a6: Nf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nc3 { Played in 12% of games here. } 3... d6 { Control e5. The knight stays home so White has nothing to hit. } 4. Nf3 { Played in 37% of games here. } 4... a6 { The Tiger setup: ...b5 and ...Bb7 come next. } 5. Be2 { Played in 5% of games here. } 5... b5 { Gain space and threaten to push again. } 6. O-O Bb7 { Now e4 is under pressure. } *
+
+[Event "Be3 and Qd2 attack"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nc3 { Played in 12% of games here. } 3... d6 { Control e5. The knight stays home so White has nothing to hit. } 4. Be3 { Played in 34% of games here. } 4... a6 { No knight on f6 means Bh6 plans are slower. } 5. Qd2 { Played in 52% of games here. } 5... b5 { Stockfish's first choice (-0.6 for you). } 6. f3 Nd7 { Flexible: it supports ...c5 and can go to b6. } *
+
+[Event "Austrian setup: f4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nc3 { Played in 12% of games here. } 3... d6 { Control e5. The knight stays home so White has nothing to hit. } 4. f4 { Played in 10% of games here. } 4... a6 { Stockfish's first choice (-0.6 for you). } 5. Nf3 b5 { Stockfish's first choice (-0.8 for you). } 6. Bd3 Bb7 { Aim at e4 and prepare ...c5. } *
+
+[Event "Early Bc4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nc3 { Played in 12% of games here. } 3... d6 { Control e5. The knight stays home so White has nothing to hit. } 4. Bc4 { Played in 4% of games here. } 4... e6 { Shut the bishop's diagonal before Qf3 creates threats on f7. } *
+
+[Event "Quick mate attempt: Qf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Bc4 { Played in 2% of games here. } 3... d6 { The usual move (-0.4 for you). } 4. Qf3 { Played in 11% of games here. } 4... e6 { Covers f7. White's queen is now just a target. } *
+
+[Event "Big center: c4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c4 { Played in 7% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. Nc3 { Played in 66% of games here. } 4... Nf6 { You have reached your own King's Indian, so use those lines from here. } *
+
+[Event "Solid c3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c3 { Played in 10% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. Nf3 { Played in 27% of games here. } 4... Nf6 { With c3 taken by a pawn, e4 is harder for White to defend, so the knight comes out now. } 5. Bd3 { Played in 70% of games here. } 5... O-O { The usual move (-0.5 for you). } 6. O-O { Played in 52% of games here. } 6... Nbd7 { Supports ...e5, which challenges the center. } *
+
+[Event "Early h4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nc3 { Played in 12% of games here. } 3... d6 { Control e5. The knight stays home so White has nothing to hit. } 4. h4 { Played in 2% of games here. } 4... h5 { Stop the pawn before it opens your king. } *
+
+[Event "Nf3 without d4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. d4 { Played in 51% of games here. } 3... d6 { Stockfish's first choice (-0.7 for you). } *
+
+[Event "Modern Defense, 3.Nf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nf3 { Played in 35% of games here. } 3... d6 { Stockfish's first choice (-0.7 for you). } 4. Bc4 { Played in 20% of games here. } 4... a6 { A sound move (-0.6 for you). } *
+
+[Event "Modern Defense, 3.e5"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. e5 { Played in 13% of games here. } 3... d6 { Stockfish's first choice (+0.1 for you). } 4. f4 { Played in 43% of games here. } 4... dxe5 { Stockfish's first choice (+0.7 for you). } 5. fxe5 { Played in 98% of games here. } 5... c5 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Modern Defense: Three Pawns Attack, 3.f4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. f4 { Played in 7% of games here. } 3... d6 { The usual move (-0.6 for you). } 4. Nf3 { Played in 70% of games here. } 4... a6 { A sound move (-0.6 for you). } *
+
+[Event "Modern Defense, 4.Be3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nf3 { Played in 35% of games here. } 3... d6 { Stockfish's first choice (-0.7 for you). } 4. Be3 { Played in 11% of games here. } 4... a6 { A sound move (-0.6 for you). } *
+
+[Event "Modern Defense, 2.Bc4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Bc4 { Played in 8% of games here. } 2... Bg7 { Stockfish's first choice (-0.3 for you). } 3. Qf3 { Played in 20% of games here. } 3... e6 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Modern Defense, 3.d3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Bc4 { Played in 8% of games here. } 2... Bg7 { Stockfish's first choice (-0.3 for you). } 3. d3 { Played in 18% of games here. } 3... d6 { A sound move (-0.0 for you). } *
+
+[Event "Modern Defense, 4.Bd3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Nf3 { Played in 35% of games here. } 3... d6 { Stockfish's first choice (-0.7 for you). } 4. Bd3 { Played in 8% of games here. } 4... a6 { A sound move (-0.7 for you). } *
+
+[Event "Modern Defense, 4.Nf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. e5 { Played in 13% of games here. } 3... d6 { Stockfish's first choice (+0.1 for you). } 4. Nf3 { Played in 21% of games here. } 4... a6 { A sound move (-0.1 for you). } *
+
+[Event "Modern Defense, 4.Bd3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c3 { Played in 10% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. Bd3 { Played in 25% of games here. } 4... a6 { A sound move (-0.5 for you). } *
+
+[Event "Modern Defense, 3.Bc4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. Bc4 { Played in 23% of games here. } 3... d6 { A sound move (-0.4 for you). } 4. O-O { Played in 22% of games here. } 4... Nf6 { The usual move (-0.1 for you). } *
+
+[Event "Modern Defense, 3.Be3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Be3 { Played in 10% of games here. } 3... d6 { The usual move (-0.7 for you). } 4. Bd3 { Played in 23% of games here. } 4... a6 { A sound move (-0.6 for you). } *
+
+[Event "Modern Defense, 3.Nc3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Bc4 { Played in 8% of games here. } 2... Bg7 { Stockfish's first choice (-0.3 for you). } 3. Nc3 { Played in 11% of games here. } 3... d6 { A sound move (-0.3 for you). } *
+
+[Event "Modern Defense, 4.f4"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c3 { Played in 10% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. f4 { Played in 17% of games here. } 4... Nf6 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Modern Defense, 4.c3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. Bc4 { Played in 23% of games here. } 3... d6 { A sound move (-0.4 for you). } 4. c3 { Played in 15% of games here. } 4... a6 { A sound move (-0.3 for you). } *
+
+[Event "Modern Defense, 3.c3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Bc4 { Played in 8% of games here. } 2... Bg7 { Stockfish's first choice (-0.3 for you). } 3. c3 { Played in 9% of games here. } 3... d6 { A sound move (-0.2 for you). } *
+
+[Event "Modern Defense, 4.Qd2"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. Be3 { Played in 10% of games here. } 3... d6 { The usual move (-0.7 for you). } 4. Qd2 { Played in 15% of games here. } 4... a6 { A sound move (-0.7 for you). } *
+
+[Event "Modern Defense, 3.Nc3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. Nc3 { Played in 11% of games here. } 3... d6 { The usual move (-0.7 for you). } 4. Bc4 { Played in 28% of games here. } 4... a6 { A sound move (-0.4 for you). } *
+
+[Event "Modern Defense, 4.exd6"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. e5 { Played in 13% of games here. } 3... d6 { Stockfish's first choice (+0.1 for you). } 4. exd6 { Played in 24% of games here. } 4... cxd6 { The usual move (+0.0 for you). } 5. Nf3 { Played in 47% of games here. } 5... a6 { A sound move (+0.0 for you). } *
+
+[Event "Modern Defense, 4.d3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. Bc4 { Played in 23% of games here. } 3... d6 { A sound move (-0.4 for you). } 4. d3 { Played in 12% of games here. } 4... a6 { A sound move (-0.1 for you). } *
+
+[Event "King's Indian Defense: Normal Variation, Rare Defenses, 5.Nf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c4 { Played in 7% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. Nc3 { Played in 66% of games here. } 4... Nf6 { You have reached your own King's Indian, so use those lines from here. } 5. Nf3 { Played in 31% of games here. } 5... a6 { A sound move (-0.9 for you). } *
+
+[Event "Modern Defense, 4.Ng5"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. Nf3 { Played in 24% of games here. } 2... Bg7 { The usual move (-0.5 for you). } 3. Bc4 { Played in 23% of games here. } 3... d6 { A sound move (-0.4 for you). } 4. Ng5 { Played in 12% of games here. } 4... e6 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Modern Defense, 4.Nf3"]
+[Result "*"]
+
+1. e4 g6 { Fianchetto first and decide on the center later. } 2. d4 { Played in 48% of games here. } 2... Bg7 { Pressure d4 from a distance. } 3. c4 { Played in 7% of games here. } 3... d6 { The usual move (-0.5 for you). } 4. Nf3 { Played in 20% of games here. } 4... a6 { A sound move (-0.7 for you). } *

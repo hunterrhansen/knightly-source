@@ -1,0 +1,18 @@
+title: Sicilian Accelerated Dragon
+side: b
+prefer: c5 Nc6 d5 g6 Bg7 Nf6 O-O d6
+[Main line: Bc4] e4 c5 {Fight for d4 from the side.} Nf3 Nc6 d4 cxd4 {Trade a wing pawn for a center pawn.} Nxd4 g6 {Skip ...d6, hoping to play ...d5 in one move.} Nc3 Bg7 {Pressure on d4 right away.} Be3 Nf6 Bc4 O-O Bb3 d6 {Solid. White's bishop on b3 has stopped the quick ...d5.} f3 Bd7 {Develop, then bring a rook to c8.} Qd2 Nxd4 Bxd4 b5 {Queenside play against White's likely long castling.}
+[Quiet Be2: free yourself with ...d5] e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Be2 O-O O-O d5 {This is why you skipped ...d6: the freeing break in one move.}
+[Careless f3: ...d5 at once] e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 f3 O-O Qd2 d5 {White wanted a normal Dragon attack. You are a full move faster.}
+[Maroczy Bind: c4] e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 {Attack e4 before White is settled.} Nc3 d6 {White has more space, so trade pieces.} Be2 Nxd4 {Fewer pieces make your cramped position easier.} Qxd4 Bg7 {The bishop hits the queen's diagonal.} Be3 O-O
+[Knight trade and e5] e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nxc6 bxc6 {Capture toward the center.} Qd4 Nf6 {Block the diagonal with a developing move.} e5 Nd5
+[Alapin: c3] e4 c5 c3 Nf6 {Hit e4, since White cannot defend with Nc3.} e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 {Chip away at the e5 pawn.}
+[Smith-Morra Gambit] e4 c5 d4 cxd4 c3 Nf6 {Decline and reach your Alapin setup. No need to defend for twenty moves.} e5 Nd5
+[Rossolimo: Bb5] e4 c5 Nf3 Nc6 Bb5 g6 {Keep to your setup.} O-O Bg7 Re1 e5 {Take the d4 square under control.}
+[Closed Sicilian] e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 {Mirror White's setup and expand on the queenside with ...Rb8 and ...b5.}
+[Grand Prix Attack] e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bc4 e6 {Blunt the bishop and prepare ...d5.}
+[Early Bc4] e4 c5 Bc4 e6 {The bishop now bites on granite and ...d5 is coming.}
+[Bowdler with Nf3] e4 c5 Nf3 Nc6 Bc4 e6
+[Delayed Alapin: c3] e4 c5 Nf3 Nc6 c3 Nf6 {The same answer as against an immediate c3.} e5 Nd5 d4 cxd4 cxd4 d6
+[Nc3 without d4] e4 c5 Nf3 Nc6 Nc3 g6 {Keep your setup. If d4 comes now, you are back in the main lines.}
+[Early f4] e4 c5 f4 d5 {Open the center while f4 has loosened White's king.} exd5 Nf6 {Develop first and win the pawn back later.}

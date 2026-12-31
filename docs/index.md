@@ -16,6 +16,7 @@ Start with [README](../README.md) and [agent instructions](../AGENTS.md).
 | [Board specification](specs/2026-10-10-universal-chessboard-design.md) | Approved board contract and behavior |
 | [Layered board renderer](specs/2026-10-15-layered-board-design.md) | Lichess-style native renderer, the only native piece renderer since stage 4: one piece atlas, UI-thread motion |
 | [Foundation specification](specs/2026-10-10-app-foundation-design.md) | Approved auth, shell and session behavior |
+| [Opening repertoires](opening-repertoires.md) | The twelve bundled openings, Learn/Practice/Review, on-device progress and how to change the lines |
 | [Daily practice design](specs/2026-10-11-daily-practice-design.md) | Implemented real-session contract, multi-move lines, puzzles, progression and save recovery |
 | [Game review](specs/2026-10-11-game-review-design.md) | Real replay, guided lesson, engine explanations and completion recovery |
 | [Line exploration](specs/2026-10-22-line-exploration-design.md) | Side lines in review (merged) evaluated by on-device Stockfish 19 Lite: web worker deployed, iOS/Android Expo module implemented; GPL obligations |

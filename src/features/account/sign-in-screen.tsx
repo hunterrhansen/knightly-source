@@ -53,6 +53,7 @@ export function SignInScreen() {
         )}
         <SignInAction />
       </View>
+      <OpeningsLink style={styles.privacy} />
       <Link href="/privacy" asChild>
         <Text style={styles.privacy}>Privacy</Text>
       </Link>
@@ -64,10 +65,19 @@ export function SignInScreen() {
     </Screen>
   );
 }
-/** Privacy and, in development, the workshops stay reachable while offline. */
+/** Openings are on the device, so they work while signed out or offline. */
+function OpeningsLink({ style }: { style: StyleProp<TextStyle> }) {
+  return (
+    <Link href="/openings" asChild>
+      <Text style={style}>Practice openings without an account</Text>
+    </Link>
+  );
+}
+/** Openings, privacy and, in development, the workshops stay reachable while offline. */
 function FooterLinks({ style }: { style: StyleProp<TextStyle> }) {
   return (
     <>
+      <OpeningsLink style={style} />
       <Link href="/privacy" asChild>
         <Text style={style}>Privacy</Text>
       </Link>

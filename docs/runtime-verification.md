@@ -8,8 +8,8 @@ the reference for the CI and pre-push policy.
 
 ```sh
 npx playwright install chromium # once per machine
-npm run test:runtime            # all seven smoke tests
-npm run test:board              # five board tests only
+npm run test:runtime            # all nine smoke tests
+npm run test:board              # seven board tests only
 ```
 
 The runner builds fresh Storybook/production outputs, chooses loopback ports and
@@ -32,11 +32,15 @@ of them fails, is cancelled or is skipped; successful runs on `main` trigger
 staging deployment. To stay within GitHub Free's private-repository minutes it
 runs only on pushes to `main` and manual dispatch, not on pull requests.
 
-**Current state (October 18, 2026): GitHub Actions is blocked by account billing,
-so neither Quality nor Deploy runs.** Run every gate below locally on the exact
-commit before merging or deploying, and deploy by hand
-([Deploying by hand](deploy.md#9-deploying)). This is the one place that records
-CI state; update it when Actions runs again.
+**Current state (November 5, 2026): GitHub Actions runs again.** On UI release
+`503ea1c`, frontend verification, all seven browser smoke tests and the server
+image build passed. Backend CI failed on its missing Syzygy tablebase directory
+and positional-drill engine validation (`kp113dd65343`, margin 36 versus minimum
+40). These backend files are unchanged by the UI release. Resolve those failures
+before a backend deploy; do not weaken the assertions or mark Quality green.
+The frontend-only web exports were verified and deployed manually, retaining
+the existing `sha-b262a7c` backend. Use local verification when Actions cannot run,
+and the [deployment guide](deploy.md#9-deploying) for the staging-first procedure.
 
 Pushes are checked locally instead. Enable the pre-push hook once per clone with
 `npm run hooks:install` (it sets `core.hooksPath` to `.githooks`). Every push then

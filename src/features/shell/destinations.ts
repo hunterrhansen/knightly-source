@@ -24,6 +24,7 @@ export function isDestinationAvailable(path: string) {
     route === '/progress' ||
     route === '/progress/hidden' ||
     route === '/connect-games' ||
+    route === '/master-study' ||
     route === '/watch'
   );
 }

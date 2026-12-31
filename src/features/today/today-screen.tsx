@@ -2,6 +2,7 @@ import { Platform, Text, View } from 'react-native';
 import type { JourneyMap } from '../../lib/api/journey-contract';
 import { createStyles } from '../../theme/theme';
 import { Body, Button, Card, Notice, Page } from '../../ui';
+import { dailyGame, studySide } from './master-study';
 import type { TodayActions, TodayLearnMore, Tonight } from './node-card';
 import type { TodayState } from './today-state';
 import { StreakButton } from './today-streak-badge';
@@ -14,6 +15,8 @@ export function TodayScreen({
   actions,
   notice,
   learnMore,
+  now = new Date(),
+  openingMoves,
 }: {
   state: TodayState;
   actions: TodayActions;
@@ -23,8 +26,11 @@ export function TodayScreen({
   journey?: JourneyMap;
   now?: Date;
   focused?: boolean;
+  /** New and due opening moves today, once this device's progress is read. */
+  openingMoves?: number;
 }) {
   const styles = useStyles();
+  const study = dailyGame(now);
   const next = state.kind === 'done' ? state.next : null;
   const game = 'game' in state ? state.game : null;
   const review = 'review' in state ? state.review : undefined;
@@ -43,6 +49,38 @@ export function TodayScreen({
         </View>
       )}
       {notice && <Notice title={notice} />}
+      <Card eyebrow="Today’s study · 45 min">
+        <Text accessibilityRole="header" style={styles.heading}>
+          Study a full game
+        </Text>
+        <Body>
+          30 min · {study.opening} as{' '}
+          {studySide(study) === 'w' ? 'White' : 'Black'}
+        </Body>
+        <Body>
+          {study.white} – {study.black} · {study.date.slice(0, 4)}
+        </Body>
+        <Body>
+          Follow every move, predict the next one and pause at two key
+          positions.
+        </Body>
+        <Button onPress={() => actions.open('/master-study')}>
+          Study the game
+        </Button>
+        <Body>
+          Then spend 15 minutes on puzzles and positions from your games.
+        </Body>
+      </Card>
+      <Card eyebrow="Openings">
+        <Body>
+          {openingMoves === undefined
+            ? 'Learn and practice your opening lines.'
+            : openingMoves > 0
+              ? `${openingMoves} new or due opening moves today`
+              : 'Opening reviews are up to date.'}
+        </Body>
+        <Button onPress={() => actions.open('/openings')}>Openings</Button>
+      </Card>
       {state.kind === 'loading' && <Notice title="Loading your practice…" />}
       {state.kind === 'error' && (
         <Notice
@@ -71,7 +109,13 @@ export function TodayScreen({
         />
       )}
       {active && (
-        <Card eyebrow={`Daily practice · about ${active.minutes} min`}>
+        <Card
+          eyebrow={
+            active.start.kind === 'game'
+              ? 'Game review'
+              : 'Puzzle practice · 15 min goal'
+          }
+        >
           <Text accessibilityRole="header" style={styles.heading}>
             {active.start.kind === 'game'
               ? 'Review your game'
@@ -104,7 +148,7 @@ export function TodayScreen({
           <Text accessibilityRole="header" style={styles.heading}>
             Your results are saved
           </Text>
-          <Body>Your next reviews are scheduled. You can stop here.</Body>
+          <Body>Your next reviews are scheduled.</Body>
           {next && (
             <Button onPress={() => actions.open(next.href)}>
               {next.kind === 'game' ? 'Review your game' : 'Continue practice'}

@@ -222,7 +222,7 @@ product needs. Canonical grading/learning progress remains on the backend.
 
 Jest owns detailed logic/component cases; Storybook supports visual review.
 Browser e2e remains a small core smoke suite under the [agent policy](../AGENTS.md#browser-e2e-strategy).
-CI runs `verify` and the seven browser smoke tests on pushes to `main` and manual
+CI runs `verify` and the nine browser smoke tests on pushes to `main` and manual
 runs only (GitHub Free's private-repo minutes); see [runtime checks](runtime-verification.md#ci-and-pre-push)
 for the pre-push hook. Native smoke and spoken/accessibility/performance checks are
 affected-platform/release gates.

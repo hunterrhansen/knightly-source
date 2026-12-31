@@ -1,0 +1,154 @@
+[Event "Classical: Nf3 and Be2"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Be2 { Played in 6% of games here. } 5... O-O { Stockfish's first choice (-0.5 for you). } 6. O-O { Played in 72% of games here. } 6... Bg4 { Pin the knight that defends d4. } 7. Be3 Nc6 { Now d4 is under real pressure and ...e5 is coming. } 8. Qd2 e5 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Austrian Attack: f4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. f4 { Played in 11% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Nf3 { Played in 64% of games here. } 5... c5 { Counterattack at once. Waiting lets e5 roll you over. } 6. dxc5 { Played in 14% of games here. } 6... Qa5 { Pins the c3 knight and threatens ...Nxe4. } 7. Bd3 Qxc5 { Pawn recovered, and White cannot castle yet. } 8. Qe2 O-O { A sound move (-0.5 for you). } *
+
+[Event "Austrian Attack: Bb5+"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. f4 { Played in 11% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Nf3 { Played in 64% of games here. } 5... c5 { Counterattack at once. Waiting lets e5 roll you over. } 6. Bb5+ { Played in 14% of games here. } 6... Bd7 { Stockfish's first choice (-0.7 for you). } 7. e5 Ng4 { Active, and it eyes e3. } *
+
+[Event "150 Attack: Be3 and Qd2"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Be3 { Played in 9% of games here. } 4... c6 { Delay castling. White wants Bh6 and h4, so start on the queenside first. } 5. Qd2 { Played in 15% of games here. } 5... b5 { Gain space and chase the c3 knight. } 6. Bd3 Nbd7 { A sound move (-0.6 for you). } *
+
+[Event "Bg5 setup"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Bg5 { Played in 16% of games here. } 4... Bg7 { The usual move (-0.6 for you). } 5. Qd2 { Played in 21% of games here. } 5... c6 { The same recipe: queenside play before you commit the king. } *
+
+[Event "Early e5 push"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. e5 { Played in 3% of games here. } 4... dxe5 { Stockfish's first choice (+0.2 for you). } 5. dxe5 { Played in 98% of games here. } 5... Qxd1+ { Trading queens takes the sting out of e5. } 6. Nxd1 { Played in 93% of games here. } 6... Nd5 { Centralize. The e5 pawn is now a target for the g7 bishop. } *
+
+[Event "Bc4 attack"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Bc4 { Played in 6% of games here. } 4... Bg7 { Stockfish's first choice (-0.3 for you). } 5. Nf3 { Played in 48% of games here. } 5... O-O { Stockfish's first choice (-0.3 for you). } 6. O-O { Played in 59% of games here. } 6... Nxe4 { A thematic trick: ...d5 will win the piece back. } 7. Nxe4 { Played in 84% of games here. } 7... d5 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Bd3 instead of Nc3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Bd3 { Played in 23% of games here. } 3... e5 { With no knight on c3, take your share of the center. } 4. c3 { Played in 27% of games here. } 4... Nc6 { A sound move (-0.6 for you). } *
+
+[Event "f3 setup"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. f3 { Played in 3% of games here. } 3... e5 { Strike in the center: f3 has weakened White's dark squares. } *
+
+[Event "White plays without d4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. Nc3 { Played in 60% of games here. } 3... g6 { The usual move (-0.5 for you). } 4. d4 { Played in 57% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } *
+
+[Event "Pirc Defense, 4.d5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Bd3 { Played in 23% of games here. } 3... e5 { With no knight on c3, take your share of the center. } 4. d5 { Played in 37% of games here. } 4... g6 { A sound move (-0.5 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 5.Bg5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Bg5 { Played in 14% of games here. } 5... O-O { Stockfish's first choice (-0.6 for you). } *
+
+[Event "Pirc Defense, 4.Bc4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. Nc3 { Played in 60% of games here. } 3... g6 { The usual move (-0.5 for you). } 4. Bc4 { Played in 26% of games here. } 4... Bg7 { Stockfish's first choice (-0.3 for you). } 5. d3 { Played in 35% of games here. } 5... O-O { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Pirc Defense, 3.e5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. e5 { Played in 12% of games here. } 3... dxe5 { Stockfish's first choice (+0.4 for you). } 4. Nxe5 { Played in 100% of games here. } 4... Nbd7 { Stockfish's first choice (+0.1 for you). } 5. Nxd7 { Played in 42% of games here. } 5... Bxd7 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 5.Bc4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Bc4 { Played in 20% of games here. } 5... O-O { Stockfish's first choice (-0.3 for you). } 6. O-O { Played in 59% of games here. } 6... Nxe4 { A thematic trick: ...d5 will win the piece back. } 7. Nxe4 { Played in 84% of games here. } 7... d5 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Pirc Defense, 4.dxe5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Bd3 { Played in 23% of games here. } 3... e5 { With no knight on c3, take your share of the center. } 4. dxe5 { Played in 20% of games here. } 4... dxe5 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 48% of games here. } 5... Nbd7 { The usual move (-0.1 for you). } *
+
+[Event "Pirc Defense: Byrne Variation, 5.e5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Bg5 { Played in 16% of games here. } 4... Bg7 { The usual move (-0.6 for you). } 5. e5 { Played in 19% of games here. } 5... dxe5 { The usual move (-0.5 for you). } 6. dxe5 { Played in 100% of games here. } 6... Nfd7 { A sound move (-0.4 for you). } *
+
+[Event "Pirc Defense, 4.Nf3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Bd3 { Played in 23% of games here. } 3... e5 { With no knight on c3, take your share of the center. } 4. Nf3 { Played in 9% of games here. } 4... Nbd7 { The usual move (-0.4 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 5.Bd3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Bd3 { Played in 21% of games here. } 5... O-O { Stockfish's first choice (-0.3 for you). } 6. O-O { Played in 41% of games here. } 6... Nc6 { A sound move (-0.3 for you). } *
+
+[Event "Pirc Defense, 5.O-O"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. Nc3 { Played in 60% of games here. } 3... g6 { The usual move (-0.5 for you). } 4. Bc4 { Played in 26% of games here. } 4... Bg7 { Stockfish's first choice (-0.3 for you). } 5. O-O { Played in 22% of games here. } 5... O-O { The usual move (-0.2 for you). } *
+
+[Event "Pirc Defense, 2.Bc4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Bc4 { Played in 6% of games here. } 2... Nf6 { Stockfish's first choice (+0.1 for you). } 3. d3 { Played in 47% of games here. } 3... g6 { The usual move (-0.0 for you). } 4. Nf3 { Played in 29% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "Pirc Defense, 5.Nf3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. e5 { Played in 12% of games here. } 3... dxe5 { Stockfish's first choice (+0.4 for you). } 4. Nxe5 { Played in 100% of games here. } 4... Nbd7 { Stockfish's first choice (+0.1 for you). } 5. Nf3 { Played in 28% of games here. } 5... g6 { A sound move (+0.1 for you). } *
+
+[Event "Pirc Defense, 3.d3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. d3 { Played in 11% of games here. } 3... g6 { Stockfish's first choice (+0.1 for you). } 4. Be2 { Played in 28% of games here. } 4... Bg7 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Pirc Defense, 3.Nc3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Bc4 { Played in 6% of games here. } 2... Nf6 { Stockfish's first choice (+0.1 for you). } 3. Nc3 { Played in 32% of games here. } 3... g6 { The usual move (-0.2 for you). } 4. d3 { Played in 40% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "Pirc Defense: Austrian Attack, 5.e5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. f4 { Played in 11% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. e5 { Played in 22% of games here. } 5... Nfd7 { Stockfish's first choice (+0.0 for you). } *
+
+[Event "Pirc Defense, 3.Bc4"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. Bc4 { Played in 8% of games here. This is a mistake: you are now +1.2. } 3... Nxe4 { Stockfish's first choice (+1.2 for you). } 4. d3 { Played in 34% of games here. } 4... Nf6 { Stockfish's first choice (+1.2 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 5.Be3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Be3 { Played in 16% of games here. } 5... O-O { Stockfish's first choice (-0.6 for you). } 6. Bd3 { Played in 39% of games here. } 6... Nbd7 { A sound move (-0.4 for you). } *
+
+[Event "Pirc Defense, 4.O-O"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. Bc4 { Played in 8% of games here. This is a mistake: you are now +1.2. } 3... Nxe4 { Stockfish's first choice (+1.2 for you). } 4. O-O { Played in 31% of games here. } 4... Nf6 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 5.e5"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Nf3 { Played in 34% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. e5 { Played in 9% of games here. } 5... dxe5 { Stockfish's first choice (+0.1 for you). } 6. dxe5 { Played in 71% of games here. } 6... Qxd1+ { Stockfish's first choice (+0.6 for you). } 7. Nxd1 { Played in 94% of games here. } 7... Ng4 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Pirc Defense, 4.Nc3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. Nf3 { Played in 27% of games here. } 2... Nf6 { The usual move (-0.3 for you). } 3. d3 { Played in 11% of games here. } 3... g6 { Stockfish's first choice (+0.1 for you). } 4. Nc3 { Played in 22% of games here. } 4... Bg7 { The usual move (-0.1 for you). } *
+
+[Event "Pirc Defense, 4.Bd3"]
+[Result "*"]
+
+1. e4 d6 { Hold back in the center and prepare ...Nf6. } 2. d4 { Played in 50% of games here. } 2... Nf6 { Attack e4 straight away, so White must defend it. } 3. Nc3 { Played in 65% of games here. } 3... g6 { The bishop heads for g7, aimed at d4. } 4. Bd3 { Played in 6% of games here. } 4... Bg7 { The usual move (-0.5 for you). } 5. Be3 { Played in 30% of games here. } 5... O-O { The usual move (-0.3 for you). } *

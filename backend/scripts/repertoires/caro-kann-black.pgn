@@ -1,0 +1,164 @@
+[Event "Classical main line: h4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Ng3 { Played in 63% of games here. } 5... Bg6 { Stockfish's first choice (-0.3 for you). } 6. h4 { Played in 29% of games here. } 6... h6 { Make an escape square on h7. } 7. Nf3 { Played in 42% of games here. } 7... Nd7 { Cover e5 so the knight cannot jump in. } 8. h5 { Played in 63% of games here. } 8... Bh7 { Stockfish's first choice (-0.4 for you). } 9. Bd3 { Played in 86% of games here. } 9... Bxd3 { Stockfish's first choice (-0.4 for you). } 10. Qxd3 { Played in 100% of games here. } 10... e6 { Solid, with no weaknesses. ...Ngf6 and castling come next. } *
+
+[Event "Classical: quiet development"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Ng3 { Played in 63% of games here. } 5... Bg6 { Stockfish's first choice (-0.3 for you). } 6. Nf3 { Played in 54% of games here. } 6... Nd7 { Stockfish's first choice (-0.2 for you). } 7. Bc4 { Played in 20% of games here. } 7... e6 { The usual move (-0.1 for you). } *
+
+[Event "Classical: Nc5"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Nc5 { Played in 2% of games here. } 5... b6 { Kick the knight. } 6. Nb3 e6 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Nd2 instead of Nc3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nd2 { Played in 5% of games here. } 3... dxe4 { The same position as after Nc3. } 4. Nxe4 { Played in 100% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } *
+
+[Event "Advance: Nf3 and Be2"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. Nf3 { Played in 25% of games here. } 4... e6 { Stockfish's first choice (-0.4 for you). } 5. Be2 { Played in 13% of games here. } 5... c5 { Hit the base of White's center. } 6. Be3 { Played in 18% of games here. } 6... cxd4 { A sound move (-0.6 for you). } 7. Nxd4 Ne7 { Guard the bishop and make room for ...Nbc6. } *
+
+[Event "Advance: g4 attack"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. Nc3 { Played in 6% of games here. } 4... e6 { Stockfish's first choice (-0.2 for you). } 5. g4 { Played in 16% of games here. } 5... Bg6 { Stockfish's first choice (-0.0 for you). } 6. Nge2 { Played in 64% of games here. } 6... c5 { Answer a flank attack in the center. } *
+
+[Event "Advance: h4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. h4 { Played in 11% of games here. } 4... h5 { Stop g4 and h5 from trapping the bishop. } *
+
+[Event "Advance: Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. Bd3 { Played in 22% of games here. } 4... Bxd3 { A good trade: White's better bishop is gone. } 5. Qxd3 { Played in 97% of games here. } 5... e6 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Exchange: Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Bd3 { Played in 23% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. c3 { Played in 75% of games here. } 5... Nf6 { Stockfish's first choice (-0.2 for you). } 6. Bf4 { Played in 38% of games here. } 6... Bg4 { Active development before ...e6. } 7. Qb3 { Played in 69% of games here. } 7... Qd7 { Covers b7. } *
+
+[Event "Panov Attack: c4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. c4 { Played in 21% of games here. } 4... Nf6 { Stockfish's first choice (-0.2 for you). } 5. Nc3 { Played in 64% of games here. } 5... e6 { Hold d5 firmly. } 6. Nf3 { Played in 57% of games here. } 6... Bb4 { Pin the knight that presses on d5. } *
+
+[Event "Fantasy: f3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. f3 { Played in 4% of games here. } 3... e6 { Stay solid. f3 has loosened White's own king. } 4. Nc3 { Played in 47% of games here. } 4... Bb4 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Two Knights: Nc3 and Nf3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Nc3 { Played in 7% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nf3 { Played in 23% of games here. } 3... Bg4 { With no pawn on d4, pin the knight. } 4. h3 { Played in 35% of games here. } 4... Bxf3 { Stockfish's first choice (-0.3 for you). } 5. Qxf3 { Played in 99% of games here. } 5... e6 { The usual move (-0.3 for you). } *
+
+[Event "Accelerated Panov: c4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. c4 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (-0.1 for you). } 3. exd5 { Played in 28% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. cxd5 { Played in 70% of games here. } 4... Nf6 { Win the pawn back with a developed piece. } 5. Nc3 { Played in 62% of games here. } 5... Nxd5 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "King's Indian Attack: d3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d3 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nd2 { Played in 20% of games here. } 3... e5 { White is slow, so take the center yourself. } 4. Ngf3 { Played in 66% of games here. } 4... Bd6 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Early Bc4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Bc4 { Played in 6% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 96% of games here. } 3... cxd5 { Stockfish's first choice (+0.3 for you). } 4. Bb3 { Played in 71% of games here. } 4... Nf6 { The usual move (+0.3 for you). } *
+
+[Event "Caro-Kann Defense: Hillbilly Attack, 5.d4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Bc4 { Played in 6% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 96% of games here. } 3... cxd5 { Stockfish's first choice (+0.3 for you). } 4. Bb3 { Played in 71% of games here. } 4... Nf6 { The usual move (+0.3 for you). } 5. d4 { Played in 36% of games here. } 5... Bf5 { A sound move (+0.1 for you). } *
+
+[Event "Caro-Kann Defense: Hillbilly Attack, 4.Bb5+"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Bc4 { Played in 6% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 96% of games here. } 3... cxd5 { Stockfish's first choice (+0.3 for you). } 4. Bb5+ { Played in 26% of games here. } 4... Nd7 { A sound move (+0.0 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, 4.c3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. c3 { Played in 8% of games here. } 4... e6 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Caro-Kann Defense: Classical Variation, 5.Ng5"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Ng5 { Played in 20% of games here. } 5... e6 { Stockfish's first choice (+0.1 for you). } 6. N1f3 { Played in 76% of games here. } 6... h6 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Caro-Kann Defense, 2.Nf3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Nf3 { Played in 27% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 65% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Bb5+ { Played in 7% of games here. } 4... Nd7 { A sound move (-0.4 for you). } *
+
+[Event "Caro-Kann Defense: Exchange Variation, 4.Nf3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Nf3 { Played in 29% of games here. } 4... Bf5 { A sound move (-0.4 for you). } 5. Nc3 { Played in 26% of games here. } 5... e6 { The usual move (-0.3 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, 4.f4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. f4 { Played in 9% of games here. } 4... e6 { Stockfish's first choice (+0.1 for you). } 5. Nf3 { Played in 63% of games here. } 5... c5 { The usual move (+0.1 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Tal Variation, 5.Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. h4 { Played in 11% of games here. } 4... h5 { Stop g4 and h5 from trapping the bishop. } 5. Bd3 { Played in 51% of games here. } 5... Bxd3 { Stockfish's first choice (-0.2 for you). } 6. Qxd3 { Played in 99% of games here. } 6... e6 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Bayonet Attack, 4.g4"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. g4 { Played in 7% of games here. } 4... Bg6 { Stockfish's first choice (-0.2 for you). } 5. h4 { Played in 70% of games here. } 5... h5 { Stockfish's first choice (+0.0 for you). } *
+
+[Event "Caro-Kann Defense: Breyer Variation, 3.exd5"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d3 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 35% of games here. } 3... cxd5 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Caro-Kann Defense: Classical Variation, Main Line, 7.h5"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Ng3 { Played in 63% of games here. } 5... Bg6 { Stockfish's first choice (-0.3 for you). } 6. h4 { Played in 29% of games here. } 6... h6 { Make an escape square on h7. } 7. h5 { Played in 49% of games here. } 7... Bh7 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Caro-Kann Defense: Hillbilly Attack, 5.Nf3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. Bc4 { Played in 6% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 96% of games here. } 3... cxd5 { Stockfish's first choice (+0.3 for you). } 4. Bb3 { Played in 71% of games here. } 4... Nf6 { The usual move (+0.3 for you). } 5. Nf3 { Played in 18% of games here. } 5... Bf5 { A sound move (+0.2 for you). } *
+
+[Event "Caro-Kann Defense: Classical Variation, 7.Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. Nc3 { Played in 21% of games here. } 3... dxe4 { Give up the center to free your light-squared bishop. } 4. Nxe4 { Played in 89% of games here. } 4... Bf5 { Bishop out before ...e6. That is the point of the Caro-Kann. } 5. Ng3 { Played in 63% of games here. } 5... Bg6 { Stockfish's first choice (-0.3 for you). } 6. Nf3 { Played in 54% of games here. } 6... Nd7 { Stockfish's first choice (-0.2 for you). } 7. Bd3 { Played in 26% of games here. } 7... Bxd3 { The usual move (-0.3 for you). } 8. Qxd3 { Played in 100% of games here. } 8... e6 { The usual move (-0.4 for you). } *
+
+[Event "Caro-Kann Defense: Exchange Variation, 6.h3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Bd3 { Played in 23% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. c3 { Played in 75% of games here. } 5... Nf6 { Stockfish's first choice (-0.2 for you). } 6. h3 { Played in 33% of games here. } 6... e5 { Stockfish's first choice (-0.1 for you). } 7. dxe5 { Played in 95% of games here. } 7... Nxe5 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Short Variation, 5.Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. Nf3 { Played in 25% of games here. } 4... e6 { Stockfish's first choice (-0.4 for you). } 5. Bd3 { Played in 35% of games here. } 5... Bxd3 { The usual move (-0.2 for you). } 6. Qxd3 { Played in 95% of games here. } 6... c5 { Stockfish's first choice (-0.1 for you). } 7. c3 { Played in 51% of games here. } 7... Nc6 { The usual move (-0.2 for you). } *
+
+[Event "Caro-Kann Defense: Exchange Variation, 5.Bb5+"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Nf3 { Played in 29% of games here. } 4... Bf5 { A sound move (-0.4 for you). } 5. Bb5+ { Played in 15% of games here. } 5... Nd7 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Caro-Kann Defense: Exchange Variation, 5.Bd3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. exd5 { Played in 31% of games here. } 3... cxd5 { Stockfish's first choice (-0.2 for you). } 4. Nf3 { Played in 29% of games here. } 4... Bf5 { A sound move (-0.4 for you). } 5. Bd3 { Played in 28% of games here. } 5... Bxd3 { Stockfish's first choice (+0.0 for you). } 6. Qxd3 { Played in 100% of games here. } 6... e6 { Stockfish's first choice (+0.0 for you). } 7. O-O { Played in 53% of games here. } 7... Nf6 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Caro-Kann Defense: Advance Variation, Short Variation, 5.Nc3"]
+[Result "*"]
+
+1. e4 c6 { Prepare ...d5 with a pawn behind it. } 2. d4 { Played in 47% of games here. } 2... d5 { Challenge e4 at once. } 3. e5 { Played in 38% of games here. } 3... Bf5 { The bishop gets outside the pawn chain, unlike in the French. } 4. Nf3 { Played in 25% of games here. } 4... e6 { Stockfish's first choice (-0.4 for you). } 5. Nc3 { Played in 14% of games here. } 5... c5 { The usual move (-0.2 for you). } *

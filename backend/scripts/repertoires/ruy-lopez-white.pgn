@@ -1,0 +1,254 @@
+[Event "Main line: Closed"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... Be7 { Played in 32% of games here. } 6. Re1 { Now e4 is protected, so Black must watch e5. } 6... b5 { Played in 89% of games here. } 7. Bb3 { Stockfish's first choice (+0.4 for you). } 7... d6 { Played in 30% of games here. } 8. c3 { Prepare d4 and make room on c2 for the bishop. } 8... O-O { Played in 49% of games here. } 9. h3 { Stop ...Bg4 before playing d4. } 9... Na5 { Played in 70% of games here. } 10. Bc2 { Save the bishop. It will matter in the attack. } 10... c5 { Played in 100% of games here. } 11. d4 { The center you have been building toward. } *
+
+[Event "Closed: Breyer ...Nb8"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... Be7 { Played in 32% of games here. } 6. Re1 { Now e4 is protected, so Black must watch e5. } 6... b5 { Played in 89% of games here. } 7. Bb3 { Stockfish's first choice (+0.4 for you). } 7... d6 { Played in 30% of games here. } 8. c3 { Prepare d4 and make room on c2 for the bishop. } 8... O-O { Played in 49% of games here. } 9. h3 { Stop ...Bg4 before playing d4. } 9... Nb8 { Played in 9% of games here. } 10. d4 { Stockfish's first choice (+0.4 for you). } 10... Nbd7 11. Nbd2 { The knight goes to f1 and then g3. } *
+
+[Event "Marshall Attack: ...d5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... Be7 { Played in 32% of games here. } 6. Re1 { Now e4 is protected, so Black must watch e5. } 6... b5 { Played in 89% of games here. } 7. Bb3 { Stockfish's first choice (+0.4 for you). } 7... O-O { Played in 68% of games here. } 8. c3 { Stockfish's first choice (+0.3 for you). } 8... d5 { Played in 65% of games here. } 9. exd5 { Stockfish's first choice (+0.4 for you). } 9... Nxd5 { Played in 100% of games here. } 10. Nxe5 { Stockfish's first choice (+0.3 for you). } 10... Nxe5 { Played in 100% of games here. } 11. Rxe5 { Stockfish's first choice (+0.2 for you). } 11... c6 { Played in 82% of games here. } 12. d4 { The usual move (+0.1 for you). } 12... Bd6 { Played in 100% of games here. } 13. Re1 { Stockfish's first choice (+0.1 for you). } 13... Qh4 { Played in 100% of games here. } 14. g3 { Block the mate threat on h2. You are a pawn up but must defend carefully. } *
+
+[Event "Open: ...Nxe4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... Nxe4 { Played in 7% of games here. } 6. d4 { Open the center rather than win the pawn back at once. } 6... b5 { Played in 67% of games here. } 7. Bb3 { Stockfish's first choice (+0.4 for you). } 7... d5 { Played in 84% of games here. } 8. dxe5 { Stockfish's first choice (+0.4 for you). } 8... Be6 { Played in 100% of games here. } 9. c3 { Give the bishop c2, where it challenges the knight on e4. } *
+
+[Event "Berlin: ...Nxe4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... Nxe4 { Played in 25% of games here. } 5. Re1 { The simple way to win the pawn back and keep queens on. } 5... Nd6 { Played in 71% of games here. } 6. Nxe5 { Stockfish's first choice (+0.2 for you). } 6... Be7 { Played in 47% of games here. } 7. Bf1 { Stockfish's first choice (+0.2 for you). } 7... Nxe5 { Played in 67% of games here. } 8. Rxe5 { Stockfish's first choice (+0.2 for you). } 8... O-O { Played in 100% of games here. } 9. d4 { The usual move (+0.1 for you). } *
+
+[Event "Classical: ...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Bc5 { Played in 14% of games here. } 4. c3 { Prepare d4 with gain of time on the bishop. } 4... Nf6 { Played in 23% of games here. } 5. O-O { A sound move (+0.5 for you). } 5... O-O { Played in 38% of games here. } 6. d4 { Stockfish's first choice (+0.5 for you). } 6... Bb6 { Played in 13% of games here. } 7. Bg5 { The pin is awkward for Black. } *
+
+[Event "Steinitz: ...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... Bd7 { Played in 33% of games here. } 5. Nc3 { A sound move (+0.6 for you). } 5... Nf6 { Played in 12% of games here. } 6. Bxc6 { Trade first. Now e5 has lost a defender. } 6... Bxc6 7. Qd3 { Protect e4 and get ready to castle long. } *
+
+[Event "Modern Steinitz: ...a6 and ...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... d6 { Played in 8% of games here. } 5. O-O { Stockfish's first choice (+0.5 for you). } 5... Bd7 { Played in 19% of games here. } 6. c3 { Stockfish's first choice (+0.5 for you). } 6... Nf6 { Played in 34% of games here. } 7. Re1 { Stockfish's first choice (+0.5 for you). } 7... Be7 { Played in 39% of games here. } 8. d4 { A sound move (+0.6 for you). } *
+
+[Event "Arkhangelsk: ...Bb7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... b5 { Played in 37% of games here. } 6. Bb3 { Stockfish's first choice (+0.3 for you). } 6... Bb7 { Played in 4% of games here. } 7. Re1 { The usual move (+0.3 for you). } 7... Bc5 { Played in 80% of games here. } 8. c3 { Blunt the bishop on c5 and prepare d4. } *
+
+[Event "Norwegian: ...Na5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... b5 { Played in 28% of games here. } 5. Bb3 { Stockfish's first choice (+0.3 for you). } 5... Na5 { Played in 5% of games here. } 6. O-O { Stockfish's first choice (+0.5 for you). } 6... Nxb3 { Played in 100% of games here. } 7. axb3 { Black has the bishop pair, but you are well ahead in development. } *
+
+[Event "Schliemann: ...f5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... f5 { Played in 2% of games here. } 4. d3 { Keep e4 solid and let Black's king be the weak one. } 4... fxe4 { Played in 49% of games here. } 5. dxe4 { Stockfish's first choice (+0.6 for you). } 5... Nf6 { Played in 83% of games here. } 6. O-O { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Bird: ...Nd4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nd4 { Played in 5% of games here. } 4. Nxd4 { Stockfish's first choice (+0.5 for you). } 4... exd4 { Played in 100% of games here. } 5. O-O { Stockfish's first choice (+0.4 for you). } 5... c6 { Played in 37% of games here. } 6. Bc4 { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Cozio: ...Nge7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nge7 { Played in 6% of games here. } 4. O-O { The usual move (+0.5 for you). } 4... g6 { Played in 22% of games here. } 5. c3 { Stockfish's first choice (+0.6 for you). } 5... Bg7 { Played in 95% of games here. } 6. d4 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Fianchetto: ...g6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... g6 4. c3 { Stockfish's first choice (+0.5 for you). } 4... Bg7 5. d4 { Stockfish's first choice (+0.6 for you). } 5... exd4 6. cxd4 { You own the center. } *
+
+[Event "Petroff: ...Nf6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... d6 { Played in 28% of games here. } 4. Nf3 { Step back. The e4 pawn is not running away. } 4... Nxe4 { Played in 95% of games here. } 5. d4 { Stockfish's first choice (+0.4 for you). } 5... d5 { Played in 74% of games here. } 6. Bd3 { Stockfish's first choice (+0.4 for you). } 6... Be7 { Played in 11% of games here. } 7. O-O { Stockfish's first choice (+0.4 for you). } 7... O-O { Played in 55% of games here. } 8. c4 { Challenge the pawn that holds up the knight on e4. } *
+
+[Event "Petroff trap: copying you"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nxe4 { Played in 12% of games here. } 4. Qe2 { Attack the knight and line up on the e-file. } 4... Nf6 { Played in 4% of games here. This is a mistake: you are now +8.3. } 5. Nc6+ { Discovered check. The knight also hits the queen, which is lost. } *
+
+[Event "Philidor: ...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Nf6 { Played in 33% of games here. } 5. Nc3 { Stockfish's first choice (+0.8 for you). } 5... Be7 { Played in 67% of games here. } 6. Bf4 { Stockfish's first choice (+0.7 for you). } 6... O-O { Played in 67% of games here. } 7. Qd2 { Castling long gives you a simple attacking plan. } *
+
+[Event "Damiano: ...f6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... f6 { This is a mistake: you are now +2.0. } 3. Nxe5 { The f-pawn is a weak defender, so this sacrifice works. } 3... fxe5 { Played in 66% of games here. This is a mistake: you are now +4.5. } 4. Qh5+ { Stockfish's first choice (+4.5 for you). } 4... Ke7 { Played in 45% of games here. } 5. Qxe5+ { Stockfish's first choice (+4.8 for you). } 5... Kf7 { Played in 100% of games here. } 6. Bc4+ { Keep checking. The king has no shelter. } *
+
+[Event "Latvian: ...f5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... f5 { Played in 1% of games here. This is a mistake: you are now +1.7. } 3. Nxe5 { Stockfish's first choice (+1.7 for you). } 3... Qf6 { Played in 37% of games here. } 4. d4 { The usual move (+1.4 for you). } 4... d6 { Played in 91% of games here. } 5. Nc4 { Stockfish's first choice (+1.8 for you). } 5... fxe4 { Played in 93% of games here. } 6. Nc3 { Develop and hit e4 at the same time. } *
+
+[Event "Elephant: ...d5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d5 { Played in 3% of games here. } 3. exd5 { Stockfish's first choice (+1.1 for you). } 3... e4 { Played in 70% of games here. } 4. Qe2 { Pin the pawn to its king. } 4... Nf6 { Played in 69% of games here. } 5. d3 { Attack the pinned pawn again. Black's center is falling apart. } *
+
+[Event "Ruy Lopez: Steinitz Defense, Center Gambit, 4...exd4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... exd4 { Played in 47% of games here. } 5. O-O { A sound move (+0.4 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Central Variation, 4...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Bc5 { Played in 14% of games here. } 4. c3 { Prepare d4 with gain of time on the bishop. } 4... d6 { Played in 30% of games here. } 5. d4 { Stockfish's first choice (+1.2 for you). } 5... exd4 { Played in 96% of games here. } 6. cxd4 { Stockfish's first choice (+2.3 for you). } 6... Bb4+ { Played in 74% of games here. } 7. Kf1 { Stockfish's first choice (+3.3 for you). } *
+
+[Event "Philidor Defense, 3...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... Bg4 { Played in 15% of games here. } 4. dxe5 { The usual move (+0.9 for you). } 4... Bxf3 { Played in 73% of games here. } 5. Qxf3 { Stockfish's first choice (+1.8 for you). } 5... dxe5 { Played in 96% of games here. } 6. Qb3 { Stockfish's first choice (+1.9 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Be7 { Played in 17% of games here. } 5. Nf3 { A sound move (+0.1 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...c5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... c5 { Played in 15% of games here. } 5. Nf3 { The usual move (+0.6 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Central Variation, 4...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Bc5 { Played in 14% of games here. } 4. c3 { Prepare d4 with gain of time on the bishop. } 4... a6 { Played in 19% of games here. } 5. Bxc6 { Stockfish's first choice (+0.9 for you). } 5... dxc6 { Played in 81% of games here. } 6. Nxe5 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Ruy Lopez: Cozio Defense, 4...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nge7 { Played in 6% of games here. } 4. O-O { The usual move (+0.5 for you). } 4... a6 { Played in 48% of games here. } 5. Ba4 { The usual move (+0.2 for you). } 5... b5 { Played in 69% of games here. } 6. Bb3 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Ruy Lopez: Steinitz Defense, 5...exd4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... Bd7 { Played in 33% of games here. } 5. Nc3 { A sound move (+0.6 for you). } 5... exd4 { Played in 46% of games here. } 6. Nxd4 { Stockfish's first choice (+0.7 for you). } 6... Nxd4 { Played in 42% of games here. } 7. Bxd7+ { Stockfish's first choice (+1.0 for you). } 7... Qxd7 { Played in 100% of games here. } 8. Qxd4 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Ruy Lopez: Morphy Defense, Møller Variation, 5...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... Bc5 { Played in 14% of games here. } 6. c3 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Petrov's Defense: Stafford Gambit Accepted, 3...Nc6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nc6 { Played in 40% of games here. This is a mistake: you are now +2.1. } 4. Nxc6 { Stockfish's first choice (+2.1 for you). } 4... dxc6 { Played in 99% of games here. } 5. d3 { Stockfish's first choice (+2.1 for you). } 5... Bc5 { Played in 95% of games here. } 6. Be2 { Stockfish's first choice (+2.1 for you). } 6... h5 { Played in 72% of games here. } 7. c3 { Stockfish's first choice (+3.1 for you). } 7... Ng4 { Played in 43% of games here. } 8. d4 { Stockfish's first choice (+3.2 for you). } *
+
+[Event "Ruy Lopez: Morphy Defense, Neo-Arkhangelsk Variation, 6...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... b5 { Played in 37% of games here. } 6. Bb3 { Stockfish's first choice (+0.3 for you). } 6... Bc5 { Played in 37% of games here. } 7. Re1 { A sound move (+0.2 for you). } *
+
+[Event "Ruy Lopez: Steinitz Defense, 5...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... Bd7 { Played in 33% of games here. } 5. Nc3 { A sound move (+0.6 for you). } 5... a6 { Played in 18% of games here. This is a mistake: you are now +2.2. } 6. Bxc6 { Stockfish's first choice (+2.2 for you). } *
+
+[Event "Ruy Lopez: Steinitz Defense, 4...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... a6 { Played in 11% of games here. This is a mistake: you are now +1.9. } 5. Bxc6+ { Stockfish's first choice (+1.9 for you). } 5... bxc6 { Played in 100% of games here. } 6. dxe5 { Stockfish's first choice (+1.8 for you). } 6... Bg4 { Played in 53% of games here. } 7. O-O { A sound move (+2.0 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Nc6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Nc6 { Played in 10% of games here. } 5. Nf3 { A sound move (+0.2 for you). } *
+
+[Event "Ruy Lopez: Morphy Defense, Graz Variation, 5...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... b5 { Played in 28% of games here. } 5. Bb3 { Stockfish's first choice (+0.3 for you). } 5... Bc5 { Played in 24% of games here. } 6. O-O { The usual move (+0.4 for you). } *
+
+[Event "Ruy Lopez: Morphy Defense, Classical Defense Deferred, 4...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Bc5 { Played in 6% of games here. } 5. O-O { The usual move (+0.4 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Central Variation, 4...Nge7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Bc5 { Played in 14% of games here. } 4. c3 { Prepare d4 with gain of time on the bishop. } 4... Nge7 { Played in 18% of games here. } 5. O-O { Stockfish's first choice (+0.6 for you). } 5... O-O { Played in 62% of games here. } 6. d4 { Stockfish's first choice (+0.9 for you). } 6... exd4 { Played in 94% of games here. } 7. cxd4 { Stockfish's first choice (+1.1 for you). } 7... Bb6 { Played in 94% of games here. } 8. d5 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Zukertort Gambit, 4...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... Bc5 { Played in 30% of games here. } 5. c3 { Stockfish's first choice (+0.5 for you). } 5... O-O { Played in 38% of games here. } 6. d4 { Stockfish's first choice (+0.5 for you). } 6... exd4 { Played in 85% of games here. } 7. cxd4 { Stockfish's first choice (+1.3 for you). } 7... Bb6 { Played in 83% of games here. } 8. e5 { Stockfish's first choice (+1.6 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Bd7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Bd7 { Played in 9% of games here. } 5. Nc3 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Ruy Lopez: Berlin Defense, Improved Steinitz Defense, 4...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... d6 { Played in 26% of games here. } 5. Re1 { The usual move (+0.5 for you). } 5... Be7 { Played in 42% of games here. } 6. c3 { Stockfish's first choice (+0.5 for you). } 6... O-O { Played in 67% of games here. } 7. h3 { The usual move (+0.5 for you). } *
+
+[Event "Petrov's Defense, 3...Qe7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Qe7 { Played in 12% of games here. } 4. Nf3 { The usual move (+0.6 for you). } 4... Nxe4 { Played in 58% of games here. } 5. Be2 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Zukertort Gambit, 5...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... Bc5 { Played in 30% of games here. } 5. c3 { Stockfish's first choice (+0.5 for you). } 5... d6 { Played in 22% of games here. This is a mistake: you are now +4.3. } 6. d4 { Stockfish's first choice (+4.3 for you). } *
+
+[Event "Ruy Lopez: Berlin Defense, Improved Steinitz Defense, 5...Bd7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... d6 { Played in 26% of games here. } 5. Re1 { The usual move (+0.5 for you). } 5... Bd7 { Played in 24% of games here. } 6. c3 { The usual move (+0.4 for you). } *
+
+[Event "Elephant Gambit: Paulsen Countergambit, 5...Qxd5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d5 { Played in 3% of games here. } 3. exd5 { Stockfish's first choice (+1.1 for you). } 3... e4 { Played in 70% of games here. } 4. Qe2 { Pin the pawn to its king. } 4... Nf6 { Played in 69% of games here. } 5. d3 { Attack the pinned pawn again. Black's center is falling apart. } 5... Qxd5 { Played in 58% of games here. } 6. Nc3 { Stockfish's first choice (+1.1 for you). } 6... Bb4 { Played in 92% of games here. } 7. Nd2 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Ruy Lopez: Morphy Defense, Steinitz Deferred, 5...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... a6 { Played in 22% of games here. } 4. Ba4 { Keep the pressure. } 4... Nf6 { Played in 53% of games here. } 5. O-O { Castle first. If Black takes e4, you get the pawn back. } 5... d6 { Played in 8% of games here. } 6. Re1 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Ruy Lopez: Berlin Defense, 4...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... a6 { Played in 8% of games here. This is a mistake: you are now +1.6. } 5. Bxc6 { Stockfish's first choice (+1.6 for you). } 5... dxc6 { Played in 74% of games here. } 6. Nxe5 { Stockfish's first choice (+1.6 for you). } *
+
+[Event "Ruy Lopez: Berlin Defense, Improved Steinitz Defense, 5...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... d6 { Played in 26% of games here. } 5. Re1 { The usual move (+0.5 for you). } 5... Bg4 { Played in 23% of games here. } 6. c3 { The usual move (+0.6 for you). } *
+
+[Event "Petrov's Defense: Damiano Variation, Kholmov Gambit, 4...Qe7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nxe4 { Played in 12% of games here. } 4. Qe2 { Attack the knight and line up on the e-file. } 4... Qe7 { Played in 57% of games here. } 5. Qxe4 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Ruy Lopez: Steinitz Defense, 6...Nf6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... d6 { Played in 27% of games here. } 4. d4 { Take space while Black is cramped. } 4... Bd7 { Played in 33% of games here. } 5. Nc3 { A sound move (+0.6 for you). } 5... exd4 { Played in 46% of games here. } 6. Nxd4 { Stockfish's first choice (+0.7 for you). } 6... Nf6 { Played in 23% of games here. } 7. Nf3 { A sound move (+0.2 for you). } *
+
+[Event "Petrov's Defense: Classical Attack, Marshall Variation, 6...Bd6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... d6 { Played in 28% of games here. } 4. Nf3 { Step back. The e4 pawn is not running away. } 4... Nxe4 { Played in 95% of games here. } 5. d4 { Stockfish's first choice (+0.4 for you). } 5... d5 { Played in 74% of games here. } 6. Bd3 { Stockfish's first choice (+0.4 for you). } 6... Bd6 { Played in 39% of games here. } 7. O-O { Stockfish's first choice (+0.4 for you). } 7... O-O { Played in 89% of games here. } 8. Re1 { The usual move (+0.4 for you). } *
+
+[Event "Ruy Lopez: Classical Variation, Modern Main Line, 6...Bb6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bb5 { Pressure the knight that defends e5. } 3... Nf6 { Played in 16% of games here. } 4. O-O { Stockfish's first choice (+0.2 for you). } 4... Bc5 { Played in 30% of games here. } 5. c3 { Stockfish's first choice (+0.5 for you). } 5... O-O { Played in 38% of games here. } 6. d4 { Stockfish's first choice (+0.5 for you). } 6... Bb6 { Played in 13% of games here. } 7. Bg5 { The pin is awkward for Black. } *

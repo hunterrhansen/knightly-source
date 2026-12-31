@@ -1,0 +1,30 @@
+title: Petrov Defense
+side: b
+prefer: e5 Nf6 d6 d5 Be7 O-O Nc6 Bg4 Re8
+
+[Main line: Bd3 and c4] e4 e5 {Take your share of the center.} Nf3 Nf6 {Attack e4 instead of defending e5.} Nxe5 d6 {Chase the knight first. Taking on e4 at once runs into Qe2.} Nf3 Nxe4 {Now it is safe to win the pawn back.} d4 d5 {Support the knight on e4.} Bd3 Nc6 {Develop and eye d4.} O-O Be7 c4 Nb4 {Hit the bishop that attacks your knight.} Be2 O-O Nc3 Bf5 {Your last minor piece joins in, and you have castled.}
+[Main line: Re1] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 Re1 Bg4 {Pin the knight that guards d4.} c3 f5 {Hold the knight on e4.}
+[Modern: Nc3] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 {Trade before White gains time on the knight.} dxc3 Be7 Be3 Nc6 Qd2 Be6 O-O-O Qd7 {Castle long as well and keep the king safe.}
+[Quiet: Qe2] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 {Block the e-file. The knight is attacked but the queens face each other.} d3 Nf6 Bg5 Qxe2+ {Trade queens and the position is level.} Bxe2 Be7
+[Quiet: d3] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 {A symmetrical position with easy development.} Bd3 Bd6 O-O O-O
+[Kaufmann: c4] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 c4 Be7 {Castle soon. White has weakened d4.} d4 O-O
+[Cochrane Gambit: Nxf7] e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 {Take the knight. White gets two pawns and an attack.} d4 g6 {Make a safe square on g7.} Nc3 Kg7 {The king is tucked away, a piece ahead for two pawns.}
+[Cochrane: Bc4+] e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 Bc4+ d5 {Block the check and open lines for your pieces.} exd5 Bd6
+[Knight retreat: Nc4] e4 e5 Nf3 Nf6 Nxe5 d6 Nc4 Nxe4 d4 d5 {Gain time on the knight.} Ne3 Be6
+[Knight retreat: Nd3] e4 e5 Nf3 Nf6 Nxe5 d6 Nd3 Nxe4 Qe2 Qe7
+[Steinitz: d4] e4 e5 Nf3 Nf6 d4 Nxe4 {Take the pawn.} Bd3 d5 Nxe5 Nd7 {Challenge White's strong knight.} Nxd7 Bxd7 O-O Bd6 c4 c6 {Keep d5 firmly supported.}
+[Steinitz: dxe5] e4 e5 Nf3 Nf6 d4 Nxe4 dxe5 d5 {The knight is safe on e4.} Nbd2 Nxd2 Bxd2 Be7
+[Three Knights: Nc3] e4 e5 Nf3 Nf6 Nc3 Bb4 {Put pressure on the knight that defends e4.} Nxe5 O-O {Castle first. The e4 pawn will fall.} Nd3 Bxc3 dxc3 Nxe4
+[Italian try: Bc4] e4 e5 Nf3 Nf6 Bc4 Nxe4 {White left e4 hanging.} Nxe5 d5 {Hit the bishop and open your own.}
+[Boden-Kieseritzky Gambit] e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nc6 {Give the pawn back rather than defend it nervously.} Nxe4 d5 {Fork the bishop and knight.}
+[Bc4 and d3] e4 e5 Nf3 Nf6 Bc4 Nxe4 d3 Nf6 Nxe5 d5 Bb3 Bd6
+[Quiet: 3.d3] e4 e5 Nf3 Nf6 d3 Nc6 {Defend e5. White is in no hurry, so just develop.} Be2 d5
+[Bishop's Opening: 2.Bc4] e4 e5 Bc4 Nf6 {The same idea: attack e4.} d3 c6 {Prepare ...d5 to gain time on the bishop.} Nf3 d5 Bb3 Bd6
+[Vienna Gambit] e4 e5 Nc3 Nf6 f4 d5 {Strike back in the center. Taking on f4 lets White play e5.} fxe5 Nxe4 Nf3 Be7
+[Vienna: Bc4] e4 e5 Nc3 Nf6 Bc4 Nxe4 {If White recaptures, ...d5 forks two pieces.} Qh5 Nd6 {Guard f7 and hit the bishop.} Bb3 Be7
+[Vienna: g3] e4 e5 Nc3 Nf6 g3 d5 {White is slow, so take space.} exd5 Nxd5 Bg2 Nxc3 bxc3 Bd6
+[King's Gambit: Nf3] e4 e5 f4 exf4 {Accept it.} Nf3 d5 {Return the pawn to develop fast.} exd5 Nf6 {Attack d5 and prepare to castle.}
+[King's Gambit: Bc4] e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 {Prepare ...d5 with gain of time.}
+[Center Game: Qxd4] e4 e5 d4 exd4 Qxd4 Nc6 {Gain time on the queen.} Qe3 Nf6
+[Danish Gambit: c3] e4 e5 d4 exd4 c3 d5 {Decline in the center and develop easily.} exd5 Qxd5 cxd4 Nc6 Nf3 Bg4
+[Early queen: Qh5] e4 e5 Qh5 Nc6 {Defend e5 first.} Bc4 g6 {Stop the mate on f7 and chase the queen.} Qf3 Nf6

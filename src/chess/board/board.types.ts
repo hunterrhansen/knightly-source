@@ -9,7 +9,7 @@ export type MoveVariant = Readonly<{
   to: Square;
   promotion?: Promotion;
 }>;
-export type InputSource = 'activation' | 'drag' | 'keyboard';
+export type InputSource = 'activation' | 'drag' | 'keyboard' | 'controller';
 export type MoveAttempt = MoveVariant &
   Readonly<{ attemptId: string; positionId: string; source: InputSource }>;
 export type Feedback = Readonly<{
@@ -109,7 +109,7 @@ export type BoardAccessibilityProps = Readonly<{
   hidden: boolean;
   labels: ReadonlyMap<Square, string>;
   selected?: Square;
-  focusRequest?: Readonly<{ square: Square; id: number }>;
+  focusRequest?: Readonly<{ square: Square; id: number; visible?: boolean }>;
 }>;
 
 export type BoardSound =

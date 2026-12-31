@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { PromotionAccessibilityProps } from './promotion-accessibility.types';
+import { useGamepadInput } from './use-gamepad-input';
 
 export function PromotionAccessibility({
   children,
@@ -8,6 +9,39 @@ export function PromotionAccessibility({
   const root = useRef<HTMLDivElement>(null);
   const latestCancel = useRef(cancel);
   latestCancel.current = cancel;
+  useGamepadInput({
+    ownsFocus: () => !!root.current?.contains(document.activeElement),
+    onCommand: (command) => {
+      if (command === 'cancel') {
+        latestCancel.current();
+        return;
+      }
+      const controls = Array.from(
+        root.current?.querySelectorAll<HTMLElement>(
+          '[data-testid^="promotion-choice-"], [data-testid="promotion-cancel"]',
+        ) ?? [],
+      );
+      const current = controls.indexOf(document.activeElement as HTMLElement);
+      if (command === 'activate') controls[current]?.click();
+      else {
+        const backwards = command === 'ArrowUp' || command === 'ArrowLeft';
+        // The stack can reverse visually when promoting along the bottom edge.
+        const ordered = [...controls].sort(
+          (a, b) =>
+            a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+        );
+        const active = controls[current];
+        const index = active ? ordered.indexOf(active) : 0;
+        const next = Math.max(
+          0,
+          Math.min(ordered.length - 1, index + (backwards ? -1 : 1)),
+        );
+        ordered[next]?.focus({ preventScroll: true });
+        ordered[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    },
+    onDisconnect: cancel,
+  });
   useLayoutEffect(() => {
     const node = root.current;
     if (!node) return;

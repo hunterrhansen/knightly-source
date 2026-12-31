@@ -1,0 +1,154 @@
+[Event "Main line: ...c5 and ...Nc6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... c5 { Played in 13% of games here. } 4. c3 { Build the d4-e3-c3 triangle, so a capture on d4 can be answered with a pawn. } 4... Nc6 { Played in 63% of games here. } 5. Nd2 { Knight to d2 first: it covers b3 and e4 and keeps the queen free to answer ...Qb6 with Qb3. } 5... e6 { Played in 22% of games here. } 6. Ngf3 { Now both knights are out and e5 is under control. } 6... Bd6 { Played in 22% of games here. } 7. Bg3 { Let Black trade if they like: hxg3 opens your h-file. } 7... O-O 8. Bd3 { Aim at h7. Your ideas are Ne5, f4 and a kingside attack. } 8... b6 9. Ne5 { Plant the knight before Black can challenge e5. } 9... Bb7 10. f4 { Cement the knight. Qf3 and a kingside build-up come next. } *
+
+[Event "Early ...Qb6 hitting b2"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... c5 { Played in 13% of games here. } 4. c3 { Build the d4-e3-c3 triangle, so a capture on d4 can be answered with a pawn. } 4... Nc6 { Played in 63% of games here. } 5. Nd2 { Knight to d2 first: it covers b3 and e4 and keeps the queen free to answer ...Qb6 with Qb3. } 5... Qb6 { Played in 28% of games here. } 6. Qb3 { Offer the queen trade instead of defending b2 passively. If Black takes, axb3 opens the a-file. } 6... c4 { Played in 88% of games here. } 7. Qc2 { Keep the queens on. Black's c-pawn no longer pressures d4, so e4 becomes your break. } *
+
+[Event "Copycat: ...Bf5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Bf5 { Played in 16% of games here. } 3. e3 { The usual move (+0.2 for you). } 3... e6 { Played in 55% of games here. } 4. Bd3 { Trade Black's good bishop. } 4... Bxd3 { Played in 38% of games here. } 5. Qxd3 { You are ahead in development and can aim for c4 or e4. } 5... Nf6 { Played in 26% of games here. } 6. Nd2 { Covers e4 and prepares the e4 break. } *
+
+[Event "...e6 and ...Bd6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... e6 { Played in 18% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... Bd6 { Played in 33% of games here. } 4. Bg3 { Keep the tension. Taking on d6 only helps Black develop. } 4... Nf6 { Played in 41% of games here. } 5. Nf3 { The usual move (+0.1 for you). } 5... O-O { Played in 31% of games here. } 6. Bd3 { The usual move (+0.1 for you). } 6... c5 { Played in 29% of games here. } 7. c3 { The same triangle again: a safe center first, attack later. } 7... Nc6 8. Nbd2 { Watch for the e4 break and the Ne5 outpost. } *
+
+[Event "King's Indian setup"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... Nf6 { Played in 19% of games here. } 2. Bf4 { A sound move (+0.1 for you). } 2... g6 { Played in 25% of games here. } 3. e3 { Stockfish's first choice (+0.0 for you). } 3... Bg7 { Played in 90% of games here. } 4. Nf3 { Stockfish's first choice (+0.1 for you). } 4... O-O { Played in 53% of games here. } 5. Be2 { With Black's bishop on g7 there is nothing to hit on h7, so the bishop goes to a modest, safe square. } 5... d6 { Played in 74% of games here. } 6. h3 { Give the bishop h2, so ...Nh5 cannot win it. } 6... Nbd7 { Played in 40% of games here. } 7. O-O { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Immediate ...c5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... c5 { Played in 6% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... Nc6 { Played in 56% of games here. } 4. c3 { The usual move (-0.0 for you). } 4... Nf6 { Played in 31% of games here. } 5. Nd2 { Knight to d2 first: it covers b3 and e4 and keeps the queen free to answer ...Qb6 with Qb3. } *
+
+[Event "...Nf6 and ...c5 with ...Qb6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... Nf6 { Played in 19% of games here. } 2. Bf4 { A sound move (+0.1 for you). } 2... c5 { Played in 10% of games here. } 3. e3 { The usual move (+0.2 for you). } 3... Qb6 { Played in 27% of games here. } 4. Nc3 { The b2 pawn is poisoned. } 4... Qxb2 { Played in 39% of games here. } 5. Nb5 { Threatens Nc7+. Black's queen is far from home. } *
+
+[Event "Exchange on d4"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... c5 { Played in 6% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... cxd4 { Played in 21% of games here. } 4. exd4 { Recapture with the e-pawn: the e-file is open and e5 is yours. } 4... Nc6 { Played in 72% of games here. } 5. c3 { The usual move (+0.0 for you). } 5... Nf6 { Played in 34% of games here. } 6. Bd3 { This stops ...Bf5 and points at the kingside. } *
+
+[Event "Dutch setup"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... f5 { Played in 2% of games here. } 2. Bf4 { A sound move (+0.5 for you). } 2... Nf6 { Played in 67% of games here. } 3. e3 { Stockfish's first choice (+0.5 for you). } 3... e6 { Played in 55% of games here. } 4. Nf3 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Englund Gambit"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Just take it. The gambit is unsound. } 2... Nc6 { Played in 40% of games here. } 3. Nf3 { Stockfish's first choice (+1.4 for you). } 3... Qe7 { Played in 68% of games here. } 4. Bf4 { The usual move (+1.7 for you). } 4... Qb4+ { Played in 96% of games here. } 5. Bd2 { Stockfish's first choice (+1.9 for you). } 5... Qxb2 { Played in 98% of games here. } 6. Nc3 { Not Bc3, which loses to ...Bb4. After Nc3 you threaten Rb1 and Black is in trouble. } *
+
+[Event "King's Indian setup: early ...d6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... Nf6 { Played in 19% of games here. } 2. Bf4 { A sound move (+0.1 for you). } 2... g6 { Played in 25% of games here. } 3. e3 { Stockfish's first choice (+0.0 for you). } 3... Bg7 { Played in 90% of games here. } 4. Nf3 { Stockfish's first choice (+0.1 for you). } 4... d6 { Played in 34% of games here. } 5. h3 { Stockfish's first choice (+0.2 for you). } 5... O-O { Played in 64% of games here. } 6. Be2 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Flexible 1...e6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e6 { Played in 9% of games here. } 2. Bf4 { Same setup, whatever Black does. } 2... d5 { Played in 48% of games here. } 3. e3 { The usual move (+0.1 for you). } *
+
+[Event "Horwitz with ...c5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e6 { Played in 9% of games here. } 2. Bf4 { Same setup, whatever Black does. } 2... c5 { Played in 12% of games here. } 3. e3 { The usual move (+0.1 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...Nc6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... Nc6 { Played in 14% of games here. } 4. Nf3 { The usual move (+0.4 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...e6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... e6 { Played in 28% of games here. } 4. Nf3 { Stockfish's first choice (+0.1 for you). } 4... Bd6 { Played in 38% of games here. } 5. c3 { A sound move (+0.1 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 4...Bg6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Bf5 { Played in 16% of games here. } 3. e3 { The usual move (+0.2 for you). } 3... e6 { Played in 55% of games here. } 4. Bd3 { Trade Black's good bishop. } 4... Bg6 { Played in 27% of games here. } 5. Nf3 { The usual move (+0.2 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 2...Nc6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nc6 { Played in 20% of games here. } 3. e3 { Stockfish's first choice (+0.4 for you). } 3... a6 { Played in 11% of games here. } 4. Nf3 { The usual move (+0.5 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 4...c5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... e6 { Played in 28% of games here. } 4. Nf3 { Stockfish's first choice (+0.1 for you). } 4... c5 { Played in 27% of games here. } 5. c3 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...e6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nc6 { Played in 20% of games here. } 3. e3 { Stockfish's first choice (+0.4 for you). } 3... e6 { Played in 11% of games here. } 4. Nf3 { The usual move (+0.4 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 4...Bxg3"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... e6 { Played in 18% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... Bd6 { Played in 33% of games here. } 4. Bg3 { Keep the tension. Taking on d6 only helps Black develop. } 4... Bxg3 { Played in 34% of games here. } 5. hxg3 { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...c5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... e6 { Played in 18% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... c5 { Played in 22% of games here. } 4. Nf3 { Stockfish's first choice (+0.1 for you). } 4... Nc6 { Played in 46% of games here. } 5. c3 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Englund Gambit, 2...Bc5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Just take it. The gambit is unsound. } 2... Bc5 { Played in 13% of games here. } 3. Bf4 { A sound move (+1.6 for you). } *
+
+[Event "Indian Defense: Accelerated London System, 3...cxd4"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... Nf6 { Played in 19% of games here. } 2. Bf4 { A sound move (+0.1 for you). } 2... c5 { Played in 10% of games here. } 3. e3 { The usual move (+0.2 for you). } 3... cxd4 { Played in 40% of games here. } 4. exd4 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...Bf5"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... Bf5 { Played in 23% of games here. } 4. Nf3 { The usual move (+0.2 for you). } 4... e6 { Played in 70% of games here. } 5. c3 { A sound move (-0.0 for you). } 5... Bd6 { Played in 37% of games here. } 6. Nbd2 { A sound move (-0.1 for you). } *
+
+[Event "Englund Gambit: Hartlaub-Charlick Gambit, 2...d6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Just take it. The gambit is unsound. } 2... d6 { Played in 34% of games here. } 3. Bf4 { A sound move (+1.2 for you). } 3... Nc6 { Played in 79% of games here. } 4. exd6 { Stockfish's first choice (+1.1 for you). } 4... Bxd6 { Played in 43% of games here. } 5. Bxd6 { Stockfish's first choice (+1.6 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...g6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Nf6 { Played in 28% of games here. } 3. e3 { Support d4 and open the f1 bishop's diagonal. } 3... g6 { Played in 6% of games here. } 4. Nf3 { The usual move (+0.2 for you). } 4... Bg7 { Played in 92% of games here. } 5. c3 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Englund Gambit: Main Line, 6...Bb4"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Just take it. The gambit is unsound. } 2... Nc6 { Played in 40% of games here. } 3. Nf3 { Stockfish's first choice (+1.4 for you). } 3... Qe7 { Played in 68% of games here. } 4. Bf4 { The usual move (+1.7 for you). } 4... Qb4+ { Played in 96% of games here. } 5. Bd2 { Stockfish's first choice (+1.9 for you). } 5... Qxb2 { Played in 98% of games here. } 6. Nc3 { Not Bc3, which loses to ...Bb4. After Nc3 you threaten Rb1 and Black is in trouble. } 6... Bb4 { Played in 48% of games here. } 7. Rb1 { Stockfish's first choice (+2.4 for you). } 7... Qa3 { Played in 89% of games here. } 8. Rb3 { Stockfish's first choice (+2.3 for you). } *
+
+[Event "Indian Defense: Accelerated London System, 2...e6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... Nf6 { Played in 19% of games here. } 2. Bf4 { A sound move (+0.1 for you). } 2... e6 { Played in 21% of games here. } 3. e3 { The usual move (+0.1 for you). } 3... c5 { Played in 17% of games here. } 4. Nf3 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Queen's Pawn Game: Accelerated London System, 3...Nc6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... d5 { Played in 44% of games here. } 2. Bf4 { Bring the bishop out before e3 shuts it in. This is the whole point of the London. } 2... Bf5 { Played in 16% of games here. } 3. e3 { The usual move (+0.2 for you). } 3... Nc6 { Played in 9% of games here. } 4. Nf3 { A sound move (+0.2 for you). } *
+
+[Event "Horwitz Defense, 2...d6"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e6 { Played in 9% of games here. } 2. Bf4 { Same setup, whatever Black does. } 2... d6 { Played in 7% of games here. } 3. e3 { The usual move (+0.4 for you). } *
+
+[Event "Englund Gambit: Main Line, 6...Nb4"]
+[Result "*"]
+
+1. d4 { Take the center first. The London setup works against almost everything. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Just take it. The gambit is unsound. } 2... Nc6 { Played in 40% of games here. } 3. Nf3 { Stockfish's first choice (+1.4 for you). } 3... Qe7 { Played in 68% of games here. } 4. Bf4 { The usual move (+1.7 for you). } 4... Qb4+ { Played in 96% of games here. } 5. Bd2 { Stockfish's first choice (+1.9 for you). } 5... Qxb2 { Played in 98% of games here. } 6. Nc3 { Not Bc3, which loses to ...Bb4. After Nc3 you threaten Rb1 and Black is in trouble. } 6... Nb4 { Played in 41% of games here. } 7. Nd4 { Stockfish's first choice (+3.6 for you). } *

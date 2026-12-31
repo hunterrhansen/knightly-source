@@ -45,6 +45,7 @@ export function RootNavigator() {
       ![
         '/sign-in',
         '/privacy',
+        '/openings',
         '/board-lab',
         '/shell-lab',
         '/account-preview',
@@ -99,8 +100,11 @@ export function RootNavigator() {
           <Stack.Screen name="review/[gameId]" />
           <Stack.Screen name="connect-games" />
           <Stack.Screen name="watch" />
+          <Stack.Screen name="master-study" />
           <Stack.Screen name="lesson-intro" options={modal} />
         </Stack.Protected>
+        {/* Openings live on the device, so they open without an account. */}
+        <Stack.Screen name="openings" />
         <Stack.Screen name="privacy" />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="board-lab" />

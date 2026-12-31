@@ -4,6 +4,7 @@ import { squareAt } from '../coordinates';
 import { createAnnouncementGate } from './announcements';
 import type { BoardAccessibilityProps } from './board.types';
 import { keyboardDestination } from './keyboard';
+import { useGamepadInput } from './use-gamepad-input';
 
 const navigation = new Set([
   'ArrowLeft',
@@ -20,12 +21,34 @@ export function BoardAccessibility(
     squareAt(0, props.orientation),
   );
   const [focused, setFocused] = useState<Square>();
+  const grid = useRef<HTMLTableElement>(null);
   const cells = useRef(new Map<Square, HTMLTableCellElement>());
   const consumedFocus = useRef<number | undefined>(undefined);
   const instructions = useId();
   const statusElement = useId();
   const gate = useRef(createAnnouncementGate());
   const [announcement, setAnnouncement] = useState('');
+  useGamepadInput({
+    ownsFocus: () =>
+      !props.hidden && !!grid.current?.contains(document.activeElement),
+    onCommand: (command) => {
+      keyboardModality = true;
+      setFocused(active);
+      if (command === 'activate') props.onActivate(active, 'controller');
+      else if (command === 'cancel') props.onCancel();
+      else {
+        const next = keyboardDestination(
+          active,
+          command,
+          props.orientation,
+          false,
+        );
+        setActive(next);
+        cells.current.get(next)?.focus({ preventScroll: true });
+      }
+    },
+    onDisconnect: props.onCancel,
+  });
   useEffect(() => {
     if (gate.current.claim(props.statusId, props.statusReplaySafe))
       setAnnouncement(props.status);
@@ -37,6 +60,7 @@ export function BoardAccessibility(
       consumedFocus.current !== props.focusRequest.id
     ) {
       consumedFocus.current = props.focusRequest.id;
+      if (props.focusRequest.visible) keyboardModality = true;
       setActive(props.focusRequest.square);
       cells.current
         .get(props.focusRequest.square)
@@ -46,6 +70,7 @@ export function BoardAccessibility(
   return (
     <>
       <table
+        ref={grid}
         // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: APG interactive table grid requires the explicit grid role.
         role="grid"
         aria-label={props.label}
@@ -137,6 +162,8 @@ export function BoardAccessibility(
         Use arrow keys to explore squares. Home and End move across a row;
         Control Home and End move to board corners. Enter or Space selects a
         piece or destination. Escape cancels selection. Tab leaves the board.
+        With a controller, D-pad or left stick moves the cursor, A or cross
+        selects, and B or circle cancels. Controller input follows board focus.
       </span>
       <span
         id={statusElement}

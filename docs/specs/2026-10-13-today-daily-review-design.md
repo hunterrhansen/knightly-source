@@ -362,3 +362,23 @@ full screen with ✕, per the design system's "lessons are not places".
 - Whether puzzles count toward completing the day for users without a puzzle
   rating yet (currently: yes, if `available`).
 - Streak sheet design and milestone copy.
+
+## Master study
+
+Today leads with a 45-minute study plan. Spend 30 minutes studying one full
+game, then aim for 15 minutes in the existing mixed puzzle and position lesson.
+These are suggested durations. The available lesson still depends on the server. The device’s local
+calendar alternates White and Black. White cycles through 40 London wins.
+Black rotates through Pirc, Modern and King’s Indian, ten games each.
+Each side repeats only after exhausting its own games. The library lets the player choose a different opening.
+Each game begins in the initial position. Step through every move, optionally
+predicting the studied side’s moves. At two annotated positions, play or reveal
+the move to continue. The final position links to practice. The board compares a legal move with the historical
+move, without assigning a grade. Leaving the screen resets the session. Study
+does not change daily completion, streaks or the review queue.
+
+The game records in `src/features/today/master-games.json` use factual scores
+and event metadata from [PGN Mentor player archives](https://www.pgnmentor.com/files.html).
+The archive field identifies the players/<archive>.zip file. All selections
+are wins for the studied side. Notes are original. Decision keys count half
+moves from zero before the chosen move. Keep the three Black groups equal in size.

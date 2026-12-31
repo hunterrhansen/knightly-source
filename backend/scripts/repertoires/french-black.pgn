@@ -1,0 +1,199 @@
+[Event "Classical: Steinitz e5 and f4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 19% of games here. } 3... Nf6 { Attack e4 again and make White decide. } 4. e5 { Played in 54% of games here. } 4... Nfd7 { Retreat, then attack the pawn chain from below. } 5. f4 { Played in 46% of games here. } 5... c5 { Always hit d4. This is the main French plan. } 6. Nf3 { Played in 81% of games here. } 6... Nc6 { Stockfish's first choice (-0.4 for you). } 7. Be3 { Played in 69% of games here. } 7... cxd4 { The usual move (-0.4 for you). } 8. Nxd4 { Played in 100% of games here. } 8... Bc5 { Stockfish's first choice (-0.5 for you). } 9. Qd2 { Played in 22% of games here. } 9... O-O { A sound move (-0.7 for you). } 10. O-O-O a6 { Queenside expansion with ...b5 comes next. } *
+
+[Event "Classical: Bg5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 19% of games here. } 3... Nf6 { Attack e4 again and make White decide. } 4. Bg5 { Played in 30% of games here. } 4... Be7 { Break the pin. } 5. e5 { Played in 78% of games here. } 5... Nfd7 { The usual move (-0.7 for you). } 6. Bxe7 { Played in 54% of games here. } 6... Qxe7 { Stockfish's first choice (-0.2 for you). } 7. f4 { Played in 59% of games here. } 7... a6 { Keep a knight out of b5 so that ...c5 works. } 8. Nf3 { Played in 88% of games here. } 8... c5 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Classical: Bg5 and h4 gambit"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 19% of games here. } 3... Nf6 { Attack e4 again and make White decide. } 4. Bg5 { Played in 30% of games here. } 4... Be7 { Break the pin. } 5. e5 { Played in 78% of games here. } 5... Nfd7 { The usual move (-0.7 for you). } 6. h4 { Played in 39% of games here. } 6... h6 { Make the bishop decide. Taking on g5 yourself would open the h-file for White. } 7. Bxe7 { Played in 75% of games here. } 7... Qxe7 { Stockfish's first choice (-0.6 for you). } *
+
+[Event "Tarrasch: Nd2"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nd2 { Played in 8% of games here. } 3... c5 { With no pressure on d5, strike at once. } 4. exd5 { Played in 27% of games here. } 4... exd5 { Stockfish's first choice (-0.2 for you). } 5. Ngf3 { Played in 55% of games here. } 5... Nc6 { The usual move (-0.3 for you). } 6. Bb5 { Played in 56% of games here. } 6... Bd6 { A sound move (-0.3 for you). } 7. dxc5 Bxc5 { You take an isolated pawn in return for active pieces. } *
+
+[Event "Tarrasch: early Ngf3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nd2 { Played in 8% of games here. } 3... c5 { With no pressure on d5, strike at once. } 4. Ngf3 { Played in 30% of games here. } 4... Nf6 { A sound move (-0.3 for you). } 5. e5 { Played in 80% of games here. } 5... Nfd7 { Stockfish's first choice (-0.5 for you). } 6. c3 { Played in 90% of games here. } 6... Nc6 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Advance: a3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. a3 { Played in 19% of games here. } 6... Nh6 { The knight is going to f5 to hit d4 again. } 7. b4 { Played in 65% of games here. } 7... cxd4 { Stockfish's first choice (-0.0 for you). } 8. cxd4 { Played in 92% of games here. } 8... Nf5 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Advance: Be2"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. Be2 { Played in 20% of games here. } 6... cxd4 { The usual move (-0.3 for you). } 7. cxd4 { Played in 92% of games here. } 7... Nge7 { Next stop f5. } *
+
+[Event "Advance: Milner-Barry Gambit"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. Bd3 { Played in 27% of games here. } 6... cxd4 { Stockfish's first choice (-0.2 for you). } 7. cxd4 { Played in 85% of games here. } 7... Bd7 { Do not take d4 yet: after the knights come off, Bb5+ would win your queen. } 8. O-O { Played in 48% of games here. } 8... Nxd4 { Now it is safe. } 9. Nxd4 { Played in 75% of games here. } 9... Qxd4 { Stockfish's first choice (+0.4 for you). } 10. Nc3 { Played in 86% of games here. } 10... a6 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Exchange"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Nf3 { Played in 38% of games here. } 4... Nf6 { The usual move (-0.2 for you). } 5. Bd3 { Played in 31% of games here. } 5... Bd6 { The usual move (-0.2 for you). } 6. O-O { Played in 65% of games here. } 6... O-O { Stockfish's first choice (-0.2 for you). } *
+
+[Event "King's Indian Attack: d3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d3 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. Nd2 { Played in 35% of games here. } 3... Nf6 { The usual move (-0.0 for you). } 4. Ngf3 { Played in 57% of games here. } 4... c5 { The usual move (+0.0 for you). } 5. g3 { Played in 100% of games here. } 5... Nc6 { The usual move (-0.0 for you). } 6. Bg2 { Played in 96% of games here. } 6... Be7 { Stockfish's first choice (-0.0 for you). } 7. O-O { Played in 100% of games here. } 7... O-O { White plays on the kingside, you expand on the queenside. } *
+
+[Event "Two Knights: Nf3 and Nc3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Nf3 { Played in 27% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 7% of games here. } 3... Nf6 { A sound move (-0.2 for you). } 4. e5 { Played in 50% of games here. } 4... Nfd7 { Stockfish's first choice (-0.1 for you). } 5. d4 { Played in 90% of games here. } 5... c5 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Wing Gambit: b4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Nf3 { Played in 27% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 20% of games here. } 3... c5 { Stockfish's first choice (-0.2 for you). } 4. b4 { Played in 12% of games here. } 4... cxb4 { Take it. White gets some play but you have a real pawn. } 5. a3 { Played in 71% of games here. } 5... Nc6 { The usual move (+0.1 for you). } 6. axb4 { Played in 95% of games here. } 6... Bxb4 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Chigorin: Qe2"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Qe2 c5 { The queen discourages ...d5, so take space another way. } 3. Nf3 { Played in 57% of games here. } 3... Nc6 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Early c4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. c4 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (+0.0 for you). } 3. cxd5 { Played in 70% of games here. } 3... exd5 { Stockfish's first choice (+0.1 for you). } 4. exd5 { Played in 62% of games here. } 4... Nf6 { The pawn comes back and you develop quickly. } *
+
+[Event "Early Bc4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Bc4 { Played in 4% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 98% of games here. } 3... exd5 { Stockfish's first choice (+0.2 for you). } 4. Bb3 { Played in 84% of games here. } 4... Nf6 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Early f4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. f4 { Played in 5% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. e5 { Played in 57% of games here. } 3... c5 { The usual move (+0.2 for you). } 4. Nf3 { Played in 72% of games here. } 4... Nc6 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "French Defense: Classical Variation, Steinitz Variation, 5.Nf3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 19% of games here. } 3... Nf6 { Attack e4 again and make White decide. } 4. e5 { Played in 54% of games here. } 4... Nfd7 { Retreat, then attack the pawn chain from below. } 5. Nf3 { Played in 29% of games here. } 5... c5 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "French Defense: Exchange Variation, Monte Carlo Variation, 4.c4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. c4 { Played in 14% of games here. } 4... Nf6 { Stockfish's first choice (+0.1 for you). } 5. Nc3 { Played in 52% of games here. } 5... c5 { A sound move (-0.3 for you). } *
+
+[Event "French Defense: Advance Variation, Nimzowitsch System, 4.Nf3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. Nf3 { Played in 18% of games here. } 4... Nc6 { The usual move (-0.3 for you). } 5. Bb5 { Played in 40% of games here. } 5... Bd7 { The usual move (+0.2 for you). } *
+
+[Event "French Defense: Exchange Variation, 5.Nc3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Nf3 { Played in 38% of games here. } 4... Nf6 { The usual move (-0.2 for you). } 5. Nc3 { Played in 20% of games here. } 5... Bd6 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "French Defense: Exchange Variation, 4.Bd3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Bd3 { Played in 17% of games here. } 4... c5 { A sound move (-0.1 for you). } 5. dxc5 { Played in 41% of games here. } 5... Nc6 { A sound move (-0.1 for you). } *
+
+[Event "French Defense, 5.d4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Bc4 { Played in 4% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 98% of games here. } 3... exd5 { Stockfish's first choice (+0.2 for you). } 4. Bb3 { Played in 84% of games here. } 4... Nf6 { Stockfish's first choice (+0.2 for you). } 5. d4 { Played in 31% of games here. } 5... c5 { A sound move (-0.0 for you). } *
+
+[Event "French Defense: Exchange Variation, 5.c3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Bd3 { Played in 17% of games here. } 4... c5 { A sound move (-0.1 for you). } 5. c3 { Played in 39% of games here. } 5... Nc6 { The usual move (-0.2 for you). } *
+
+[Event "French Defense: La Bourdonnais Variation, 3.exd5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. f4 { Played in 5% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. exd5 { Played in 32% of games here. } 3... exd5 { Stockfish's first choice (+0.7 for you). } 4. Nf3 { Played in 63% of games here. } 4... c5 { A sound move (+0.3 for you). } *
+
+[Event "French Defense: Tarrasch Variation, Open System, Süchting Line, 4.c3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nd2 { Played in 8% of games here. } 3... c5 { With no pressure on d5, strike at once. } 4. c3 { Played in 34% of games here. } 4... Nc6 { The usual move (-0.1 for you). } 5. Ngf3 { Played in 67% of games here. } 5... cxd4 { Stockfish's first choice (-0.1 for you). } 6. cxd4 { Played in 94% of games here. } 6... Nf6 { A sound move (-0.4 for you). } *
+
+[Event "French Defense: Advance Variation, 5.Bb5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Bb5 { Played in 15% of games here. } 5... Qb6 { The usual move (+0.2 for you). } 6. Bxc6+ { Played in 83% of games here. } 6... bxc6 { Stockfish's first choice (+0.5 for you). } 7. Nf3 { Played in 54% of games here. } 7... Ba6 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "French Defense: La Bourdonnais Variation, 5.Bb5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. f4 { Played in 5% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. e5 { Played in 57% of games here. } 3... c5 { The usual move (+0.2 for you). } 4. Nf3 { Played in 72% of games here. } 4... Nc6 { Stockfish's first choice (+0.2 for you). } 5. Bb5 { Played in 37% of games here. } 5... Bd7 { The usual move (+0.4 for you). } *
+
+[Event "French Defense: Exchange Variation, Svenonius Variation, 4.Nc3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Nc3 { Played in 19% of games here. } 4... Nf6 { Stockfish's first choice (-0.1 for you). } 5. Bg5 { Played in 26% of games here. } 5... Be7 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "French Defense: Advance Variation, Paulsen Attack, 8.O-O"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. Be2 { Played in 20% of games here. } 6... cxd4 { The usual move (-0.3 for you). } 7. cxd4 { Played in 92% of games here. } 7... Nge7 { Next stop f5. } 8. O-O { Played in 50% of games here. } 8... Nf5 { Stockfish's first choice (+0.9 for you). } *
+
+[Event "French Defense: Advance Variation, Milner-Barry Gambit, 8.Bc2"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. Bd3 { Played in 27% of games here. } 6... cxd4 { Stockfish's first choice (-0.2 for you). } 7. cxd4 { Played in 85% of games here. } 7... Bd7 { Do not take d4 yet: after the knights come off, Bb5+ would win your queen. } 8. Bc2 { Played in 39% of games here. } 8... Nb4 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "French Defense: King's Indian Attack, 3.exd5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d3 { Played in 2% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. exd5 { Played in 28% of games here. } 3... exd5 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "French Defense, 5.Nf3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Bc4 { Played in 4% of games here. } 2... d5 { Gain time on the bishop. } 3. exd5 { Played in 98% of games here. } 3... exd5 { Stockfish's first choice (+0.2 for you). } 4. Bb3 { Played in 84% of games here. } 4... Nf6 { Stockfish's first choice (+0.2 for you). } 5. Nf3 { Played in 19% of games here. } 5... c5 { A sound move (-0.1 for you). } *
+
+[Event "French Defense: Two Knights Variation, 4.exd5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Nf3 { Played in 27% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 7% of games here. } 3... Nf6 { A sound move (-0.2 for you). } 4. exd5 { Played in 34% of games here. } 4... exd5 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "French Defense: Knight Variation, 4.Bb5+"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. Nf3 { Played in 27% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 20% of games here. } 3... c5 { Stockfish's first choice (-0.2 for you). } 4. Bb5+ { Played in 12% of games here. } 4... Bd7 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "French Defense: Exchange Variation, 5.Be2"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Nf3 { Played in 38% of games here. } 4... Nf6 { The usual move (-0.2 for you). } 5. Be2 { Played in 11% of games here. } 5... c5 { A sound move (-0.2 for you). } *
+
+[Event "French Defense: Classical Variation, Delayed Exchange Variation, 4.exd5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. Nc3 { Played in 19% of games here. } 3... Nf6 { Attack e4 again and make White decide. } 4. exd5 { Played in 7% of games here. } 4... exd5 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "French Defense: Advance Variation, 5.f4"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. f4 { Played in 6% of games here. } 5... Qb6 { Stockfish's first choice (+0.5 for you). } 6. Nf3 { Played in 96% of games here. } 6... cxd4 { A sound move (+0.2 for you). } 7. cxd4 { Played in 89% of games here. } 7... Nge7 { The usual move (+0.1 for you). } *
+
+[Event "French Defense: La Bourdonnais Variation, 5.c3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. f4 { Played in 5% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. e5 { Played in 57% of games here. } 3... c5 { The usual move (+0.2 for you). } 4. Nf3 { Played in 72% of games here. } 4... Nc6 { Stockfish's first choice (+0.2 for you). } 5. c3 { Played in 29% of games here. } 5... Nge7 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "French Defense: Advance Variation, Paulsen Attack, 6.b3"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. e5 { Played in 36% of games here. } 3... c5 { Attack the base of the chain. } 4. c3 { Played in 69% of games here. } 4... Nc6 { Stockfish's first choice (-0.2 for you). } 5. Nf3 { Played in 68% of games here. } 5... Qb6 { A third attacker on d4, and it eyes b2. } 6. b3 { Played in 8% of games here. } 6... cxd4 { Stockfish's first choice (+0.4 for you). } 7. cxd4 { Played in 93% of games here. } 7... Bb4+ { Stockfish's first choice (+1.1 for you). } *
+
+[Event "French Defense: Exchange Variation, 5.Bg5"]
+[Result "*"]
+
+1. e4 e6 { Prepare ...d5. You accept a tight position for a solid center. } 2. d4 { Played in 48% of games here. } 2... d5 { Stockfish's first choice (-0.2 for you). } 3. exd5 { Played in 33% of games here. } 3... exd5 { Your light-squared bishop is free, so be happy. } 4. Nf3 { Played in 38% of games here. } 4... Nf6 { The usual move (-0.2 for you). } 5. Bg5 { Played in 10% of games here. } 5... Be7 { The usual move (-0.1 for you). } *

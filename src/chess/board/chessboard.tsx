@@ -25,6 +25,7 @@ import { BoardErrorOverlay } from './board-error-overlay';
 import { BoardOverlay, fastOverlaySupported } from './board-overlay';
 import { boardStatus } from './board-status';
 import { checkState } from './check-state';
+import { ControllerHelp } from './controller-help';
 import { useFastBoard } from './fast-board';
 import { PIECE_FILL } from './geometry';
 import { layeredSupported, PieceLayer } from './layered/piece-layer';
@@ -100,10 +101,11 @@ function ChessboardView(props: BoardProps): React.JSX.Element {
   const [focusRequest, setFocusRequest] = useState<{
     square: ChessSquare;
     id: number;
+    visible?: boolean;
   }>();
   const focusSequence = useRef(0);
-  const focusSquare = (square: ChessSquare) =>
-    setFocusRequest({ square, id: ++focusSequence.current });
+  const focusSquare = (square: ChessSquare, visible?: boolean) =>
+    setFocusRequest({ square, id: ++focusSequence.current, visible });
   const cancelInput = () => {
     if ('origin' in input.state) focusSquare(input.state.origin);
     input.cancel();
@@ -653,6 +655,11 @@ function ChessboardView(props: BoardProps): React.JSX.Element {
                   size={(width / 8) * PIECE_FILL}
                 />
               </Animated.View>
+            )}
+            {parsed.ok && !input.consumerError && (
+              <ControllerHelp
+                onStart={() => focusSquare(squareAt(52, orientation), true)}
+              />
             )}
             {promotion && promotingPiece && parsed.ok && (
               <PromotionChooser

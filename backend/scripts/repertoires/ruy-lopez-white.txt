@@ -1,0 +1,25 @@
+title: Ruy Lopez
+side: w
+prefer: e4 Nf3 Bb5 O-O Re1 c3 h3 d4
+only: e4 e5
+
+[Main line: Closed] e4 {Take the center and open the bishop's diagonal.} e5 Nf3 {Develop and attack e5.} Nc6 Bb5 {Pressure the knight that defends e5.} a6 Ba4 {Keep the pressure.} Nf6 O-O {Castle first. If Black takes e4, you get the pawn back.} Be7 Re1 {Now e4 is protected, so Black must watch e5.} b5 Bb3 d6 c3 {Prepare d4 and make room on c2 for the bishop.} O-O h3 {Stop ...Bg4 before playing d4.} Na5 Bc2 {Save the bishop. It will matter in the attack.} c5 d4 {The center you have been building toward.}
+[Closed: Breyer ...Nb8] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 {The knight goes to f1 and then g3.}
+[Marshall Attack: ...d5] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 {Block the mate threat on h2. You are a pawn up but must defend carefully.}
+[Open: ...Nxe4] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 {Open the center rather than win the pawn back at once.} b5 Bb3 d5 dxe5 Be6 c3 {Give the bishop c2, where it challenges the knight on e4.}
+[Berlin: ...Nxe4] e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 {The simple way to win the pawn back and keep queens on.} Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4
+[Classical: ...Bc5] e4 e5 Nf3 Nc6 Bb5 Bc5 c3 {Prepare d4 with gain of time on the bishop.} Nf6 O-O O-O d4 Bb6 Bg5 {The pin is awkward for Black.}
+[Steinitz: ...d6] e4 e5 Nf3 Nc6 Bb5 d6 d4 {Take space while Black is cramped.} Bd7 Nc3 Nf6 Bxc6 {Trade first. Now e5 has lost a defender.} Bxc6 Qd3 {Protect e4 and get ready to castle long.}
+[Modern Steinitz: ...a6 and ...d6] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 O-O Bd7 c3 Nf6 Re1 Be7 d4
+[Arkhangelsk: ...Bb7] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 {Blunt the bishop on c5 and prepare d4.}
+[Norwegian: ...Na5] e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 O-O Nxb3 axb3 {Black has the bishop pair, but you are well ahead in development.}
+[Schliemann: ...f5] e4 e5 Nf3 Nc6 Bb5 f5 d3 {Keep e4 solid and let Black's king be the weak one.} fxe4 dxe4 Nf6 O-O
+[Bird: ...Nd4] e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4
+[Cozio: ...Nge7] e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4
+[Fianchetto: ...g6] e4 e5 Nf3 Nc6 Bb5 g6 c3 Bg7 d4 exd4 cxd4 {You own the center.}
+[Petroff: ...Nf6] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 {Step back. The e4 pawn is not running away.} Nxe4 d4 d5 Bd3 Be7 O-O O-O c4 {Challenge the pawn that holds up the knight on e4.}
+[Petroff trap: copying you] e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 {Attack the knight and line up on the e-file.} Nf6 Nc6+ {Discovered check. The knight also hits the queen, which is lost.}
+[Philidor: ...d6] e4 e5 Nf3 d6 d4 {Open the center while Black is passive.} exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 {Castling long gives you a simple attacking plan.}
+[Damiano: ...f6] e4 e5 Nf3 f6 Nxe5 {The f-pawn is a weak defender, so this sacrifice works.} fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ {Keep checking. The king has no shelter.}
+[Latvian: ...f5] e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 {Develop and hit e4 at the same time.}
+[Elephant: ...d5] e4 e5 Nf3 d5 exd5 e4 Qe2 {Pin the pawn to its king.} Nf6 d3 {Attack the pinned pawn again. Black's center is falling apart.}

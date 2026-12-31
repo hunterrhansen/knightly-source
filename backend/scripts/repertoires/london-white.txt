@@ -1,0 +1,16 @@
+title: London System
+side: w
+prefer: Bf4 e3 Nf3 c3 Nbd2 Bd3 O-O h3
+[Main line: ...c5 and ...Nc6] d4 {Take the center first. The London setup works against almost everything.} d5 Bf4 {Bring the bishop out before e3 shuts it in. This is the whole point of the London.} Nf6 e3 {Support d4 and open the f1 bishop's diagonal.} c5 c3 {Build the d4-e3-c3 triangle, so a capture on d4 can be answered with a pawn.} Nc6 Nd2 {Knight to d2 first: it covers b3 and e4 and keeps the queen free to answer ...Qb6 with Qb3.} e6 Ngf3 {Now both knights are out and e5 is under control.} Bd6 Bg3 {Let Black trade if they like: hxg3 opens your h-file.} O-O Bd3 {Aim at h7. Your ideas are Ne5, f4 and a kingside attack.} b6 Ne5 {Plant the knight before Black can challenge e5.} Bb7 f4 {Cement the knight. Qf3 and a kingside build-up come next.}
+[Early ...Qb6 hitting b2] d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Qb6 Qb3 {Offer the queen trade instead of defending b2 passively. If Black takes, axb3 opens the a-file.} c4 Qc2 {Keep the queens on. Black's c-pawn no longer pressures d4, so e4 becomes your break.}
+[Copycat: ...Bf5] d4 d5 Bf4 Bf5 e3 e6 Bd3 {Trade Black's good bishop.} Bxd3 Qxd3 {You are ahead in development and can aim for c4 or e4.} Nf6 Nd2 {Covers e4 and prepares the e4 break.}
+[...e6 and ...Bd6] d4 d5 Bf4 e6 e3 Bd6 Bg3 {Keep the tension. Taking on d6 only helps Black develop.} Nf6 Nf3 O-O Bd3 c5 c3 {The same triangle again: a safe center first, attack later.} Nc6 Nbd2 {Watch for the e4 break and the Ne5 outpost.}
+[King's Indian setup] d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 {With Black's bishop on g7 there is nothing to hit on h7, so the bishop goes to a modest, safe square.} d6 h3 {Give the bishop h2, so ...Nh5 cannot win it.} Nbd7 O-O
+[Immediate ...c5] d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2
+[...Nf6 and ...c5 with ...Qb6] d4 Nf6 Bf4 c5 e3 Qb6 Nc3 {The b2 pawn is poisoned.} Qxb2 Nb5 {Threatens Nc7+. Black's queen is far from home.}
+[Exchange on d4] d4 d5 Bf4 c5 e3 cxd4 exd4 {Recapture with the e-pawn: the e-file is open and e5 is yours.} Nc6 c3 Nf6 Bd3 {This stops ...Bf5 and points at the kingside.}
+[Dutch setup] d4 f5 Bf4 Nf6 e3 e6 Nf3
+[Englund Gambit] d4 e5 dxe5 {Just take it. The gambit is unsound.} Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 {Not Bc3, which loses to ...Bb4. After Nc3 you threaten Rb1 and Black is in trouble.}
+[King's Indian setup: early ...d6] d4 Nf6 Bf4 g6 e3 Bg7 Nf3 d6 h3 O-O Be2
+[Flexible 1...e6] d4 e6 Bf4 {Same setup, whatever Black does.} d5 e3
+[Horwitz with ...c5] d4 e6 Bf4 c5 e3

@@ -1,0 +1,19 @@
+title: Queen's Gambit
+side: w
+prefer: c4 Nc3
+[Declined: Exchange Variation] d4 {Claim the center and prepare c4.} d5 c4 {Challenge d5 from the side. It is not a real gambit: you can always win the pawn back.} e6 Nc3 {Add pressure on d5.} Nf6 cxd5 {Fix the structure. You get clear plans: a queenside pawn push, or f3 and e4.} exd5 Bg5 {Pin the knight that defends d5.} Be7 e3 {Solid, and it opens the d3 square for the bishop.} O-O Bd3 {The best diagonal, looking at h7.} Nbd7 Qc2 {Line up on h7 and connect the rooks later.} Re8 Nge2 {From e2 the knight supports both f3 with e4 and a queenside plan.} Nf8 O-O
+[Accepted: develop and win it back] d4 d5 c4 dxc4 e3 {Open the bishop's path to c4. The pawn is coming back.} Nf6 Bxc4 {Pawn recovered, with a good center.} e6 Nf3 c5 O-O {Castle before opening anything.} a6 Bb3 {Step away from ...b5 before it arrives.}
+[Accepted: hanging on with ...b5] d4 d5 c4 dxc4 e3 b5 a4 {Attack the chain at once.} c6 axb5 cxb5 Qf3 {Hits the rook on a8. Black must give up material.}
+[Accepted: ...e5 counter] d4 d5 c4 dxc4 e3 e5 Bxc4 exd4 exd4 {An isolated pawn, but free development and open lines for you.}
+[Slav] d4 d5 c4 c6 Nf3 {Flexible, and it stops ...e5.} Nf6 Nc3 dxc4 a4 {Stop ...b5, so the pawn cannot be held.} Bf5 e3 e6 Bxc4 Bb4 O-O {Ready for Qe2 and e4.}
+[Semi-Slav] d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 {Keep the bishop aiming at h7 and prepare e4.}
+[Tarrasch] d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 {The bishop belongs on g2, where it presses on the isolated d-pawn.} Nf6 Bg2 Be7 O-O O-O Bg5
+[Marshall Defense: ...Nf6] d4 d5 c4 Nf6 cxd5 {Take: Black has no good way to keep a pawn on d5.} Nxd5 Nf3 {Prepare e4 without allowing ...e5.} Bf5 Nbd2 {Renew the threat of e4.}
+[Albin Countergambit] d4 d5 c4 e5 dxe5 d4 Nf3 {Avoid e3, which runs into ...Bb4+ and a famous trap.} Nc6 g3 {Fianchetto and aim everything at the d4 pawn.}
+[Baltic: ...Bf5] d4 d5 c4 Bf5 cxd5 Bxb1 Rxb1 {Just take back. You have the bishop pair and the better center.} Qxd5 Nf3 {Protect d4 and develop. Do not worry about the a2 pawn.}
+[King's Indian] d4 Nf6 c4 g6 Nc3 Bg7 e4 {Take the whole center while Black allows it.} d6 Nf3 O-O Be2 e5 O-O {Do not rush to win the e5 pawn. Keep the tension.} Nc6 d5 {Gain space. You play on the queenside with c5, Black on the kingside.}
+[Grunfeld] d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 {Accept the big center.} Nxc3 bxc3 Bg7 Nf3 c5 Be3 {Support d4, the square Black is attacking.}
+[Nimzo-Indian] d4 Nf6 c4 e6 Nc3 Bb4 e3 {Develop calmly. If Black gives up the bishop pair, the long game favors you.} O-O Bd3 d5 Nf3 c5 O-O
+[Benoni] d4 Nf6 c4 c5 d5 {Take space.} e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O
+[Benko Gambit] d4 Nf6 c4 c5 d5 b5 cxb5 a6 e3 {Return to solid development instead of grabbing more.}
+[Budapest Gambit] d4 Nf6 c4 e5 dxe5 Ng4 Bf4 {Protect e5 and develop.} Nc6 Nf3 Bb4+ Nbd2 {Give the pawn back later if needed. You keep the better structure.}

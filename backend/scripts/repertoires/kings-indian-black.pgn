@@ -1,0 +1,279 @@
+[Event "Classical main line"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Nf3 { Played in 28% of games here. } 5... O-O { King safe before the center opens. } 6. Be2 { Played in 42% of games here. } 6... e5 { The key break. If White wins the pawn, your e4 trick wins it back. } 7. O-O { Played in 32% of games here. } 7... Nc6 { Provoke d5, which locks the center and makes your kingside attack possible. } 8. d5 { Played in 73% of games here. } 8... Ne7 { Head for the kingside. } 9. Ne1 { Played in 40% of games here. } 9... Nd7 { Clear the way for the f-pawn. } 10. Nd3 f5 { The attack begins: ...f4, ...g5 and ...Ng6 follow. } *
+
+[Event "Exchange Variation: queens off"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Nf3 { Played in 28% of games here. } 5... O-O { King safe before the center opens. } 6. Be2 { Played in 42% of games here. } 6... e5 { The key break. If White wins the pawn, your e4 trick wins it back. } 7. dxe5 { Played in 8% of games here. } 7... dxe5 { Stockfish's first choice (-0.1 for you). } 8. Qxd8 Rxd8 { Stockfish's first choice (-0.1 for you). } 9. Nxe5 Nxe4 { The point: the bishop on g7 now hits the knight on e5, so you win the pawn back. } *
+
+[Event "Samisch: f3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. f3 { Played in 13% of games here. } 5... O-O { Stockfish's first choice (-0.2 for you). } 6. Be3 { Played in 80% of games here. } 6... c5 { Strike at d4 while f3 slows White's development. } *
+
+[Event "Four Pawns Attack"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. f4 { Played in 17% of games here. } 5... O-O { The usual move (-0.2 for you). } 6. Nf3 { Played in 67% of games here. } 6... c5 { Hit the overextended center immediately. } 7. d5 { Played in 82% of games here. } 7... e6 { Open lines against it before White is developed. } *
+
+[Event "Averbakh: Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Be2 { Played in 8% of games here. } 5... O-O { The usual move (-0.6 for you). } 6. Bg5 { Played in 14% of games here. } 6... c5 { With the bishop on g5, ...e5 can drop material, so use the c-pawn. } *
+
+[Event "h3 systems"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. h3 { Played in 9% of games here. } 5... O-O { Stockfish's first choice (-0.5 for you). } 6. Nf3 { Played in 47% of games here. } 6... e5 { The same central break works here. } 7. d5 { Played in 67% of games here. } 7... Nh5 { Eye f4 and free the f-pawn. } *
+
+[Event "Fianchetto"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nf3 { Played in 11% of games here. } 3... Bg7 { The usual move (-0.4 for you). } 4. g3 { Played in 19% of games here. } 4... O-O { Stockfish's first choice (-0.2 for you). } 5. Bg2 { Played in 98% of games here. } 5... d6 { The usual move (-0.3 for you). } 6. O-O { Played in 87% of games here. } 6... Nbd7 { Support ...e5. A slower plan, because White's king is very safe. } 7. Nc3 { Played in 77% of games here. } 7... e5 { Stockfish's first choice (-0.5 for you). } *
+
+[Event "Against the London"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. e3 { Played in 50% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. Nf3 { Played in 43% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. Be2 { Played in 15% of games here. } 5... d6 { Prepare ...e5, which gains time on the f4 bishop. } 6. O-O { Played in 50% of games here. } 6... Nbd7 { The usual move (-0.1 for you). } *
+
+[Event "Trompowsky: Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bg5 { Played in 4% of games here. } 2... g6 { A sound move (-0.0 for you). } 3. Bxf6 { Played in 51% of games here. } 3... exf6 { You have the bishop pair and a solid king. ...f5 comes next. } *
+
+[Event "English move order"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. e4 { Played in 17% of games here. } 3... d6 { The usual move (-0.6 for you). } 4. d4 { Played in 45% of games here. } 4... Bg7 { You have reached your normal King's Indian. } *
+
+[Event "Jobava London: Bf4 and Nc3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. Nc3 { Played in 22% of games here. } 3... d5 { The exception to your usual ...d6: stop e4, because White is ready for a fast attack. } *
+
+[Event "Early Nc3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nc3 { Played in 10% of games here. } 2... g6 { A sound move (-0.7 for you). } 3. e4 { Played in 56% of games here. } 3... d6 { This is your Pirc Defense. Same setup, same plans. } *
+
+[Event "Nf3 first"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nf3 { Played in 18% of games here. } 2... g6 { No c4 yet, but your setup does not change. } 3. g3 { Played in 10% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. Bg2 { Played in 97% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. O-O { Played in 76% of games here. } 5... d6 { Everything is ready for ...e5 or ...c5. } *
+
+[Event "Reti move order"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. g3 { Played in 24% of games here. } 2... g6 { The usual move (-0.2 for you). } 3. Bg2 { Played in 93% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. O-O { Played in 72% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. d4 { Played in 32% of games here. } 5... d6 { Everything is ready for ...e5 or ...c5. } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 3.g3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. g3 { Played in 35% of games here. } 3... Bg7 { Stockfish's first choice (-0.2 for you). } 4. Bg2 { Played in 96% of games here. } 4... d6 { A sound move (-0.4 for you). } 5. e3 { Played in 29% of games here. } 5... O-O { Stockfish's first choice (-0.2 for you). } 6. Nge2 { Played in 83% of games here. } 6... e5 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "King's Indian Attack: Symmetrical Defense, 4.d3"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. g3 { Played in 24% of games here. } 2... g6 { The usual move (-0.2 for you). } 3. Bg2 { Played in 93% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. d3 { Played in 14% of games here. } 4... d6 { A sound move (-0.1 for you). } *
+
+[Event "King's Indian Attack: Symmetrical Defense, 5.d3"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. g3 { Played in 24% of games here. } 2... g6 { The usual move (-0.2 for you). } 3. Bg2 { Played in 93% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. O-O { Played in 72% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. d3 { Played in 42% of games here. } 5... d6 { The usual move (-0.1 for you). } 6. e4 { Played in 44% of games here. } 6... e5 { The usual move (-0.0 for you). } *
+
+[Event "King's Indian Attack: Symmetrical Defense, 6.Nbd2"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. g3 { Played in 24% of games here. } 2... g6 { The usual move (-0.2 for you). } 3. Bg2 { Played in 93% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. O-O { Played in 72% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. d3 { Played in 42% of games here. } 5... d6 { The usual move (-0.1 for you). } 6. Nbd2 { Played in 33% of games here. } 6... e5 { A sound move (+0.1 for you). } *
+
+[Event "Zukertort Opening, 2.Nc3"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 7% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. d4 { Played in 73% of games here. } 3... g6 { A sound move (+0.0 for you). } 4. Bg5 { Played in 37% of games here. } 4... Bg7 { The usual move (-0.0 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, 2.g3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. g3 { Played in 14% of games here. } 2... g6 { The usual move (-0.3 for you). } 3. Bg2 { Played in 97% of games here. } 3... Bg7 { The usual move (-0.4 for you). } 4. e3 { Played in 14% of games here. } 4... d6 { A sound move (-0.2 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 4.d3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. e4 { Played in 17% of games here. } 3... d6 { The usual move (-0.6 for you). } 4. d3 { Played in 17% of games here. } 4... Bg7 { The usual move (-0.1 for you). } *
+
+[Event "Rapport-Jobava System, 4.e3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. Nc3 { Played in 22% of games here. } 3... d5 { The exception to your usual ...d6: stop e4, because White is ready for a fast attack. } 4. e3 { Played in 44% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 3.Nf3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. Nf3 { Played in 12% of games here. } 3... Bg7 { The usual move (-0.6 for you). } 4. g3 { Played in 34% of games here. } 4... d6 { A sound move (-0.4 for you). } 5. Bg2 { Played in 93% of games here. } 5... O-O { Stockfish's first choice (-0.3 for you). } 6. O-O { Played in 72% of games here. } 6... e5 { A sound move (-0.5 for you). } *
+
+[Event "Indian Defense: Accelerated London System, 4.Bd3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. e3 { Played in 50% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. Bd3 { Played in 16% of games here. } 4... d6 { The usual move (-0.1 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 4.g3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. e4 { Played in 17% of games here. } 3... d6 { The usual move (-0.6 for you). } 4. g3 { Played in 20% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } 5. Bg2 { Played in 93% of games here. } 5... O-O { The usual move (+0.0 for you). } 6. Nge2 { Played in 69% of games here. } 6... e5 { A sound move (-0.3 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 5.d4"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. g3 { Played in 35% of games here. } 3... Bg7 { Stockfish's first choice (-0.2 for you). } 4. Bg2 { Played in 96% of games here. } 4... d6 { A sound move (-0.4 for you). } 5. d4 { Played in 12% of games here. } 5... O-O { The usual move (-0.5 for you). } 6. Nf3 { Played in 57% of games here. } 6... e5 { A sound move (-0.7 for you). } *
+
+[Event "King's Indian Defense: Normal Variation, Rare Defenses, 6.Bd3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Nf3 { Played in 28% of games here. } 5... O-O { King safe before the center opens. } 6. Bd3 { Played in 26% of games here. } 6... e5 { A sound move (-0.4 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, King's Indian Formation, 2.c4"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. c4 { Played in 19% of games here. } 2... g6 { The usual move (-0.4 for you). } 3. e3 { Played in 6% of games here. } 3... Bg7 { The usual move (-0.2 for you). } *
+
+[Event "Indian Defense: Colle System, King's Indian Variation, 3.e3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nf3 { Played in 18% of games here. } 2... g6 { No c4 yet, but your setup does not change. } 3. e3 { Played in 19% of games here. } 3... Bg7 { The usual move (-0.3 for you). } 4. Bd3 { Played in 34% of games here. } 4... d6 { A sound move (-0.2 for you). } *
+
+[Event "Pirc Defense: Byrne Variation, 4.Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nc3 { Played in 10% of games here. } 2... g6 { A sound move (-0.7 for you). } 3. e4 { Played in 56% of games here. } 3... d6 { This is your Pirc Defense. Same setup, same plans. } 4. Bg5 { Played in 19% of games here. } 4... Bg7 { The usual move (-0.6 for you). } *
+
+[Event "London System, 5.Bd3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. e3 { Played in 50% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. Nf3 { Played in 43% of games here. } 4... O-O { Stockfish's first choice (-0.1 for you). } 5. Bd3 { Played in 28% of games here. } 5... d6 { The usual move (+0.0 for you). } *
+
+[Event "King's Indian Defense: Normal Variation, 5.Bd3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Bd3 { Played in 11% of games here. } 5... O-O { The usual move (-0.4 for you). } 6. Nge2 { Played in 61% of games here. } 6... e5 { A sound move (-0.5 for you). } 7. d5 { Played in 83% of games here. } 7... a5 { The usual move (-0.7 for you). } *
+
+[Event "Queen's Pawn Game: Barry Attack, 4.Bf4"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 7% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. d4 { Played in 73% of games here. } 3... g6 { A sound move (+0.0 for you). } 4. Bf4 { Played in 33% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } 5. e3 { Played in 55% of games here. } 5... O-O { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Zukertort Opening, 4.e3"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 7% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. d4 { Played in 73% of games here. } 3... g6 { A sound move (+0.0 for you). } 4. e3 { Played in 18% of games here. } 4... Bg7 { Stockfish's first choice (+0.1 for you). } *
+
+[Event "Indian Defense: Accelerated London System, 4.c3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. e3 { Played in 50% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. c3 { Played in 11% of games here. } 4... d6 { The usual move (-0.2 for you). } *
+
+[Event "King's Indian Defense: Petrosian Variation, Stein Defense, 7.d5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. Nf3 { Played in 28% of games here. } 5... O-O { King safe before the center opens. } 6. Be2 { Played in 42% of games here. } 6... e5 { The key break. If White wins the pawn, your e4 trick wins it back. } 7. d5 { Played in 42% of games here. } 7... a5 { Stockfish's first choice (-0.4 for you). } *
+
+[Event "Indian Defense, 3.Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nc3 { Played in 10% of games here. } 2... g6 { A sound move (-0.7 for you). } 3. Bg5 { Played in 9% of games here. } 3... Bg7 { The usual move (-0.2 for you). } *
+
+[Event "Zukertort Opening, 3.e3"]
+[Result "*"]
+
+1. Nf3 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 7% of games here. } 2... d5 { Stockfish's first choice (+0.1 for you). } 3. e3 { Played in 12% of games here. } 3... g6 { A sound move (+0.1 for you). } *
+
+[Event "King's Indian Defense: Smyslov Variation, 4.Nf3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. Nf3 { Played in 20% of games here. } 4... d6 { The usual move (-0.4 for you). } 5. Bg5 { Played in 24% of games here. } 5... O-O { The usual move (-0.3 for you). } 6. e3 { Played in 57% of games here. } 6... c5 { Stockfish's first choice (-0.3 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 3.Nc3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nf3 { Played in 18% of games here. } 2... g6 { No c4 yet, but your setup does not change. } 3. Nc3 { Played in 8% of games here. } 3... Bg7 { The usual move (-0.3 for you). } 4. e4 { Played in 57% of games here. } 4... d6 { The usual move (-0.6 for you). } *
+
+[Event "Rapport-Jobava System, 4.Qd2"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. Nc3 { Played in 22% of games here. } 3... d5 { The exception to your usual ...d6: stop e4, because White is ready for a fast attack. } 4. Qd2 { Played in 21% of games here. } 4... Bg7 { Stockfish's first choice (-0.0 for you). } *
+
+[Event "Indian Defense, 2.e3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. e3 { Played in 7% of games here. } 2... g6 { The usual move (-0.1 for you). } 3. c4 { Played in 11% of games here. } 3... Bg7 { Stockfish's first choice (-0.2 for you). } *
+
+[Event "Indian Defense: Accelerated London System, 4.h3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bf4 { Played in 17% of games here. } 2... g6 { A sound move (-0.1 for you). } 3. e3 { Played in 50% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. h3 { Played in 9% of games here. } 4... d6 { The usual move (-0.1 for you). } *
+
+[Event "Torre Attack: Fianchetto Defense, 3.Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nf3 { Played in 18% of games here. } 2... g6 { No c4 yet, but your setup does not change. } 3. Bg5 { Played in 10% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. e3 { Played in 42% of games here. } 4... d6 { The usual move (-0.1 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 3.e3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. e3 { Played in 7% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } 4. d4 { Played in 33% of games here. } 4... d6 { A sound move (-0.4 for you). } 5. Nf3 { Played in 51% of games here. } 5... O-O { Stockfish's first choice (-0.2 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 4.e3"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. Nf3 { Played in 12% of games here. } 3... Bg7 { The usual move (-0.6 for you). } 4. e3 { Played in 11% of games here. } 4... d6 { The usual move (-0.2 for you). } *
+
+[Event "Indian Defense, 3.f4"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. e3 { Played in 7% of games here. } 2... g6 { The usual move (-0.1 for you). } 3. f4 { Played in 10% of games here. } 3... Bg7 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Pirc Defense: Austrian Attack, 4.f4"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nc3 { Played in 10% of games here. } 2... g6 { A sound move (-0.7 for you). } 3. e4 { Played in 56% of games here. } 3... d6 { This is your Pirc Defense. Same setup, same plans. } 4. f4 { Played in 22% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } 5. Nf3 { Played in 57% of games here. } 5... O-O { The usual move (-0.6 for you). } *
+
+[Event "King's Indian Defense, 4.Bg5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. Bg5 { Played in 7% of games here. } 4... d6 { Stockfish's first choice (-0.2 for you). } 5. e3 { Played in 30% of games here. } 5... O-O { Stockfish's first choice (-0.2 for you). } *
+
+[Event "East Indian Defense, 4.Be2"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nf3 { Played in 18% of games here. } 2... g6 { No c4 yet, but your setup does not change. } 3. e3 { Played in 19% of games here. } 3... Bg7 { The usual move (-0.3 for you). } 4. Be2 { Played in 19% of games here. } 4... d6 { A sound move (-0.3 for you). } *
+
+[Event "Trompowsky Attack, 4.e3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bg5 { Played in 4% of games here. } 2... g6 { A sound move (-0.0 for you). } 3. Bxf6 { Played in 51% of games here. } 3... exf6 { You have the bishop pair and a solid king. ...f5 comes next. } 4. e3 { Played in 32% of games here. } 4... Bg7 { The usual move (-0.1 for you). } *
+
+[Event "Trompowsky Attack, 3.e3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Bg5 { Played in 4% of games here. } 2... g6 { A sound move (-0.0 for you). } 3. e3 { Played in 16% of games here. } 3... Bg7 { Stockfish's first choice (-0.1 for you). } *
+
+[Event "Pirc Defense: Classical Variation, 4.Nf3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. Nc3 { Played in 10% of games here. } 2... g6 { A sound move (-0.7 for you). } 3. e4 { Played in 56% of games here. } 3... d6 { This is your Pirc Defense. Same setup, same plans. } 4. Nf3 { Played in 12% of games here. } 4... Bg7 { Stockfish's first choice (-0.7 for you). } *
+
+[Event "King's Indian Defense: Four Pawns Attack, 6.e5"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. c4 { Played in 39% of games here. } 2... g6 { Prepare the bishop for g7, the soul of this opening. } 3. Nc3 { Played in 78% of games here. } 3... Bg7 { Let White build a center, then attack it. } 4. e4 { Played in 59% of games here. } 4... d6 { Stop e5 and prepare your own ...e5. } 5. f4 { Played in 17% of games here. } 5... O-O { The usual move (-0.2 for you). } 6. e5 { Played in 20% of games here. } 6... dxe5 { Stockfish's first choice (+0.6 for you). } 7. fxe5 { Played in 100% of games here. } 7... Nfd7 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Indian Defense, 3.Bd3"]
+[Result "*"]
+
+1. d4 Nf6 { Stop e4 for now and stay flexible. } 2. e3 { Played in 7% of games here. } 2... g6 { The usual move (-0.1 for you). } 3. Bd3 { Played in 27% of games here. } 3... Bg7 { The usual move (-0.2 for you). } 4. f4 { Played in 36% of games here. } 4... d6 { The usual move (+0.1 for you). } 5. Nf3 { Played in 92% of games here. } 5... O-O { The usual move (-0.1 for you). } *
+
+[Event "English Opening: Anglo-Indian Defense, Queen's Knight Variation, 6.e4"]
+[Result "*"]
+
+1. c4 Nf6 { A sound move (-0.3 for you). } 2. Nc3 { Played in 58% of games here. } 2... g6 { The usual move (-0.5 for you). } 3. g3 { Played in 35% of games here. } 3... Bg7 { Stockfish's first choice (-0.2 for you). } 4. Bg2 { Played in 96% of games here. } 4... d6 { A sound move (-0.4 for you). } 5. d4 { Played in 12% of games here. } 5... O-O { The usual move (-0.5 for you). } 6. e4 { Played in 26% of games here. } 6... e5 { A sound move (-0.2 for you). } *

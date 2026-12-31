@@ -1,0 +1,19 @@
+title: Italian Game
+side: w
+prefer: e4 Nf3 Bc4 c3 d3 O-O Re1 h3
+only: e4 e5
+
+[Main line: ...Bc5 and quiet d3] e4 {Take the center and open the bishop's diagonal.} e5 Nf3 {Develop and attack e5.} Nc6 Bc4 {The Italian bishop looks at f7, Black's weakest square.} Bc5 c3 {Prepare d4 and give the bishop a retreat on c2.} Nf6 d3 {Protect e4 first. The d4 break can wait.} d6 O-O O-O Re1 a6 Bb3 {Step back before ...Na5 or ...b5 gains time.} Ba7 h3 {Keep a piece out of g4.} h6 Nbd2 Re8 Nf1 {The knight heads for g3, near Black's king.}
+[Early ...d5 break] e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 O-O O-O d5 exd5 Nxd5 Re1 {Now e5 is loose and Black has to defend it.}
+[Two Knights: ...Be7] e4 e5 Nf3 Nc6 Bc4 Nf6 d3 {Solid, and it avoids the sharp Ng5 lines.} Be7 O-O O-O Re1 d6 c3 {The same setup as the main line.}
+[Two Knights: ...h6] e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O d6 c3 g6 d4 {Black has spent time on pawn moves, so open the center.}
+[Hungarian: ...Be7] e4 e5 Nf3 Nc6 Bc4 Be7 d4 {A quiet bishop on e7 does not stop this.} exd4 Nxd4 Nf6 Nc3 O-O O-O
+[Semi-Italian: ...d6] e4 e5 Nf3 Nc6 Bc4 d6 c3 Nf6 Ng5 {Without a bishop on e7 or c5, f7 is hard to defend.} d5 exd5 {Black needed two moves to get this pawn to d5.}
+[Trap: ...Nd4] e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 {Do not grab e5: Nxe5 Qg5 is the trap.} exd4 O-O {You are ahead in development and Black's d-pawn is a target.}
+[Rousseau: ...f5] e4 e5 Nf3 Nc6 Bc4 f5 d3 {Hold e4. Black's king is the one that gets exposed.} Nf6 O-O
+[Petroff: ...Nf6] e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 {Step back. The e4 pawn is not running away.} Nxe4 d4 d5 Bd3 Be7 O-O O-O c4 {Challenge the pawn that holds up the knight on e4.}
+[Petroff trap: copying you] e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 {Attack the knight and line up on the e-file.} Nf6 Nc6+ {Discovered check. The knight also hits the queen, which is lost.}
+[Philidor: ...d6] e4 e5 Nf3 d6 d4 {Open the center while Black is passive.} exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 {Castling long gives you a simple attacking plan.}
+[Damiano: ...f6] e4 e5 Nf3 f6 Nxe5 {The f-pawn is a weak defender, so this sacrifice works.} fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ {Keep checking. The king has no shelter.}
+[Latvian: ...f5] e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 {Develop and hit e4 at the same time.}
+[Elephant: ...d5] e4 e5 Nf3 d5 exd5 e4 Qe2 {Pin the pawn to its king.} Nf6 d3 {Attack the pinned pawn again. Black's center is falling apart.}

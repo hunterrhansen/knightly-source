@@ -10,6 +10,7 @@ test('preserves only registered internal destinations', () => {
     '/practice',
     '/connect-games',
     '/watch',
+    '/master-study',
     '/review/42',
     '/games/42',
     '/progress/hidden',

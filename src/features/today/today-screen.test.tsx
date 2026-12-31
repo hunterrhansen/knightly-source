@@ -16,12 +16,17 @@ const actions = () => ({
 test('daily practice and the latest game review open directly from home', () => {
   const act = actions();
   render(<TodayScreen state={todaySamples.Ready} actions={act} />);
+  expect(screen.getByText('Study a full game')).toBeTruthy();
+  expect(screen.getByText(/30 min ·/)).toBeTruthy();
+  expect(screen.getByText(/15 minutes on puzzles/)).toBeTruthy();
   fireEvent.press(screen.getByRole('button', { name: 'Start practice' }));
   expect(act.open).toHaveBeenLastCalledWith('/practice?mode=lesson');
   fireEvent.press(
     screen.getByRole('button', { name: 'Review your latest game' }),
   );
   expect(act.open).toHaveBeenLastCalledWith('/review/42');
+  fireEvent.press(screen.getByRole('button', { name: 'Study the game' }));
+  expect(act.open).toHaveBeenLastCalledWith('/master-study');
   expect(screen.queryByTestId('home-path')).toBeNull();
 });
 
@@ -36,6 +41,8 @@ test('an unfinished daily session continues and a completed session offers the r
   expect(screen.getByText('Your results are saved')).toBeTruthy();
   fireEvent.press(screen.getByRole('button', { name: 'Review your game' }));
   expect(act.open).toHaveBeenLastCalledWith('/review/42');
+  fireEvent.press(screen.getByRole('button', { name: 'Study the game' }));
+  expect(act.open).toHaveBeenLastCalledWith('/master-study');
 });
 
 test('new accounts can connect games and failed loading can retry', () => {

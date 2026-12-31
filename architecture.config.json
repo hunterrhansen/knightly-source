@@ -1,5 +1,6 @@
 {
   "featurePublicFiles": [
+    "src/features/openings/opening-progress.ts",
     "src/features/practice/practice-api.ts",
     "src/features/account/account-api.ts",
     "src/features/games/games-api.ts",

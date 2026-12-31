@@ -157,6 +157,11 @@ refresh, with a 24-hour expiry and API/user/session isolation. Authenticated
 caches and in-flight responses must be isolated across
 accounts. The integration consumes `/api/config`, `/api/me` and the existing Chess.com
 lookup/account/import/status/Games and deck/answer/hint endpoints.
+`src/features/openings/` owns the bundled openings and their Learn/Practice/Review
+workflow. It grades answers and saves progress on the device, needing neither the
+backend nor an account; its public `opening-progress.ts` supplies Today's count.
+`src/lib/fsrs.ts` is the on-device port of the backend's scheduler. See
+[opening repertoires](docs/opening-repertoires.md).
 `src/features/practice/` owns daily sessions, correlated board attempts, hints,
 in-memory redos and ambiguous-save recovery; its registered `practice-api.ts`
 exposes hide reasons. Practice and review sessions share `src/lib/lesson-session.ts`

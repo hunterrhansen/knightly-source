@@ -8,6 +8,7 @@
   "files": {
     "includes": [
       "**",
+      "!src/features/openings/repertoires.json",
       "!docs",
       "!assets",
       "!package-lock.json",

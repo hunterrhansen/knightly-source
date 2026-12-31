@@ -1,0 +1,229 @@
+[Event "Main line: ...Bc5 and quiet d3"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... d6 { Played in 34% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } 6... O-O { Played in 17% of games here. } 7. Re1 { Stockfish's first choice (+0.2 for you). } 7... a6 8. Bb3 { Step back before ...Na5 or ...b5 gains time. } 8... Ba7 9. h3 { Keep a piece out of g4. } 9... h6 10. Nbd2 { Stockfish's first choice (+0.1 for you). } 10... Re8 11. Nf1 { The knight heads for g3, near Black's king. } *
+
+[Event "Early ...d5 break"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... O-O { Played in 27% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } 6... d5 { Played in 22% of games here. } 7. exd5 { Stockfish's first choice (+0.3 for you). } 7... Nxd5 { Played in 97% of games here. } 8. Re1 { Now e5 is loose and Black has to defend it. } *
+
+[Event "Two Knights: ...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nf6 { Played in 31% of games here. } 4. d3 { Solid, and it avoids the sharp Ng5 lines. } 4... Be7 { Played in 13% of games here. } 5. O-O { Stockfish's first choice (+0.3 for you). } 5... O-O { Played in 68% of games here. } 6. Re1 { A sound move (+0.2 for you). } 6... d6 { Played in 50% of games here. } 7. c3 { The same setup as the main line. } *
+
+[Event "Two Knights: ...h6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nf6 { Played in 31% of games here. } 4. d3 { Solid, and it avoids the sharp Ng5 lines. } 4... h6 { Played in 16% of games here. } 5. O-O { A sound move (+0.2 for you). } 5... d6 { Played in 14% of games here. } 6. c3 { The usual move (+0.2 for you). } 6... g6 7. d4 { Black has spent time on pawn moves, so open the center. } *
+
+[Event "Hungarian: ...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Be7 { Played in 4% of games here. } 4. d4 { A quiet bishop on e7 does not stop this. } 4... exd4 { Played in 64% of games here. } 5. Nxd4 { Stockfish's first choice (+0.4 for you). } 5... Nf6 { Played in 21% of games here. } 6. Nc3 { The usual move (+0.4 for you). } 6... O-O { Played in 46% of games here. } 7. O-O { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Semi-Italian: ...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... d6 { Played in 7% of games here. } 4. c3 { Stockfish's first choice (+0.5 for you). } 4... Nf6 { Played in 15% of games here. } 5. Ng5 { Without a bishop on e7 or c5, f7 is hard to defend. } 5... d5 6. exd5 { Black needed two moves to get this pawn to d5. } *
+
+[Event "Trap: ...Nd4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nd4 { Played in 4% of games here. This is a mistake: you are now +1.3. } 4. Nxd4 { Do not grab e5: Nxe5 Qg5 is the trap. } 4... exd4 { Played in 100% of games here. } 5. O-O { You are ahead in development and Black's d-pawn is a target. } *
+
+[Event "Rousseau: ...f5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... f5 { Played in 4% of games here. } 4. d3 { Hold e4. Black's king is the one that gets exposed. } 4... Nf6 { Played in 42% of games here. } 5. O-O { Stockfish's first choice (+1.3 for you). } *
+
+[Event "Petroff: ...Nf6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... d6 { Played in 28% of games here. } 4. Nf3 { Step back. The e4 pawn is not running away. } 4... Nxe4 { Played in 95% of games here. } 5. d4 { Stockfish's first choice (+0.4 for you). } 5... d5 { Played in 74% of games here. } 6. Bd3 { Stockfish's first choice (+0.4 for you). } 6... Be7 { Played in 11% of games here. } 7. O-O { Stockfish's first choice (+0.4 for you). } 7... O-O { Played in 55% of games here. } 8. c4 { Challenge the pawn that holds up the knight on e4. } *
+
+[Event "Petroff trap: copying you"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nxe4 { Played in 12% of games here. } 4. Qe2 { Attack the knight and line up on the e-file. } 4... Nf6 { Played in 4% of games here. This is a mistake: you are now +8.3. } 5. Nc6+ { Discovered check. The knight also hits the queen, which is lost. } *
+
+[Event "Philidor: ...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Nf6 { Played in 33% of games here. } 5. Nc3 { Stockfish's first choice (+0.8 for you). } 5... Be7 { Played in 67% of games here. } 6. Bf4 { Stockfish's first choice (+0.7 for you). } 6... O-O { Played in 67% of games here. } 7. Qd2 { Castling long gives you a simple attacking plan. } *
+
+[Event "Damiano: ...f6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... f6 { This is a mistake: you are now +2.0. } 3. Nxe5 { The f-pawn is a weak defender, so this sacrifice works. } 3... fxe5 { Played in 66% of games here. This is a mistake: you are now +4.5. } 4. Qh5+ { Stockfish's first choice (+4.5 for you). } 4... Ke7 { Played in 45% of games here. } 5. Qxe5+ { Stockfish's first choice (+4.8 for you). } 5... Kf7 { Played in 100% of games here. } 6. Bc4+ { Keep checking. The king has no shelter. } *
+
+[Event "Latvian: ...f5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... f5 { Played in 1% of games here. This is a mistake: you are now +1.7. } 3. Nxe5 { Stockfish's first choice (+1.7 for you). } 3... Qf6 { Played in 37% of games here. } 4. d4 { The usual move (+1.4 for you). } 4... d6 { Played in 91% of games here. } 5. Nc4 { Stockfish's first choice (+1.8 for you). } 5... fxe4 { Played in 93% of games here. } 6. Nc3 { Develop and hit e4 at the same time. } *
+
+[Event "Elephant: ...d5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d5 { Played in 3% of games here. } 3. exd5 { Stockfish's first choice (+1.1 for you). } 3... e4 { Played in 70% of games here. } 4. Qe2 { Pin the pawn to its king. } 4... Nf6 { Played in 69% of games here. } 5. d3 { Attack the pinned pawn again. Black's center is falling apart. } *
+
+[Event "Italian Game: Two Knights Defense, Modern Bishop's Opening, 4...d5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nf6 { Played in 31% of games here. } 4. d3 { Solid, and it avoids the sharp Ng5 lines. } 4... d5 { Played in 10% of games here. } 5. exd5 { Stockfish's first choice (+0.7 for you). } 5... Nxd5 { Played in 92% of games here. } 6. O-O { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Be7 { Played in 17% of games here. } 5. Nf3 { A sound move (+0.1 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...c5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... c5 { Played in 15% of games here. } 5. Nf3 { The usual move (+0.6 for you). } *
+
+[Event "Italian Game: Classical Variation, 4...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... d6 { Played in 31% of games here. } 5. d3 { A sound move (+0.4 for you). } 5... h6 { Played in 20% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Italian Game: Anti-Fried Liver Defense, 3...h6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... h6 { Played in 13% of games here. } 4. c3 { A sound move (+0.5 for you). } 4... Bc5 { Played in 17% of games here. } 5. b4 { Stockfish's first choice (+1.4 for you). } 5... Bb6 { Played in 92% of games here. } 6. b5 { Stockfish's first choice (+1.6 for you). } *
+
+[Event "Italian Game: Classical Variation, Giuoco Pianissimo, 6...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... d6 { Played in 34% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } 6... Bg4 { Played in 33% of games here. } 7. Re1 { A sound move (+0.4 for you). } *
+
+[Event "Petrov's Defense: Stafford Gambit Accepted, 3...Nc6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nc6 { Played in 40% of games here. This is a mistake: you are now +2.1. } 4. Nxc6 { Stockfish's first choice (+2.1 for you). } 4... dxc6 { Played in 99% of games here. } 5. d3 { Stockfish's first choice (+2.1 for you). } 5... Bc5 { Played in 95% of games here. } 6. Be2 { Stockfish's first choice (+2.1 for you). } 6... h5 { Played in 72% of games here. } 7. c3 { Stockfish's first choice (+3.1 for you). } 7... Ng4 { Played in 43% of games here. } 8. d4 { Stockfish's first choice (+3.2 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Nc6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Nc6 { Played in 10% of games here. } 5. Nf3 { A sound move (+0.2 for you). } *
+
+[Event "Italian Game: Giuoco Pianissimo, Lucchini Gambit, 4...Bc5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... f5 { Played in 4% of games here. } 4. d3 { Hold e4. Black's king is the one that gets exposed. } 4... Bc5 { Played in 33% of games here. } 5. O-O { The usual move (+1.1 for you). } *
+
+[Event "Philidor Defense: Exchange Variation, 4...Bd7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... exd4 { Played in 60% of games here. } 4. Nxd4 { Stockfish's first choice (+0.7 for you). } 4... Bd7 { Played in 9% of games here. } 5. Nc3 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Italian Game: Hungarian Defense, 4...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Be7 { Played in 4% of games here. } 4. d4 { A quiet bishop on e7 does not stop this. } 4... d6 { Played in 29% of games here. } 5. c3 { A sound move (+0.5 for you). } *
+
+[Event "Philidor Defense, 3...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... Bg4 { Played in 15% of games here. } 4. Bc4 { A sound move (+0.8 for you). } 4... Bxf3 { Played in 31% of games here. This is a mistake: you are now +2.1. } 5. Qxf3 { Stockfish's first choice (+2.1 for you). } *
+
+[Event "Italian Game: Classical Variation, 5...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... d6 { Played in 31% of games here. } 5. d3 { A sound move (+0.4 for you). } 5... Bg4 { Played in 41% of games here. } 6. O-O { A sound move (+0.3 for you). } 6... h6 { Played in 28% of games here. } 7. Re1 { A sound move (+0.6 for you). } *
+
+[Event "Italian Game: Classical Variation, Giuoco Pianissimo, 6...h6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... d6 { Played in 34% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } 6... h6 { Played in 20% of games here. } 7. Re1 { A sound move (+0.2 for you). } *
+
+[Event "Italian Game: Blackburne-Kostić Gambit, 5...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nd4 { Played in 4% of games here. This is a mistake: you are now +1.3. } 4. Nxd4 { Do not grab e5: Nxe5 Qg5 is the trap. } 4... exd4 { Played in 100% of games here. } 5. O-O { You are ahead in development and Black's d-pawn is a target. } 5... d6 { Played in 30% of games here. } 6. c3 { Stockfish's first choice (+1.5 for you). } *
+
+[Event "Philidor Defense, 3...Nc6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... Nc6 { Played in 6% of games here. } 4. d5 { Stockfish's first choice (+0.8 for you). } 4... Nce7 { Played in 70% of games here. } 5. Bc4 { A sound move (+0.4 for you). } *
+
+[Event "Italian Game: Paris Defense, 4...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... d6 { Played in 7% of games here. } 4. c3 { Stockfish's first choice (+0.5 for you). } 4... Be7 { Played in 16% of games here. } 5. d3 { A sound move (+0.2 for you). } *
+
+[Event "Italian Game: Paris Defense, 4...Be6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... d6 { Played in 7% of games here. } 4. c3 { Stockfish's first choice (+0.5 for you). } 4... Be6 { Played in 16% of games here. } 5. Bxe6 { Stockfish's first choice (+0.6 for you). } 5... fxe6 { Played in 100% of games here. } 6. d3 { A sound move (+0.3 for you). } *
+
+[Event "Italian Game: Classical Variation, Giuoco Pianissimo, 6...h6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... O-O { Played in 27% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } 6... h6 { Played in 22% of games here. } 7. Re1 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Italian Game: Classical Variation, Giuoco Pianissimo, with a6, 5...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Bc5 { Played in 34% of games here. } 4. c3 { Prepare d4 and give the bishop a retreat on c2. } 4... Nf6 { Played in 52% of games here. } 5. d3 { Protect e4 first. The d4 break can wait. } 5... a6 { Played in 6% of games here. } 6. O-O { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Italian Game: Two Knights Defense, Modern Bishop's Opening, 5...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nf6 { Played in 31% of games here. } 4. d3 { Solid, and it avoids the sharp Ng5 lines. } 4... Be7 { Played in 13% of games here. } 5. O-O { Stockfish's first choice (+0.3 for you). } 5... d6 { Played in 27% of games here. } 6. c3 { A sound move (+0.3 for you). } *
+
+[Event "Petrov's Defense, 3...Qe7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Qe7 { Played in 12% of games here. } 4. Nf3 { The usual move (+0.6 for you). } 4... Nxe4 { Played in 58% of games here. } 5. Be2 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Elephant Gambit: Paulsen Countergambit, 5...Qxd5"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d5 { Played in 3% of games here. } 3. exd5 { Stockfish's first choice (+1.1 for you). } 3... e4 { Played in 70% of games here. } 4. Qe2 { Pin the pawn to its king. } 4... Nf6 { Played in 69% of games here. } 5. d3 { Attack the pinned pawn again. Black's center is falling apart. } 5... Qxd5 { Played in 58% of games here. } 6. Nc3 { Stockfish's first choice (+1.1 for you). } 6... Bb4 { Played in 92% of games here. } 7. Nd2 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Italian Game: Anti-Fried Liver Defense, 4...Nf6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... h6 { Played in 13% of games here. } 4. c3 { A sound move (+0.5 for you). } 4... Nf6 { Played in 61% of games here. } 5. d3 { The usual move (+0.2 for you). } 5... d5 { Played in 13% of games here. } 6. exd5 { Stockfish's first choice (+0.9 for you). } 6... Nxd5 { Played in 100% of games here. } 7. Qb3 { Stockfish's first choice (+0.9 for you). } *
+
+[Event "Petrov's Defense: Damiano Variation, Kholmov Gambit, 4...Qe7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... Nxe4 { Played in 12% of games here. } 4. Qe2 { Attack the knight and line up on the e-file. } 4... Qe7 { Played in 57% of games here. } 5. Qxe4 { Stockfish's first choice (+0.5 for you). } *
+
+[Event "Italian Game: Two Knights Defense, Modern Bishop's Opening, 4...d6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... Nf6 { Played in 31% of games here. } 4. d3 { Solid, and it avoids the sharp Ng5 lines. } 4... d6 { Played in 6% of games here. } 5. Ng5 { Stockfish's first choice (+0.9 for you). } 5... d5 { Played in 49% of games here. } 6. exd5 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Italian Game: Anti-Fried Liver Defense, 5...a6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... h6 { Played in 13% of games here. } 4. c3 { A sound move (+0.5 for you). } 4... Nf6 { Played in 61% of games here. } 5. d3 { The usual move (+0.2 for you). } 5... a6 { Played in 12% of games here. } 6. O-O { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Petrov's Defense: Classical Attack, Marshall Variation, 6...Bd6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nf6 { Played in 9% of games here. } 3. Nxe5 { Stockfish's first choice (+0.4 for you). } 3... d6 { Played in 28% of games here. } 4. Nf3 { Step back. The e4 pawn is not running away. } 4... Nxe4 { Played in 95% of games here. } 5. d4 { Stockfish's first choice (+0.4 for you). } 5... d5 { Played in 74% of games here. } 6. Bd3 { Stockfish's first choice (+0.4 for you). } 6... Bd6 { Played in 39% of games here. } 7. O-O { Stockfish's first choice (+0.4 for you). } 7... O-O { Played in 89% of games here. } 8. Re1 { The usual move (+0.4 for you). } *
+
+[Event "Italian Game: Paris Defense, 4...h6"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... d6 { Played in 7% of games here. } 4. c3 { Stockfish's first choice (+0.5 for you). } 4... h6 { Played in 14% of games here. } 5. d3 { A sound move (+0.3 for you). } *
+
+[Event "Italian Game: Paris Defense, 4...Bg4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... d6 { Played in 7% of games here. } 4. c3 { Stockfish's first choice (+0.5 for you). } 4... Bg4 { Played in 28% of games here. } 5. d3 { A sound move (+0.6 for you). } 5... Nf6 { Played in 49% of games here. } 6. Qb3 { Stockfish's first choice (+1.1 for you). } *
+
+[Event "Philidor Defense, 4...exd4"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... d6 { Played in 16% of games here. } 3. d4 { Open the center while Black is passive. } 3... Bg4 { Played in 15% of games here. } 4. Bc4 { A sound move (+0.8 for you). } 4... exd4 { Played in 24% of games here. } 5. c3 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Italian Game: Anti-Fried Liver Defense, 5...Be7"]
+[Result "*"]
+
+1. e4 { Take the center and open the bishop's diagonal. } 1... e5 { Played in 39% of games here. } 2. Nf3 { Develop and attack e5. } 2... Nc6 { Played in 65% of games here. } 3. Bc4 { The Italian bishop looks at f7, Black's weakest square. } 3... h6 { Played in 13% of games here. } 4. c3 { A sound move (+0.5 for you). } 4... Nf6 { Played in 61% of games here. } 5. d3 { The usual move (+0.2 for you). } 5... Be7 { Played in 12% of games here. } 6. O-O { Stockfish's first choice (+0.3 for you). } *

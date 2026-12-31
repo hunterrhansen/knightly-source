@@ -14,7 +14,7 @@ request is checked here. Run from the repository root and stop at the first fail
    dependencies changed or `node_modules` is missing.
 2. `npm run verify` — preflight, docs, tooling tests, architecture, Knip, API
    contract, lint, typecheck and Jest. Logs stay in `.verification/`.
-3. `npm run test:runtime` — the seven browser smoke tests (first time per
+3. `npm run test:runtime` — the nine browser smoke tests (first time per
    machine: `npx playwright install chromium`).
 4. If the branch changes `backend/` (`git diff --name-only origin/main...HEAD -- backend`):
 

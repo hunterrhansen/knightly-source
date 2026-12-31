@@ -1,0 +1,189 @@
+[Event "Declined: Exchange Variation"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... Nf6 { Played in 56% of games here. } 4. cxd5 { Fix the structure. You get clear plans: a queenside pawn push, or f3 and e4. } 4... exd5 { Played in 68% of games here. } 5. Bg5 { Pin the knight that defends d5. } 5... Be7 { Played in 49% of games here. } 6. e3 { Solid, and it opens the d3 square for the bishop. } 6... O-O { Played in 51% of games here. } 7. Bd3 { The best diagonal, looking at h7. } 7... Nbd7 { Played in 12% of games here. } 8. Qc2 { Line up on h7 and connect the rooks later. } 8... Re8 9. Nge2 { From e2 the knight supports both f3 with e4 and a queenside plan. } 9... Nf8 10. O-O { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Accepted: develop and win it back"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... dxc4 { Played in 22% of games here. } 3. e3 { Open the bishop's path to c4. The pawn is coming back. } 3... Nf6 { Played in 23% of games here. } 4. Bxc4 { Pawn recovered, with a good center. } 4... e6 { Played in 38% of games here. } 5. Nf3 { Stockfish's first choice (+0.2 for you). } 5... c5 { Played in 11% of games here. } 6. O-O { Castle before opening anything. } 6... a6 { Played in 33% of games here. } 7. Bb3 { Step away from ...b5 before it arrives. } *
+
+[Event "Accepted: hanging on with ...b5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... dxc4 { Played in 22% of games here. } 3. e3 { Open the bishop's path to c4. The pawn is coming back. } 3... b5 { Played in 17% of games here. } 4. a4 { Attack the chain at once. } 4... c6 { Played in 58% of games here. } 5. axb5 { Stockfish's first choice (+2.0 for you). } 5... cxb5 { Played in 97% of games here. This is a mistake: you are now +5.6. } 6. Qf3 { Hits the rook on a8. Black must give up material. } *
+
+[Event "Accepted: ...e5 counter"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... dxc4 { Played in 22% of games here. } 3. e3 { Open the bishop's path to c4. The pawn is coming back. } 3... e5 { Played in 11% of games here. } 4. Bxc4 { Stockfish's first choice (+0.3 for you). } 4... exd4 { Played in 93% of games here. } 5. exd4 { An isolated pawn, but free development and open lines for you. } *
+
+[Event "Slav"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Nf6 { Played in 52% of games here. } 4. Nc3 { Stockfish's first choice (+0.3 for you). } 4... dxc4 { Played in 8% of games here. } 5. a4 { Stop ...b5, so the pawn cannot be held. } 5... Bf5 { Played in 53% of games here. } 6. e3 { The usual move (+0.3 for you). } 6... e6 { Played in 85% of games here. } 7. Bxc4 { Stockfish's first choice (+0.4 for you). } 7... Bb4 { Played in 55% of games here. } 8. O-O { Ready for Qe2 and e4. } *
+
+[Event "Semi-Slav"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Nf6 { Played in 52% of games here. } 4. Nc3 { Stockfish's first choice (+0.3 for you). } 4... e6 { Played in 27% of games here. } 5. e3 { A sound move (+0.2 for you). } 5... Nbd7 { Played in 17% of games here. } 6. Bd3 { The usual move (+0.1 for you). } 6... dxc4 { Played in 50% of games here. } 7. Bxc4 { Stockfish's first choice (+0.2 for you). } 7... b5 8. Bd3 { Keep the bishop aiming at h7 and prepare e4. } *
+
+[Event "Tarrasch"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... c5 { Played in 6% of games here. } 4. cxd5 { Stockfish's first choice (+0.3 for you). } 4... exd5 { Played in 80% of games here. } 5. Nf3 { Stockfish's first choice (+0.4 for you). } 5... Nc6 { Played in 43% of games here. } 6. g3 { The bishop belongs on g2, where it presses on the isolated d-pawn. } 6... Nf6 7. Bg2 { Stockfish's first choice (+0.3 for you). } 7... Be7 8. O-O { Stockfish's first choice (+0.3 for you). } 8... O-O 9. Bg5 { A sound move (+0.3 for you). } *
+
+[Event "Marshall Defense: ...Nf6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Nf6 { Played in 15% of games here. } 3. cxd5 { Take: Black has no good way to keep a pawn on d5. } 3... Nxd5 { Played in 72% of games here. } 4. Nf3 { Prepare e4 without allowing ...e5. } 4... Bf5 { Played in 12% of games here. } 5. Nbd2 { Renew the threat of e4. } *
+
+[Event "Albin Countergambit"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e5 { Played in 4% of games here. } 3. dxe5 { Stockfish's first choice (+0.7 for you). } 3... d4 { Played in 86% of games here. } 4. Nf3 { Avoid e3, which runs into ...Bb4+ and a famous trap. } 4... Nc6 { Played in 78% of games here. } 5. g3 { Fianchetto and aim everything at the d4 pawn. } *
+
+[Event "Baltic: ...Bf5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Bf5 { Played in 4% of games here. } 3. cxd5 { Stockfish's first choice (+0.9 for you). } 3... Bxb1 { Played in 17% of games here. } 4. Rxb1 { Just take back. You have the bishop pair and the better center. } 4... Qxd5 { Played in 100% of games here. } 5. Nf3 { Protect d4 and develop. Do not worry about the a2 pawn. } *
+
+[Event "King's Indian"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... g6 { Played in 30% of games here. } 3. Nc3 { Stockfish's first choice (+0.3 for you). } 3... Bg7 { Played in 74% of games here. } 4. e4 { Take the whole center while Black allows it. } 4... d6 { Played in 78% of games here. } 5. Nf3 { A sound move (+0.5 for you). } 5... O-O { Played in 74% of games here. } 6. Be2 { Stockfish's first choice (+0.6 for you). } 6... e5 { Played in 26% of games here. } 7. O-O { Do not rush to win the e5 pawn. Keep the tension. } 7... Nc6 { Played in 60% of games here. } 8. d5 { Gain space. You play on the queenside with c5, Black on the kingside. } *
+
+[Event "Grunfeld"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... g6 { Played in 30% of games here. } 3. Nc3 { Stockfish's first choice (+0.3 for you). } 3... d5 { Played in 21% of games here. } 4. cxd5 { The usual move (+0.3 for you). } 4... Nxd5 { Played in 100% of games here. } 5. e4 { Accept the big center. } 5... Nxc3 { Played in 97% of games here. } 6. bxc3 { Stockfish's first choice (+0.3 for you). } 6... Bg7 { Played in 90% of games here. } 7. Nf3 { Stockfish's first choice (+0.3 for you). } 7... c5 { Played in 63% of games here. } 8. Be3 { Support d4, the square Black is attacking. } *
+
+[Event "Nimzo-Indian"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... e6 { Played in 33% of games here. } 3. Nc3 { Stockfish's first choice (+0.2 for you). } 3... Bb4 { Played in 52% of games here. } 4. e3 { Develop calmly. If Black gives up the bishop pair, the long game favors you. } 4... O-O { Played in 37% of games here. } 5. Bd3 { Stockfish's first choice (+0.2 for you). } 5... d5 { Played in 50% of games here. } 6. Nf3 { Stockfish's first choice (+0.1 for you). } 6... c5 { Played in 40% of games here. } 7. O-O { A sound move (+0.1 for you). } *
+
+[Event "Benoni"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... c5 { Played in 9% of games here. } 3. d5 { Take space. } 3... e6 { Played in 25% of games here. } 4. Nc3 { Stockfish's first choice (+1.1 for you). } 4... exd5 { Played in 67% of games here. } 5. cxd5 { Stockfish's first choice (+0.7 for you). } 5... d6 { Played in 85% of games here. } 6. e4 { Stockfish's first choice (+0.8 for you). } 6... g6 { Played in 54% of games here. } 7. Nf3 { A sound move (+0.6 for you). } 7... Bg7 { Played in 92% of games here. } 8. Be2 { A sound move (+0.6 for you). } 8... O-O 9. O-O { A sound move (+0.6 for you). } *
+
+[Event "Benko Gambit"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... c5 { Played in 9% of games here. } 3. d5 { Take space. } 3... b5 { Played in 47% of games here. } 4. cxb5 { Stockfish's first choice (+0.5 for you). } 4... a6 { Played in 92% of games here. } 5. e3 { Return to solid development instead of grabbing more. } *
+
+[Event "Budapest Gambit"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... Nf6 { Played in 19% of games here. } 2. c4 { Stockfish's first choice (+0.3 for you). } 2... e5 { Played in 8% of games here. } 3. dxe5 { Stockfish's first choice (+0.6 for you). } 3... Ng4 { Played in 86% of games here. } 4. Bf4 { Protect e5 and develop. } 4... Nc6 { Played in 55% of games here. } 5. Nf3 { Stockfish's first choice (+0.7 for you). } 5... Bb4+ { Played in 74% of games here. } 6. Nbd2 { Give the pawn back later if needed. You keep the better structure. } *
+
+[Event "Queen's Gambit Accepted: Old Variation, 3...e6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... dxc4 { Played in 22% of games here. } 3. e3 { Open the bishop's path to c4. The pawn is coming back. } 3... e6 { Played in 17% of games here. } 4. Nc3 { Stockfish's first choice (+0.2 for you). } *
+
+[Event "Queen's Gambit Declined: Exchange Variation, 4...Nxd5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... Nf6 { Played in 56% of games here. } 4. cxd5 { Fix the structure. You get clear plans: a queenside pawn push, or f3 and e4. } 4... Nxd5 { Played in 29% of games here. } 5. e4 { Stockfish's first choice (+0.3 for you). } 5... Nxc3 { Played in 81% of games here. } 6. bxc3 { Stockfish's first choice (+0.4 for you). } *
+
+[Event "Englund Gambit: Main Line, 1...e5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Stockfish's first choice (+1.4 for you). } 2... Nc6 { Played in 40% of games here. } 3. Nf3 { Stockfish's first choice (+1.4 for you). } 3... Qe7 { Played in 68% of games here. } 4. Bf4 { The usual move (+1.7 for you). } 4... Qb4+ { Played in 96% of games here. } 5. Bd2 { Stockfish's first choice (+1.9 for you). } 5... Qxb2 { Played in 98% of games here. } 6. Nc3 { Stockfish's first choice (+2.6 for you). } *
+
+[Event "Slav Defense: Modern Line, 3...e6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... e6 { Played in 15% of games here. } 4. Nc3 { The usual move (+0.2 for you). } *
+
+[Event "Queen's Gambit Declined: Queen's Knight Variation, 3...Bb4"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... Bb4 { Played in 10% of games here. } 4. Nf3 { A sound move (+0.2 for you). } *
+
+[Event "Slav Defense: Three Knights Variation, 4...Bg4"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Nf6 { Played in 52% of games here. } 4. Nc3 { Stockfish's first choice (+0.3 for you). } 4... Bg4 { Played in 23% of games here. } 5. Ne5 { Stockfish's first choice (+0.9 for you). } *
+
+[Event "Queen's Gambit Declined: Marshall Defense, 4...Nc6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Nf6 { Played in 15% of games here. } 3. cxd5 { Take: Black has no good way to keep a pawn on d5. } 3... Nxd5 { Played in 72% of games here. } 4. Nf3 { Prepare e4 without allowing ...e5. } 4... Nc6 { Played in 23% of games here. } 5. e4 { Stockfish's first choice (+1.8 for you). } *
+
+[Event "Horwitz Defense, 1...e6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... e6 { Played in 9% of games here. } 2. c4 { The usual move (+0.2 for you). } 2... c5 { Played in 12% of games here. } 3. d5 { Stockfish's first choice (+0.7 for you). } *
+
+[Event "Queen's Gambit Declined: Exchange Variation, Positional Variation, 5...c6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... Nf6 { Played in 56% of games here. } 4. cxd5 { Fix the structure. You get clear plans: a queenside pawn push, or f3 and e4. } 4... exd5 { Played in 68% of games here. } 5. Bg5 { Pin the knight that defends d5. } 5... c6 { Played in 24% of games here. } 6. e3 { Stockfish's first choice (+0.3 for you). } *
+
+[Event "Queen's Gambit Declined: Marshall Defense, 4...e6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Nf6 { Played in 15% of games here. } 3. cxd5 { Take: Black has no good way to keep a pawn on d5. } 3... Nxd5 { Played in 72% of games here. } 4. Nf3 { Prepare e4 without allowing ...e5. } 4... e6 { Played in 22% of games here. } 5. e4 { Stockfish's first choice (+1.2 for you). } *
+
+[Event "Englund Gambit: Hartlaub-Charlick Gambit, 2...d6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Stockfish's first choice (+1.4 for you). } 2... d6 { Played in 34% of games here. } 3. exd6 { The usual move (+1.4 for you). } 3... Bxd6 { Played in 96% of games here. } 4. Nc3 { Stockfish's first choice (+1.1 for you). } 4... Nc6 { Played in 54% of games here. } 5. Nf3 { The usual move (+1.1 for you). } *
+
+[Event "Slav Defense: Modern Line, 3...Bg4"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Bg4 { Played in 10% of games here. } 4. Nc3 { A sound move (+0.8 for you). } *
+
+[Event "Queen's Gambit Accepted: Old Variation, 3...Bf5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... dxc4 { Played in 22% of games here. } 3. e3 { Open the bishop's path to c4. The pawn is coming back. } 3... Bf5 { Played in 9% of games here. } 4. Nc3 { A sound move (+0.6 for you). } *
+
+[Event "Queen's Gambit Declined: Queen's Knight Variation, 3...dxc4"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... dxc4 { Played in 7% of games here. } 4. e4 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav, 3...Bf5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Bf5 { Played in 13% of games here. } 4. Nc3 { The usual move (+0.6 for you). } 4... e6 { Played in 70% of games here. } 5. Bf4 { The usual move (+0.3 for you). } *
+
+[Event "Queen's Gambit Declined: Marshall Defense, 3...Qxd5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Nf6 { Played in 15% of games here. } 3. cxd5 { Take: Black has no good way to keep a pawn on d5. } 3... Qxd5 { Played in 22% of games here. } 4. Nc3 { Stockfish's first choice (+1.1 for you). } 4... Qd8 { Played in 55% of games here. } 5. Nf3 { Stockfish's first choice (+1.0 for you). } *
+
+[Event "Englund Gambit, 2...Bc5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... e5 { Played in 6% of games here. This is a mistake: you are now +1.4. } 2. dxe5 { Stockfish's first choice (+1.4 for you). } 2... Bc5 { Played in 13% of games here. } 3. Nc3 { Stockfish's first choice (+1.9 for you). } *
+
+[Event "Queen's Gambit Declined: Marshall Defense, 4...Bg4"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Nf6 { Played in 15% of games here. } 3. cxd5 { Take: Black has no good way to keep a pawn on d5. } 3... Nxd5 { Played in 72% of games here. } 4. Nf3 { Prepare e4 without allowing ...e5. } 4... Bg4 { Played in 16% of games here. } 5. Ne5 { Stockfish's first choice (+1.4 for you). } *
+
+[Event "Slav Defense: Three Knights Variation, 4...Bf5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... c6 { Played in 21% of games here. } 3. Nf3 { Flexible, and it stops ...e5. } 3... Nf6 { Played in 52% of games here. } 4. Nc3 { Stockfish's first choice (+0.3 for you). } 4... Bf5 { Played in 25% of games here. } 5. cxd5 { A sound move (+0.6 for you). } 5... cxd5 { Played in 63% of games here. } 6. Qb3 { Stockfish's first choice (+0.8 for you). } *
+
+[Event "Queen's Gambit Declined: Baltic Defense, 3...Qxd5"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... Bf5 { Played in 4% of games here. } 3. cxd5 { Stockfish's first choice (+0.9 for you). } 3... Qxd5 { Played in 75% of games here. This is a mistake: you are now +2.4. } 4. Nc3 { Stockfish's first choice (+2.4 for you). } 4... Qd8 { Played in 61% of games here. } 5. e4 { Stockfish's first choice (+2.9 for you). } 5... Bg6 { Played in 91% of games here. } 6. Qb3 { Stockfish's first choice (+2.6 for you). } *
+
+[Event "English Defense, 2...b6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... e6 { Played in 9% of games here. } 2. c4 { The usual move (+0.2 for you). } 2... b6 { Played in 7% of games here. } 3. Nc3 { Stockfish's first choice (+0.6 for you). } *
+
+[Event "Semi-Slav Defense: Meran Variation, 3...c6"]
+[Result "*"]
+
+1. d4 { Claim the center and prepare c4. } 1... d5 { Played in 44% of games here. } 2. c4 { Challenge d5 from the side. It is not a real gambit: you can always win the pawn back. } 2... e6 { Played in 27% of games here. } 3. Nc3 { Add pressure on d5. } 3... c6 { Played in 13% of games here. } 4. Nf3 { The usual move (+0.2 for you). } 4... Nf6 { Played in 40% of games here. } 5. e3 { A sound move (+0.2 for you). } 5... Nbd7 { Played in 17% of games here. } 6. Bd3 { The usual move (+0.1 for you). } 6... dxc4 { Played in 50% of games here. } 7. Bxc4 { Stockfish's first choice (+0.2 for you). } 7... b5 8. Bd3 { Keep the bishop aiming at h7 and prepare e4. } *

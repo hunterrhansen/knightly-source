@@ -24,6 +24,7 @@ export function parseReturnRoute(input: string | undefined): string {
       '/practice',
       '/connect-games',
       '/watch',
+      '/master-study',
     ].includes(input)
   )
     return input;

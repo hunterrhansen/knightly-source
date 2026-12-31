@@ -18,6 +18,11 @@ CI and deployment state is in the [runtime guide](docs/runtime-verification.md#c
 - The shared board supports tap/drag/keyboard input, promotion, correlated
   feedback, motion and accessibility adapters. Board Lab contains simulated
   practice/review and visual previews; demos never save learning progress.
+- Web controller input: connect a standard-mapped controller and press a button,
+  then choose **Use controller** on the board. D-pad/left stick moves the cursor,
+  A/✕ selects, B/○ cancels; promotion uses the same controls. Click or Tab outside
+  the board to leave controller input. Requires HTTPS or localhost. Native
+  controller input and controller-only menus/lesson actions are not implemented.
 - Current runtime scope is iOS and web; Android runtime is deferred. Native
   hardware keyboards, release-device tuning, spoken accessibility and release
   setup remain open.
@@ -188,7 +193,7 @@ Run `npm run env:check` before verification. Use the smallest appropriate gate:
 npm run docs:check         # documentation-only changes: local links and index coverage
 npm run verify             # docs, tooling, architecture, unused code, API, lint, types, Jest
 npm run verify:full        # adds Expo compatibility/Doctor, Storybook and exports
-npm run test:runtime       # seven board/app/production browser smoke tests
+npm run test:runtime       # nine board/app/production browser smoke tests
 ```
 
 Quality CI never checks pull requests, so run `npm run test:runtime` before opening
@@ -196,7 +201,7 @@ a PR; the pre-push hook covers `verify`, and backend tests when `backend/` chang
 The [runtime guide](docs/runtime-verification.md#ci-and-pre-push) describes what CI
 runs, its current state and the hook policy.
 Install browser support once with `npx playwright install chromium`.
-`npm run test:board` runs only the five board input/promotion smoke tests.
+`npm run test:board` runs only the seven board input/promotion smoke tests.
 Detailed logic/error cases stay in Jest; visual polish stays in Storybook review.
 See the [agent testing rule](AGENTS.md#browser-e2e-strategy).
 For selected-device native smoke, runtime evidence and individual checks, use the

@@ -1,0 +1,92 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import type { BoardProps } from '../../chess/board';
+import { OpeningsScreen } from './openings-screen';
+
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn(), canGoBack: () => true, replace: jest.fn() },
+  useRouter: () => ({ canGoBack: () => true }),
+  Stack: { Screen: () => null },
+}));
+jest.mock('../../chess/board', () => ({
+  Chessboard: (props: BoardProps) => {
+    const { View } = require('react-native');
+    return <View testID="opening-board" {...props} />;
+  },
+}));
+
+const board = () => screen.getByTestId('opening-board').props as BoardProps;
+const press = (name: string) =>
+  fireEvent.press(screen.getByRole('button', { name }));
+const move = (from: string, to: string, positionId = board().position.id) =>
+  ({
+    from,
+    to,
+    positionId,
+    attemptId: `${from}${to}`,
+    source: 'activation',
+  }) as Parameters<BoardProps['onAttempt']>[0];
+const saved = async () => (await AsyncStorage.getAllKeys()).length;
+async function open(name: string) {
+  render(<OpeningsScreen />);
+  fireEvent.press(await screen.findByRole('button', { name }));
+}
+
+test('Learn plays both sides with their notes and saves nothing', async () => {
+  await open('Learn Petrov Defense');
+  press('Play e4');
+  press('Play e5');
+  press('Play Nf3');
+  expect(
+    screen.getByText('Attack e4 instead of defending e5.'),
+  ).toBeOnTheScreen();
+  expect(board().position.fen).toContain(' b ');
+  expect(await saved()).toBe(0);
+});
+
+test('practice ignores a move from another position and saves a double move once', async () => {
+  await open('Learn Petrov Defense');
+  press('Practice');
+  await act(async () => board().onAttempt(move('e7', 'e5', 'stale')));
+  expect(await saved()).toBe(0);
+  const { onAttempt } = board();
+  const attempt = move('e7', 'e5');
+  await act(async () => {
+    onAttempt(attempt);
+    onAttempt(attempt);
+  });
+  expect(await screen.findByText('Correct')).toBeOnTheScreen();
+  const [key] = await AsyncStorage.getAllKeys();
+  expect(
+    JSON.parse((await AsyncStorage.getItem(key ?? '')) ?? '').reviews,
+  ).toHaveLength(1);
+  press('Continue line');
+  // White's Nf3 has been played, so it is Black's move again.
+  expect(board().position.fen).toContain('5N2');
+  expect(board().policy.mode).toBe('movable');
+});
+
+test('a review moves on through the positions left today', async () => {
+  await open('Review Petrov Defense');
+  const first = board().position.fen;
+  await act(async () => board().onAttempt(move('d7', 'd6')));
+  expect(
+    await screen.findByText(/Your opening plays e5\. Next review/),
+  ).toBeOnTheScreen();
+  press('Next move');
+  expect(board().position.fen).not.toBe(first);
+});
+
+test('an answer the device could not save can be saved again', async () => {
+  await open('Learn Petrov Defense');
+  press('Practice');
+  jest
+    .mocked(AsyncStorage.setItem)
+    .mockImplementationOnce(() => Promise.reject(new Error('full')));
+  await act(async () => board().onAttempt(move('e7', 'e5')));
+  expect(await screen.findByText('Answer not saved')).toBeOnTheScreen();
+  expect(await saved()).toBe(0);
+  press('Try saving again');
+  expect(await screen.findByText('Correct')).toBeOnTheScreen();
+  expect(await saved()).toBe(1);
+});

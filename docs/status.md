@@ -4,30 +4,72 @@ What is implemented, what still needs checking and what is planned for removal.
 Local checks and bundling do not establish a release. Specs hold behavior; this
 page holds only state and open gates.
 
-## Local presentation update (not released)
+## Web controller input (unreleased)
 
-The current checkout replaces the journey with direct practice/review actions on
-Home. Practice and review use a plain background and character-free instructions.
-Ranks, first-star progression, castle/post completion and raid scenes are removed
-from product screens. Points, star icon, small reward flight, segmented progress,
-streak/calendar, grading and saved learning remain. Bonuses no longer dim the
-board or launch an oversized shooting star. Old journey links return home. Native Today/Games/Progress tabs and the responsive
-web sidebar/bottom navigation are restored locally. Practice and game review
-remain full-screen above the tabs; Account keeps its native modal.
+Standard browser-mapped controllers can navigate the focused board with D-pad
+or left stick, select/move with A/cross, and cancel with B/circle. A dismissible
+connection prompt starts board focus without changing fitted board geometry.
+Promotion supports controller choice, cancellation and restored focus. Face
+buttons do not repeat; reconnect, focus changes and promotion require neutral
+input. Mouse, touch and keyboard keep the existing shared attempt policy.
 
-Release gates: inspect the updated Home, practice, review and Progress on a real
-iPhone, including large text, VoiceOver, orientation and reduced motion. Native runtime remains unverified: Xcode lists iPhone simulators but cannot boot
-them because the iOS 27 runtime is missing. Android runtime remains deferred.
-Full local verification and all seven browser smoke tests pass. Browser visual
-review covers Home, practice and Progress, narrow layouts and reduced-motion
-point rewards. The restored web navigation also passes link selection, keyboard
-activation and reload checks at wide and narrow widths. Native tab switching,
-icon rendering and return from full-screen lessons still need a device check.
-These previews use sample data and do not establish real
-authenticated behavior. Tests tied only to the removed path/raider presentation
-were removed or replaced by direct-entry and retained-result checks; scoring,
-save recovery and account-isolation coverage remains.
-The deployed behavior below predates this local UI change.
+Automated coverage uses simulated controller snapshots in Chromium and owned
+input logic tests. Real Xbox/PlayStation controller checks over USB/Bluetooth,
+Safari/Firefox/browser mapping differences, and narrow/large-text real-device
+checks remain release gates. This has not been deployed. Native iOS/Android
+controller adapters and controller-only app navigation/Retry/Continue are not
+implemented; native controller support is the next platform phase.
+The SDK 57 Expo dependencies are aligned to their recommended exact patch
+versions for release verification. This does not establish a native build or
+device check; this release targets the website only.
+
+## Openings (unreleased)
+
+Twelve bundled openings with Learn, Practice and Review work without a server or
+account ([behavior](opening-repertoires.md)). Progress stays on one device until it
+joins the Supabase records. Check native board input, large text and spoken
+accessibility on devices.
+
+## Master study (unreleased)
+
+Today pairs a full game (30 minutes) with a 15-minute mixed practice goal.
+The 70-game library alternates daily colors. Check the signed-in route, board
+input, narrow screens, large text and spoken accessibility on web and native.
+Confirm redistribution terms for the game records before publication.
+
+## Current UI release
+
+UI commit `503ea1c` ([PR #364](https://github.com/hunterrhansen/knightly/pull/364))
+is deployed to staging and production web. It replaces the journey with direct
+practice/review actions, restores Today/Games/Progress navigation and removes
+knight characters, castle scenery, ranks and story language. Points, star icon,
+brief rewards, lesson progress, streak/calendar and saved learning remain.
+Today no longer duplicates Games/Progress buttons. Practice/review stay full-screen
+and Account retains its modal.
+
+Standalone iOS beta build **71** (0.1.0), from the same commit, is uploaded to
+App Store Connect. Its source is published as
+[ios-build-71](https://github.com/hunterrhansen/knightly-source/tree/ios-build-71).
+Apple reports build 71 as `VALID` and `IN_BETA_TESTING`, assigned to the existing
+internal **Team (Expo)** group. Testers can update in TestFlight.
+The local Mac could not import its signing certificate; EAS cloud built and
+signed this release successfully. Repair local signing before the next local build.
+
+Full local verification passes (729 tests), as do all seven browser smoke tests.
+Staging and production serve the expected release HTML, `/release.json` commit,
+healthy API and working phone-width sign-in without development links. Browser
+checks cover narrow/wide navigation, keyboard activation/reload, practice,
+Progress and reduced-motion point rewards. These sample checks do not establish
+real-account phone behavior. The backend remains `sha-b262a7c`; no data or backend
+code was deployed. [CI status](runtime-verification.md#ci-and-pre-push) records
+its separate backend test failures.
+
+Open phone checks: install build 71 and inspect native tabs, return from focused
+practice/review, real sign-in/saves, large text, VoiceOver, orientation and reduced
+motion. The listed iOS simulators cannot boot because the iOS 27 runtime is
+missing. Android runtime remains deferred. Tests specific to the removed
+path/raider presentation were removed or replaced by direct-entry and saved-result
+checks; scoring, save recovery and account isolation coverage remains.
 
 ## Implemented and deployed
 
@@ -44,69 +86,21 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
   infrastructure, account-isolated returning-launch cache (24-hour snapshots,
   cleared on sign-out or identity change).
 - **Navigation and settings** ([spec](specs/2026-10-12-knightly-navigation-design.md)):
-  one screen with no tab bar: the path is the root,
-  its header carries the streak pill, rank chip and avatar, and side tiles
-  open **Games** (badged with new games that slipped) and **Progress** as
-  modals like Account (iOS sheet with the ✕ and swipe down, except Games,
-  which opens full screen so its board keeps its size and closes only with the
-  ✕; pages on Android and the web, which has no sidebar any more); a game
-  opens inside the Games modal. iOS Account modal with SwiftUI settings forms, pickers, sheets and inputs; linked accounts, daily update, analysis
-  depth, export and identity-verified deletion.
+  native Today/Games/Progress tabs and responsive web sidebar/bottom links;
+  focused lessons and reviews open above the tabs. Account retains its iOS modal,
+  SwiftUI forms/pickers/dialogs, linked accounts, analysis settings, export and
+  identity-verified deletion.
 - **Chess.com import and Games** ([import](chesscom-import.md), [spec](specs/2026-10-12-games-design.md)):
   lookup, confirmed import, status, and a searchable, filterable, date-grouped
   library with paging.
 - **Today daily review** ([spec](specs/2026-10-13-today-daily-review-design.md)):
   user-local review day, streaks with freezes, the 10-item daily lesson that keeps
   the streak, local daily reminders, streak popover and motion.
-- **The path home** ([spec](specs/2026-10-19-path-home-design.md), build
-  step 1): the app (Watch, titled "Tonight" from 17:00) opens on the path: the streak pill and rank chip (opens Progress) over
-  the pinned section banner ("Section N · {rank}", "N more moves to stop
-  slipping", the focus as its subtitle), then the winding path over the night
-  sky from `/api/journey`: kept nights with their moon (the medal on
-  milestones), rank castles beside the path, tonight's node (beacon, knight,
-  the lesson's progress ring) and tomorrow's grey node ("Tomorrow · N due").
-  Build step 3: the week ahead labelled
-  from the cards' FSRS due dates ("Sat · Qd4's last check", "Fri · Nf5 comes
-  back"), kept nights, stars, castles and small extra-watch nodes on their
-  real nights, and the first star's progress on Progress (`/api/journey`'s
-  `ahead`, `history` and `first_star`; `/api/journey/night`). Tapping a node opens
-  its card in a sheet: tonight's wall scene and
-  watch card (up to three moves from `today.tonight`, Start/Continue watch or
-  gold Save my streak, the anchor line), the kept night's results, tomorrow's
-  due count and reminder switch, a night ahead's returning moves, a kept
-  night's or extra watch's counts and a kept night's moves now, a castle's
-  rank and stars. Once kept, tonight
-  turns green, a dismissible "Night 13 kept · 5 in a row" shows (night
-  numbers count every night kept, all time; the streak reads only "N in a
-  row"), and the next node lights as an **Extra watch**. The extra
-  watch's card opens a server-built extra watch (`/practice?mode=extra`: new
-  slips, then family puzzles for held moves, then weak-theme puzzles; never a
-  card due tonight, never the streak), unlocked once tonight's lesson is done.
-  Game review is folded into the watch: a newly analysed game's new slips lead tonight's lesson and its
-  card ("Your game vs kd_88 last night", its slip rows, Start watch, Replay
-  the whole game), and a game review keeps the night only on a day with no
-  lesson. The first
-  night's path is Connect your games, Finding moves that slipped ("12 of 20
-  games checked") and Your first watch. The Watch page's hero, This week card,
-  kept view and Extra practice card are gone (the streak popover keeps This
-  week). The wall lesson's plaque names the piece whose move led to the
-  position ("kd_88's bishop") in its fixed slot; the deck ring is in All
-  stats.
-- **The ward path** ([spec](specs/2026-10-20-ward-path-design.md)): the path is
-  the walk through the eighteen posts to the Keep. Each post is a section
-  under its place name and plain topic; the current post is its watches, one
-  node per watch kept since the post was reached (tonight's lit with a TONIGHT
-  tag, tomorrow's above), and the post's lessons are in its card (the
-  banner's About button opens it). Every post ahead is drawn to the Keep with
-  its lessons as locked nodes; rank castles every third post are stops on the
-  road; a rule across the road names each ward it enters; posts behind keep
-  their watches, and nights kept before the walk are counted below. Keeping a
-  watch is a step: the node pops, the road fills and the knight hops to the
-  next node (skipped with reduced motion). Nodes are Duolingo-sized (56 pt,
-  the current one 72 pt, on 96 pt rows); on the web a node's card opens as a
-  dialog over the path. Place art for the posts and the Keep is in the watch
-  kit and the old-books notes are sourced. Open: approval of the place names
-  and copy.
+- **Daily practice home** ([spec](specs/2026-10-19-path-home-design.md)):
+  streak, daily session counts/time, direct Start/Continue practice, recommended
+  game review, saved completion, additional practice and practice reminders.
+  New/importing/rest/loading/error states remain recoverable. Old journey links
+  return home; the map, rank/post progression and characters are not product UI.
 - **Curriculum wards** ([spec](specs/2026-10-20-curriculum-wards-design.md)):
   eighteen wards on the Steps Method's ordering decide what practice serves,
   which is also what makes the 42 corpus themes outside `patterns.THEMES`
@@ -137,12 +131,10 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
   seed crosses rating scales (a Chess.com rapid 917 measured a Lichess puzzle
   ability of 1544, on one account); the Elo corrects it within about 20
   answers, but nobody has measured that on more accounts.
-- **Games in the watch story** ([story](specs/2026-10-18-watch-story-design.md#games)):
-  the Last 7 days summary card (hidden until a game in it is analysed), the
-  **All / Slipped / Clean** scope (`/api/games?slips=`; review status moved into
-  Filters), row status by slip state, and on a game's screen **What slipped
-  past you** (track and chip per card), **Keep watch tonight** while the watch
-  isn't kept and **Replay the game**.
+- **Games learning summaries**: reviewed games show due-for-practice,
+  remembered and stable-position summaries, sourced from the existing backend.
+  The last-seven-days summary waits for analysis. The game summary offers
+  **Start daily practice** and **Replay the game**.
 - **Watch story data** ([spec](specs/2026-10-18-watch-story-design.md#backend-and-api)):
   stars (`cards.mastered_at`, migration 0025), ranks and night milestones
   (`/api/home` `journey`, `/api/journey`) and `streak.nights_total`. Ranks
@@ -155,14 +147,10 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
   long-term memory; with `today.memory.stopped_today` for the relit star.
   `stamp_stars` backfills stars for cards already past 11 days, dated from
   history, on each `/api/home` or `/api/journey` read.
-- **Progress** ([path home](specs/2026-10-19-path-home-design.md#progress)):
-  one scrolling modal with All stats folded in: Your rank (and the "Your first
-  star" card while there are none), Is it working? (blunders per game a → b,
-  the rating, Last 4 weeks), Nights, Your game and Your memory (Your moves,
-  Coming up). The map of nights moved to the home path. The
-  rank-up beat follows a session that reaches a new rank. Train a tactic and
-  Replay missed were removed (2026-10-22).
-- **Your watch** ([spec](specs/2026-10-18-watch-time-anchor-design.md)): the
+- **Progress** ([spec](specs/2026-10-11-progress-design.md)):
+  main destination with improvement/rating, practice consistency, skills and
+  saved-memory summaries. No rank header, first-star progression or rank-up beat.
+- **Practice reminders** ([spec](specs/2026-10-18-watch-time-anchor-design.md)): the
   learner's watch time and "After I …" anchor (`/watch`, the **Same time
   tomorrow?** beat after the first watch, tomorrow's node card's "Choose a time for tomorrow",
   Settings → Your watch), synced per account; reminders at that time only when
@@ -245,11 +233,8 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
   win graph and accuracy, move-by-move review with clocks and taken pieces, key-moment lessons,
   engine lines, All moves and explicit saved completion.
 - **Session-end beats** ([spec](specs/2026-10-14-session-end-beats-design.md)):
-  results, streak-extended, rank-up and long-term memory beats after
-  practice, puzzles, the daily lesson and review. The daily lesson (the watch)
-  first ends over the wall ([kit stage 7](specs/2026-10-18-watch-kit-design.md#build-plan-for-the-core-of-the-watch)):
-  the lantern brightens a step per held move and "N raids turned back" lands
-  over the shut gate (skipped when nothing held).
+  results, streak acknowledgement and learning/reminder follow-ups. No wall,
+  raid, rank or post-completion celebration is part of the app.
 - **Progress's sections** ([spec](specs/2026-10-11-progress-design.md)): the
   rating line with its change, the last four weeks (nights practiced, blunders
   per game and the moon grid), a five-axis skill shape with one training action
