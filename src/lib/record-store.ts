@@ -1,0 +1,95 @@
+import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
+import type { RecordStore } from './record-store-types';
+
+let database: Promise<SQLiteDatabase> | undefined;
+function open(): Promise<SQLiteDatabase> {
+  database ??= (async () => {
+    const db = await openDatabaseAsync('knightly-records.db');
+    await db.execAsync(`
+      pragma journal_mode = wal;
+      create table if not exists records (
+        owner text not null, kind text not null, id text not null,
+        data text not null, facts text, primary key (owner, kind, id)
+      );
+      create table if not exists accounts (
+        owner text primary key, revision integer not null, complete integer not null
+      );`);
+    return db;
+  })().catch((error) => {
+    database = undefined;
+    throw error;
+  });
+  return database;
+}
+
+export const recordStore: RecordStore = {
+  async open(owner) {
+    const db = await open();
+    const account = await db.getFirstAsync<{
+      revision: number;
+      complete: number;
+    }>('select revision, complete from accounts where owner = ?', owner);
+    const facts = await db.getAllAsync<{ facts: string }>(
+      "select facts from records where owner = ? and kind = 'game'",
+      owner,
+    );
+    const records = await db.getAllAsync<{
+      kind: string;
+      id: string;
+      data: string;
+    }>(
+      "select kind, id, data from records where owner = ? and kind <> 'game'",
+      owner,
+    );
+    return {
+      revision: account?.revision ?? 0,
+      complete: !!account?.complete,
+      facts: facts.map((row) => JSON.parse(row.facts)),
+      records: records.map((row) => ({ ...row, data: JSON.parse(row.data) })),
+    };
+  },
+  async save(owner, page) {
+    const db = await open();
+    await db.withExclusiveTransactionAsync(async (transaction) => {
+      const put = await transaction.prepareAsync(
+        'insert or replace into records (owner, kind, id, data, facts) values (?, ?, ?, ?, ?)',
+      );
+      try {
+        for (const { id, game, facts } of page.games)
+          await put.executeAsync(
+            owner,
+            'game',
+            id,
+            JSON.stringify(game),
+            JSON.stringify(facts),
+          );
+        for (const { kind, id, data } of page.records)
+          await put.executeAsync(owner, kind, id, JSON.stringify(data), null);
+      } finally {
+        await put.finalizeAsync();
+      }
+      await transaction.runAsync(
+        'insert or replace into accounts (owner, revision, complete) values (?, ?, ?)',
+        owner,
+        page.revision,
+        page.complete ? 1 : 0,
+      );
+    });
+  },
+  async game(owner, id) {
+    const db = await open();
+    const row = await db.getFirstAsync<{ data: string }>(
+      "select data from records where owner = ? and kind = 'game' and id = ?",
+      owner,
+      id,
+    );
+    return row ? JSON.parse(row.data) : undefined;
+  },
+  async clear(owner) {
+    const db = await open();
+    await db.withExclusiveTransactionAsync(async (transaction) => {
+      await transaction.runAsync('delete from records where owner = ?', owner);
+      await transaction.runAsync('delete from accounts where owner = ?', owner);
+    });
+  },
+};

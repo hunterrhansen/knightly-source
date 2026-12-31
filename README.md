@@ -1,7 +1,7 @@
 # Knightly
 
 One universal Expo app for Knightly on iOS, Android and web, with the retained
-Python backend in `backend/`. The first release is online-only. The original
+Python backend in `backend/`. The [offline study track](docs/deploy.md#offline-study) runs independently of the online review service. The original
 web app stays in the original repository.
 
 ## Current state
@@ -111,6 +111,11 @@ testing changes. Development surfaces such as the labs stay development-only.
 ```sh
 npm run release:ios:beta         # standalone build on this Mac, then TestFlight
 ```
+
+`staging` is `beta` using [saved data](docs/specs/2026-12-30-supabase-data-move-design.md)
+from Supabase staging and the development Clerk sign-in. TestFlight offers it to every
+tester as the newest Knightly build, so upload it deliberately. Use the `build:ios:beta`
+and `submit:ios:beta` commands with `--profile staging`.
 
 The first `eas credentials`/`eas submit` for a new bundle ID asks for the Apple
 ID; afterwards builds and uploads run without it.

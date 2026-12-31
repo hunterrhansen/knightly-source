@@ -6,6 +6,7 @@ import {
   nodesAlong,
   pathKey,
 } from '../../chess/line-tree';
+import { winPct } from '../../chess/win-pct';
 import { type EngineLine, getStockfish } from '../../lib/engine/stockfish';
 
 /** A side line's evaluation as the review shows it: from White's side. */
@@ -31,13 +32,6 @@ const limit =
     : { depth: 20, movetime: 3000 };
 /** The best-move arrow waits for a search this deep, so it does not flicker. */
 const ARROW_DEPTH = 12;
-// analyze.py's win_pct: Lichess's curve, evals clamped to ±1000 cp.
-const LICHESS_K = 0.00368208;
-const winPct = (cp: number) => {
-  const clamped = Math.max(-1000, Math.min(1000, cp));
-  return 50 + 50 * (2 / (1 + Math.exp(-LICHESS_K * clamped)) - 1);
-};
-
 /** The position as the engine needs it: the last position after a capture or
  * pawn move, then the moves since, so it sees repetitions (as Lichess sends). */
 export function engineRequest(tree: LineTree, path: LinePath) {

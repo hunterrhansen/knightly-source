@@ -6,14 +6,17 @@ import {
   useContext,
   useState,
 } from 'react';
+import { configured, type StudyIdentity } from '../api/study-sync';
 import { readApiOrigin } from '../app-config';
 import { Bootstrap } from '../bootstrap';
+import { useRememberedSession } from './remembered-session';
 import { clearReturnRoute } from './return-route';
 import { SessionBoundary } from './session-boundary';
 
 type FoundationState = {
   phase: 'loading' | 'error' | 'signed-out' | 'signed-in';
   message?: string;
+  study?: StudyIdentity;
   account?: string;
   contact?: string | null;
   retry: () => void;
@@ -45,6 +48,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
             tokenCache={tokenCache}
           >
             <ClerkSession
+              clerkKey={state.config.clerk_publishable_key}
               apiOrigin={state.apiOrigin}
               contact={state.config.contact}
             >
@@ -67,21 +71,34 @@ export function AuthProvider({ children }: PropsWithChildren) {
   );
 }
 function ClerkSession({
+  clerkKey,
   apiOrigin,
   contact,
   children,
-}: PropsWithChildren<{ apiOrigin: string; contact: string | null }>) {
+}: PropsWithChildren<{
+  clerkKey: string;
+  apiOrigin: string;
+  contact: string | null;
+}>) {
   const { isLoaded, isSignedIn, userId, sessionId, getToken } = useAuth();
   const { user } = useUser();
   const clerk = useClerk();
+  const live =
+    isLoaded && isSignedIn && userId && sessionId
+      ? { userId, sessionId }
+      : null;
+  const remembered = useRememberedSession(configured, clerkKey, isLoaded, live);
+  const session = live ?? remembered;
+  // Until sign-in is reached there is no token to wait for.
+  const token = async () => (live ? getToken() : null);
   const state: FoundationState = {
-    phase:
-      !isLoaded || (isSignedIn && (!userId || !sessionId))
+    phase: session
+      ? 'signed-in'
+      : !isLoaded || isSignedIn
         ? 'loading'
-        : isSignedIn
-          ? 'signed-in'
-          : 'signed-out',
+        : 'signed-out',
     contact,
+    study: session ? { owner: session.userId, token } : undefined,
     account:
       user?.primaryEmailAddress?.emailAddress ??
       user?.username ??
@@ -92,11 +109,11 @@ function ClerkSession({
   return (
     <SessionBoundary
       identity={
-        isLoaded && isSignedIn && userId && sessionId
-          ? { apiOrigin, userId, sessionId }
+        session
+          ? { apiOrigin, ...session, ...(configured && { saved: true }) }
           : null
       }
-      getToken={() => getToken()}
+      getToken={token}
       signOut={async () => {
         clearReturnRoute();
         await clerk.signOut();

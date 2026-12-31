@@ -9,9 +9,16 @@ not introduce new layers or claim planned integrations are implemented.
 One Expo application and npm package targets iOS, Android and web through Expo
 Router. Share route identity and domain logic; adapt navigation, layout and input
 where platforms differ. The retained FastAPI backend lives in `backend/`; the original web
-app stays in the original repository. The first release is online-only; bounded
-read-only startup caching is supported, while offline queues, local
-practice databases and PowerSync are deferred.
+app stays in the original repository. Bounded
+read-only startup caching is supported against that backend.
+
+A build given a Supabase project (`EXPO_PUBLIC_SUPABASE_*`) replaces the backend with
+the account's own records, kept on the device: `src/lib/saved-records.ts` syncs them
+into SQLite or IndexedDB (`record-store`), and `src/lib/api/saved-api.ts` answers the
+same `ApiClient` from them. Games and saved analysis work this way, offline included;
+other requests are refused until they are moved. When sign-in cannot be reached, the
+last signed-in account opens from the device; signing out removes its records.
+See the [data move](docs/specs/2026-12-30-supabase-data-move-design.md).
 
 ## Ownership map
 

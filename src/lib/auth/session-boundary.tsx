@@ -19,6 +19,9 @@ import {
   type SessionScope,
 } from './session-scope';
 
+/** How often an open app looks for changes from the account's other devices. */
+const SYNC_MS = 60_000;
+
 type Session = {
   identity: SessionIdentity;
   scope: SessionScope;
@@ -70,7 +73,7 @@ function ActiveSession({
   identity: SessionIdentity;
   opened: (key: string, scope: SessionScope) => void;
 }) {
-  const { apiOrigin, userId, sessionId } = identity;
+  const { apiOrigin, userId, sessionId, saved } = identity;
   const getter = useRef(getToken);
   getter.current = getToken;
   const [scope, setScope] = useState<SessionScope | null>(null);
@@ -82,13 +85,14 @@ function ActiveSession({
         apiOrigin,
         userId,
         sessionId,
+        saved,
       },
       () => getter.current(),
     );
     opened(JSON.stringify({ apiOrigin, userId, sessionId }), fresh);
     setScope(fresh);
     return () => fresh.dispose();
-  }, [apiOrigin, userId, sessionId, opened]);
+  }, [apiOrigin, userId, sessionId, saved, opened]);
   useEffect(() => {
     if (Platform.OS === 'web') return;
     focusManager.setFocused(AppState.currentState === 'active');
@@ -100,6 +104,24 @@ function ActiveSession({
       focusManager.setFocused(undefined);
     };
   }, []);
+  const records = scope?.records;
+  useEffect(() => {
+    if (!records) return;
+    // A failed sync leaves the saved data as it was; the next one catches up.
+    const sync = () => {
+      if (AppState.currentState !== 'background')
+        records.sync().catch(() => {});
+    };
+    sync();
+    const timer = setInterval(sync, SYNC_MS);
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') sync();
+    });
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+    };
+  }, [records]);
   async function close() {
     if (signOutRunning.current) return;
     signOutRunning.current = true;
@@ -107,6 +129,7 @@ function ActiveSession({
     setPhase('closing');
     try {
       await scope?.cache.clear();
+      await scope?.records?.clear();
       await signOut();
     } catch {
       setPhase('failed');

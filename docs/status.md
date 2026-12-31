@@ -4,6 +4,41 @@ What is implemented, what still needs checking and what is planned for removal.
 Local checks and bundling do not establish a release. Specs hold behavior; this
 page holds only state and open gates.
 
+## Hosting outage (since about December 6, 2026)
+
+Both websites and their APIs are down (HTTP 530, Cloudflare error 1033). The Oracle
+VM no longer exists and both tunnels have no connector. `DEPLOY_HOST` now answers
+with different SSH host keys: treat it as someone else's machine, do not log in or
+deploy to it. The likely cause is Oracle's
+[Free Tier policy](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm):
+the VM is defined with 4 OCPUs/24 GB, above the current Always Free limit of 2/12,
+and such instances are deleted 30 days after the trial ends. Oracle's own record of
+the deletion has not been found. Sections below describe hosting before the outage.
+
+- **Production data:** the newest R2 dump, `production/knightly-2026-12-06T0330Z.dump`,
+  was restored into a temporary local Postgres 17 on December 30: all 23 tables,
+  schema 0031, 2 users and 824 games (the newest imported December 5). Later writes
+  before the VM stopped, if any, are only on its disk.
+- **Oracle disks:** boot volume `knightly (Boot Volume)`, its December 26 backup
+  `knightly-recovery` and the disk `knightly-recovery-ad3` are intact and unopened.
+  They are the only known copy of staging's VM database. Do not delete them, and do
+  not boot one with outbound access: it would reconnect the tunnels and its backup
+  timer would delete R2 dumps older than 30 days.
+- **Infrastructure state:** `~/.knightly/*.tfstate` is missing from the Mac. Do not run
+  `tofu apply` without importing the existing resources.
+- **Next:** the owner chose to rescue the data rather than rebuild this hosting, ahead
+  of an offline-first move to Supabase. The main account is loaded into
+  Supabase staging; production is not. The app shows its games and saved
+  analysis from the device: checked offline in Chromium and the iPhone simulator with the
+  rescued records; a real sign-in and download is not tested. See the [data move](specs/2026-12-30-supabase-data-move-design.md).
+
+## Offline study (development branch)
+
+Local full-game replay and mate-in-one practice are available via Study offline.
+Before release, verify native SQLite across restarts and VoiceOver, configure
+a separate Supabase project with Clerk, test two signed-in devices, and verify
+the web cache on the deployment host. See [deployment](deploy.md#offline-study).
+
 ## Web controller input (unreleased)
 
 Standard browser-mapped controllers can navigate the focused board with D-pad
@@ -23,19 +58,30 @@ The SDK 57 Expo dependencies are aligned to their recommended exact patch
 versions for release verification. This does not establish a native build or
 device check; this release targets the website only.
 
-## Openings (unreleased)
+## Openings (iOS beta build 73)
 
 Twelve bundled openings with Learn, Practice and Review work without a server or
 account ([behavior](opening-repertoires.md)). Progress stays on one device until it
 joins the Supabase records. Check native board input, large text and spoken
 accessibility on devices.
 
-## Master study (unreleased)
+## Master study (iOS beta build 73)
 
 Today pairs a full game (30 minutes) with a 15-minute mixed practice goal.
 The 70-game library alternates daily colors. Check the signed-in route, board
 input, narrow screens, large text and spoken accessibility on web and native.
-Confirm redistribution terms for the game records before publication.
+The game records are public in the build's source; their redistribution terms are
+still unconfirmed.
+
+## Current iOS beta
+
+Standalone build **73** (0.1.0), from `1a45bf0`
+([PR #368](https://github.com/hunterrhansen/knightly/pull/368)), was built by EAS
+cloud and uploaded to App Store Connect. Its source is published as
+[ios-build-73](https://github.com/hunterrhansen/knightly-source/tree/ios-build-73).
+It adds openings and master study. TestFlight availability is not confirmed and it
+has not been tried on a phone. Openings work without a server; games and daily
+practice cannot load because the old server is down.
 
 ## Current UI release
 
@@ -64,7 +110,7 @@ real-account phone behavior. The backend remains `sha-b262a7c`; no data or backe
 code was deployed. [CI status](runtime-verification.md#ci-and-pre-push) records
 its separate backend test failures.
 
-Open phone checks: install build 71 and inspect native tabs, return from focused
+Open phone checks: install build 73 and inspect native tabs, return from focused
 practice/review, real sign-in/saves, large text, VoiceOver, orientation and reduced
 motion. The listed iOS simulators cannot boot because the iOS 27 runtime is
 missing. Android runtime remains deferred. Tests specific to the removed

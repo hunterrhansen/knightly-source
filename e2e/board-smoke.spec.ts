@@ -83,14 +83,16 @@ for (const input of ['tap', 'drag', 'keyboard', 'controller'] as const) {
         );
       });
       await expect(pawn).toHaveAttribute('aria-selected', 'false');
+      // Reconnect with confirm already held, in one step so no poll can see it
+      // released: a release is required before selecting.
       await page.evaluate(() => {
         const pad = navigator.getGamepads()[0];
+        Object.assign(pad?.buttons[0] ?? {}, { pressed: true });
         Object.assign(pad ?? {}, { connected: true });
         window.dispatchEvent(
           Object.assign(new Event('gamepadconnected'), { gamepad: pad }),
         );
       });
-      // Reconnect with confirm held: a release is required before selecting.
       await holdController(page, [0]);
       await expect(pawn).toHaveAttribute('aria-selected', 'false');
       await holdController(page, []);

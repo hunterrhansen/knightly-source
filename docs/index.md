@@ -15,6 +15,7 @@ Start with [README](../README.md) and [agent instructions](../AGENTS.md).
 | [Technology decisions](technology-decisions.md) | Accepted choices and explicit deferrals |
 | [Board specification](specs/2026-10-10-universal-chessboard-design.md) | Approved board contract and behavior |
 | [Layered board renderer](specs/2026-10-15-layered-board-design.md) | Lichess-style native renderer, the only native piece renderer since stage 4: one piece atlas, UI-thread motion |
+| [Supabase data move](specs/2026-12-30-supabase-data-move-design.md) | Accepted scope, staging loaded: rescued data, offline-friendly records, staged loading and what the old backend still has to hand over |
 | [Foundation specification](specs/2026-10-10-app-foundation-design.md) | Approved auth, shell and session behavior |
 | [Opening repertoires](opening-repertoires.md) | The twelve bundled openings, Learn/Practice/Review, on-device progress and how to change the lines |
 | [Daily practice design](specs/2026-10-11-daily-practice-design.md) | Implemented real-session contract, multi-move lines, puzzles, progression and save recovery |

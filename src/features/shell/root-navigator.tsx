@@ -103,6 +103,7 @@ export function RootNavigator() {
           <Stack.Screen name="master-study" />
           <Stack.Screen name="lesson-intro" options={modal} />
         </Stack.Protected>
+        <Stack.Screen name="offline-study" />
         {/* Openings live on the device, so they open without an account. */}
         <Stack.Screen name="openings" />
         <Stack.Screen name="privacy" />

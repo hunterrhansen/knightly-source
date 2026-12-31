@@ -1,4 +1,6 @@
-import type { SessionScope } from './auth/session-scope';
+import type { QueryClient } from '@tanstack/react-query';
+
+type AccountCache = { meKey: readonly string[]; queryClient: QueryClient };
 
 /** Account responses refreshed together when a change on the server makes
  * them stale. One list per kind of change, so callers never drift apart. */
@@ -41,13 +43,13 @@ export type AccountQueryGroup = keyof typeof groups;
 
 /** An account response's query key. */
 export const accountKey = (
-  scope: Pick<SessionScope, 'meKey'>,
+  scope: Pick<AccountCache, 'meKey'>,
   resource: string,
 ) => [...scope.meKey, resource];
 
 /** Marks a group's responses stale; resolves once refetched. */
 export function invalidateAccount(
-  scope: Pick<SessionScope, 'meKey' | 'queryClient'>,
+  scope: AccountCache,
   group: AccountQueryGroup,
 ) {
   return Promise.all(

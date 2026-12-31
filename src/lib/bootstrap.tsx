@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { ApiError } from './api/api-error';
 import { loadPublicConfig } from './api/client';
-import type { ReadyConfig } from './api/response-schemas';
+import { parsePublicConfig, type ReadyConfig } from './api/response-schemas';
+import { syncService } from './api/study-sync';
 import { readApiOrigin } from './app-config';
 import {
   readPublicConfig,
@@ -14,6 +15,15 @@ type BootstrapResult =
   | { phase: 'error'; message: string }
   | { phase: 'ready'; apiOrigin: string; config: ReadyConfig };
 export type BootstrapState = BootstrapResult & { retry: () => void };
+/** A build that keeps accounts on the device needs no configuration server. */
+function savedDataConfig() {
+  const key = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+  if (!syncService || !key) return;
+  return {
+    apiOrigin: syncService.url,
+    config: parsePublicConfig({ clerk_publishable_key: key, contact: null }),
+  };
+}
 const defaultFetcher: typeof fetch = (...args) => fetch(...args);
 export function Bootstrap({
   value,
@@ -36,6 +46,8 @@ export function Bootstrap({
     const setResult = (result: BootstrapResult) =>
       setSnapshot({ value, result });
     async function load() {
+      const saved = savedDataConfig();
+      if (saved) return setResult({ phase: 'ready', ...saved });
       const apiOrigin = readApiOrigin(value, __DEV__);
       const cached = await readPublicConfig(apiOrigin);
       if (controller.signal.aborted) return;
@@ -55,7 +67,18 @@ export function Bootstrap({
           await removePublicConfig(apiOrigin);
           throw error;
         }
-        if (!cached) throw error;
+        if (!cached) {
+          const key = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+          if (!key) throw error;
+          setResult({
+            phase: 'ready',
+            apiOrigin,
+            config: parsePublicConfig({
+              clerk_publishable_key: key,
+              contact: null,
+            }),
+          });
+        }
       }
     }
     void load().catch((error) => {

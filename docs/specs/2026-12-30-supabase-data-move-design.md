@@ -1,0 +1,122 @@
+# Moving saved data to Supabase
+
+Status: **Accepted scope: saved data first.** The main account's
+5,066 records are loaded into Supabase staging and read back complete (December 30).
+Production is untouched. The app reads games and saved analysis from the records; practice,
+streaks and saving are not moved yet. Replaces the Oracle VM as the home
+of accounts, games and learning progress. Hosting background is in
+[current status](../status.md).
+
+## Goal
+
+Your games, analysis, cards and review history work on the phone and web without
+a Knightly server, and sync through Supabase when online, within its free plan.
+
+## What was rescued
+
+Source: the verified December 6 production dump (kept outside git). Measured in a
+temporary local database:
+
+| Data | Rows | Decision |
+| --- | --- | --- |
+| Games, with analysis totals | 824 | Move |
+| Analyzed moves | 52,858 | Move, packed per game |
+| Mistake cards (98 practised) and their reviews | 1,534 / 196 | Move with schedules |
+| Threat cards (26 practised) and their reviews | 1,160 / 62 | Move with schedules |
+| Puzzle attempts, puzzle feedback | 366 / 61 | Move |
+| Game reviews, unannounced answers | 12 / 11 | Move |
+| Daily activity, settings, chess accounts | 23 / 17 / 4 | Move |
+| Player names and avatars, saved engine lines | 722 / 36 | Move; can be rebuilt |
+| Rating snapshots | 266 | Move; history cannot be rebuilt |
+| Lichess puzzle library | 108,170 | Not per-user: ship as static files |
+| Jobs, runs, sync cursors, migration list | – | Leave in the dump |
+
+Per-user data is about 16 MB in the old tables (about 5 MB compressed as records) and the
+puzzle library 25 MB. The free plan allows
+500 MB of database and 5 GB of downloads a month.
+
+There are two users: one with 804 games, one with 20. Each sees only their own.
+
+## One table of records
+
+The old schema assumes one server assigning integer IDs. Devices working offline
+need IDs they can create themselves. Everything is therefore a record with an
+owner, kind, ID, time and JSON data in
+[records.sql](../../infra/supabase/records.sql), with one access rule and one sync
+function. The merge rule depends on the kind:
+
+| Kinds | ID | Merge rule |
+| --- | --- | --- |
+| `game`: details, moves and analysis together | `source:source_id` | newest wins |
+| `mistake_card`, `threat_card`: schedule state | game and ply | newest wins |
+| `setting`, `account`, `player`, `puzzle_feedback`, `rating_snapshot` | natural key | newest wins |
+| `card_review`, `threat_review`, `puzzle_attempt`, `game_review`, `unannounced_answer` | device-made | append only |
+| `day` | local date | completed flags are never unset |
+
+- `owner_id` is the Clerk user ID, with row-level security. The table sits in the
+  unexposed `knightly_data` schema; clients call `knightly_sync.sync_records`.
+- Old reviews keep fixed IDs such as `legacy:card_review:123`, so loading twice
+  cannot duplicate them.
+- Sync returns only records changed since a server-assigned revision, in pages.
+  Device times ahead of the server are clamped so a wrong clock cannot win forever.
+- Not covered yet: removing records, such as when an account is deleted. Required
+  before production.
+
+## Loading steps
+
+Each step needs approval before it touches a hosted database.
+
+1. **Local (done).** `infra/supabase/rescue/convert.sh DUMP NEW_OUTPUT_DIR` restores the
+   dump into a throwaway Postgres, applies the tables, runs the access and merge
+   checks, converts, then rebuilds every row of the 17 per-user tables and compares
+   it with the original in both directions. It also loads each account twice and
+   syncs it back out. Output is one private CSV per account.
+2. **Staging (loaded; live sign-in not tested).** Save a copy of the current staging database (it holds an older
+   737-game copy). Apply `records.sql` beside the old tables and use
+   [load.sql](../../infra/supabase/rescue/load.sql) to load only the 804-game user, mapped to a Clerk *development* account: production and
+   development Clerk IDs differ.
+3. **App (in progress).** Done: records download to the device and the games list,
+   filters and game review read them, offline included. The answers match the old
+   backend's for all 804 games (lists under 20 filters, details, 4,969 saved lines).
+   Next: practice with due cards, saving answers and finished reviews as events, then
+   streaks. Test on an iPhone, two devices offline and online, account switching and a
+   second user's isolation.
+4. **Production.** Resume the paused project (possible until December 2, 2027). Load both users with their production Clerk IDs, compare
+   counts, then release.
+
+`infra/supabase/rescue/load-staging.sh` does step 2 in one run. It refuses any other
+project, asks for the password without showing or saving it, and stops unless the
+backup contains the old games. Rolling back means dropping the `knightly_data` schema and `sync_records`;
+the dump, R2 backups and Oracle disks stay until production has run for a month.
+
+## What data alone does not restore
+
+The old backend also did work that must move into the app or be dropped:
+
+| Work | Proposal |
+| --- | --- |
+| Show games and saved analysis | Done; a move without saved lines is searched on the device |
+| Progress stats | First release |
+| Mistake and threat practice, grading, scheduling | First release; port the FSRS scheduler and check it against the Python results |
+| Streaks and daily goal | First release |
+| Import from Lichess and Chess.com | Second release, called from the app; check browser access rules first |
+| Analyze new games | Second release, on-device Stockfish, recent games first |
+| Lessons, weakness model, coaching text | Later, one feature at a time |
+
+## Risks
+
+- Free projects pause after about a week of low activity. Practice continues
+  offline, but sync stops until someone resumes the project.
+- Supabase's grace period for this organization ended November 16, 2026: exceeding a
+  free quota can now block requests. Staging used 99 MB of 500 MB before the load.
+- Nightly backups ran on the VM and have stopped. A replacement is required before
+  production.
+- On-device analysis may grade moves differently from the server. Store the engine
+  and version with each analysis and never overwrite rescued analysis silently.
+- Opening progress ([PR #368](https://github.com/hunterrhansen/knightly/pull/368)) is kept
+  per device, not per account. Syncing it needs an opening card kind and an append-only
+  opening review kind here.
+
+## Decision needed
+
+Whether to load the 20-game user in production (recommended: yes).

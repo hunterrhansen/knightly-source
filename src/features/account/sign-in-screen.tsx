@@ -1,4 +1,5 @@
 import { Link } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
   Platform,
   type StyleProp,
@@ -15,7 +16,17 @@ export function SignInScreen() {
   const styles = useStyles();
   const state = useFoundation();
   // Signed-in people wait here for their session, so they never see sign-in.
-  if (state.phase === 'loading') return <LaunchScreen />;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+  if (state.phase === 'loading')
+    return (
+      <LaunchScreen
+        footer={slow ? <OfflineLink style={styles.launchLink} /> : undefined}
+      />
+    );
   if (state.phase === 'error')
     return (
       <LaunchScreen
@@ -52,6 +63,7 @@ export function SignInScreen() {
           <Text style={styles.cardTitle}>Continue to Knightly</Text>
         )}
         <SignInAction />
+        <OfflineLink style={styles.privacy} />
       </View>
       <OpeningsLink style={styles.privacy} />
       <Link href="/privacy" asChild>
@@ -65,6 +77,13 @@ export function SignInScreen() {
     </Screen>
   );
 }
+function OfflineLink({ style }: { style: StyleProp<TextStyle> }) {
+  return (
+    <Link href="/offline-study" asChild>
+      <Text style={style}>Study offline</Text>
+    </Link>
+  );
+}
 /** Openings are on the device, so they work while signed out or offline. */
 function OpeningsLink({ style }: { style: StyleProp<TextStyle> }) {
   return (
@@ -73,10 +92,11 @@ function OpeningsLink({ style }: { style: StyleProp<TextStyle> }) {
     </Link>
   );
 }
-/** Openings, privacy and, in development, the workshops stay reachable while offline. */
+/** Links that stay reachable while offline; the workshops only in development. */
 function FooterLinks({ style }: { style: StyleProp<TextStyle> }) {
   return (
     <>
+      <OfflineLink style={style} />
       <OpeningsLink style={style} />
       <Link href="/privacy" asChild>
         <Text style={style}>Privacy</Text>

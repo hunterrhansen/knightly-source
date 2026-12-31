@@ -70,6 +70,12 @@ export function TodayScreen({
         <Body>
           Then spend 15 minutes on puzzles and positions from your games.
         </Body>
+        <Button
+          variant="secondary"
+          onPress={() => actions.open('/offline-study')}
+        >
+          Study offline
+        </Button>
       </Card>
       <Card eyebrow="Openings">
         <Body>

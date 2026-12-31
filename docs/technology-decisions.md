@@ -216,9 +216,13 @@ per request (`db.Connection.remember_reads`) stays the rule wherever the databas
 
 ## Scope and testing
 
-First release is online-only. No PowerSync, practice database, durable offline
-queue or cross-device unfinished-session resume. Revisit these only for actual
-product needs. Canonical grading/learning progress remains on the backend.
+Offline study is a separate daily track. The app bundles the games and mates,
+stores guest and account runs separately in SQLite (native) or IndexedDB (web),
+and optionally merges signed-in runs through Supabase. Each run keeps its
+furthest half-move, seconds and solved count. Merging by per-run maxima makes
+retries idempotent. Distinct runs contribute separate practice time, including
+overlapping sessions. Each device uses its local civil date. Existing graded
+practice, analysis and streaks remain backend-owned. See [deployment](deploy.md#offline-study).
 
 Jest owns detailed logic/component cases; Storybook supports visual review.
 Browser e2e remains a small core smoke suite under the [agent policy](../AGENTS.md#browser-e2e-strategy).

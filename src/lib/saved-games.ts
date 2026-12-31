@@ -1,0 +1,567 @@
+import { Chess } from 'chess.js';
+import {
+  type CauseFacts,
+  mistakeCause,
+  mistakePrinciple,
+} from '../chess/mistake-cause';
+import { mistakeLayers } from '../chess/mistake-layers';
+import { winPct } from '../chess/win-pct';
+import type { GameSummary, GamesPage } from './api/import-contract';
+import type { GameFilters } from './api/progress-contract';
+import type { SavedRecord } from './api/record-sync';
+import type { GameDetail } from './api/review-contract';
+
+/** The games list and a game's detail, worked out from the account's saved
+ * records. The rules are the retained backend's (game_facts.py, watch.py). */
+
+type Side = 'white' | 'black';
+export type SavedMove = {
+  ply: number;
+  move_number?: number;
+  color: Side;
+  is_user?: boolean;
+  san: string;
+  uci: string;
+  best_san?: string;
+  best_uci?: string;
+  best_line?: string;
+  reply_line?: string;
+  eval_before?: number;
+  eval_after?: number;
+  eval_second?: number;
+  mate_before?: number;
+  mate_after?: number;
+  win_pct_before?: number;
+  win_pct_after?: number;
+  classification?: string;
+  clock_left?: number;
+  pattern?: string;
+  layer?: string;
+  time_trouble?: boolean;
+  cause_facts?: CauseFacts | null;
+};
+/** A `game` record: absent fields were empty in the old database. */
+export type SavedGame = {
+  source: string;
+  source_id: string;
+  account?: string;
+  url?: string;
+  played_at?: string;
+  speed?: string;
+  rated?: boolean;
+  time_control?: string;
+  white: string;
+  black: string;
+  white_elo?: number;
+  black_elo?: number;
+  user_color?: Side;
+  user_outcome?: string;
+  user_accuracy?: number;
+  opponent?: string;
+  opponent_rating?: number;
+  eco?: string;
+  opening?: string;
+  start_fen?: string;
+  moves_san?: string;
+  moves?: SavedMove[];
+  lines?: { ply: number; depth: number; data: string }[];
+  analysis?: { user_accuracy?: number; opponent_accuracy?: number };
+};
+
+const FACTS_VERSION = 1;
+/** What the games list needs from a game, kept beside it so opening the list
+ * never reads every move. */
+export type GameFacts = {
+  version: number;
+  key: string;
+  id: number;
+  source: string;
+  opponent: string | null;
+  opponent_rating: number | null;
+  played_at: string | null;
+  speed: string | null;
+  rated: boolean;
+  time_control: string | null;
+  color: Side | null;
+  outcome: string | null;
+  eco: string | null;
+  opening: string | null;
+  analysed: boolean;
+  accuracy: number | null;
+  blunders: number;
+  was_winning: boolean;
+  was_lost: boolean;
+  unpunished: boolean;
+  /** Your moves that make a practice card, made yet or not. */
+  mistakes: number[];
+  /** Each of your moves' tactic, by ply, when it has one. */
+  patterns: Record<number, string>;
+};
+export const isCurrent = (facts: GameFacts) => facts.version === FACTS_VERSION;
+
+const BLUNDER_DROP = 20;
+const WINNING_PCT = 80;
+const LOST_PCT = 20;
+const CARD_GAP = 5;
+const MATE_BAR = 9800;
+const PAGE_SIZE = 50;
+const WEEK_DAYS = 7;
+/** Days a card must hold before its move has stopped slipping. */
+const STOPPED_DAYS = 11;
+const DAY_MS = 86_400_000;
+const sound = ['brilliant', 'great', 'best', 'excellent', 'good'];
+const slipped = ['mistake', 'miss', 'blunder'];
+/** Labels that name no tactic, so no puzzle can stand in for the position. */
+const nameless = ['other', 'pending', 'positional'];
+
+const gameKey = (game: Pick<SavedGame, 'source' | 'source_id'>) =>
+  `${game.source}:${game.source_id}`;
+
+/** A record key as the whole number that routes and responses use for a game:
+ * the same on every device, without the old server's row numbers. */
+function gameId(key: string): number {
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < key.length; i++) {
+    const code = key.charCodeAt(i);
+    a = Math.imul(a ^ code, 2654435761);
+    b = Math.imul(b ^ code, 1597334677);
+  }
+  a =
+    Math.imul(a ^ (a >>> 16), 2246822507) ^
+    Math.imul(b ^ (b >>> 13), 3266489909);
+  b =
+    Math.imul(b ^ (b >>> 16), 2246822507) ^
+    Math.imul(a ^ (a >>> 13), 3266489909);
+  return 4294967296 * (2097151 & b) + (a >>> 0) + 1;
+}
+
+const lost = (move: SavedMove) =>
+  (move.win_pct_before ?? 0) - (move.win_pct_after ?? move.win_pct_before ?? 0);
+
+/** Whether a move of yours makes a card: a mistake whose best move was clearly
+ * better than the engine's second choice. */
+function makesCard(move: SavedMove): boolean {
+  if (
+    !move.is_user ||
+    !move.best_uci ||
+    !slipped.includes(move.classification ?? '') ||
+    move.eval_before === undefined ||
+    move.eval_second === undefined
+  )
+    return false;
+  const sign = move.color === 'white' ? 1 : -1;
+  const best = sign * move.eval_before;
+  const second = sign * move.eval_second;
+  // Win chance saturates, so a mate beside a winning move is compared apart.
+  if (best > MATE_BAR) return second <= MATE_BAR;
+  return winPct(best) - winPct(second) >= CARD_GAP;
+}
+
+export function gameFacts(game: SavedGame): GameFacts {
+  const moves = game.moves ?? [];
+  const mine = moves.filter((move) => move.is_user);
+  const chances = mine.flatMap((move) => move.win_pct_after ?? []);
+  const key = gameKey(game);
+  return {
+    version: FACTS_VERSION,
+    key,
+    id: gameId(key),
+    source: game.source,
+    opponent: game.opponent ?? null,
+    opponent_rating: game.opponent_rating ?? null,
+    played_at: game.played_at ?? null,
+    speed: game.speed ?? null,
+    rated: !!game.rated,
+    time_control: game.time_control ?? null,
+    color: game.user_color ?? null,
+    outcome: game.user_outcome ?? null,
+    eco: game.eco ?? null,
+    opening: game.opening || null,
+    analysed: !!game.analysis,
+    accuracy: game.analysis?.user_accuracy ?? game.user_accuracy ?? null,
+    blunders: mine.filter((move) => lost(move) >= BLUNDER_DROP).length,
+    was_winning: chances.some((chance) => chance >= WINNING_PCT),
+    was_lost: chances.some((chance) => chance <= LOST_PCT),
+    unpunished: moves.some((move, index) => {
+      const reply = moves[index + 1];
+      return (
+        !move.is_user &&
+        lost(move) >= BLUNDER_DROP &&
+        !!reply?.is_user &&
+        !sound.includes(reply.classification ?? '')
+      );
+    }),
+    mistakes: mine.filter(makesCard).map((move) => move.ply),
+    patterns: Object.fromEntries(
+      mine.flatMap((move) => (move.pattern ? [[move.ply, move.pattern]] : [])),
+    ),
+  };
+}
+
+type CardState = 'on_watch' | 'held' | 'stopped';
+type Card = {
+  ply: number;
+  state: CardState;
+  due: string | null;
+  held: number;
+};
+type Review = { reviewed_at: string; marks: GameDetail['review_marks'] };
+type Text = Record<string, string | undefined>;
+
+/** An account's saved records, arranged for the games screens. */
+export type Library = {
+  games: GameFacts[];
+  byId: Map<number, GameFacts>;
+  accounts: { source: string; handle: string }[];
+  avatars: Map<string, string>;
+  reviews: Map<string, Review>;
+  /** Practice cards shown on a game, in move order; hidden ones are apart. */
+  cards: Map<string, Card[]>;
+  hidden: Map<string, Set<number>>;
+};
+
+const eventNumber = (id: string) => Number(id.split(':')[2]) || 0;
+function parsed(value: unknown): unknown {
+  if (typeof value !== 'string') return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+}
+
+export function buildLibrary(
+  games: Iterable<GameFacts>,
+  records: Iterable<SavedRecord>,
+): Library {
+  const library: Library = {
+    games: [...games].sort(
+      (a, b) =>
+        (b.played_at ?? '').localeCompare(a.played_at ?? '') || a.id - b.id,
+    ),
+    byId: new Map(),
+    accounts: [],
+    avatars: new Map(),
+    reviews: new Map(),
+    cards: new Map(),
+    hidden: new Map(),
+  };
+  for (const game of library.games) library.byId.set(game.id, game);
+  const cards = new Map<string, Map<number, SavedRecord['data']>>();
+  const answers = new Map<
+    string,
+    { at: string; order: number; correct: boolean }[]
+  >();
+  const solved = new Set<string>();
+  for (const { kind, id, data } of records) {
+    const text = data as Text;
+    if (kind === 'account' && text.source && text.handle)
+      library.accounts.push({ source: text.source, handle: text.handle });
+    else if (kind === 'player' && text.avatar_url)
+      library.avatars.set(id.toLowerCase(), text.avatar_url);
+    else if (kind === 'game_review' && text.game && text.reviewed_at) {
+      const last = library.reviews.get(text.game);
+      if (!last || text.reviewed_at > last.reviewed_at)
+        library.reviews.set(text.game, {
+          reviewed_at: text.reviewed_at,
+          marks: (parsed(data.marks) ?? []) as Review['marks'],
+        });
+    } else if (kind === 'mistake_card' && text.game) {
+      const game = cards.get(text.game) ?? new Map();
+      cards.set(text.game, game.set(Number(data.ply), data));
+    } else if (kind === 'card_review') {
+      const card = `${data.game}/${data.ply}`;
+      const list = answers.get(card) ?? [];
+      list.push({
+        at: text.reviewed_at ?? '',
+        order: eventNumber(id),
+        correct: !!data.correct,
+      });
+      answers.set(card, list);
+    } else if (kind === 'puzzle_attempt' && data.family_game && data.success)
+      solved.add(`${data.family_game}/${data.family_ply}`);
+  }
+  library.accounts.sort((a, b) =>
+    `${a.source}:${a.handle}`.localeCompare(`${b.source}:${b.handle}`),
+  );
+  for (const list of answers.values())
+    list.sort((a, b) => b.at.localeCompare(a.at) || b.order - a.order);
+  for (const game of library.games) {
+    const saved = cards.get(game.key);
+    const hidden = new Set<number>();
+    const shown: Card[] = [];
+    for (const ply of new Set([...(saved?.keys() ?? []), ...game.mistakes])) {
+      const card = saved?.get(ply);
+      if (card?.suspended_at) {
+        hidden.add(ply);
+        continue;
+      }
+      const key = `${game.key}/${ply}`;
+      const history = answers.get(key) ?? [];
+      const miss = history.findIndex((answer) => !answer.correct);
+      const pattern = game.patterns[ply];
+      const memory = parsed(card?.fsrs) as
+        | { stability?: number | null }
+        | undefined;
+      const stopped =
+        (memory?.stability ?? 0) >= STOPPED_DAYS &&
+        (!pattern || nameless.includes(pattern) || solved.has(key));
+      shown.push({
+        ply,
+        state: stopped
+          ? 'stopped'
+          : !card?.reviews || history[0]?.correct === false
+            ? 'on_watch'
+            : 'held',
+        due: (card?.due as string | undefined) ?? null,
+        held: miss < 0 ? history.length : miss,
+      });
+    }
+    library.cards.set(
+      game.key,
+      shown.sort((a, b) => a.ply - b.ply),
+    );
+    library.hidden.set(game.key, hidden);
+  }
+  return library;
+}
+
+type Slips = Record<CardState, number>;
+const noSlips = (): Slips => ({ on_watch: 0, held: 0, stopped: 0 });
+function slipsOf(library: Library, game: GameFacts): Slips | null {
+  if (!game.analysed) return null;
+  const counts = noSlips();
+  for (const card of library.cards.get(game.key) ?? []) counts[card.state]++;
+  return counts;
+}
+const total = (slips: Slips) => slips.on_watch + slips.held + slips.stopped;
+
+const avatarOf = (
+  library: Library,
+  source: string,
+  handle: string | null | undefined,
+) =>
+  (handle && library.avatars.get(`${source}:${handle.toLowerCase()}`)) || null;
+
+function summary(library: Library, game: GameFacts): GameSummary {
+  return {
+    id: game.id,
+    opponent: game.opponent,
+    opponent_rating: game.opponent_rating,
+    opponent_avatar: avatarOf(library, game.source, game.opponent),
+    played_at: game.played_at,
+    speed: game.speed,
+    time_control: game.time_control,
+    color: game.color,
+    outcome: game.outcome,
+    eco: game.eco,
+    opening: game.opening,
+    analysed: game.analysed,
+    accuracy: game.accuracy,
+    reviewed_at: library.reviews.get(game.key)?.reviewed_at ?? null,
+  };
+}
+
+const kpis: Record<
+  NonNullable<GameFilters['kpi']>,
+  (game: GameFacts) => boolean
+> = {
+  blunders: (game) => game.analysed && game.blunders > 0,
+  thrown: (game) => game.was_winning && game.outcome === 'loss',
+  unpunished: (game) => game.analysed && game.unpunished,
+  comebacks: (game) => game.was_lost && game.outcome !== 'loss',
+};
+
+/** The moment `days` before `now`, as records write times. */
+const daysAgo = (now: Date, days: number) =>
+  new Date(now.getTime() - days * DAY_MS).toISOString().replace(/\.\d+/, '');
+
+export function listGames(
+  library: Library,
+  page: number,
+  filters: GameFilters,
+  now = new Date(),
+): GamesPage {
+  const since = (days: number) => {
+    const start = daysAgo(now, days);
+    return (game: GameFacts) => (game.played_at ?? '') >= start;
+  };
+  const q = filters.q?.toLowerCase();
+  const recent =
+    filters.range && filters.range !== 'all'
+      ? since(filters.range === '30d' ? 30 : 90)
+      : undefined;
+  const all =
+    filters.rated === 'all' ||
+    (filters.rated === undefined && !Object.keys(filters).length);
+  let games = library.games.filter(
+    (game) =>
+      (all || game.rated) &&
+      (!q ||
+        [game.opponent, game.opening, game.eco].some((value) =>
+          value?.toLowerCase().includes(q),
+        )) &&
+      (!filters.speed || game.speed === filters.speed) &&
+      (!filters.color || game.color === filters.color) &&
+      (!recent || recent(game)) &&
+      (!filters.kpi || kpis[filters.kpi](game)) &&
+      (!filters.result || game.outcome === filters.result),
+  );
+  const isReviewed = (game: GameFacts) => library.reviews.has(game.key);
+  const needsReview = (game: GameFacts) =>
+    game.analysed && !!game.color && !isReviewed(game);
+  const toReview = games.filter(needsReview);
+  const review_counts = {
+    all: games.length,
+    to_review: toReview.length,
+    reviewed: games.filter(isReviewed).length,
+  };
+  if (filters.review_status === 'to_review') games = toReview;
+  if (filters.review_status === 'reviewed') games = games.filter(isReviewed);
+  if (filters.slips)
+    games = games.filter((game) => {
+      const slips = slipsOf(library, game);
+      return slips && total(slips) > 0 === (filters.slips === 'slipped');
+    });
+  const week = library.games.filter(since(WEEK_DAYS));
+  const slips = noSlips();
+  for (const game of week) {
+    const counts = slipsOf(library, game) ?? noSlips();
+    slips.on_watch += counts.on_watch;
+    slips.held += counts.held;
+    slips.stopped += counts.stopped;
+  }
+  return {
+    total: games.length,
+    page,
+    page_size: PAGE_SIZE,
+    games: games
+      .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+      .map((game) => ({
+        ...summary(library, game),
+        slips: slipsOf(library, game),
+      })),
+    review_counts,
+    next_review: toReview[0] ? summary(library, toReview[0]) : null,
+    week: {
+      games: week.length,
+      analysed: week.filter((game) => game.analysed).length,
+      slipped: total(slips),
+      ...slips,
+    },
+  };
+}
+
+/** The position each move was played from, up to one that cannot be read. */
+export function positionsBefore(
+  game: Pick<SavedGame, 'start_fen' | 'moves_san'>,
+): string[] {
+  const board = new Chess(game.start_fen);
+  const fens: string[] = [];
+  for (const san of game.moves_san?.split(' ').filter(Boolean) ?? []) {
+    fens.push(board.fen());
+    try {
+      board.move(san);
+    } catch {
+      break;
+    }
+  }
+  return fens;
+}
+
+const causeLabels: Text = {
+  missedThreat: 'Missed threat',
+  backRank: 'Back-rank threat',
+  loosePiece: 'Loose piece',
+};
+const tacticLabels: Text = {
+  hangingPiece: 'Loose piece',
+  fork: 'Fork',
+  pin: 'Pin',
+  skewer: 'Skewer',
+  discoveredAttack: 'Discovered attack',
+  backRankMate: 'Back-rank threat',
+  mate: 'Mate',
+  promotion: 'Promotion',
+  enPassant: 'En passant',
+  advancedPawn: 'Advanced pawn',
+  trappedPiece: 'Trapped piece',
+};
+
+export function gameDetail(
+  library: Library,
+  facts: GameFacts,
+  game: SavedGame,
+): GameDetail {
+  const moves = game.moves ?? [];
+  const fens = moves.some((move) => move.cause_facts)
+    ? positionsBefore(game)
+    : [];
+  const cards = library.cards.get(facts.key) ?? [];
+  const review = library.reviews.get(facts.key);
+  const plies = moves.map((move): GameDetail['plies'][number] => {
+    const layer = mistakeLayers.find((name) => name === move.layer) ?? null;
+    const fen = fens[move.ply - 1];
+    const cause =
+      fen && move.is_user
+        ? mistakeCause(fen, move.uci, layer, move.cause_facts)
+        : null;
+    return {
+      ply: move.ply,
+      color: move.color,
+      san: move.san,
+      uci: move.uci,
+      classification: move.classification ?? null,
+      best_san: move.best_san ?? null,
+      best_uci: move.best_uci ?? null,
+      win_pct_before: move.win_pct_before ?? null,
+      win_pct_after: move.win_pct_after ?? null,
+      eval_after: move.eval_after ?? null,
+      mate_after: move.mate_after ?? null,
+      clock_left: move.clock_left ?? null,
+      layer,
+      time_trouble: move.time_trouble ?? null,
+      cause,
+      principle: mistakePrinciple(layer, cause?.cause_kind),
+    };
+  });
+  return {
+    id: facts.id,
+    white: game.white,
+    black: game.black,
+    white_elo: game.white_elo ?? null,
+    black_elo: game.black_elo ?? null,
+    color: facts.color,
+    outcome: facts.outcome,
+    time_control: facts.time_control,
+    url: game.url ?? null,
+    analysed: facts.analysed,
+    start_fen: game.start_fen ?? null,
+    san: game.moves_san?.split(' ').filter(Boolean) ?? [],
+    reviewed_at: review?.reviewed_at ?? null,
+    review_marks: review?.marks ?? [],
+    accuracy: facts.accuracy,
+    engine_accuracy: game.analysis?.user_accuracy ?? null,
+    opponent_accuracy: game.analysis?.opponent_accuracy ?? null,
+    user_avatar: avatarOf(library, game.source, game.account),
+    opponent_avatar: avatarOf(library, game.source, game.opponent),
+    deck_plies: cards.map((card) => card.ply),
+    deck_cards: cards.map((card) => {
+      const move = moves[card.ply - 1];
+      const cause = plies[card.ply - 1]?.cause;
+      return {
+        ply: card.ply,
+        state: card.state,
+        due: card.due,
+        label:
+          causeLabels[cause?.cause_kind ?? ''] ??
+          tacticLabels[move?.pattern ?? ''] ??
+          (move?.move_number ? `Your move ${move.move_number}` : 'Your move'),
+        reason: cause?.cause_text ?? null,
+        held: card.held,
+      };
+    }),
+    plies,
+  };
+}

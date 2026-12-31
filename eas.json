@@ -31,6 +31,14 @@
         "buildType": "apk"
       }
     },
+    "staging": {
+      "extends": "beta",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://mwkkgxrkhhvvagouvtmo.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_IvtvC_O7osRP7W4rOVyNBA_DftxZuMw",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_Y29vbC1tYW1tb3RoLTU3MTMuY2xlcmsuYWNjb3VudHMuZGV2JA"
+      }
+    },
     "testflight": {
       "extends": "development",
       "distribution": "store",
@@ -58,6 +66,11 @@
       }
     },
     "beta": {
+      "ios": {
+        "ascAppId": "6822420743"
+      }
+    },
+    "staging": {
       "ios": {
         "ascAppId": "6822420743"
       }

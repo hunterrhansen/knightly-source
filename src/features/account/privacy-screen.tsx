@@ -30,6 +30,12 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
         backend stores your practice and review progress.
       </Body>
       <Body>
+        Offline study saves the date, game position, time and number solved on
+        this device. Guest study is shared by anyone using this device profile.
+        When account sync is enabled, signed-in study totals and session IDs
+        also go to Supabase. Guest activity stays on this device.
+      </Body>
+      <Body>
         Opening practice saves your answers and review dates on this device
         only. Everyone using this device profile shares them, and signing out
         keeps them.

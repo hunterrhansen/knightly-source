@@ -15,8 +15,20 @@ import {
   studySide,
 } from './master-study';
 
-export function MasterStudyScreen() {
-  const [game, select] = useState(() => dailyGame(new Date()));
+export type OfflineLesson = {
+  resume: number;
+  record: (ply: number) => void;
+  puzzles: () => void;
+  exit: () => void;
+  status: string;
+};
+export function MasterStudyScreen({
+  offline,
+}: {
+  offline?: OfflineLesson;
+} = {}) {
+  const [daily] = useState(() => dailyGame(new Date()));
+  const [game, select] = useState(daily);
   const [browse, setBrowse] = useState(false);
   const [opening, filter] = useState(game.opening);
   const styles = useStyles();
@@ -24,8 +36,12 @@ export function MasterStudyScreen() {
     <Page
       safeArea
       title={browse ? 'Master games' : 'Master study'}
-      onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      onBack={
+        offline?.exit ??
+        (() => (router.canGoBack() ? router.back() : router.replace('/')))
+      }
     >
+      {offline && <Body>{offline.status}</Body>}
       {browse ? (
         <>
           <Button onPress={() => setBrowse(false)}>Return to study</Button>
@@ -63,6 +79,8 @@ export function MasterStudyScreen() {
         <Lesson
           key={game.score}
           game={game}
+          offline={offline}
+          daily={game === daily}
           browse={() => {
             filter(game.opening);
             setBrowse(true);
@@ -73,11 +91,23 @@ export function MasterStudyScreen() {
   );
 }
 
-function Lesson({ game, browse }: { game: MasterGame; browse: () => void }) {
+function Lesson({
+  game,
+  browse,
+  offline,
+  daily,
+}: {
+  game: MasterGame;
+  browse: () => void;
+  offline?: OfflineLesson;
+  daily: boolean;
+}) {
   const styles = useStyles();
   const { moves, start, points } = useMemo(() => replay(game), [game]);
   const side = studySide(game);
-  const [ply, seek] = useState(0);
+  const [ply, seek] = useState(() =>
+    Math.min(moves.length, daily ? (offline?.resume ?? 0) : 0),
+  );
   const [guess, setGuess] = useState<string>();
   const previous = moves[ply - 1],
     next = moves[ply];
@@ -87,6 +117,7 @@ function Lesson({ game, browse }: { game: MasterGame; browse: () => void }) {
 
   const jump = (p: number) => {
     seek(p);
+    if (daily && p > ply) offline?.record(p);
     setGuess(undefined);
   };
   const attempt = (move: MoveAttempt) => {
@@ -178,7 +209,12 @@ function Lesson({ game, browse }: { game: MasterGame; browse: () => void }) {
             <Body>
               {master} won. Which idea could you use in your own games?
             </Body>
-            <Button onPress={() => router.replace('/practice?mode=lesson')}>
+            <Button
+              onPress={
+                offline?.puzzles ??
+                (() => router.replace('/practice?mode=lesson'))
+              }
+            >
               Practice puzzles · 15 min
             </Button>
             <Button variant="text" onPress={browse}>

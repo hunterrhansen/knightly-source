@@ -426,3 +426,50 @@ Export contracts using `tests/test_openapi_snapshot.py` with an explicit absolut
 `KNIGHTLY_SCHEMA_OUTPUT` and a dedicated local `KNIGHTLY_TEST_DATABASE_URL`.
 The pytest fixture creates isolated test databases and applies migrations there.
 Never generate schemas by initializing the app against a hosted database.
+
+## Offline study
+
+Use a new native binary containing Expo SQLite. For web run
+`npm run export:offline` and host the resulting dist directory on HTTPS with
+clean URLs (including /offline-study) and /study-sw.js served as JavaScript.
+A first connected visit must finish installing the service worker. It caches
+only the static study, games and review pages and build assets. It never caches authenticated
+API traffic. Open /offline-study, advance a move, disable networking, reload,
+resume the game and try the timer. Clearing site storage removes local progress.
+
+The saved-data staging site is on Expo Hosting (project `knightly-rebuild`):
+<https://knightly-rebuild--staging.expo.app>. With the staging values in `.env.local`,
+export as above, then run
+`npx eas-cli@24.12.1 deploy --non-interactive --alias staging`. Never add `--prod`.
+
+Guest study needs no account or database. To enable account sync in staging:
+
+1. Use an isolated Supabase project and configure Clerk as a third-party auth
+   provider with the same Clerk instance used by this build. Confirm the
+   session token carries the authenticated role and a Clerk user ID as sub.
+2. For an empty project apply [study.sql](../infra/supabase/study.sql) once in that project. Do
+   not apply it to a backup or the previous production database.
+   Existing Knightly staging already has this schema. For legacy staging only,
+   [the grant restrictions](../infra/supabase/protect-legacy-staging.sql)
+   remove client access to the three legacy tables without RLS.
+   Select only `knightly_sync` under Data API exposed schemas before enabling
+   the API. Keep `public` unexposed. The client sends Content-Profile on POST.
+   Run [the rollback-only checks](../infra/supabase/study.test.sql) on staging.
+3. Provide EXPO_PUBLIC_SUPABASE_URL (https://PROJECT.supabase.co) and
+   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (sb_publishable_ prefix) at build
+   time. Optionally supply EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY for sign-in
+   when the API cannot return configuration. A build with all three serves
+   accounts from [saved records](specs/2026-12-30-supabase-data-move-design.md)
+   and never calls EXPO_PUBLIC_API_URL.
+   Never put privileged keys in the bundle.
+   Metro's cache can keep the values of an earlier build: export with a fresh cache
+   when they change, and check which project the bundle names before publishing it.
+4. Sign in on both clients. Open Study offline, advance several moves on one,
+   then use Sync now on both menus. Check resume and elapsed practice time.
+   Repeat after an offline period, retry twice, then switch accounts and
+   verify isolation. Sync runs on entry, foreground and every 30 seconds
+   while the study screen is active. Guest progress stays local.
+
+This first version exchanges the account's full study history. Revisit
+incremental sync before broad rollout. The old review service and its
+database are still needed for imports, grading, account streaks and analysis.
