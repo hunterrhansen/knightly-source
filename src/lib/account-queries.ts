@@ -36,6 +36,8 @@ const groups = {
   plan: ['daily-review', 'deck'],
   /** New games imported: the library and what it feeds. */
   imported,
+  /** Changes arrived from the account's other devices: any of it. */
+  synced: ['import', 'games', 'suspended', ...answer],
   /** An account connected or synced: its import state, then as imported. */
   games: ['import', 'import-status', ...imported],
 } as const;

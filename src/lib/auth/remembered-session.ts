@@ -5,7 +5,7 @@ import { z } from 'zod';
 const schema = z.object({ userId: z.string(), sessionId: z.string() });
 export type Remembered = z.infer<typeof schema>;
 /** How long sign-in may take before the device's own copy opens without it. */
-const PATIENCE_MS = 4000;
+const PATIENCE_MS = 1000;
 const storageKey = (clerkKey: string) => `knightly.session.v1.${clerkKey}`;
 
 const parse = (stored: string | null) => {
@@ -16,8 +16,8 @@ const parse = (stored: string | null) => {
   }
 };
 
-/** Who was signed in here last, offered only while sign-in itself cannot be
- * reached, so saved data opens offline. It holds no credential and grants
+/** Who was signed in here last, offered only while sign-in itself is slow or
+ * cannot be reached, so saved data opens at once and offline. It holds no credential and grants
  * nothing on the server. Signing out forgets it. */
 export function useRememberedSession(
   enabled: boolean,

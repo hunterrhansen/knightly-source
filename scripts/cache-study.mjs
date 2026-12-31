@@ -13,6 +13,8 @@ const dir = process.argv[2] ?? 'dist';
 copyFileSync(join(dir, 'games/index.html'), join(dir, 'games.html'));
 // Pages that open from data on the device, by the address they answer.
 const pages = {
+  '^/$': 'index.html',
+  '^/practice/?$': 'practice.html',
   '^/games/?$': 'games/index.html',
   '^/openings/?$': 'openings.html',
   '^/games/[0-9]+/?$': 'games/[gameId].html',
@@ -51,7 +53,7 @@ self.addEventListener('fetch',event=>{
  const r=event.request
  const u=new URL(r.url)
  if(r.method!=='GET'||u.origin!==self.location.origin)return
- const page=['/','/offline-study','/sign-in'].includes(u.pathname)?'/offline-study.html':pages.find(([path])=>new RegExp(path).test(u.pathname))?.[1]
+ const page=['/offline-study','/sign-in'].includes(u.pathname)?'/offline-study.html':pages.find(([path])=>new RegExp(path).test(u.pathname))?.[1]
  if(r.mode==='navigate'&&page){
    event.respondWith((async()=>{
      // Static hosts answer 404 for a game's own address; the saved page is the right one.

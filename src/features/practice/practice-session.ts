@@ -36,7 +36,7 @@ import {
   schedule,
   thinkingSeconds,
 } from '../../lib/lesson-session';
-import { gradeLocally, trustedLine } from './local-grade';
+import { gradeLocally, trustedLine } from '../../lib/local-grade';
 import { nextReviewLine, previewLine, savedRating } from './next-review';
 import { QUESTION_COPY, type QuestionKind } from './threat-copy';
 import { whyNotThreat } from './threat-why';

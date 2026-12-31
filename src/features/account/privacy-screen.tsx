@@ -36,6 +36,11 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
         also go to Supabase. Guest activity stays on this device.
       </Body>
       <Body>
+        Answers to positions from your games are saved on this device, then sent
+        to your account when you are online. Signing out removes your account’s
+        data from this device, except answers that could not be sent yet.
+      </Body>
+      <Body>
         Opening practice saves your answers and review dates on this device
         only. Everyone using this device profile shares them, and signing out
         keeps them.

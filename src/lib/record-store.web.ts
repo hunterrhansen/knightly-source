@@ -1,17 +1,11 @@
-import {
-  createStore,
-  get,
-  promisifyRequest,
-  setMany,
-  type UseStore,
-} from 'idb-keyval';
-import type { SavedRecord } from './api/record-sync';
+import { createStore, get, promisifyRequest, type UseStore } from 'idb-keyval';
+import type { RecordChange, SavedRecord } from './api/record-sync';
 import type { RecordStore, StoredPage } from './record-store-types';
 import type { GameFacts } from './saved-games';
 
 // Keys start with the owner and what they hold, so one account's entries of
 // a kind are a single range.
-type Part = 'account' | 'facts' | 'game' | 'record';
+type Part = 'account' | 'facts' | 'game' | 'record' | 'change';
 type Account = Pick<StoredPage, 'revision' | 'complete'>;
 // Opened on first use: pages are also rendered at build time, without a browser.
 let opened: UseStore | undefined;
@@ -25,39 +19,59 @@ const part = (owner: string, name: Part) =>
 export const recordStore: RecordStore = {
   async open(owner) {
     // One transaction, so another tab's sync is either all here or not at all.
-    const [account, facts, records] = await store('readonly', (entries) =>
-      Promise.all([
-        promisifyRequest<Account | undefined>(entries.get([owner, 'account'])),
-        promisifyRequest<GameFacts[]>(entries.getAll(part(owner, 'facts'))),
-        promisifyRequest<SavedRecord[]>(entries.getAll(part(owner, 'record'))),
-      ]),
+    const [account, facts, records, changes] = await store(
+      'readonly',
+      (entries) =>
+        Promise.all([
+          promisifyRequest<Account | undefined>(
+            entries.get([owner, 'account']),
+          ),
+          promisifyRequest<GameFacts[]>(entries.getAll(part(owner, 'facts'))),
+          promisifyRequest<SavedRecord[]>(
+            entries.getAll(part(owner, 'record')),
+          ),
+          promisifyRequest<RecordChange[]>(
+            entries.getAll(part(owner, 'change')),
+          ),
+        ]),
     );
     return {
       revision: account?.revision ?? 0,
       complete: account?.complete ?? false,
       facts,
       records,
+      changes,
     };
   },
-  save: (owner, { games, records, revision, complete }) =>
-    setMany(
-      [
-        ...games.flatMap(({ id, game, facts }): [IDBValidKey, unknown][] => [
-          [[owner, 'game', id], game],
-          [[owner, 'facts', id], facts],
-        ]),
-        ...records.map((record): [IDBValidKey, unknown] => [
-          [owner, 'record', record.kind, record.id],
-          record,
-        ]),
-        [[owner, 'account'], { revision, complete }],
-      ],
-      store,
-    ),
+  save: (owner, { games, records, revision, complete, sent = [] }) =>
+    store('readwrite', (entries) => {
+      for (const { id, game, facts } of games) {
+        entries.put(game, [owner, 'game', id]);
+        entries.put(facts, [owner, 'facts', id]);
+      }
+      for (const record of records)
+        entries.put(record, [owner, 'record', record.kind, record.id]);
+      for (const { kind, id, updated_at } of sent) {
+        const waiting = entries.get([owner, 'change', kind, id]);
+        waiting.onsuccess = () => {
+          if (waiting.result?.updated_at === updated_at)
+            entries.delete([owner, 'change', kind, id]);
+        };
+      }
+      entries.put({ revision, complete }, [owner, 'account']);
+      return promisifyRequest(entries.transaction);
+    }),
   game: (owner, id) => get([owner, 'game', id], store),
+  change: (owner, changes) =>
+    store('readwrite', (entries) => {
+      for (const change of changes)
+        entries.put(change, [owner, 'change', change.kind, change.id]);
+      return promisifyRequest(entries.transaction);
+    }),
   clear: (owner) =>
     store('readwrite', (entries) => {
-      entries.delete(IDBKeyRange.bound([owner], [owner, []]));
+      for (const name of ['account', 'facts', 'game', 'record'] as const)
+        entries.delete(part(owner, name));
       return promisifyRequest(entries.transaction);
     }),
 };

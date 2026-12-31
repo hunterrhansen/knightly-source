@@ -7,6 +7,7 @@ import {
 import { mistakeLayers } from '../chess/mistake-layers';
 import { winPct } from '../chess/win-pct';
 import type { GameSummary, GamesPage } from './api/import-contract';
+import type { CardFeedback } from './api/practice-contract';
 import type { GameFilters } from './api/progress-contract';
 import type { SavedRecord } from './api/record-sync';
 import type { GameDetail } from './api/review-contract';
@@ -39,6 +40,12 @@ export type SavedMove = {
   layer?: string;
   time_trouble?: boolean;
   cause_facts?: CauseFacts | null;
+  /** The tactic the engine's move played, and whether yours did too. */
+  chance_motif?: string;
+  chance_found?: boolean;
+  /** Prepared practice: the solution line, and a grade for each first move. */
+  practice_line?: { fen: string; moves: string[] };
+  practice_grades?: { fen: string } & CardFeedback;
 };
 /** A `game` record: absent fields were empty in the old database. */
 export type SavedGame = {
@@ -68,7 +75,7 @@ export type SavedGame = {
   analysis?: { user_accuracy?: number; opponent_accuracy?: number };
 };
 
-const FACTS_VERSION = 1;
+const FACTS_VERSION = 2;
 /** What the games list needs from a game, kept beside it so opening the list
  * never reads every move. */
 export type GameFacts = {
@@ -96,6 +103,15 @@ export type GameFacts = {
   mistakes: number[];
   /** Each of your moves' tactic, by ply, when it has one. */
   patterns: Record<number, string>;
+  /** Your mistakes, and the win chance each lost: what practice leans toward. */
+  slips: {
+    ply: number;
+    kind: string;
+    layer: string | null;
+    lost: number;
+  }[];
+  /** Clear chances for each tactic: how many you found, of how many. */
+  chances: Record<string, [found: number, all: number]>;
 };
 export const isCurrent = (facts: GameFacts) => facts.version === FACTS_VERSION;
 
@@ -107,19 +123,19 @@ const MATE_BAR = 9800;
 const PAGE_SIZE = 50;
 const WEEK_DAYS = 7;
 /** Days a card must hold before its move has stopped slipping. */
-const STOPPED_DAYS = 11;
+export const STOPPED_DAYS = 11;
 const DAY_MS = 86_400_000;
 const sound = ['brilliant', 'great', 'best', 'excellent', 'good'];
 const slipped = ['mistake', 'miss', 'blunder'];
 /** Labels that name no tactic, so no puzzle can stand in for the position. */
-const nameless = ['other', 'pending', 'positional'];
+export const nameless = ['other', 'pending', 'positional'];
 
 const gameKey = (game: Pick<SavedGame, 'source' | 'source_id'>) =>
   `${game.source}:${game.source_id}`;
 
 /** A record key as the whole number that routes and responses use for a game:
  * the same on every device, without the old server's row numbers. */
-function gameId(key: string): number {
+export function gameId(key: string): number {
   let a = 0xdeadbeef;
   let b = 0x41c6ce57;
   for (let i = 0; i < key.length; i++) {
@@ -163,6 +179,12 @@ export function gameFacts(game: SavedGame): GameFacts {
   const mine = moves.filter((move) => move.is_user);
   const chances = mine.flatMap((move) => move.win_pct_after ?? []);
   const key = gameKey(game);
+  const found: GameFacts['chances'] = {};
+  for (const { chance_motif: motif, chance_found } of mine) {
+    if (!motif || nameless.includes(motif)) continue;
+    const [taken, all] = found[motif] ?? [0, 0];
+    found[motif] = [taken + (chance_found ? 1 : 0), all + 1];
+  }
   return {
     version: FACTS_VERSION,
     key,
@@ -196,6 +218,18 @@ export function gameFacts(game: SavedGame): GameFacts {
     patterns: Object.fromEntries(
       mine.flatMap((move) => (move.pattern ? [[move.ply, move.pattern]] : [])),
     ),
+    slips: mine
+      .filter((move) => slipped.includes(move.classification ?? ''))
+      .map((move) => ({
+        ply: move.ply,
+        kind: move.classification ?? '',
+        layer: move.layer ?? null,
+        lost: Math.max(
+          0,
+          (move.win_pct_before ?? 0) - (move.win_pct_after ?? 0),
+        ),
+      })),
+    chances: found,
   };
 }
 
@@ -222,7 +256,7 @@ export type Library = {
 };
 
 const eventNumber = (id: string) => Number(id.split(':')[2]) || 0;
-function parsed(value: unknown): unknown {
+export function parsed(value: unknown): unknown {
   if (typeof value !== 'string') return value;
   try {
     return JSON.parse(value);
@@ -270,7 +304,7 @@ export function buildLibrary(
     } else if (kind === 'mistake_card' && text.game) {
       const game = cards.get(text.game) ?? new Map();
       cards.set(text.game, game.set(Number(data.ply), data));
-    } else if (kind === 'card_review') {
+    } else if (kind === 'card_review' && data.rating) {
       const card = `${data.game}/${data.ply}`;
       const list = answers.get(card) ?? [];
       list.push({

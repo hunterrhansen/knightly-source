@@ -16,6 +16,7 @@ import {
   engineLinesSchema,
   gameDetailSchema,
 } from './review-contract';
+import { createSavedPractice } from './saved-practice-api';
 
 /** Lines are searched as deep as the saved analysis searched them. */
 const DEPTH = 18;
@@ -98,7 +99,9 @@ export function createSavedApi(
       405,
     );
   };
+  const practice = createSavedPractice(records, answer, find);
   return {
+    ...practice,
     games: (page, signal, filters = {}) =>
       answer(
         async () =>
@@ -169,28 +172,13 @@ export function createSavedApi(
     removeConnection: unavailable,
     overview: unavailable,
     patterns: unavailable,
-    learnMore: unavailable,
-    dailyReview: unavailable,
     journey: unavailable,
     keptNight: unavailable,
-    streakDays: unavailable,
-    finishReview: unavailable,
-    cardFeedback: unavailable,
-    deck: unavailable,
-    extraWatch: unavailable,
     startChallenge: unavailable,
     lessonIntro: unavailable,
     lessonIntroduced: unavailable,
-    answer: unavailable,
     unannouncedAnswer: unavailable,
-    suspendCard: unavailable,
-    unsuspendCard: unavailable,
-    suspendedCards: unavailable,
-    hint: unavailable,
-    answerLine: unavailable,
-    lineHint: unavailable,
     puzzleAnswer: unavailable,
-    threatAnswer: unavailable,
     puzzleHint: unavailable,
     me: unavailable,
     lookup: unavailable,

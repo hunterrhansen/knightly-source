@@ -64,6 +64,17 @@ function nextStability(
   );
 }
 
+/** The chance of remembering a move now, which falls as days pass. */
+export const recall = ({ stability, reviewedAt }: Memory, now: Date) =>
+  (1 +
+    (FACTOR *
+      Math.max(
+        0,
+        Math.floor((now.getTime() - Date.parse(reviewedAt)) / DAY_MS),
+      )) /
+      stability) **
+  DECAY;
+
 /** Spreads longer intervals a little, so moves learned together drift apart. */
 function fuzz(days: number, random: () => number) {
   if (days < 2.5) return days;

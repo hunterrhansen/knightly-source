@@ -2,8 +2,8 @@
 
 Status: **Accepted scope: saved data first.** The main account's
 5,066 records are loaded into Supabase staging and read back complete (December 30).
-Production is untouched. The app reads games and saved analysis from the records; practice,
-streaks and saving are not moved yet. Replaces the Oracle VM as the home
+Production is untouched. The app reads games and saved analysis from the records, practices due
+positions and threats, and saves answers, reviews and streaks. Replaces the Oracle VM as the home
 of accounts, games and learning progress. Hosting background is in
 [current status](../status.md).
 
@@ -62,6 +62,17 @@ function. The merge rule depends on the kind:
 - Not covered yet: removing records, such as when an account is deleted. Required
   before production.
 
+## Practice on the device
+
+- An answer is saved on the device first and sent with the next sync. Its ID is the
+  position and local day, so a position has one graded answer a day across devices.
+- The scheduler is the ported FSRS with the old backend's settings. The small random
+  spread of due dates is derived from the position, so the date shown is the date saved.
+- A move without a prepared grade is judged by the device's Stockfish at depth 14 against
+  the saved evaluation. On 36 borderline moves it agreed with a depth-24 desktop search on
+  26; the prepared grades agreed on 13. A failed search is never saved as a wrong answer.
+- Left out for now: puzzles, "Your move" questions, lesson intros and practice settings.
+
 ## Loading steps
 
 Each step needs approval before it touches a hosted database.
@@ -78,8 +89,10 @@ Each step needs approval before it touches a hosted database.
 3. **App (in progress).** Done: records download to the device and the games list,
    filters and game review read them, offline included. The answers match the old
    backend's for all 804 games (lists under 20 filters, details, 4,969 saved lines).
-   Next: practice with due cards, saving answers and finished reviews as events, then
-   streaks. Test on an iPhone, two devices offline and online, account switching and a
+   Practice, answers, finished reviews and streaks also work, offline included. Over 13
+   simulated days and 318 answers the queues, grades, due dates, memory state and streaks
+   equal the old backend's. Two simulated devices agree after syncing through `records.sql`.
+   Next: test on an iPhone, two real devices offline and online, account switching and a
    second user's isolation.
 4. **Production.** Resume the paused project (possible until December 2, 2027). Load both users with their production Clerk IDs, compare
    counts, then release.
@@ -97,8 +110,8 @@ The old backend also did work that must move into the app or be dropped:
 | --- | --- |
 | Show games and saved analysis | Done; a move without saved lines is searched on the device |
 | Progress stats | First release |
-| Mistake and threat practice, grading, scheduling | First release; port the FSRS scheduler and check it against the Python results |
-| Streaks and daily goal | First release |
+| Mistake and threat practice, grading, scheduling | Done |
+| Streaks and daily goal | Done |
 | Import from Lichess and Chess.com | Second release, called from the app; check browser access rules first |
 | Analyze new games | Second release, on-device Stockfish, recent games first |
 | Lessons, weakness model, coaching text | Later, one feature at a time |

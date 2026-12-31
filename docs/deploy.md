@@ -441,12 +441,16 @@ The saved-data staging site is on Expo Hosting (project `knightly-rebuild`):
 <https://knightly-rebuild--staging.expo.app>. With the staging values in `.env.local`,
 export as above, then run
 `npx eas-cli@24.12.1 deploy --non-interactive --alias staging`. Never add `--prod`.
+The alias can serve the previous deployment for a few minutes; the printed
+deployment URL is current at once.
 
 Guest study needs no account or database. To enable account sync in staging:
 
 1. Use an isolated Supabase project and configure Clerk as a third-party auth
    provider with the same Clerk instance used by this build. Confirm the
    session token carries the authenticated role and a Clerk user ID as sub.
+   Without the provider every sync gets 401 and the app says it could not refresh
+   games. Staging uses the Clerk development instance `cool-mammoth-5713.clerk.accounts.dev`.
 2. For an empty project apply [study.sql](../infra/supabase/study.sql) once in that project. Do
    not apply it to a backup or the previous production database.
    Existing Knightly staging already has this schema. For legacy staging only,

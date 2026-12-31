@@ -1,5 +1,11 @@
+import { hashKey } from '@tanstack/react-query';
 import { ApiError } from './api/api-error';
-import type { RecordPage, SavedRecord } from './api/record-sync';
+import {
+  PAGE_SIZE,
+  type RecordChange,
+  type RecordPage,
+  type SavedRecord,
+} from './api/record-sync';
 import type { RecordStore } from './record-store-types';
 import {
   buildLibrary,
@@ -15,14 +21,29 @@ export type SavedRecords = {
    * Later calls answer from the device, online or not. */
   library: () => Promise<Library>;
   game: (key: string) => Promise<SavedGame | undefined>;
-  /** Fetches what changed; does nothing while a sync is already running. */
+  /** Every record but the games, by `kind/id`, with this device's edits. */
+  all: () => Promise<ReadonlyMap<string, SavedRecord>>;
+  /** Saves edits on this device, then sends them when it is online. */
+  change: (edits: SavedRecord[]) => Promise<void>;
+  /** Sends this device's edits, then fetches what changed; does nothing while a sync is already running. */
   sync: () => Promise<void>;
   /** Called after a sync that changed something. */
   subscribe: (listener: () => void) => () => void;
+  /** Tries for a few seconds to send edits still waiting. */
+  flush: () => Promise<void>;
   dispose: () => void;
-  /** Ends the session and removes the account's data from this device. */
+  /** Ends the session and removes the account's data from this device.
+   * Edits the server never got stay, for the next time the account opens. */
   clear: () => Promise<void>;
 };
+
+/** Pages asked for at once when there is more than one. */
+const PARALLEL = 4;
+/** Edits sent at once; the server takes up to 500. */
+const MAX_SENT = 200;
+const FLUSH_MS = 5000;
+
+const keyOf = ({ kind, id }: SavedRecord) => `${kind}/${id}`;
 
 export function createSavedRecords({
   owner,
@@ -31,11 +52,16 @@ export function createSavedRecords({
 }: {
   owner: string;
   store: RecordStore;
-  fetchPage: (since: number, lifetime: AbortSignal) => Promise<RecordPage>;
+  fetchPage: (
+    since: number,
+    lifetime: AbortSignal,
+    changes: RecordChange[],
+  ) => Promise<RecordPage>;
 }): SavedRecords {
   const lifetime = new AbortController();
   const facts = new Map<string, GameFacts>();
   const records = new Map<string, SavedRecord>();
+  const unsent = new Map<string, RecordChange>();
   const listeners = new Set<() => void>();
   let revision = 0;
   let complete = false;
@@ -49,18 +75,32 @@ export function createSavedRecords({
 
   async function load() {
     const stored = await store.open(owner);
-    for (const game of stored.facts) {
-      let current: GameFacts | undefined = game;
-      if (!isCurrent(game)) {
-        // Worked out by an older version of the app: do it again from the game.
-        const saved = await store.game(owner, game.key);
-        current = saved && gameFacts(saved);
-      }
-      if (current) facts.set(current.key, current);
-    }
-    for (const record of stored.records)
-      records.set(`${record.kind}/${record.id}`, record);
     ({ revision, complete } = stored);
+    for (const game of stored.facts) facts.set(game.key, game);
+    const outdated = stored.facts.filter((game) => !isCurrent(game));
+    // Worked out by an older version of the app: do it again from the games,
+    // a few at a time because whole games are large, and keep the result.
+    for (let i = 0; i < outdated.length; i += PAGE_SIZE) {
+      const games = await Promise.all(
+        outdated.slice(i, i + PAGE_SIZE).map(async ({ key }) => {
+          const game = await store.game(owner, key);
+          return game ? [{ id: key, game, facts: gameFacts(game) }] : [];
+        }),
+      );
+      for (const game of games.flat()) facts.set(game.id, game.facts);
+      guard();
+      await store.save(owner, {
+        games: games.flat(),
+        records: [],
+        revision,
+        complete,
+      });
+    }
+    for (const record of stored.records) records.set(keyOf(record), record);
+    for (const change of stored.changes) {
+      unsent.set(keyOf(change), change);
+      records.set(keyOf(change), change);
+    }
   }
   function open() {
     opening ??= load().catch((error) => {
@@ -70,38 +110,80 @@ export function createSavedRecords({
     return opening;
   }
 
+  /** Pages after what is saved. Revisions are whole numbers and a full page
+   * holds PAGE_SIZE of them, so a page reaches at least the start of the next
+   * and no record can fall between two pages. */
+  function fetchPages(count: number, changes: RecordChange[]) {
+    const from = revision;
+    return Array.from({ length: count }, (_, index) => {
+      const page = fetchPage(
+        from + index * PAGE_SIZE,
+        lifetime.signal,
+        changes,
+      );
+      // Pages are read in order; one that is never read must not go unhandled.
+      page.catch(() => {});
+      return page;
+    });
+  }
+
   async function run() {
     await open();
     let changed = false;
     let more = true;
-    while (more) {
+    let count = 1;
+    while (more || unsent.size) {
       guard();
-      const page = await fetchPage(revision, lifetime.signal);
-      guard();
-      const games = page.records
-        .filter((record) => record.kind === 'game')
-        .map(({ id, data }) => {
-          const game = data as SavedGame;
-          return { id, game, facts: gameFacts(game) };
-        });
-      const rest = page.records.filter((record) => record.kind !== 'game');
-      const finished = complete || !page.more;
-      if (page.records.length || finished !== complete)
-        await store.save(owner, {
-          games,
-          records: rest,
-          revision: page.revision,
-          complete: finished,
-        });
-      for (const game of games) facts.set(game.facts.key, game.facts);
-      for (const record of rest)
-        records.set(`${record.kind}/${record.id}`, record);
-      if (page.more && page.revision <= revision)
-        throw new ApiError('invalid-response', 'Sync did not advance.');
-      changed ||= page.records.length > 0;
-      ({ revision, more } = page);
-      complete = finished;
-      library = undefined;
+      const start = revision;
+      // The answer to the edits holds them as merged with other devices'.
+      const sent = [...unsent.values()].slice(0, MAX_SENT);
+      for (const next of fetchPages(sent.length ? 1 : count, sent)) {
+        const page = await next;
+        guard();
+        // Pages overlap where revision numbers are missing. A later one that
+        // adds nothing is dropped, whatever it says about what follows.
+        if (revision > start && page.revision <= revision) continue;
+        if (page.more && page.revision <= revision)
+          throw new ApiError('invalid-response', 'Sync did not advance.');
+        const games = page.records
+          .filter((record) => record.kind === 'game')
+          .map(({ id, data }) => {
+            const game = data as SavedGame;
+            return { id, game, facts: gameFacts(game) };
+          });
+        const rest = page.records.filter((record) => record.kind !== 'game');
+        const finished = complete || !page.more;
+        if (page.records.length || sent.length || finished !== complete)
+          await store.save(owner, {
+            games,
+            records: rest,
+            revision: page.revision,
+            complete: finished,
+            sent,
+          });
+        for (const change of sent)
+          if (unsent.get(keyOf(change)) === change)
+            unsent.delete(keyOf(change));
+        for (const game of games) facts.set(game.facts.key, game.facts);
+        for (const record of rest) {
+          const key = keyOf(record);
+          // An edit made meanwhile is newer; it is sent next.
+          if (unsent.has(key)) continue;
+          const old = records.get(key);
+          records.set(key, record);
+          // This device's own edits coming back are no news.
+          changed ||=
+            !old ||
+            !sent.some((change) => keyOf(change) === key) ||
+            hashKey([old.data]) !== hashKey([record.data]);
+        }
+        changed ||= games.length > 0;
+        ({ revision, more } = page);
+        complete = finished;
+        library = undefined;
+        if (!more) break;
+      }
+      count = PARALLEL;
     }
     guard();
     if (changed) for (const listener of listeners) listener();
@@ -117,11 +199,15 @@ export function createSavedRecords({
     listeners.clear();
   }
 
+  async function ready() {
+    await open();
+    if (!complete) await sync();
+    guard();
+  }
+
   return {
     async library() {
-      await open();
-      if (!complete) await sync();
-      guard();
+      await ready();
       library ??= buildLibrary(facts.values(), records.values());
       return library;
     },
@@ -130,7 +216,33 @@ export function createSavedRecords({
       guard();
       return game;
     },
+    async all() {
+      await ready();
+      return records;
+    },
+    async change(edits) {
+      await open();
+      guard();
+      const updated_at = new Date().toISOString();
+      const changes = edits.map((edit) => ({ ...edit, updated_at }));
+      await store.change(owner, changes);
+      for (const change of changes) {
+        unsent.set(keyOf(change), change);
+        records.set(keyOf(change), change);
+      }
+      library = undefined;
+      // Offline, they wait on the device for the next sync.
+      sync().catch(() => {});
+    },
     sync,
+    async flush() {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const limit = new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, FLUSH_MS);
+      });
+      if (unsent.size) await Promise.race([sync().catch(() => {}), limit]);
+      clearTimeout(timer);
+    },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

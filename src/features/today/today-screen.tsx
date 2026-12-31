@@ -160,7 +160,7 @@ export function TodayScreen({
               {next.kind === 'game' ? 'Review your game' : 'Continue practice'}
             </Button>
           )}
-          {learnMore && (
+          {learnMore && state.review.learn_more > 0 && (
             <Button disabled={learnMore.busy} onPress={learnMore.onPress}>
               Practice more
             </Button>

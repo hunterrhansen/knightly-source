@@ -15,9 +15,13 @@ read-only startup caching is supported against that backend.
 A build given a Supabase project (`EXPO_PUBLIC_SUPABASE_*`) replaces the backend with
 the account's own records, kept on the device: `src/lib/saved-records.ts` syncs them
 into SQLite or IndexedDB (`record-store`), and `src/lib/api/saved-api.ts` answers the
-same `ApiClient` from them. Games and saved analysis work this way, offline included;
-other requests are refused until they are moved. When sign-in cannot be reached, the
-last signed-in account opens from the device; signing out removes its records.
+same `ApiClient` from them. Games, saved analysis, practice of due positions and threats,
+streaks and finished reviews work this way, offline included; other requests are refused
+until they are moved. Answers are kept as unsent changes beside the records and go out
+with the next sync; `src/lib/saved-practice.ts` picks what is due and
+`src/lib/api/saved-practice-api.ts` grades and schedules it. When sign-in cannot be
+reached, the last signed-in account opens from the device; signing out sends what it can
+and removes the records, keeping only answers that were never sent.
 See the [data move](docs/specs/2026-12-30-supabase-data-move-design.md).
 
 ## Ownership map

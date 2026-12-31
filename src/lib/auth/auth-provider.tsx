@@ -114,6 +114,7 @@ function ClerkSession({
           : null
       }
       getToken={token}
+      connected={!!live}
       signOut={async () => {
         clearReturnRoute();
         await clerk.signOut();

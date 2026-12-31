@@ -36,6 +36,8 @@ export function useSessionScope(): Session {
 type Props = PropsWithChildren<{
   identity: SessionIdentity | null;
   getToken: () => Promise<string | null>;
+  /** Sign-in has answered, so changes can be fetched. */
+  connected?: boolean;
   signOut: () => Promise<void>;
 }>;
 export function SessionBoundary(props: Props) {
@@ -66,6 +68,7 @@ export function SessionBoundary(props: Props) {
 function ActiveSession({
   identity,
   getToken,
+  connected = true,
   signOut,
   children,
   opened,
@@ -106,7 +109,7 @@ function ActiveSession({
   }, []);
   const records = scope?.records;
   useEffect(() => {
-    if (!records) return;
+    if (!records || !connected) return;
     // A failed sync leaves the saved data as it was; the next one catches up.
     const sync = () => {
       if (AppState.currentState !== 'background')
@@ -121,13 +124,14 @@ function ActiveSession({
       clearInterval(timer);
       subscription.remove();
     };
-  }, [records]);
+  }, [records, connected]);
   async function close() {
     if (signOutRunning.current) return;
     signOutRunning.current = true;
-    scope?.dispose();
     setPhase('closing');
     try {
+      await scope?.records?.flush();
+      scope?.dispose();
       await scope?.cache.clear();
       await scope?.records?.clear();
       await signOut();

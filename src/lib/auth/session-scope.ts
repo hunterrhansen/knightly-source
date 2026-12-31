@@ -58,11 +58,18 @@ export function createSessionScope(
     createSavedRecords({
       owner: identity.userId,
       store: recordStore,
-      fetchPage: (since, signal) =>
-        fetchRecords(service, identity.userId, getToken, since, signal),
+      fetchPage: (since, signal, changes) =>
+        fetchRecords(
+          service,
+          identity.userId,
+          getToken,
+          since,
+          signal,
+          changes,
+        ),
     });
   records?.subscribe(() => {
-    if (current) void invalidateAccount({ meKey, queryClient }, 'games');
+    if (current) void invalidateAccount({ meKey, queryClient }, 'synced');
   });
   const api = records
     ? createSavedApi(records, () => current)

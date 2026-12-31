@@ -20,6 +20,7 @@ export type TodayStart =
   | { kind: 'lesson'; done: number; total: number; href: string }
   | TodayStep;
 const LESSON_HREF = '/practice?mode=lesson';
+const EXTRA_HREF = '/practice?mode=extra';
 
 const focusNames = {
   safety: 'missed threats',
@@ -83,7 +84,9 @@ export type TodayState =
 function href(step: DailyReviewStep, review: DailyReview) {
   if (step.kind === 'game')
     return review.game ? `/review/${review.game.id}` : '/games';
-  return LESSON_HREF;
+  // A finished lesson serves nothing more; what is still due is extra.
+  const { done, total } = review.lesson;
+  return total > 0 && done >= total ? EXTRA_HREF : LESSON_HREF;
 }
 
 const withHrefs = (review: DailyReview) =>

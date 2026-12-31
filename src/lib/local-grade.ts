@@ -1,10 +1,10 @@
 import { Chess } from 'chess.js';
-import { playUci } from '../../chess/move';
+import { playUci } from '../chess/move';
 import type {
   PracticeCard,
   PracticeResult,
   PracticeStep,
-} from '../../lib/api/practice-contract';
+} from './api/practice-contract';
 
 const SKIP = '0000';
 const passing = (quality: string) =>

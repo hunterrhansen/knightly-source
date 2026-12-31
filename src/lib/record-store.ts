@@ -13,6 +13,10 @@ function open(): Promise<SQLiteDatabase> {
       );
       create table if not exists accounts (
         owner text primary key, revision integer not null, complete integer not null
+      );
+      create table if not exists changes (
+        owner text not null, kind text not null, id text not null,
+        updated_at text not null, data text not null, primary key (owner, kind, id)
       );`);
     return db;
   })().catch((error) => {
@@ -41,7 +45,14 @@ export const recordStore: RecordStore = {
       "select kind, id, data from records where owner = ? and kind <> 'game'",
       owner,
     );
+    const changes = await db.getAllAsync<{
+      kind: string;
+      id: string;
+      updated_at: string;
+      data: string;
+    }>('select kind, id, updated_at, data from changes where owner = ?', owner);
     return {
+      changes: changes.map((row) => ({ ...row, data: JSON.parse(row.data) })),
       revision: account?.revision ?? 0,
       complete: !!account?.complete,
       facts: facts.map((row) => JSON.parse(row.facts)),
@@ -68,6 +79,14 @@ export const recordStore: RecordStore = {
       } finally {
         await put.finalizeAsync();
       }
+      for (const { kind, id, updated_at } of page.sent ?? [])
+        await transaction.runAsync(
+          'delete from changes where owner = ? and kind = ? and id = ? and updated_at = ?',
+          owner,
+          kind,
+          id,
+          updated_at,
+        );
       await transaction.runAsync(
         'insert or replace into accounts (owner, revision, complete) values (?, ?, ?)',
         owner,
@@ -84,6 +103,20 @@ export const recordStore: RecordStore = {
       id,
     );
     return row ? JSON.parse(row.data) : undefined;
+  },
+  async change(owner, changes) {
+    const db = await open();
+    await db.withExclusiveTransactionAsync(async (transaction) => {
+      for (const { kind, id, updated_at, data } of changes)
+        await transaction.runAsync(
+          'insert or replace into changes (owner, kind, id, updated_at, data) values (?, ?, ?, ?, ?)',
+          owner,
+          kind,
+          id,
+          updated_at,
+          JSON.stringify(data),
+        );
+    });
   },
   async clear(owner) {
     const db = await open();

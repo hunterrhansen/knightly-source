@@ -84,6 +84,20 @@ test('a started lesson is returning until the streak is safe, then Today is done
   });
 });
 
+test('a finished lesson continues with an extra one while positions are still due', () => {
+  const state = todayState(
+    {
+      review: review({
+        plan: [{ kind: 'positions', done: false, count: 10, total: 98 }],
+        lesson: { done: 10, total: 10 },
+        streak: { ...review().streak, safe_today: true },
+      }),
+    },
+    hoursBeforeEnd(8),
+  );
+  expect(state).toMatchObject({ next: { href: '/practice?mode=extra' } });
+});
+
 test('reviewing the game makes Today done even with the lesson untouched', () => {
   const plan = review().plan.map((step) =>
     step.kind === 'game' ? { ...step, done: true } : step,
