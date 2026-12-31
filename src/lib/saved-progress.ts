@@ -10,7 +10,13 @@ import type {
 import type { SavedRecord } from './api/record-sync';
 import { type phases, tactics } from './game-stats';
 import { addDays, localDay, stamp } from './saved-days';
-import { type GameFacts, type Library, nameless, parsed } from './saved-games';
+import {
+  type GameFacts,
+  type Library,
+  nameless,
+  parsed,
+  playedTactic,
+} from './saved-games';
 import { memoryOf, type Practice, positionKey } from './saved-practice';
 
 /** Progress, worked out from the account's saved records. The rules are the
@@ -126,7 +132,7 @@ function strengthOf(library: Library, records: Records, period: Period) {
   const puzzles = puzzleTries(records).filter((puzzle) => puzzle.own);
   const count = (tactic: string, from: string | null, to: string): Rate => {
     const tries = [
-      ...answers.filter(({ game, ply }) => game.patterns[ply] === tactic),
+      ...answers.filter(({ game, ply }) => playedTactic(game, ply) === tactic),
       ...puzzles.filter(
         ({ themes }) =>
           themes.includes(tactic) &&

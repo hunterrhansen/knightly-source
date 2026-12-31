@@ -11,7 +11,7 @@ import {
 import Animated, { FadeIn } from 'react-native-reanimated';
 import type { BoardProps } from '../../chess/board';
 import { principleLabels } from '../../chess/mistake-layers';
-import { tacticNames } from '../../chess/tactics';
+import { mistakeName, tacticNames } from '../../chess/tactics';
 import { invalidateAccount } from '../../lib/account-queries';
 import { deckGrowth } from '../../lib/deck-growth';
 import { answerHaptic } from '../../lib/haptics';
@@ -294,9 +294,16 @@ export function PracticeLayout({
             : phase === 'answered' && e?.why
               ? `${state.message} ${e.why}`
               : state.message;
-  const tactic = card?.pattern ?? puzzle?.themes.find((t) => tacticNames[t]);
+  const mistake =
+    card && phase === 'answered'
+      ? mistakeName(card.pattern, card.pattern_side)
+      : undefined;
   const theme_ =
-    tactic && phase === 'answered' ? tacticNames[tactic] : undefined;
+    phase !== 'answered'
+      ? undefined
+      : card
+        ? mistake
+        : tacticNames[puzzle?.themes.find((t) => tacticNames[t]) ?? ''];
 
   // An answer's verdict slides over the bottom bar, as in Game review.
   const sheet = (filled: boolean) =>
@@ -315,7 +322,7 @@ export function PracticeLayout({
       <VerdictSheet
         fill={filled}
         tone="right"
-        evalText={theme_}
+        evalText={mistake ? undefined : theme_}
         points={
           state.award?.id.startsWith(`${e.positionId}:`)
             ? state.award
@@ -324,7 +331,7 @@ export function PracticeLayout({
         body={
           card?.unannounced && e.quality !== 'shown'
             ? yourMoveVerdict(card.unannounced, true).body
-            : e.nextReview
+            : [mistake && `${mistake}.`, e.nextReview].filter(Boolean).join(' ')
         }
         badge={e.quality !== 'shown'}
         title={
@@ -467,6 +474,8 @@ export function PracticeLayout({
   // A family puzzle: the tactic of the position just solved, somewhere else. Saying so is
   // what makes it read as deliberate rather than as a random puzzle.
   const sameIdea = shownItem?.kind === 'puzzle' && !!shownItem.family;
+  // After a tactic you allowed, it is a position to defend instead.
+  const defends = shownItem?.kind === 'puzzle' && !!shownItem.family?.defends;
   // A post's idea, announced (deck mode `taught`): the post names the puzzle,
   // so practice reads as the path's lesson rather than a random puzzle.
   const taught =
@@ -496,7 +505,7 @@ export function PracticeLayout({
       : test
         ? { kind: 'test' }
         : sameIdea
-          ? { kind: 'same-idea' }
+          ? { kind: 'same-idea', defends }
           : taught
             ? { kind: 'taught', place: taught.place, lesson: taught.lesson }
             : review
@@ -514,7 +523,9 @@ export function PracticeLayout({
           : test
             ? 'Practice check'
             : sameIdea
-              ? 'Same idea as the position you just solved'
+              ? defends
+                ? 'Defend, as in the position you just solved'
+                : 'Same idea as the position you just solved'
               : taught
                 ? `Lesson: ${taught.lesson}`
                 : review
@@ -542,7 +553,9 @@ export function PracticeLayout({
             : test
               ? 'Practice check'
               : sameIdea
-                ? 'Same idea'
+                ? defends
+                  ? 'Defend'
+                  : 'Same idea'
                 : taught
                   ? taught.lesson
                   : review

@@ -5,12 +5,14 @@ import {
   mistakePrinciple,
 } from '../chess/mistake-cause';
 import { mistakeLayers } from '../chess/mistake-layers';
+import { mistakeName, type TacticSide } from '../chess/tactics';
 import { winPct } from '../chess/win-pct';
 import type { GameSummary, GamesPage } from './api/import-contract';
 import type { GameFilters } from './api/progress-contract';
 import type { SavedRecord } from './api/record-sync';
 import type { GameDetail } from './api/review-contract';
 import { type GameStats, gameStats } from './game-stats';
+import { mistakeTactic } from './mistake-tactic';
 import type { SavedGame, SavedMove } from './saved-game-types';
 
 /** The games list and a game's detail, worked out from the account's saved
@@ -18,7 +20,8 @@ import type { SavedGame, SavedMove } from './saved-game-types';
 
 export type { SavedGame, SavedMove };
 
-const FACTS_VERSION = 3;
+/** Raised when a rule here changes, so saved games are worked out again. */
+const FACTS_VERSION = 4;
 /** What the games list needs from a game, kept beside it so opening the list
  * never reads every move. */
 export type Moment = 'critical' | 'calm';
@@ -47,6 +50,8 @@ export type GameFacts = {
   mistakes: number[];
   /** Each of your moves' tactic, by ply, when it has one. */
   patterns: Record<number, string>;
+  /** Whether you missed that tactic or allowed it. */
+  sides: Record<number, TacticSide>;
   /** The part of the game each named tactic came in. */
   phases: Record<number, string>;
   /** Moves to ask about with no sign whether there is anything to find: ones
@@ -85,6 +90,11 @@ export const nameless = ['other', 'pending', 'positional'];
 
 export const gameKey = (game: Pick<SavedGame, 'source' | 'source_id'>) =>
   `${game.source}:${game.source_id}`;
+
+/** The tactic a mistake's solution plays, when it plays one: not one the
+ * solution only avoids. */
+export const playedTactic = ({ patterns, sides }: GameFacts, ply: number) =>
+  sides[ply] === 'missed' ? patterns[ply] : undefined;
 
 /** A record key as the whole number that routes and responses use for a game:
  * the same on every device, without the old server's row numbers. */
@@ -149,6 +159,12 @@ export function gameFacts(game: SavedGame): GameFacts {
     const [taken, all] = found[motif] ?? [0, 0];
     found[motif] = [taken + (chance_found ? 1 : 0), all + 1];
   }
+  const wrong = mine.filter((move) => isClass(move, slipped) || move.pattern);
+  const fens = wrong.length ? positionsBefore(game) : [];
+  const tactics = wrong.map((move) => {
+    const fen = fens[move.ply - 1];
+    return { move, ...(fen ? mistakeTactic(move, fen) : { pattern: 'other' }) };
+  });
   return {
     version: FACTS_VERSION,
     key,
@@ -180,11 +196,14 @@ export function gameFacts(game: SavedGame): GameFacts {
     }),
     mistakes: mine.filter(makesCard).map((move) => move.ply),
     patterns: Object.fromEntries(
-      mine.flatMap((move) => (move.pattern ? [[move.ply, move.pattern]] : [])),
+      tactics.map(({ move, pattern }) => [move.ply, pattern]),
+    ),
+    sides: Object.fromEntries(
+      tactics.flatMap(({ move, side }) => (side ? [[move.ply, side]] : [])),
     ),
     phases: Object.fromEntries(
-      mine.flatMap((move) =>
-        move.pattern && move.phase && !nameless.includes(move.pattern)
+      tactics.flatMap(({ move, pattern }) =>
+        move.phase && !nameless.includes(pattern)
           ? [[move.ply, move.phase]]
           : [],
       ),
@@ -487,31 +506,23 @@ const causeLabels: Text = {
   backRank: 'Back-rank threat',
   loosePiece: 'Loose piece',
 };
-const tacticLabels: Text = {
-  hangingPiece: 'Loose piece',
-  fork: 'Fork',
-  pin: 'Pin',
-  skewer: 'Skewer',
-  discoveredAttack: 'Discovered attack',
-  backRankMate: 'Back-rank threat',
-  mate: 'Mate',
-  promotion: 'Promotion',
-  enPassant: 'En passant',
-  advancedPawn: 'Advanced pawn',
-  trappedPiece: 'Trapped piece',
-};
-
 /** A move's name: what caused the mistake, else its tactic, else its number. */
 const moveLabel = (
+  { patterns, sides }: GameFacts,
+  ply: number,
   move: SavedMove | undefined,
   cause: MistakeCause | null | undefined,
 ) =>
   causeLabels[cause?.cause_kind ?? ''] ??
-  tacticLabels[move?.pattern ?? ''] ??
+  mistakeName(patterns[ply], sides[ply]) ??
   (move?.move_number ? `Your move ${move.move_number}` : 'Your move');
 
 /** How a move of yours is shown on its own, away from its game. */
-export function moveCards(game: SavedGame, plies: Iterable<number>) {
+export function moveCards(
+  facts: GameFacts,
+  game: SavedGame,
+  plies: Iterable<number>,
+) {
   const fens = positionsBefore(game);
   return new Map(
     [...plies].flatMap((ply) => {
@@ -521,7 +532,7 @@ export function moveCards(game: SavedGame, plies: Iterable<number>) {
       const cause =
         fen && mistakeCause(fen, move.uci, move.layer, move.cause_facts);
       const { san, color } = move;
-      const label = moveLabel(move, cause || null);
+      const label = moveLabel(facts, ply, move, cause || null);
       const opponent = game.opponent ?? null;
       return [[ply, { san, label, opponent, color, fen }] as const];
     }),
@@ -593,7 +604,7 @@ export function gameDetail(
         ply: card.ply,
         state: card.state,
         due: card.due,
-        label: moveLabel(move, cause),
+        label: moveLabel(facts, card.ply, move, cause),
         reason: cause?.cause_text ?? null,
         held: card.held,
       };

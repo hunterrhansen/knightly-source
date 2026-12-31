@@ -40,12 +40,19 @@ Before release, verify native SQLite across restarts and VoiceOver, configure
 a separate Supabase project with Clerk, test two signed-in devices, and verify
 the web cache on the deployment host. See [deployment](deploy.md#offline-study).
 
-## Daily session (unreleased)
+## Daily session (staging build 80)
 
 Today is one session: your mistakes, openings and the master game in one list with
 one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-design.md)).
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
+
+## Mistake labels (unreleased)
+
+Your mistakes say "Missed a fork" or "Allowed a fork", and saved games are renamed when the
+app next opens ([rules and scores](specs/2026-10-18-tactic-recognition-design.md#as-built-on-the-device)).
+Check on a phone with the real account: how long that first open takes, how many older games
+have no saved lines, and whether the names look right.
 
 ## Web controller input (unreleased)
 
@@ -83,17 +90,17 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **77** (0.1.0), from `62f55fb` (the `staging` profile), is uploaded to
+Standalone build **80** (0.1.0), from `9c682ae` (the `staging` profile), is uploaded to
 App Store Connect; TestFlight availability is not confirmed. Its source is published as
-[ios-build-77](https://github.com/hunterrhansen/knightly-source/tree/ios-build-77).
-It has saved games and analysis from Supabase staging, openings, and daily practice with
-streaks, offline included; imports, puzzles and practice settings are not available in it.
-The branch `claude/import-games` adds those, not released yet
+[ios-build-80](https://github.com/hunterrhansen/knightly-source/tree/ios-build-80).
+It has the daily session, saved games from Supabase staging, import and analysis of new
+games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).
-The web staging site runs the same code. It shares its app ID with the beta, so it
-replaces build 73 on a phone. Practice, its engine grading and answers surviving a
-relaunch were checked in the iPhone simulator with the rescued records. Still to check:
-practice on a real iPhone, signed-in practice on staging, and syncing two real devices.
+It shares its app ID with the beta, so it replaces earlier builds on a phone. The web
+staging site runs the same code. Import, analysis, puzzles, settings and export
+were checked in the iPhone simulator, before the daily session was merged in. Still to
+check: a real iPhone, the daily session with puzzles, imported games reaching Supabase
+staging, and syncing two real devices.
 
 ## Current iOS beta
 

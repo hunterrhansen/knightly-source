@@ -44,6 +44,8 @@ const PARALLEL = 4;
 const MAX_SENT = 200;
 const GAME_SIZE = 8;
 const FLUSH_MS = 5000;
+/** Games worked out again at once, so the app stays responsive meanwhile. */
+const REWORKED = 20;
 
 /** The first edits that fit in one request. */
 function firstBatch(edits: Iterable<RecordChange>) {
@@ -97,9 +99,9 @@ export function createSavedRecords({
     const outdated = stored.facts.filter((game) => !isCurrent(game));
     // Worked out by an older version of the app: do it again from the games,
     // a few at a time because whole games are large, and keep the result.
-    for (let i = 0; i < outdated.length; i += PAGE_SIZE) {
+    for (let i = 0; i < outdated.length; i += REWORKED) {
       const games = await Promise.all(
-        outdated.slice(i, i + PAGE_SIZE).map(async ({ key }) => {
+        outdated.slice(i, i + REWORKED).map(async ({ key }) => {
           const game = await store.game(owner, key);
           return game ? [{ id: key, game, facts: gameFacts(game) }] : [];
         }),

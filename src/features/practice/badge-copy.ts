@@ -4,7 +4,7 @@ export type BadgeAbout = { title: string; body: string };
 /** The badge's own words, as practice-screen.tsx works them out for the item shown. */
 export type Badge =
   | { kind: 'safety'; part: string }
-  | { kind: 'same-idea' }
+  | { kind: 'same-idea'; defends: boolean }
   | { kind: 'taught'; place: string; lesson: string }
   | { kind: 'review' }
   | { kind: 'test' }
@@ -25,6 +25,11 @@ export function badgeAbout(badge: Badge): BadgeAbout {
         body: `Before every move: checks, captures, threats. ${SAFETY_PART[badge.part] ?? ''}`.trim(),
       };
     case 'same-idea':
+      if (badge.defends)
+        return {
+          title: 'Defend',
+          body: 'Your move let them in. Here, find the move that keeps you safe.',
+        };
       return {
         title: 'Same idea',
         body: 'The tactic you just found, in a new position. One idea, many shapes.',

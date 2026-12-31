@@ -31,6 +31,7 @@ const previewSamples: Sample[] = [
     classification: 'miss',
     opponent: 'Preview sample',
     pattern: 'mate',
+    pattern_side: 'missed',
     best: 'h5f7',
   },
   {
@@ -49,6 +50,7 @@ const previewSamples: Sample[] = [
     classification: 'miss',
     opponent: 'Preview sample',
     pattern: 'fork',
+    pattern_side: 'missed',
     best: 'g5f7',
   },
   {
@@ -65,6 +67,7 @@ const previewSamples: Sample[] = [
     classification: 'miss',
     opponent: 'Preview sample',
     pattern: 'mate',
+    pattern_side: 'missed',
     best: 'd8h4',
     // Coaching as the worker prepares it: a reason for a likely wrong move
     // (played in before the verdict) and the solution's why.
@@ -145,6 +148,7 @@ const raidSample: Sample = {
   classification: 'miss',
   opponent: 'Preview sample',
   pattern: 'fork',
+  pattern_side: 'missed',
   best: 'g5f7',
   line: ['g5f7', 'f8f7', 'c4f7'],
   threat: {

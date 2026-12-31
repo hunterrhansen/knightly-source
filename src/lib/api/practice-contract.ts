@@ -172,11 +172,16 @@ const puzzleSchema = z
     /** Coaching the worker prepared for this puzzle, or null until it has. */
     feedback: z.object(coachingFields).nullable().optional().catch(null),
     /**
-     * The review position this puzzle carries the same tactic as, when it was served as that
-     * card's family. Absent for an ordinary session puzzle.
+     * The review position this puzzle follows, when it was served as that card's family:
+     * the same tactic, or defending when that position allowed one (`defends`). Absent for
+     * an ordinary session puzzle.
      */
     family: z
-      .object({ game_id: z.number().int(), ply: z.number().int() })
+      .object({
+        game_id: z.number().int(),
+        ply: z.number().int(),
+        defends: z.boolean().optional(),
+      })
       .nullable()
       .optional()
       .catch(null),
@@ -261,6 +266,8 @@ const cardSchema = z
     fen_prev: fen.nullable().optional(),
     /** The tactic behind the mistake, when the backend has named one. */
     pattern: z.string().nullable().optional(),
+    /** Whether you missed that tactic or allowed it. */
+    pattern_side: z.enum(['missed', 'allowed']).nullable().optional(),
     /** The solution line this position is served with; answers name it. */
     line_key: lineKey,
     /** That line itself (learner moves at even indexes), for instant answers. */

@@ -337,6 +337,68 @@ describe('practice on the device', () => {
     expect((await store.open('a')).changes).toEqual([]);
   });
 
+  test('positions named by an older version are renamed and keep their schedule', async () => {
+    const store = deviceStore();
+    const old = {
+      ...played,
+      data: {
+        ...played.data,
+        start_fen: '6k1/8/8/8/3n4/8/3Q4/6K1 w - - 0 30',
+        moves_san: 'Qc3 Ne2+',
+        moves: [
+          {
+            ply: 1,
+            color: 'white',
+            is_user: true,
+            san: 'Qc3',
+            uci: 'd2c3',
+            best_san: 'Qxd4',
+            best_uci: 'd2d4',
+            classification: 'blunder',
+            eval_before: 900,
+            eval_after: 0,
+            eval_second: 300,
+            best_line: 'd2d4',
+            reply_line: 'd4e2 g1f2 e2c3',
+            pattern: 'hangingPiece',
+          },
+        ],
+      },
+    };
+    await openApp(store, async () => ({
+      records: [old, card],
+      revision: 5,
+      more: false,
+    })).records.sync();
+    const saved = await store.open('a');
+    const [facts] = saved.facts;
+    if (!facts) throw new Error('No game was saved.');
+    const reopened = createSavedRecords({
+      owner: 'a',
+      store: {
+        ...store,
+        open: async () => ({
+          ...saved,
+          facts: [{ ...facts, version: 3, patterns: { 1: 'pin' }, sides: {} }],
+        }),
+      },
+      fetchPage: offline,
+    });
+    const api = createSavedApi(reopened, () => true);
+    // The solution takes the loose knight, so that is what was missed.
+    expect((await api.deck()).card).toMatchObject({
+      pattern: 'hangingPiece',
+      pattern_side: 'missed',
+    });
+    expect((await reopened.all()).get('mistake_card/chesscom:9/1')).toEqual(
+      card,
+    );
+    // Each device works the name out itself, so no game is sent again.
+    const waiting = (await store.open('a')).changes.map(({ kind }) => kind);
+    expect(waiting).not.toContain('game');
+    expect(waiting).not.toContain('mistake_card');
+  });
+
   test('only the first answer of the day schedules a position', async () => {
     const { api, records } = await practiced();
     const deck = await api.deck();

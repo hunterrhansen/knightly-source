@@ -57,6 +57,9 @@ const simpleEndings = [
   'seventh-rank-4',
   'bishop-against-pawns',
 ];
+/** How far from your level a defending puzzle from the same part of the game
+ * may be, before one from another part is better. */
+const DEFENCE_SPREAD = 450;
 /** What practice falls back to when the post has nothing left to ask. */
 const tactics =
   'hangingPiece fork pin skewer discoveredAttack backRankMate mate promotion enPassant advancedPawn trappedPiece smotheredMate'.split(
@@ -252,22 +255,39 @@ export function lessonsAt(
     return;
   }
 
-  /** A puzzle with the same tactic as a position of yours. */
+  /** A puzzle like a position of yours: with the tactic you missed, or on
+   * defending when you allowed one. */
   function family(card: PracticePosition) {
     const { game, ply, key } = card;
     const tactic = game.patterns[ply];
     if (!tactic || nameless.includes(tactic)) return;
     const phase = game.phases[ply];
     const seed = `${today}:${key}`;
+    const inPhase = ({ themes }: Puzzle) => !!phase && themes.includes(phase);
+    const defence =
+      game.sides[ply] === 'allowed'
+        ? (pickPuzzle(
+            puzzles,
+            'defensiveMove',
+            target,
+            seed,
+            (other) =>
+              isNew(other) &&
+              inPhase(other) &&
+              Math.abs(other.rating - target) <= DEFENCE_SPREAD,
+          ) ?? pickPuzzle(puzzles, 'defensiveMove', target, seed, isNew))
+        : undefined;
     const puzzle =
+      defence ??
       pickPuzzle(
         puzzles,
         tactic,
         target,
         seed,
-        (other) => isNew(other) && !!phase && other.themes.includes(phase),
-      ) ?? pickPuzzle(puzzles, tactic, target, seed, isNew);
-    return puzzle && { card, puzzle };
+        (other) => isNew(other) && inPhase(other),
+      ) ??
+      pickPuzzle(puzzles, tactic, target, seed, isNew);
+    return puzzle && { card, puzzle, defends: puzzle === defence };
   }
   const triedToday = (key: string) =>
     tries.some(

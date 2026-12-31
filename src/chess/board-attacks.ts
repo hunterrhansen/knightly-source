@@ -13,6 +13,8 @@ export const fileOf = (square: number) => square % 8;
 export const rankOf = (square: number) => Math.floor(square / 8);
 export const indexOf = (square: Square) =>
   files.indexOf(square[0] ?? '') + (Number(square[1]) - 1) * 8;
+export const squareName = (square: number) =>
+  `${files[fileOf(square)]}${rankOf(square) + 1}` as Square;
 const at = (file: number, rank: number) =>
   file >= 0 && file < 8 && rank >= 0 && rank < 8 ? file + rank * 8 : undefined;
 export const otherSide = (color: Color): Color => (color === 'w' ? 'b' : 'w');

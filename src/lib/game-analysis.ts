@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { captures, tryUci } from '../chess/line-captures';
 import type { CauseFacts } from '../chess/mistake-cause';
 import { passedFen } from '../chess/move';
-import { tacticInLine, tacticOf, takesLoosePiece } from '../chess/move-tactics';
+import { tacticOf, takesLoosePiece } from '../chess/move-tactics';
 import { ApiError } from './api/api-error';
 import type { SavedRecord } from './api/record-sync';
 import type { EngineLine, UciEngine } from './engine/uci';
@@ -13,7 +13,6 @@ import {
   type GradedMove,
   gradeMoves,
   inTimeTrouble,
-  patternOf,
   summarize,
 } from './game-grading';
 import { stamp } from './saved-days';
@@ -171,13 +170,6 @@ async function explain(
     if (!mistakes.includes(move.classification)) continue;
     const reply = splitLine(move.reply_line);
     const missed = move.classification === 'miss';
-    const pattern = patternOf(move, fen, reply[0]);
-    move.pattern =
-      pattern !== 'pending'
-        ? pattern
-        : ((missed
-            ? tacticInLine(fen, splitLine(move.best_line))
-            : tacticInLine(fens[move.ply] ?? '', reply)) ?? 'other');
     if (!game.rated) continue;
     move.time_trouble = inTimeTrouble(game, move.ply, clocks);
     let threats: Threat[] | null = null;

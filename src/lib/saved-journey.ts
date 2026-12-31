@@ -8,6 +8,7 @@ import {
   type Library,
   nameless,
   parsed,
+  playedTactic,
   STOPPED_DAYS,
 } from './saved-games';
 import {
@@ -290,7 +291,7 @@ function walk(evidence: Evidence) {
           !card.data.suspended_at &&
           holds(card, stabilityOf(card), MASTERED_DAYS),
       )
-      .map((card) => card.game.patterns[card.ply]),
+      .map((card) => playedTactic(card.game, card.ply)),
   );
   const chancesOf = gameChances(evidence);
   const saved = (settingOf(records, 'wards_reached') ?? {}) as Reached;

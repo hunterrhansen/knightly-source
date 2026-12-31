@@ -31,7 +31,10 @@ export function createSavedProgress(
       if (game)
         read.set(
           facts,
-          new Map([...(read.get(facts) ?? []), ...moveCards(game, plies)]),
+          new Map([
+            ...(read.get(facts) ?? []),
+            ...moveCards(facts, game, plies),
+          ]),
         );
     }
     return moves.flatMap(({ game, ply, ...rest }) => {

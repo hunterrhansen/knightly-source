@@ -143,33 +143,6 @@ function classify(
   return result(drops.find(([least]) => drop >= least)?.[1] ?? 'excellent');
 }
 
-/** Whether something concrete was at stake, before anything is named. */
-function atStake(move: SavedMove) {
-  if (move.mate_after !== undefined) return true;
-  const sign = move.color === 'white' ? 1 : -1;
-  const other =
-    move.classification === 'miss' ? move.eval_second : move.eval_after;
-  return (
-    move.eval_before !== undefined &&
-    other !== undefined &&
-    sign * (move.eval_before - other) >= TACTIC_CP
-  );
-}
-/** What one of your mistakes came down to: for a miss, the tactic you had;
- * otherwise the one your move allowed. Pending when a single move does not
- * show it. */
-export function patternOf(move: SavedMove, fen: string, reply?: string) {
-  if (!atStake(move)) return 'positional';
-  if (move.classification === 'miss')
-    return (move.best_uci && tacticOf(fen, move.best_uci)) || 'pending';
-  const board = new Chess(fen);
-  board.move(move.san);
-  const found = reply && tacticOf(board.fen(), reply);
-  if (found) return found;
-  const sign = move.color === 'white' ? 1 : -1;
-  return sign * (move.mate_after ?? 0) < 0 ? 'mate' : 'pending';
-}
-
 /** The tactic or idea the engine's move carried when it clearly stood out, and
  * whether you found it. */
 export function chanceOf(

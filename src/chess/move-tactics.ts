@@ -9,11 +9,12 @@ import {
   otherSide,
   rankOf,
   type Squares,
+  squareName,
   squaresHolding,
   squaresOf,
   valueAt,
 } from './board-attacks';
-import { pieceValues, tryUci } from './line-captures';
+import { captures, pieceValues, tryUci } from './line-captures';
 
 /** The tactic a move or line carries out, by board geometry. The names are
  * Lichess's puzzle themes and the rules the retained backend's (patterns.py). */
@@ -23,6 +24,8 @@ const TARGET = 3;
 /** Five of one side's moves, about as long as one combination runs. */
 const LINE_PLIES = 10;
 const HEAVY = 5;
+/** A line has to win a piece for a pawn, or mate, to be a tactic. */
+const WINS = 2;
 
 /** Pieces of `side` that the one on `square` attacks and could win. */
 function targets(squares: Squares, square: number, side: Color) {
@@ -99,9 +102,10 @@ function traps(after: Chess, squares: Squares, me: Color) {
       isAttacked(squares, them, square)
     )
       return false;
-    const flights = after
-      .moves({ verbose: true })
-      .filter((move) => indexOf(move.from) === square);
+    const flights = after.moves({
+      verbose: true,
+      square: squareName(square),
+    });
     return (
       flights.length > 0 &&
       flights.every((move) => isAttacked(squares, me, indexOf(move.to)))
@@ -172,11 +176,19 @@ const decisive = [
   'advancedPawn',
   'hangingPiece',
 ];
-/** The tactic the side to move carries out somewhere in `line`. */
-export function tacticInLine(
+/** The tactic the side to move wins with in `line`: a shape that wins nothing
+ * has no name. `given` is what the other side has just taken. */
+export function winningTactic(
   fen: string,
   line: readonly string[],
+  given = 0,
 ): string | undefined {
+  // First, because most lines win nothing and naming a tactic is slow.
+  const end = new Chess(fen);
+  const me = end.turn();
+  const { gained } = captures(end, line, LINE_PLIES);
+  const wins = gained[me] - gained[otherSide(me)] - given >= WINS;
+  if (!wins && !(end.isCheckmate() && end.turn() !== me)) return;
   const board = new Chess(fen);
   const found = new Set<string>();
   for (const [index, uci] of line.slice(0, LINE_PLIES).entries()) {
@@ -184,9 +196,11 @@ export function tacticInLine(
     const move = tryUci(board, uci);
     if (!move) break;
     const tactic = index % 2 === 0 && tacticPlayed(before, move, board);
-    if (tactic) found.add(tactic);
+    // A piece taken later in a line is rarely what the line is about.
+    if (tactic && (index === 0 || tactic !== 'hangingPiece')) found.add(tactic);
   }
-  return decisive.find((name) => found.has(name));
+  const name = decisive.find((tactic) => found.has(tactic));
+  return wins || /mate/i.test(name ?? '') ? name : undefined;
 }
 
 /** Whether `uci` takes a minor piece or more that the other side left loose,

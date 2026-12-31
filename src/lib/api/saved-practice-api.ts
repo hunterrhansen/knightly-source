@@ -359,7 +359,8 @@ export function createSavedPractice(
       classification: move.classification ?? 'mistake',
       opponent: card.game.opponent,
       played_at: card.game.played_at,
-      pattern: move.pattern ?? null,
+      pattern: card.game.patterns[card.ply] ?? null,
+      pattern_side: card.game.sides[card.ply] ?? null,
       line_key: keyOf(exercise),
       line,
       feedback,
@@ -439,7 +440,11 @@ export function createSavedPractice(
       found && {
         puzzle: {
           ...servedPuzzle(found.puzzle),
-          family: { game_id: found.card.game.id, ply: found.card.ply },
+          family: {
+            game_id: found.card.game.id,
+            ply: found.card.ply,
+            defends: found.defends,
+          },
         },
         mode: 'volume' as const,
       };
@@ -957,7 +962,7 @@ export function createSavedPractice(
                       san: move.san,
                       move_number: move.move_number ?? Math.ceil(ply / 2),
                       color: move.color,
-                      pattern: move.pattern ?? null,
+                      pattern: facts.patterns[ply] ?? null,
                       opponent: facts.opponent,
                       played_at: facts.played_at,
                     },

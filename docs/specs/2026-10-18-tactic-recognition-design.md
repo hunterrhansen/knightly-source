@@ -6,6 +6,27 @@ tagger right on average, not per position, so a better tagger is not the bottlen
 motif tagger with three separate pieces, because it is currently one piece doing three jobs
 badly.
 
+## As built on the device
+
+`src/lib/mistake-tactic.ts` names each mistake and says whose tactic it was:
+
+- **Missed**: the solution stood out by 200cp and wins with the tactic. Practice says
+  "Missed a fork", and the follow-up puzzle has the same tactic.
+- **Allowed**: the opponent's reply wins with it, so the solution avoids it. Practice says
+  "Allowed a fork", and the follow-up is a defending puzzle (`defensiveMove`), from the same
+  part of the game when one is near your level. It never counts as skill at that tactic.
+- **No name**: nothing was at stake, or the line neither mates nor wins a piece for a pawn.
+  A loose piece counts only when the line's first move takes it.
+
+Names are worked out from the engine lines saved with each move, never stored back, so
+raising `FACTS_VERSION` in `saved-games.ts` renames every saved game on each device without
+new analysis or any change to review dates. Games analyzed before lines were kept keep the
+name they had.
+
+Scored against Lichess's labels on 12,758 bundled puzzles, 10.5% of names are wrong (27%
+before), or 27% without mates (49% before). Forks (39%) and trapped pieces (34%) are the
+weakest. The rules were chosen on the same puzzles, and real mistakes are not scored.
+
 Knightly's core loop is: your mistake becomes a card, and the card becomes a *family* of other
 positions carrying the same idea ([weakness model](2026-10-17-weakness-model-design.md) step 5).
 Everything rests on knowing what idea a mistake was about. Today that answer comes from about
