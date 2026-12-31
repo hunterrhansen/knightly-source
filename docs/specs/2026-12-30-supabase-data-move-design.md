@@ -71,7 +71,30 @@ function. The merge rule depends on the kind:
 - A move without a prepared grade is judged by the device's Stockfish at depth 14 against
   the saved evaluation. On 36 borderline moves it agreed with a depth-24 desktop search on
   26; the prepared grades agreed on 13. A failed search is never saved as a wrong answer.
-- Left out for now: puzzles, "Your move" questions, lesson intros and practice settings.
+- A lesson is ten places with the old mix: look for threats, the post's idea, your own
+  mistakes, and unannounced review. Puzzles fill what your positions leave.
+- 15,265 puzzles come with the app (0.6 MB compressed), spread evenly over themes and
+  difficulty by `scripts/puzzle-library.mjs`. A first try is one record per puzzle, so two
+  devices cannot count it twice.
+- Not made on the device: written coaching for new positions and puzzles, multi-move
+  solutions for new mistakes (they ask for the first move), and FSRS fitted to your answers.
+
+## New games on the device
+
+- `src/lib/chess-sites.ts` reads the public APIs of Chess.com (a month at a time) and
+  Lichess (100 games at a time), one request at a time, waiting after a rate limit.
+  Both allow calls from a browser page. Chess.com's answers can be up to a day old.
+- A game's ID is the site's own, so a repeat import, a second device or a rescued game
+  never makes a duplicate. Games are saved together with the place to go on from, so
+  an interrupted import continues there.
+- A new account imports 24 months. Accounts are checked on opening the app when the last
+  check is over 12 hours old, or when asked. Only standard chess is imported.
+- The newest 100 games are analyzed on the device, newest first, at 500,000 positions a
+  move by default (a setting). The engine, that number and the time are saved with each
+  game; an existing analysis is never replaced. Practice and review searches go first.
+- The labels, accuracy, tactic names and habits are ports of the old backend's; from the
+  saved evaluations they give the same result for all 51,203 rescued moves.
+- It runs only while the app is open.
 
 ## Loading steps
 
@@ -92,10 +115,9 @@ Each step needs approval before it touches a hosted database.
    Practice, answers, finished reviews and streaks also work, offline included. Over 13
    simulated days and 318 answers the queues, grades, due dates, memory state and streaks
    equal the old backend's. Two simulated devices agree after syncing through `records.sql`.
-   Next: test on an iPhone, two real devices offline and online, account switching and a
+   Next: two real devices offline and online, account switching and a
    second user's isolation.
-4. **Production.** Resume the paused project (possible until December 2, 2027). Load both users with their production Clerk IDs, compare
-   counts, then release.
+4. **Production.** See the [cutover list](#production-cutover).
 
 `infra/supabase/rescue/load-staging.sh` does step 2 in one run. It refuses any other
 project, asks for the password without showing or saving it, and stops unless the
@@ -108,13 +130,31 @@ The old backend also did work that must move into the app or be dropped:
 
 | Work | Proposal |
 | --- | --- |
-| Show games and saved analysis | Done; a move without saved lines is searched on the device |
-| Progress stats | First release |
-| Mistake and threat practice, grading, scheduling | Done |
-| Streaks and daily goal | Done |
-| Import from Lichess and Chess.com | Second release, called from the app; check browser access rules first |
-| Analyze new games | Second release, on-device Stockfish, recent games first |
-| Lessons, weakness model, coaching text | Later, one feature at a time |
+| Games, saved analysis, Progress and the path | Done |
+| Practice, grading, scheduling, streaks | Done |
+| Puzzles, "Your move", lesson intros, testing out of a post | Done |
+| Import from Lichess and Chess.com, analysis of new games | Done |
+| Settings and export | Done; the export is one JSON file |
+| Account deletion | Not done: the app says so. Needs record removal on the server |
+| Written coaching for new positions | Later |
+
+## Production cutover
+
+Nothing here is done; each step needs approval.
+
+1. Add record removal to `records.sql` and wire account deletion. App Store review
+   requires in-app deletion.
+2. Replace the stopped nightly backups: a scheduled GitHub Action that runs `pg_dump` and
+   puts an encrypted copy in the existing R2 bucket. It would also keep a free project from
+   pausing for inactivity. Restore one copy before relying on it.
+3. Check the organization's Supabase usage page. The quota grace period ended November 16,
+   2026, so going over a free limit can block requests.
+4. Resume the production project (possible until December 2, 2027), copy what it holds,
+   apply `records.sql`, and add production Clerk as its sign-in provider.
+5. Load both users under their production Clerk IDs and compare counts.
+6. Remove the `DEPLOY_HOST` setting that lets `deploy.yml` reach for the old Oracle
+   address, then point the website's domain at Expo Hosting.
+7. Release the web and iPhone builds with production settings.
 
 ## Risks
 
@@ -122,8 +162,6 @@ The old backend also did work that must move into the app or be dropped:
   offline, but sync stops until someone resumes the project.
 - Supabase's grace period for this organization ended November 16, 2026: exceeding a
   free quota can now block requests. Staging used 99 MB of 500 MB before the load.
-- Nightly backups ran on the VM and have stopped. A replacement is required before
-  production.
 - On-device analysis may grade moves differently from the server. Store the engine
   and version with each analysis and never overwrite rescued analysis silently.
 - Opening progress ([PR #368](https://github.com/hunterrhansen/knightly/pull/368)) is kept

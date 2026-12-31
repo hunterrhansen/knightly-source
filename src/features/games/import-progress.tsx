@@ -26,11 +26,11 @@ export function ImportProgress({
         }
         message={
           phase === 'processing'
-            ? 'You can leave this screen. Import continues in the background.'
+            ? 'You can leave this screen. Keep Knightly open until it finishes.'
             : phase === 'failed'
-              ? 'Some processing could not finish. Your imported games are kept; try syncing again.'
+              ? `${status?.last_run?.errors.join(' ')} Your imported games are kept; try syncing again.`
               : phase === 'empty'
-                ? 'Play a game on Chess.com, then sync again.'
+                ? 'Play a game, then sync again. New games can take a few hours to appear.'
                 : undefined
         }
       />
@@ -46,9 +46,6 @@ export function ImportProgress({
               ? 'Analyzing games'
               : 'Preparing your games'}
         </Body>
-      )}
-      {phase === 'processing' && !status?.current_run && (
-        <Body>Waiting for the import worker.</Body>
       )}
     </>
   );

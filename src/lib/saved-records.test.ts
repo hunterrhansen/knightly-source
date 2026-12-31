@@ -1,59 +1,10 @@
 import type { RecordPage } from './api/record-sync';
 import { createSavedApi } from './api/saved-api';
-import type { RecordStore, StoredAccount } from './record-store-types';
+import type { RecordStore } from './record-store-types';
 import { savedDays, streakOf } from './saved-days';
-import type { SavedGame } from './saved-games';
 import { createSavedRecords } from './saved-records';
+import { deviceStore } from './test-device-store';
 
-/** The device's storage, kept between launches of the app. */
-function deviceStore(): RecordStore {
-  const accounts = new Map<
-    string,
-    StoredAccount & { games: Map<string, SavedGame> }
-  >();
-  const account = (owner: string) => {
-    const saved: StoredAccount & { games: Map<string, SavedGame> } =
-      accounts.get(owner) ?? {
-        facts: [],
-        records: [],
-        changes: [],
-        revision: 0,
-        complete: false,
-        games: new Map(),
-      };
-    accounts.set(owner, saved);
-    return saved;
-  };
-  return {
-    open: async (owner) => account(owner),
-    async save(owner, page) {
-      const saved = account(owner);
-      for (const { id, game, facts } of page.games) {
-        saved.games.set(id, game);
-        saved.facts.push(facts);
-      }
-      const keys = page.records.map(({ kind, id }) => `${kind}/${id}`);
-      saved.records = saved.records.filter(
-        ({ kind, id }) => !keys.includes(`${kind}/${id}`),
-      );
-      saved.records.push(...page.records);
-      saved.changes = saved.changes.filter(
-        (change) => !page.sent?.includes(change),
-      );
-      saved.revision = page.revision;
-      saved.complete = page.complete;
-    },
-    game: async (owner, id) => account(owner).games.get(id),
-    async change(owner, changes) {
-      account(owner).changes.push(...changes);
-    },
-    async clear(owner) {
-      const { changes } = account(owner);
-      accounts.delete(owner);
-      account(owner).changes = changes;
-    },
-  };
-}
 const game = (id: string, opponent: string) => ({
   kind: 'game',
   id: `chesscom:${id}`,
@@ -331,7 +282,7 @@ describe('practice on the device', () => {
     const deck = await api.deck();
     expect(deck).toMatchObject({
       card: { ply: 1, san: 'f3', line: ['e2e4'] },
-      lesson: { done: 0, total: 1 },
+      lesson: { done: 0, total: 10 },
     });
     const saved = await answer(api, deck);
     // The day shown before the answer is the day the answer saves.
@@ -351,16 +302,38 @@ describe('practice on the device', () => {
     });
     expect(await reopened.api.deck()).toMatchObject({
       card: null,
-      lesson: { done: 1, total: 1 },
+      lesson: { done: 1, total: 10 },
       results: [{ mark: 'found' }],
     });
+    // Puzzles, which come with the app, fill the rest of the lesson.
+    for (let left = 9; left; left--) {
+      const { puzzle } = await reopened.api.deck();
+      const line = puzzle?.line ?? [];
+      const solve = () =>
+        reopened.api.puzzleAnswer({
+          id: puzzle?.id ?? '',
+          moves: line,
+          hinted: false,
+          redo: false,
+        });
+      expect(await solve()).toMatchObject({ status: 'solved' });
+      // Solving it again is not another answer.
+      await solve();
+    }
+    expect((await reopened.api.deck()).lesson).toEqual({ done: 10, total: 10 });
     expect((await reopened.api.dailyReview()).streak).toMatchObject({
       count: 1,
       safe_today: true,
     });
     await reopened.records.sync();
     await reopened.records.sync();
-    expect(sent).toEqual([['card_review', 'day', 'mistake_card'], []]);
+    expect(sent.at(-1)).toEqual([]);
+    expect(sent.flat().filter((kind) => kind === 'card_review')).toHaveLength(
+      1,
+    );
+    expect(
+      sent.flat().filter((kind) => kind === 'puzzle_attempt'),
+    ).toHaveLength(9);
     expect((await store.open('a')).changes).toEqual([]);
   });
 
@@ -395,7 +368,9 @@ describe('practice on the device', () => {
     const deck = await api.deck();
     jest.setSystemTime(new Date('2026-12-14T18:00:00Z'));
     await expect(answer(api, deck)).rejects.toMatchObject({ status: 409 });
-    expect((await records.all()).size).toBe(1);
+    expect((await records.all()).get('mistake_card/chesscom:9/1')).toEqual(
+      card,
+    );
   });
 
   test('an answer given during a sync is kept over the older copy arriving', async () => {
@@ -417,7 +392,7 @@ describe('practice on the device', () => {
     await answer(api, await api.deck());
     arrive({ records: [card], revision: 6, more: false });
     await syncing;
-    expect((await api.deck()).lesson).toEqual({ done: 1, total: 1 });
+    expect((await api.deck()).lesson).toEqual({ done: 1, total: 10 });
   });
 
   test('signing out offline keeps only the answers that were never sent', async () => {

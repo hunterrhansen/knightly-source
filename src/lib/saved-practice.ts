@@ -6,6 +6,7 @@ import {
   type GameFacts,
   gameId,
   type Library,
+  type Moment,
   nameless,
   parsed,
   STOPPED_DAYS,
@@ -36,9 +37,15 @@ const LEAD_GAME_DAYS = 3;
 /** Positions in a day's lesson. */
 const GOAL = 10;
 const NEW_THREATS = 5;
+/** More of them on taking loose pieces, while a post teaches it. */
+const LOOSE_THREATS = 10;
 const MAX_THREATS = 30;
 /** Threat questions between two positions where nothing is threatened. */
 const CALM_SHARE = 3;
+/** "Your move" questions a day, and the days before one may come back. */
+const MOMENTS = 2;
+const REST_DAYS = 30;
+const PUZZLES = 5;
 const DAY_MS = 86_400_000;
 const TREND_GAMES = 20;
 const MIN_TREND_GAMES = 10;
@@ -75,7 +82,7 @@ export function memoryOf(data: Data): Memory | undefined {
 
 /** Tactics by how often you find them, pulled toward your overall rate while
  * there are few chances to go by. */
-function weaknesses(games: GameFacts[], today: string) {
+export function weaknesses(games: GameFacts[], today: string) {
   const start = since(today, 90);
   const totals = new Map<string, [number, number]>();
   for (const game of games)
@@ -123,7 +130,7 @@ function trend(games: GameFacts[], today: string) {
   return { costs, focus };
 }
 
-const settingOf = (
+export const settingOf = (
   records: ReadonlyMap<string, SavedRecord>,
   key: string,
 ): unknown => parsed(records.get(`setting/${key}`)?.data.value);
@@ -147,8 +154,16 @@ export function practiceAt(
   const answers: Answer[] = [];
   const threatAnswers: Answer[] = [];
   const families = new Set<string>();
+  /** "Your move" questions answered, and the last day each was. */
+  const moments = new Map<string, string>();
+  let puzzles = 0;
   for (const { kind, id, data } of records.values()) {
     if (kind === 'puzzle_attempt') {
+      if (
+        data.source === 'knightly' &&
+        localDay(new Date(String(data.attempted_at))) === today
+      )
+        puzzles++;
       if (data.family_game && data.success)
         families.add(
           positionKey(String(data.family_game), Number(data.family_ply)),
@@ -165,7 +180,11 @@ export function practiceAt(
         data,
         due: data.due ? String(data.due) : null,
       });
-    else if (kind === 'card_review' || kind === 'threat_review') {
+    else if (kind === 'unannounced_answer') {
+      const day = localDay(new Date(String(data.answered_at)));
+      if (day > (moments.get(position.key) ?? ''))
+        moments.set(position.key, day);
+    } else if (kind === 'card_review' || kind === 'threat_review') {
       const at = String(data.reviewed_at);
       const day = localDay(new Date(at));
       (kind === 'card_review' ? answers : threatAnswers).push({
@@ -338,9 +357,37 @@ export function practiceAt(
         )
         .map(({ key }) => key),
     );
-  const done = cardsToday + threatsToday;
-  const total = done + remaining.length + asked.length;
-  const goal = Math.min(GOAL, total);
+  const momentsToday = [...moments.values()].filter(
+    (day) => day === today,
+  ).length;
+  /** A move of yours to ask about with no sign of what is there: positions
+   * long remembered and moves you found, or a quiet one when none is left. */
+  function nextMoment(): (Position & { kind: Moment }) | undefined {
+    if (momentsToday >= MOMENTS) return;
+    const rested = addDays(today, -REST_DAYS);
+    const isRested = (key: string) => (moments.get(key) ?? '') < rested;
+    const known = shown.find(
+      (card) =>
+        stability(card) >= MASTERED_DAYS &&
+        card.game.mistakes.includes(card.ply) &&
+        isRested(card.key),
+    );
+    if (known) return { ...known, kind: 'critical' };
+    const recent = library.games.filter(
+      (game) => game.rated && (game.played_at ?? '') >= since(today, 90),
+    );
+    for (const kind of ['critical', 'calm'] as const)
+      for (const game of recent)
+        for (const ply of game.moments[kind]) {
+          const key = positionKey(game.key, ply);
+          if (!cards.has(key) && isRested(key)) return { key, game, ply, kind };
+        }
+    return;
+  }
+  const moment = nextMoment();
+  const others = threatsToday + momentsToday;
+  const done = cardsToday + others;
+  const total = done + remaining.length + asked.length + (moment ? 1 : 0);
   const watch = settingOf(records, 'extra_watch') as Watch | undefined;
 
   return {
@@ -355,6 +402,26 @@ export function practiceAt(
     remaining,
     lessonQueue,
     asked,
+    /** A question on taking loose pieces, for a post taught by them. */
+    looseItem() {
+      const done = keysOn(threatAnswers, today);
+      const waiting = [...threats.values()]
+        .filter(({ key, data }) => data.kind === 'vision' && !done.has(key))
+        .sort(newest);
+      const [due] = waiting
+        .filter((item) => item.due && item.due <= today)
+        .sort((a, b) => (a.due ?? '').localeCompare(b.due ?? ''));
+      const met = introduced(threatAnswers, today).length;
+      return (
+        due ??
+        (met < NEW_THREATS + LOOSE_THREATS
+          ? waiting.find((item) => !item.due)
+          : undefined)
+      );
+    },
+    moment,
+    momentAnswered: (key: string) => moments.get(key) === today,
+    answers,
     /** Whether the day's graded answer to this position is already saved. */
     answered: (kind: 'card' | 'threat', key: string) =>
       keysOn(kind === 'card' ? answers : threatAnswers, today).has(key),
@@ -372,9 +439,11 @@ export function practiceAt(
     },
     suspended: cards.size - shown.length,
     day: { done, total },
-    lesson: { done: Math.min(done, goal), total: goal },
+    // Puzzles fill every place your own positions leave.
+    lesson: { done: Math.min(done + puzzles, GOAL), total: GOAL },
+    puzzles: { done: puzzles, session: PUZZLES, available: true },
     /** Answers so far today, as an extra lesson counts its own from. */
-    progress: { cards: cardsToday, others: threatsToday, puzzles: 0 },
+    progress: { cards: cardsToday, others, puzzles },
     watch: watch?.day === today ? watch : undefined,
     /** The newest positions no lesson has held, for an extra lesson. */
     unseen: unanswered.filter((card) => !card.data.reviews),

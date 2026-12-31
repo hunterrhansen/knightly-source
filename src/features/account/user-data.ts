@@ -24,17 +24,18 @@ export async function saveExport(
     throw new Error('File sharing is unavailable on this device.');
   const contents = await bytes(data);
   if (!isCurrent()) return;
+  const json = data.type === 'application/json';
   const file = new File(
     Paths.cache,
-    `knightly-export-${Date.now()}-${Math.random().toString(36).slice(2)}.zip`,
+    `knightly-export-${Date.now()}-${Math.random().toString(36).slice(2)}.${json ? 'json' : 'zip'}`,
   );
   try {
     file.create();
     file.write(contents);
     if (!isCurrent()) return;
     await Sharing.shareAsync(file.uri, {
-      mimeType: 'application/zip',
-      UTI: 'public.zip-archive',
+      mimeType: json ? 'application/json' : 'application/zip',
+      UTI: json ? 'public.json' : 'public.zip-archive',
       dialogTitle: 'Export Knightly data',
     });
   } finally {

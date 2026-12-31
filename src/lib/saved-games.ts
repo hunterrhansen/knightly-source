@@ -1,83 +1,27 @@
 import { Chess } from 'chess.js';
 import {
-  type CauseFacts,
+  type MistakeCause,
   mistakeCause,
   mistakePrinciple,
 } from '../chess/mistake-cause';
 import { mistakeLayers } from '../chess/mistake-layers';
 import { winPct } from '../chess/win-pct';
 import type { GameSummary, GamesPage } from './api/import-contract';
-import type { CardFeedback } from './api/practice-contract';
 import type { GameFilters } from './api/progress-contract';
 import type { SavedRecord } from './api/record-sync';
 import type { GameDetail } from './api/review-contract';
+import { type GameStats, gameStats } from './game-stats';
+import type { SavedGame, SavedMove } from './saved-game-types';
 
 /** The games list and a game's detail, worked out from the account's saved
  * records. The rules are the retained backend's (game_facts.py, watch.py). */
 
-type Side = 'white' | 'black';
-export type SavedMove = {
-  ply: number;
-  move_number?: number;
-  color: Side;
-  is_user?: boolean;
-  san: string;
-  uci: string;
-  best_san?: string;
-  best_uci?: string;
-  best_line?: string;
-  reply_line?: string;
-  eval_before?: number;
-  eval_after?: number;
-  eval_second?: number;
-  mate_before?: number;
-  mate_after?: number;
-  win_pct_before?: number;
-  win_pct_after?: number;
-  classification?: string;
-  clock_left?: number;
-  pattern?: string;
-  layer?: string;
-  time_trouble?: boolean;
-  cause_facts?: CauseFacts | null;
-  /** The tactic the engine's move played, and whether yours did too. */
-  chance_motif?: string;
-  chance_found?: boolean;
-  /** Prepared practice: the solution line, and a grade for each first move. */
-  practice_line?: { fen: string; moves: string[] };
-  practice_grades?: { fen: string } & CardFeedback;
-};
-/** A `game` record: absent fields were empty in the old database. */
-export type SavedGame = {
-  source: string;
-  source_id: string;
-  account?: string;
-  url?: string;
-  played_at?: string;
-  speed?: string;
-  rated?: boolean;
-  time_control?: string;
-  white: string;
-  black: string;
-  white_elo?: number;
-  black_elo?: number;
-  user_color?: Side;
-  user_outcome?: string;
-  user_accuracy?: number;
-  opponent?: string;
-  opponent_rating?: number;
-  eco?: string;
-  opening?: string;
-  start_fen?: string;
-  moves_san?: string;
-  moves?: SavedMove[];
-  lines?: { ply: number; depth: number; data: string }[];
-  analysis?: { user_accuracy?: number; opponent_accuracy?: number };
-};
+export type { SavedGame, SavedMove };
 
-const FACTS_VERSION = 2;
+const FACTS_VERSION = 3;
 /** What the games list needs from a game, kept beside it so opening the list
  * never reads every move. */
+export type Moment = 'critical' | 'calm';
 export type GameFacts = {
   version: number;
   key: string;
@@ -89,7 +33,7 @@ export type GameFacts = {
   speed: string | null;
   rated: boolean;
   time_control: string | null;
-  color: Side | null;
+  color: SavedMove['color'] | null;
   outcome: string | null;
   eco: string | null;
   opening: string | null;
@@ -103,6 +47,11 @@ export type GameFacts = {
   mistakes: number[];
   /** Each of your moves' tactic, by ply, when it has one. */
   patterns: Record<number, string>;
+  /** The part of the game each named tactic came in. */
+  phases: Record<number, string>;
+  /** Moves to ask about with no sign whether there is anything to find: ones
+   * where you found the only good move, and quiet ones. */
+  moments: Record<Moment, number[]>;
   /** Your mistakes, and the win chance each lost: what practice leans toward. */
   slips: {
     ply: number;
@@ -112,6 +61,8 @@ export type GameFacts = {
   }[];
   /** Clear chances for each tactic: how many you found, of how many. */
   chances: Record<string, [found: number, all: number]>;
+  /** What Progress counts. */
+  stats: GameStats;
 };
 export const isCurrent = (facts: GameFacts) => facts.version === FACTS_VERSION;
 
@@ -126,11 +77,13 @@ const WEEK_DAYS = 7;
 export const STOPPED_DAYS = 11;
 const DAY_MS = 86_400_000;
 const sound = ['brilliant', 'great', 'best', 'excellent', 'good'];
+const foundBest = ['best', 'great', 'brilliant'];
+const quiet = ['best', 'excellent', 'good'];
 const slipped = ['mistake', 'miss', 'blunder'];
 /** Labels that name no tactic, so no puzzle can stand in for the position. */
 export const nameless = ['other', 'pending', 'positional'];
 
-const gameKey = (game: Pick<SavedGame, 'source' | 'source_id'>) =>
+export const gameKey = (game: Pick<SavedGame, 'source' | 'source_id'>) =>
   `${game.source}:${game.source_id}`;
 
 /** A record key as the whole number that routes and responses use for a game:
@@ -155,17 +108,16 @@ export function gameId(key: string): number {
 const lost = (move: SavedMove) =>
   (move.win_pct_before ?? 0) - (move.win_pct_after ?? move.win_pct_before ?? 0);
 
-/** Whether a move of yours makes a card: a mistake whose best move was clearly
- * better than the engine's second choice. */
-function makesCard(move: SavedMove): boolean {
+/** Whether the best move was clearly better than the engine's second choice;
+ * undefined when nothing was second. */
+function standsOut(move: SavedMove): boolean | undefined {
   if (
     !move.is_user ||
     !move.best_uci ||
-    !slipped.includes(move.classification ?? '') ||
     move.eval_before === undefined ||
     move.eval_second === undefined
   )
-    return false;
+    return;
   const sign = move.color === 'white' ? 1 : -1;
   const best = sign * move.eval_before;
   const second = sign * move.eval_second;
@@ -173,6 +125,18 @@ function makesCard(move: SavedMove): boolean {
   if (best > MATE_BAR) return second <= MATE_BAR;
   return winPct(best) - winPct(second) >= CARD_GAP;
 }
+
+const isClass = (move: SavedMove, classes: readonly string[]) =>
+  classes.includes(move.classification ?? '');
+/** Whether a move of yours makes a card: a mistake with one clear answer. */
+const makesCard = (move: SavedMove) =>
+  isClass(move, slipped) && !!standsOut(move);
+/** Whether any safe move was fine: past the opening, with no mate about. */
+const isCalm = (move: SavedMove) =>
+  standsOut(move) === false &&
+  isClass(move, quiet) &&
+  move.phase !== 'opening' &&
+  (move.color === 'white' ? 1 : -1) * (move.eval_before ?? 0) <= MATE_BAR;
 
 export function gameFacts(game: SavedGame): GameFacts {
   const moves = game.moves ?? [];
@@ -218,6 +182,19 @@ export function gameFacts(game: SavedGame): GameFacts {
     patterns: Object.fromEntries(
       mine.flatMap((move) => (move.pattern ? [[move.ply, move.pattern]] : [])),
     ),
+    phases: Object.fromEntries(
+      mine.flatMap((move) =>
+        move.pattern && move.phase && !nameless.includes(move.pattern)
+          ? [[move.ply, move.phase]]
+          : [],
+      ),
+    ),
+    moments: {
+      critical: mine
+        .filter((move) => isClass(move, foundBest) && standsOut(move))
+        .map((move) => move.ply),
+      calm: mine.filter(isCalm).map((move) => move.ply),
+    },
     slips: mine
       .filter((move) => slipped.includes(move.classification ?? ''))
       .map((move) => ({
@@ -230,6 +207,7 @@ export function gameFacts(game: SavedGame): GameFacts {
         ),
       })),
     chances: found,
+    stats: gameStats(game, () => positionsBefore(game)),
   };
 }
 
@@ -290,7 +268,7 @@ export function buildLibrary(
   const solved = new Set<string>();
   for (const { kind, id, data } of records) {
     const text = data as Text;
-    if (kind === 'account' && text.source && text.handle)
+    if (kind === 'account' && text.source && text.handle && !text.removed_at)
       library.accounts.push({ source: text.source, handle: text.handle });
     else if (kind === 'player' && text.avatar_url)
       library.avatars.set(id.toLowerCase(), text.avatar_url);
@@ -523,6 +501,33 @@ const tacticLabels: Text = {
   trappedPiece: 'Trapped piece',
 };
 
+/** A move's name: what caused the mistake, else its tactic, else its number. */
+const moveLabel = (
+  move: SavedMove | undefined,
+  cause: MistakeCause | null | undefined,
+) =>
+  causeLabels[cause?.cause_kind ?? ''] ??
+  tacticLabels[move?.pattern ?? ''] ??
+  (move?.move_number ? `Your move ${move.move_number}` : 'Your move');
+
+/** How a move of yours is shown on its own, away from its game. */
+export function moveCards(game: SavedGame, plies: Iterable<number>) {
+  const fens = positionsBefore(game);
+  return new Map(
+    [...plies].flatMap((ply) => {
+      const move = game.moves?.[ply - 1];
+      if (!move) return [];
+      const fen = fens[ply - 1] ?? null;
+      const cause =
+        fen && mistakeCause(fen, move.uci, move.layer, move.cause_facts);
+      const { san, color } = move;
+      const label = moveLabel(move, cause || null);
+      const opponent = game.opponent ?? null;
+      return [[ply, { san, label, opponent, color, fen }] as const];
+    }),
+  );
+}
+
 export function gameDetail(
   library: Library,
   facts: GameFacts,
@@ -588,10 +593,7 @@ export function gameDetail(
         ply: card.ply,
         state: card.state,
         due: card.due,
-        label:
-          causeLabels[cause?.cause_kind ?? ''] ??
-          tacticLabels[move?.pattern ?? ''] ??
-          (move?.move_number ? `Your move ${move.move_number}` : 'Your move'),
+        label: moveLabel(move, cause),
         reason: cause?.cause_text ?? null,
         held: card.held,
       };

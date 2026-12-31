@@ -181,14 +181,20 @@ export function AccountSettingsPanels({ section }: { section?: string }) {
             : undefined
         }
         onDeleteAccount={
-          deleteIdentity
+          deleteIdentity && !scope.records
             ? () => {
                 setMessage('');
                 setDeleteOpen(true);
               }
             : undefined
         }
-        deleteUnavailable={!deleteIdentity}
+        deleteUnavailable={
+          scope.records
+            ? 'Coming soon. Deleting your account from the app is not ready yet.'
+            : deleteIdentity
+              ? undefined
+              : 'Account deletion is unavailable for this sign-in provider.'
+        }
         onRetry={query.error ? () => void query.refetch() : undefined}
       />
       {deleteOpen && (

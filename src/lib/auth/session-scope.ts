@@ -4,6 +4,7 @@ import { type ApiClient, createApi } from '../api/client';
 import { fetchRecords } from '../api/record-sync';
 import { createSavedApi } from '../api/saved-api';
 import { syncService } from '../api/study-sync';
+import { createGameImport, type GameImport } from '../game-import';
 import { createQueryCache } from '../query-cache';
 import { recordStore } from '../record-store';
 import { createSavedRecords, type SavedRecords } from '../saved-records';
@@ -19,6 +20,8 @@ export type SessionScope = {
   api: ApiClient;
   /** The account's data on this device, when the session is served from it. */
   records?: SavedRecords;
+  /** Brings in and analyzes that session's new games. */
+  imports?: GameImport;
   queryClient: QueryClient;
   meKey: readonly string[];
   cache: ReturnType<typeof createQueryCache>;
@@ -71,8 +74,13 @@ export function createSessionScope(
   records?.subscribe(() => {
     if (current) void invalidateAccount({ meKey, queryClient }, 'synced');
   });
+  const imports =
+    records &&
+    createGameImport(records, lifetime.signal, undefined, () => {
+      if (current) void invalidateAccount({ meKey, queryClient }, 'games');
+    });
   const api = records
-    ? createSavedApi(records, () => current)
+    ? createSavedApi(records, () => current, imports)
     : createApi({
         baseUrl: identity.apiOrigin,
         getToken,
@@ -84,6 +92,7 @@ export function createSessionScope(
     apiOrigin: identity.apiOrigin,
     api,
     records,
+    imports,
     queryClient,
     meKey,
     cache,

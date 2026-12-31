@@ -107,7 +107,7 @@ function ActiveSession({
       focusManager.setFocused(undefined);
     };
   }, []);
-  const records = scope?.records;
+  const { records, imports } = scope ?? {};
   useEffect(() => {
     if (!records || !connected) return;
     // A failed sync leaves the saved data as it was; the next one catches up.
@@ -115,16 +115,20 @@ function ActiveSession({
       if (AppState.currentState !== 'background')
         records.sync().catch(() => {});
     };
-    sync();
+    const resume = () => {
+      sync();
+      imports?.resume().catch(() => {});
+    };
+    resume();
     const timer = setInterval(sync, SYNC_MS);
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') sync();
+      if (state === 'active') resume();
     });
     return () => {
       clearInterval(timer);
       subscription.remove();
     };
-  }, [records, connected]);
+  }, [records, imports, connected]);
   async function close() {
     if (signOutRunning.current) return;
     signOutRunning.current = true;

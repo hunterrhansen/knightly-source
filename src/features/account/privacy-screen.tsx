@@ -24,10 +24,10 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
   return (
     <Page safeArea title="Privacy and licences">
       <Body>
-        This development foundation uses Clerk for account sign-in and the
-        Knightly backend for account capabilities. Connected Chess.com and
-        Lichess accounts supply public games for import and analysis. The
-        backend stores your practice and review progress.
+        Knightly uses Clerk for account sign-in. Your games, analysis, practice
+        and review progress are kept on this device and in your account online.
+        To import games, this device asks Chess.com and Lichess for the public
+        games of the accounts you connect.
       </Body>
       <Body>
         Offline study saves the date, game position, time and number solved on

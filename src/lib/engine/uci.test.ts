@@ -62,6 +62,27 @@ describe('UCI engine', () => {
     });
   });
 
+  it('sets a background search aside for a newer one, then finishes it', async () => {
+    const fake = fakeEngine();
+    const engine = createUciEngine(fake.transport);
+    const analysis = engine.search({
+      fen: start,
+      limit: { nodes: 500 },
+      background: true,
+    });
+    await settle();
+    const asked = engine.search({ fen: afterE4, limit: { depth: 8 } });
+    await settle();
+    expect(fake.sent.at(-1)).toBe('stop');
+    fake.output('info depth 3 score cp 11 pv a2a3', 'bestmove a2a3');
+    expect(fake.sent.at(-1)).toBe('go depth 8');
+    fake.output('info depth 8 score cp 22 pv e7e5', 'bestmove e7e5');
+    await expect(asked).resolves.toMatchObject({ bestmove: 'e7e5' });
+    expect(fake.sent.at(-1)).toBe('go nodes 500');
+    fake.output('info depth 9 score cp 33 pv d2d4', 'bestmove d2d4');
+    await expect(analysis).resolves.toMatchObject({ bestmove: 'd2d4' });
+  });
+
   it('never gives a superseded search result to the newer position', async () => {
     const fake = fakeEngine();
     const engine = createUciEngine(fake.transport);

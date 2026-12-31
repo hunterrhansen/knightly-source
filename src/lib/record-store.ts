@@ -1,5 +1,5 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
-import type { RecordStore } from './record-store-types';
+import type { RecordStore, StoredGame } from './record-store-types';
 
 let database: Promise<SQLiteDatabase> | undefined;
 function open(): Promise<SQLiteDatabase> {
@@ -25,6 +25,11 @@ function open(): Promise<SQLiteDatabase> {
   });
   return database;
 }
+
+const PUT =
+  'insert or replace into records (owner, kind, id, data, facts) values (?, ?, ?, ?, ?)';
+const gameRow = (owner: string, { id, game, facts }: StoredGame) =>
+  [owner, 'game', id, JSON.stringify(game), JSON.stringify(facts)] as const;
 
 export const recordStore: RecordStore = {
   async open(owner) {
@@ -62,18 +67,10 @@ export const recordStore: RecordStore = {
   async save(owner, page) {
     const db = await open();
     await db.withExclusiveTransactionAsync(async (transaction) => {
-      const put = await transaction.prepareAsync(
-        'insert or replace into records (owner, kind, id, data, facts) values (?, ?, ?, ?, ?)',
-      );
+      const put = await transaction.prepareAsync(PUT);
       try {
-        for (const { id, game, facts } of page.games)
-          await put.executeAsync(
-            owner,
-            'game',
-            id,
-            JSON.stringify(game),
-            JSON.stringify(facts),
-          );
+        for (const game of page.games)
+          await put.executeAsync(...gameRow(owner, game));
         for (const { kind, id, data } of page.records)
           await put.executeAsync(owner, kind, id, JSON.stringify(data), null);
       } finally {
@@ -104,9 +101,11 @@ export const recordStore: RecordStore = {
     );
     return row ? JSON.parse(row.data) : undefined;
   },
-  async change(owner, changes) {
+  async change(owner, changes, games) {
     const db = await open();
     await db.withExclusiveTransactionAsync(async (transaction) => {
+      for (const game of games)
+        await transaction.runAsync(PUT, ...gameRow(owner, game));
       for (const { kind, id, updated_at, data } of changes)
         await transaction.runAsync(
           'insert or replace into changes (owner, kind, id, updated_at, data) values (?, ?, ?, ?, ?)',

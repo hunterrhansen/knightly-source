@@ -24,11 +24,11 @@ export function useImportProgress() {
   useEffect(() => observeImportChanges(scope), [scope]);
   return { progress, status };
 }
-export function useChessLookup(handle: string) {
+export function useChessLookup(handle: string, source: 'chesscom' | 'lichess') {
   const { scope } = useSessionScope();
   return useQuery({
-    queryKey: [...scope.meKey, 'chesscom-lookup', handle.toLowerCase()],
-    queryFn: ({ signal }) => scope.api.lookup(handle, signal),
+    queryKey: [...scope.meKey, 'account-lookup', source, handle.toLowerCase()],
+    queryFn: ({ signal }) => scope.api.lookup(handle, signal, source),
     enabled: !!handle,
     staleTime: 60_000,
   });
@@ -40,7 +40,8 @@ export function useImportActions() {
     await invalidateAccount(scope, 'games');
   };
   const connect = useMutation({
-    mutationFn: (handle: string) => scope.api.connect(handle),
+    mutationFn: (account: { handle: string; source: 'chesscom' | 'lichess' }) =>
+      scope.api.connect(account.handle, undefined, account.source),
     onSuccess: refresh,
     retry: false,
   });

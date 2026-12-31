@@ -332,7 +332,7 @@ export function GamesView({
             style={styles.quietAction}
           >
             <Text style={styles.link}>
-              {connected === false ? 'Connect Chess.com' : 'Accounts & sync'}
+              {connected === false ? 'Connect account' : 'Accounts & sync'}
             </Text>
           </Pressable>
         </View>
@@ -368,7 +368,7 @@ export function GamesView({
             }
             description={
               connected === false && !filtered
-                ? 'Connect Chess.com to start learning from your games.'
+                ? 'Connect Chess.com or Lichess to start learning from your games.'
                 : filtered
                   ? 'Try another search or clear your filters.'
                   : filters.slips === 'slipped'
@@ -379,7 +379,7 @@ export function GamesView({
             }
           >
             {connected === false && !filtered ? (
-              <Button onPress={onAccounts}>Connect Chess.com</Button>
+              <Button onPress={onAccounts}>Connect account</Button>
             ) : filtered || filters.slips ? (
               <ListItem
                 label="View all games"

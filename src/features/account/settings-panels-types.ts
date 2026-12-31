@@ -16,6 +16,7 @@ export type SettingsPanelsProps = {
   connectionForm?: ReactNode;
   preview?: boolean;
   onDeleteAccount?: () => void;
-  deleteUnavailable?: boolean;
+  /** Why the account cannot be deleted here, when it cannot. */
+  deleteUnavailable?: string;
   onRetry?: () => void;
 };

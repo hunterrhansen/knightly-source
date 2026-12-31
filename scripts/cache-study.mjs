@@ -17,6 +17,12 @@ const pages = {
   '^/practice/?$': 'practice.html',
   '^/games/?$': 'games/index.html',
   '^/openings/?$': 'openings.html',
+  '^/progress/?$': 'progress/index.html',
+  '^/lesson-intro/?$': 'lesson-intro.html',
+  '^/watch/?$': 'watch.html',
+  '^/account/?$': 'account.html',
+  '^/account-settings/?$': 'account-settings.html',
+  '^/connect-games/?$': 'connect-games.html',
   '^/games/[0-9]+/?$': 'games/[gameId].html',
   '^/review/[0-9]+/?$': 'review/[gameId].html',
 };

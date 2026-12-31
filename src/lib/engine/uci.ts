@@ -28,6 +28,8 @@ type SearchRequest = Readonly<{
   moves?: readonly string[];
   multipv?: number;
   limit: SearchLimit;
+  /** Waits for the engine to be free, and starts over after a newer search. */
+  background?: boolean;
   onUpdate?: (lines: readonly EngineLine[]) => void;
 }>;
 type SearchResult = Readonly<{
@@ -42,7 +44,8 @@ export interface UciEngine {
   /**
    * Runs one search. A newer search or an abort supersedes it: the engine is
    * stopped and the superseded promise rejects with an `AbortError`, so a late
-   * `bestmove` can never be mistaken for the newer position's result.
+   * `bestmove` can never be mistaken for the newer position's result. A
+   * background search gives way to the others instead; only one may wait.
    */
   search(request: SearchRequest, signal?: AbortSignal): Promise<SearchResult>;
 }
@@ -129,6 +132,7 @@ export function createUciEngine(
   let waiting: { token: string; resolve: () => void }[] = [];
   let current: Job | undefined;
   let next: Job | undefined;
+  let idle: Job | undefined;
   let multipv = 1;
 
   function settle(job: Job, outcome: SearchResult | Error) {
@@ -147,8 +151,10 @@ export function createUciEngine(
     failure = new Error(message);
     if (current) settle(current, failure);
     if (next) settle(next, failure);
+    if (idle) settle(idle, failure);
     current = undefined;
     next = undefined;
+    idle = undefined;
   }
 
   function receive(lines: readonly string[]) {
@@ -170,10 +176,16 @@ export function createUciEngine(
         const job = current;
         current = undefined;
         const move = line.split(/\s+/)[1];
-        settle(job, {
-          bestmove: move && move !== '(none)' ? move : null,
-          lines: job.lines.filter(Boolean),
-        });
+        if (job.request.background && job.stopping && !job.settled) {
+          // A newer search needed the engine: this one starts over after it.
+          job.stopping = false;
+          job.lines = [];
+          idle = job;
+        } else
+          settle(job, {
+            bestmove: move && move !== '(none)' ? move : null,
+            lines: job.lines.filter(Boolean),
+          });
         pump();
       }
     }
@@ -198,9 +210,10 @@ export function createUciEngine(
   }
 
   function pump() {
-    if (current || !next || failure) return;
-    const job = next;
-    next = undefined;
+    const job = next ?? idle;
+    if (current || !job || failure) return;
+    if (job === next) next = undefined;
+    else idle = undefined;
     current = job;
     const { fen, moves, limit } = job.request;
     const wanted = Math.max(1, job.request.multipv ?? 1);
@@ -241,15 +254,21 @@ export function createUciEngine(
         };
         function cancel() {
           if (next === job) next = undefined;
+          if (idle === job) idle = undefined;
           if (current === job) stopCurrent();
           settle(job, abortError());
         }
         signal?.addEventListener('abort', cancel, { once: true });
-        if (next) settle(next, abortError());
-        next = job;
-        if (current) {
-          settle(current, abortError());
-          stopCurrent();
+        if (request.background) {
+          if (idle) settle(idle, abortError());
+          idle = job;
+        } else {
+          if (next) settle(next, abortError());
+          next = job;
+          if (current) {
+            if (!current.request.background) settle(current, abortError());
+            stopCurrent();
+          }
         }
         ready().then(pump, (error: Error) => settle(job, error));
       });

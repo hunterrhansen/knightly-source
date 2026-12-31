@@ -9,6 +9,7 @@
     "includes": [
       "**",
       "!src/features/openings/repertoires.json",
+      "!src/lib/puzzle-library.json",
       "!docs",
       "!assets",
       "!package-lock.json",

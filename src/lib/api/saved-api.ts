@@ -1,5 +1,6 @@
 import { explainMove, type Searched } from '../../chess/engine-line-text';
 import { getStockfish } from '../engine/stockfish';
+import { createGameImport, type GameImport } from '../game-import';
 import {
   type GameFacts,
   gameDetail,
@@ -10,13 +11,19 @@ import {
 import type { SavedRecords } from '../saved-records';
 import { ApiError } from './api-error';
 import type { ApiClient } from './client';
-import { gamesSchema } from './import-contract';
+import {
+  gamesSchema,
+  linkedAccountSchema,
+  lookupSchema,
+} from './import-contract';
 import {
   type EngineLines,
   engineLinesSchema,
   gameDetailSchema,
 } from './review-contract';
 import { createSavedPractice } from './saved-practice-api';
+import { createSavedProgress } from './saved-progress-api';
+import { createSavedSettings } from './saved-settings-api';
 
 /** Lines are searched as deep as the saved analysis searched them. */
 const DEPTH = 18;
@@ -64,6 +71,7 @@ function requestedLines(data: string): EngineLines | undefined {
 export function createSavedApi(
   records: SavedRecords,
   isCurrent: () => boolean,
+  imports: GameImport = createGameImport(records, new AbortController().signal),
 ): ApiClient {
   async function answer<T>(
     work: () => Promise<T>,
@@ -102,6 +110,8 @@ export function createSavedApi(
   const practice = createSavedPractice(records, answer, find);
   return {
     ...practice,
+    ...createSavedProgress(records, answer),
+    ...createSavedSettings(records, answer, imports),
     games: (page, signal, filters = {}) =>
       answer(
         async () =>
@@ -140,13 +150,15 @@ export function createSavedApi(
     onboarding: (signal) =>
       answer(async () => {
         const { accounts, games } = await records.library();
+        const analysed = games.filter((game) => game.analysed).length;
+        const { step } = imports.status();
         return {
           accounts,
           games: games.length,
-          analysed: games.filter((game) => game.analysed).length,
-          target: games.length,
-          working: false,
-          step: null,
+          analysed,
+          target: analysed + (await imports.waiting()).length,
+          working: step !== null,
+          step,
           summary: {
             blunders: 0,
             mistakes: 0,
@@ -157,32 +169,21 @@ export function createSavedApi(
           findings: [],
         };
       }, signal),
-    importStatus: async () => ({
-      queued: [],
-      current_run: null,
-      last_run: null,
-    }),
-    exportData: unavailable,
+    importStatus: async () => imports.status(),
     deleteAccount: unavailable,
-    settings: unavailable,
-    setAnalysis: unavailable,
-    setPractice: unavailable,
-    setTimezone: unavailable,
-    setWatch: unavailable,
-    removeConnection: unavailable,
-    overview: unavailable,
-    patterns: unavailable,
-    journey: unavailable,
-    keptNight: unavailable,
-    startChallenge: unavailable,
-    lessonIntro: unavailable,
-    lessonIntroduced: unavailable,
-    unannouncedAnswer: unavailable,
-    puzzleAnswer: unavailable,
-    puzzleHint: unavailable,
     me: unavailable,
-    lookup: unavailable,
-    connect: unavailable,
-    sync: unavailable,
+    lookup: (handle, signal, source = 'chesscom') =>
+      answer(
+        async () =>
+          lookupSchema.parse(await imports.lookup(source, handle, signal)),
+        signal,
+      ),
+    connect: (handle, signal, source = 'chesscom') =>
+      answer(
+        async () =>
+          linkedAccountSchema.parse(await imports.connect(source, handle)),
+        signal,
+      ),
+    sync: async () => ({ started: true, queued: imports.start() }),
   };
 }

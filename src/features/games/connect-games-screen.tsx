@@ -10,6 +10,7 @@ import {
   Notice,
   Page,
   TextField,
+  ToggleGroup,
   useFoundationStyles,
 } from '../../ui';
 import { ImportProgress } from './import-progress';
@@ -18,14 +19,17 @@ import {
   useImportActions,
   useImportProgress,
 } from './use-games';
+
+const sites = { chesscom: 'Chess.com', lichess: 'Lichess' };
 export function ConnectGamesScreen() {
   const styles = useStyles();
   const foundationStyles = useFoundationStyles();
+  const [source, setSource] = useState<keyof typeof sites>('chesscom');
   const [handle, setHandle] = useState('');
   const [submitted, setSubmitted] = useState('');
   const [validation, setValidation] = useState('');
   const pending = useRef(false);
-  const lookup = useChessLookup(submitted);
+  const lookup = useChessLookup(submitted, source);
   const { progress, status } = useImportProgress();
   const { connect, sync } = useImportActions();
   const working =
@@ -35,7 +39,7 @@ export function ConnectGamesScreen() {
   function search() {
     const value = handle.trim();
     if (!/^[A-Za-z0-9_-]{2,40}$/.test(value)) {
-      setValidation('Enter your Chess.com username, not a profile URL.');
+      setValidation(`Enter your ${sites[source]} username, not a profile URL.`);
       return;
     }
     setValidation('');
@@ -46,7 +50,7 @@ export function ConnectGamesScreen() {
     if (!lookup.data || pending.current) return;
     pending.current = true;
     try {
-      await connect.mutateAsync(lookup.data.handle);
+      await connect.mutateAsync({ handle: lookup.data.handle, source });
       setSubmitted('');
     } catch {
       /* The mutation error is shown below. */
@@ -55,9 +59,9 @@ export function ConnectGamesScreen() {
     }
   }
   return (
-    <Page safeArea avoidKeyboard title="Connect Chess.com">
+    <Page safeArea avoidKeyboard title="Game accounts">
       <Body>
-        Import your public games. Knightly never asks for your Chess.com
+        Import your public games. Knightly never asks for your chess-site
         password.
       </Body>
       {!progress.data ? (
@@ -98,12 +102,27 @@ export function ConnectGamesScreen() {
             </>
           ) : (
             <>
-              <Text style={styles.label}>Chess.com username</Text>
+              <ToggleGroup
+                label="Game site"
+                value={source}
+                disabled={connect.isPending}
+                onChange={(value) => {
+                  setSource(value);
+                  setSubmitted('');
+                  setValidation('');
+                  connect.reset();
+                }}
+                options={[
+                  { value: 'chesscom', label: sites.chesscom },
+                  { value: 'lichess', label: sites.lichess },
+                ]}
+              />
+              <Text style={styles.label}>{sites[source]} username</Text>
               <TextField
-                label="Chess.com username"
+                label={`${sites[source]} username`}
                 hideLabel
                 variant="search"
-                accessibilityLabel="Chess.com username"
+                accessibilityLabel={`${sites[source]} username`}
                 value={handle}
                 onChangeText={(value) => {
                   setHandle(value);

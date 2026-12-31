@@ -2,9 +2,11 @@ import { Chess } from 'chess.js';
 import { captures, tryUci } from '../../chess/line-captures';
 import { passedFen } from '../../chess/move';
 import { winPct } from '../../chess/win-pct';
+import { posts } from '../curriculum';
 import { getStockfish } from '../engine/stockfish';
 import type { Rating } from '../fsrs';
 import { gradeLocally, trustedLine } from '../local-grade';
+import { lineKey, loadPuzzles, servedPuzzle } from '../puzzles';
 import {
   dayEnd,
   localDay,
@@ -15,13 +17,13 @@ import {
 } from '../saved-days';
 import {
   type GameFacts,
-  gameId,
   type Library,
   parsed,
   positionsBefore,
   type SavedGame,
   type SavedMove,
 } from '../saved-games';
+import { introOf, type Lessons, lessonsAt } from '../saved-lessons';
 import {
   answerRecords,
   memoryOf,
@@ -33,6 +35,7 @@ import {
   settingRecord,
   type Watch,
 } from '../saved-practice';
+import { puzzleTries } from '../saved-progress';
 import type { SavedRecords } from '../saved-records';
 import { ApiError } from './api-error';
 import type { ApiClient } from './client';
@@ -44,10 +47,13 @@ import {
   type Deck,
   deckSchema,
   hintSchema,
+  lessonIntroSchema,
   type PracticeResult,
   type PracticeStep,
+  type PuzzleAnswerInput,
   stepSchema,
   suspendedCardsSchema,
+  type UnannouncedAnswerInput,
 } from './practice-contract';
 import type { SavedRecord } from './record-sync';
 import { finishReviewSchema } from './review-contract';
@@ -72,9 +78,22 @@ const MASTERED_DAYS = 60;
 /** A position missed this often opens with what to look at first. */
 const LEECH_LAPSES = 4;
 const NEW_GAME_DAYS = 3;
-/** The lesson looks for threats first, and again half way through. */
-const THREAT_SLOTS = [0, 5];
-const SLOTS = 10;
+/** What each place in a lesson is for: looking for threats, the post's idea,
+ * your own mistakes, or an earlier idea with nothing said about it. */
+type Job = 'look' | 'idea' | 'games' | 'review';
+const SLOTS: Job[] = [
+  'look',
+  'idea',
+  'games',
+  'idea',
+  'review',
+  'look',
+  'idea',
+  'games',
+  'review',
+  'idea',
+];
+const FALLBACK: Job[] = ['games', 'review', 'look', 'idea'];
 const ratings = ['again', 'hard', 'good', 'easy'] as const;
 
 type Threat = ThreatItem['threats'][number];
@@ -117,11 +136,7 @@ function exerciseOf(game: SavedGame, ply: number): Exercise | undefined {
   };
 }
 
-/** Names a solution, so an answer can say which one it was attempting. */
-const lineKey = ({ fen, line }: Exercise) =>
-  gameId(`${fen} ${line.join(' ')}`)
-    .toString(16)
-    .padStart(16, '0');
+const keyOf = ({ fen, line }: Exercise) => lineKey(fen, line);
 
 /** How good a first move is that nobody graded before, from the engine. */
 async function judge(
@@ -229,6 +244,15 @@ export function createSavedPractice(
   }
   const load = async (now = new Date()) =>
     practiceAt(await records.library(), await records.all(), now);
+  /** The practice, with what the course asks next. */
+  async function loadLessons() {
+    const [library, all] = [await records.library(), await records.all()];
+    const practice = practiceAt(library, all, new Date());
+    return {
+      practice,
+      lessons: lessonsAt(library, all, practice, await loadPuzzles()),
+    };
+  }
   const days = async () => savedDays((await records.all()).values());
 
   function onDay(practice: Practice, expected?: string | null) {
@@ -256,7 +280,7 @@ export function createSavedPractice(
   /** Saves what today has finished, which nothing later undoes, and returns
    * the day's plan. */
   async function recordDay(practice: Practice) {
-    const { today, now, day, lesson } = practice;
+    const { today, now, day, lesson, puzzles } = practice;
     const { reviews } = await records.library();
     const reviewed = [...reviews.values()].some(
       ({ reviewed_at }) => localDay(new Date(reviewed_at)) === today,
@@ -277,6 +301,12 @@ export function createSavedPractice(
             },
           ]
         : []),
+      {
+        kind: 'puzzles' as const,
+        done: puzzles.done >= puzzles.session,
+        count: Math.min(puzzles.done, puzzles.session),
+        total: puzzles.session,
+      },
     ];
     const old = (await records.all()).get(`day/${today}`)?.data;
     const flags = {
@@ -284,6 +314,7 @@ export function createSavedPractice(
       game: !!old?.game || (reviewed && !lesson.total),
       goal: !!old?.goal || (lesson.total > 0 && lesson.done >= lesson.total),
       positions: !!old?.positions || positions,
+      puzzles: !!old?.puzzles || puzzles.done >= puzzles.session,
       planned: plan.length,
     };
     if (
@@ -294,7 +325,7 @@ export function createSavedPractice(
         {
           kind: 'day',
           id: today,
-          data: { day: today, puzzles: false, rescue: false, ...old, ...flags },
+          data: { day: today, rescue: false, ...old, ...flags },
         },
       ]);
     return { plan, fresh };
@@ -329,7 +360,7 @@ export function createSavedPractice(
       opponent: card.game.opponent,
       played_at: card.game.played_at,
       pattern: move.pattern ?? null,
-      line_key: lineKey(exercise),
+      line_key: keyOf(exercise),
       line,
       feedback,
       threat: threats.length ? { threats } : null,
@@ -347,49 +378,135 @@ export function createSavedPractice(
     return served.success ? served.data : undefined;
   }
 
-  const answeredIn = ({ progress }: Practice, { cards, others }: Watch) =>
-    progress.cards - cards + progress.others - others;
+  const answeredIn = ({ progress }: Practice, from: Watch) =>
+    progress.cards -
+    from.cards +
+    progress.others -
+    from.others +
+    progress.puzzles -
+    from.puzzles;
   const isFinished = (practice: Practice, watch: Watch) =>
     watch.total > 0 && answeredIn(practice, watch) >= watch.total;
 
-  /** The next item: a threat question in its places, otherwise a position,
-   * and either when the other has run out. */
-  async function pick(practice: Practice, place: number, extra: boolean) {
-    const threat = async () => {
-      for (const position of practice.asked) {
-        const game = await records.game(position.game.key);
-        const item = game && threatItem(position, game);
-        if (item) return { threat_item: item, mode: 'defend' as const };
-      }
-      return;
-    };
-    const position = async () => {
-      const queue = practice.lessonQueue();
-      for (const next of extra ? [...queue, ...practice.unseen] : queue) {
-        const card = await cardOf(practice, next);
+  /** The first of these threat questions that can be asked. */
+  async function askThreat(positions: PracticePosition[]) {
+    for (const position of positions) {
+      const game = await records.game(position.game.key);
+      const item = game && threatItem(position, game);
+      if (item) return { threat_item: item, mode: 'defend' as const };
+    }
+    return;
+  }
+  async function askMoment({ moment }: Practice) {
+    const game = moment && (await records.game(moment.game.key));
+    const exercise = game && exerciseOf(game, moment.ply);
+    if (!moment || !exercise) return;
+    const { move, fen, before, feedback } = exercise;
+    const line = [move.best_uci];
+    const item = deckSchema.shape.unannounced_item.safeParse({
+      game_id: moment.game.id,
+      ply: moment.ply,
+      reviews: 0,
+      fen_before: fen,
+      fen_prev: before,
+      prev_uci: game.moves?.[moment.ply - 2]?.uci ?? null,
+      color: move.color,
+      san: move.san,
+      uci: move.uci,
+      move_number: move.move_number ?? Math.ceil(moment.ply / 2),
+      classification: move.classification ?? 'good',
+      opponent: moment.game.opponent,
+      pattern: null,
+      line,
+      line_key: lineKey(fen, line),
+      feedback,
+    });
+    return item.success && item.data
+      ? { unannounced_item: item.data, mode: 'unannounced' as const }
+      : undefined;
+  }
+  /** A due position, then a puzzle like one just met; an extra lesson goes on
+   * with new positions and puzzles like ones you hold. */
+  async function askOwn(practice: Practice, lessons: Lessons, extra: boolean) {
+    const first = async (positions: PracticePosition[]) => {
+      for (const position of positions) {
+        const card = await cardOf(practice, position);
         if (card) return { card };
       }
       return;
     };
-    return THREAT_SLOTS.includes(place % SLOTS)
-      ? ((await threat()) ?? (await position()))
-      : ((await position()) ?? (await threat()));
+    const like = (found: ReturnType<Lessons['familyDue']>) =>
+      found && {
+        puzzle: {
+          ...servedPuzzle(found.puzzle),
+          family: { game_id: found.card.game.id, ply: found.card.ply },
+        },
+        mode: 'volume' as const,
+      };
+    return (
+      (await first(practice.lessonQueue())) ??
+      like(lessons.familyDue()) ??
+      (extra
+        ? ((await first(practice.unseen)) ?? like(lessons.familyHeld()))
+        : undefined)
+    );
   }
 
-  async function serve(mode: 'lesson' | 'extra'): Promise<Deck> {
-    const practice = await load();
+  /** The item for a place in the lesson: each place has its job, and when
+   * that has nothing left another takes it. */
+  async function pick(
+    practice: Practice,
+    lessons: Lessons,
+    place: number,
+    extra: boolean,
+  ) {
+    const slot = SLOTS[place % SLOTS.length] ?? 'idea';
+    const earlierFirst =
+      SLOTS.slice(0, place % SLOTS.length).filter((s) => s === 'review')
+        .length %
+        2 ===
+      0;
+    const jobs = {
+      look: () => askThreat(practice.asked),
+      idea: async () => {
+        const loose = lessons.fromGames && practice.looseItem();
+        const item = (loose && (await askThreat([loose]))) || lessons.idea();
+        return item && { ...item, intro: lessons.intro() };
+      },
+      games: () => askOwn(practice, lessons, extra),
+      review: async () =>
+        earlierFirst
+          ? (lessons.earlier() ?? (await askMoment(practice)))
+          : ((await askMoment(practice)) ?? lessons.earlier()),
+    };
+    for (const job of [slot, ...FALLBACK.filter((other) => other !== slot)]) {
+      const item = await jobs[job]();
+      if (item) return item;
+    }
+    return;
+  }
+
+  async function serve(mode: 'lesson' | 'extra' | 'challenge'): Promise<Deck> {
+    const { practice, lessons } = await loadLessons();
     const { today, lesson, counts, watch } = practice;
     if (mode === 'extra' && !watch)
       throw refuse('Finish today’s lesson first.', 409);
+    const test = mode === 'challenge' ? lessons.testNow() : undefined;
+    if (mode === 'challenge' && !test)
+      throw refuse('Start a test of this post first.', 409);
     const extra = mode === 'extra' ? watch : undefined;
     const done = extra ? answeredIn(practice, extra) : lesson.done;
     let total = extra ? extra.total : lesson.total;
-    const item = done < total && (await pick(practice, done, !!extra));
+    const item = test
+      ? test.puzzle && { puzzle: test.puzzle, mode: 'challenge' as const }
+      : done < total && (await pick(practice, lessons, done, !!extra));
+    const saves = [...lessons.saves, ...(test?.saves ?? [])];
     if (extra && !item && done < total) {
       // Nothing is left to serve, so the extra lesson ends where it is.
       total = Math.max(0, done);
-      await records.change([settingRecord('extra_watch', { ...extra, total })]);
+      saves.push(settingRecord('extra_watch', { ...extra, total }));
     }
+    if (saves.length) await records.change(saves);
     const { games } = await records.library();
     const analyzed = games.filter((game) => game.analysed).length;
     return deckSchema.parse({
@@ -398,10 +515,22 @@ export function createSavedPractice(
       suspended: practice.suspended,
       today: practice.day,
       lesson,
+      ward: lessons.ward,
       card: null,
       ...(item || {}),
+      challenge: test?.progress,
       games: { analyzed, pending: games.length - analyzed },
       results: practice.results().slice(extra?.cards ?? 0),
+      puzzles: practice.puzzles,
+      puzzle_results: puzzleTries(await records.all())
+        .filter(({ own, at }) => own && localDay(new Date(at)) === today)
+        .map(({ id, correct, rating, themes }) => ({
+          id,
+          correct,
+          rating: rating || null,
+          themes,
+        }))
+        .slice(extra?.puzzles ?? 0),
       ...(extra && {
         extra: {
           done: Math.min(done, total),
@@ -429,7 +558,7 @@ export function createSavedPractice(
     const card = cardAt(practice, facts, body.ply);
     const whole = exerciseOf(game, body.ply);
     if (!whole) throw refuse('No card for that position.', 404);
-    if (body.line_key && body.line_key !== lineKey(whole)) throw changed();
+    if (body.line_key && body.line_key !== keyOf(whole)) throw changed();
     // A lone move is graded against the solution's first move only.
     const exercise = body.moves
       ? whole
@@ -474,7 +603,7 @@ export function createSavedPractice(
           quality: result.quality,
           solved: result.correct,
           moves: moves.join(' '),
-          line_key: lineKey(exercise),
+          line_key: keyOf(exercise),
         },
         now,
       );
@@ -526,15 +655,135 @@ export function createSavedPractice(
     const { game } = await find(id);
     const exercise = exerciseOf(game, ply);
     if (!exercise) throw refuse('No card for that position.', 404);
-    const { line } = exercise;
+    return hintIn(exercise.fen, exercise.line, moves, key);
+  }
+  function hintIn(
+    fen: string,
+    line: readonly string[],
+    moves: readonly string[],
+    key?: string | null,
+  ) {
     const best = line[moves.length];
     if (
-      (key && key !== lineKey(exercise)) ||
+      (key && key !== lineKey(fen, line)) ||
       !best ||
       moves.some((uci, index) => uci !== line[index])
     )
       throw changed();
     return hintSchema.parse({ best_uci: best, from: best.slice(0, 2) });
+  }
+
+  async function puzzleAt(body: { id: string }) {
+    const puzzle = (await loadPuzzles()).byId.get(body.id);
+    if (!puzzle)
+      throw refuse('This puzzle is no longer here. Go on to the next.', 404);
+    return servedPuzzle(puzzle);
+  }
+  /** Grades a puzzle; only its first finished try, on any device, is kept. */
+  async function gradePuzzle(body: PuzzleAnswerInput): Promise<PracticeStep> {
+    const { id, fen_before, line, line_key, rating, themes } =
+      await puzzleAt(body);
+    if (body.line_key && body.line_key !== line_key) throw changed();
+    const { practice, lessons } = await loadLessons();
+    onDay(practice, body.expected_day);
+    const result = gradeLocally({
+      fen: fen_before,
+      line,
+      moves: body.moves,
+      hinted: !!body.hinted,
+      kind: 'puzzle',
+    });
+    if (!result) throw changed();
+    if (result.status === 'continue') return stepSchema.parse(result);
+    const isTried = puzzleTries(await records.all()).some(
+      (attempt) => attempt.own && attempt.id === id,
+    );
+    if (!body.redo && !isTried) {
+      const like = [lessons.familyDue(), practice.watch && lessons.familyHeld()]
+        .flatMap((found) => found || [])
+        .find(({ puzzle }) => puzzle.id === id)?.card;
+      await records.change([
+        {
+          kind: 'puzzle_attempt',
+          id: `knightly/${id}`,
+          data: {
+            source: 'knightly',
+            puzzle_id: id,
+            attempted_at: stamp(practice.now),
+            success: result.correct && !body.hinted,
+            puzzle_rating: rating,
+            themes: JSON.stringify(themes),
+            ...(like && { family_game: like.game.key, family_ply: like.ply }),
+          },
+        },
+      ]);
+      await recordDay(await load());
+    }
+    return stepSchema.parse({ ...result, rating: null });
+  }
+
+  /** Grades a "Your move" answer, which is never scheduled. */
+  async function gradeMoment(
+    body: UnannouncedAnswerInput,
+  ): Promise<PracticeStep> {
+    const { facts, game } = await find(body.game_id);
+    const practice = await load();
+    onDay(practice, body.expected_day);
+    const { ply } = body;
+    const exercise = exerciseOf(game, ply);
+    const kind = facts.moments.calm.includes(ply)
+      ? 'calm'
+      : facts.moments.critical.includes(ply) || facts.mistakes.includes(ply)
+        ? 'critical'
+        : undefined;
+    if (!exercise || !kind) throw refuse('No question on that move.', 404);
+    const { fen, move, feedback } = exercise;
+    const [first = ''] = body.moves;
+    const local = (grades: CardFeedback['grades']) =>
+      gradeLocally({
+        fen,
+        line: [move.best_uci],
+        moves: body.moves,
+        hinted: !!body.hinted,
+        kind: 'card',
+        grades,
+      });
+    const result =
+      local(feedback?.grades ?? {}) ??
+      local({ [first]: await judge(exercise, first) });
+    if (!result || result.status === 'continue') throw changed();
+    const key = positionKey(facts.key, ply);
+    if (!practice.momentAnswered(key)) {
+      await records.change([
+        {
+          kind: 'unannounced_answer',
+          id: `${key}/${practice.today}`,
+          data: {
+            game: facts.key,
+            ply,
+            kind,
+            answer_uci: first,
+            correct: result.correct && !body.hinted,
+            answered_at: stamp(practice.now),
+          },
+        },
+      ]);
+      await recordDay(await load());
+    }
+    return stepSchema.parse({
+      ...result,
+      rating: null,
+      explanation: feedback?.explanations?.[first] ?? null,
+      why: feedback?.why ?? null,
+      candidates: feedback?.candidates ?? null,
+    });
+  }
+  function lessonAt(key: string) {
+    const lesson = posts
+      .flatMap(({ lessons }) => lessons)
+      .find((other) => other.key === key);
+    if (!lesson) throw refuse('No such lesson.', 404);
+    return lesson;
   }
 
   const hide = (id: number, ply: number, hidden: SavedRecord['data']) =>
@@ -568,20 +817,42 @@ export function createSavedPractice(
     });
 
   return {
-    deck: (signal, mode = 'lesson') =>
-      edit(() => {
-        if (mode === 'challenge')
-          throw refuse('This isn’t available in the new version yet.', 405);
-        return serve(mode);
+    deck: (signal, mode = 'lesson') => edit(() => serve(mode), signal),
+    startChallenge: (signal) =>
+      edit(async () => {
+        const saves = (await loadLessons()).lessons.openTest();
+        if (saves.length) await records.change(saves);
+        return serve('challenge');
       }, signal),
+    lessonIntro: (key, signal) =>
+      answer(async () => {
+        const lesson = lessonAt(key);
+        return lessonIntroSchema.parse(introOf(await loadPuzzles(), lesson));
+      }, signal),
+    lessonIntroduced: (key, signal) =>
+      edit(async () => {
+        lessonAt(key);
+        const saves = (await loadLessons()).lessons.introduced(key);
+        if (saves.length) await records.change(saves);
+        return { introduced: true };
+      }, signal),
+    puzzleAnswer: (body, signal) => edit(() => gradePuzzle(body), signal),
+    puzzleHint: (body, signal) =>
+      answer(async () => {
+        const { fen_before, line } = await puzzleAt(body);
+        return hintIn(fen_before, line, body.moves ?? [], body.line_key);
+      }, signal),
+    unannouncedAnswer: (body, signal) => edit(() => gradeMoment(body), signal),
     extraWatch: (signal) =>
       edit(async () => {
-        const practice = await load();
+        const { practice, lessons } = await loadLessons();
         const { today, lesson, watch, progress } = practice;
         if (!lesson.total || lesson.done < lesson.total)
           throw refuse('Finish today’s lesson first.', 409);
         if (!watch?.total || isFinished(practice, watch))
           await records.change([
+            // The finished one goes on the path before it is replaced.
+            ...lessons.saves,
             settingRecord('extra_watch', {
               day: today,
               ...progress,

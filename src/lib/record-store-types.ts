@@ -1,9 +1,10 @@
 import type { RecordChange, SavedRecord } from './api/record-sync';
 import type { GameFacts, SavedGame } from './saved-games';
 
+export type StoredGame = { id: string; game: SavedGame; facts: GameFacts };
 /** What one page of sync changes on the device. */
 export type StoredPage = {
-  games: { id: string; game: SavedGame; facts: GameFacts }[];
+  games: StoredGame[];
   records: SavedRecord[];
   revision: number;
   /** Whether the account has been downloaded in full at least once. */
@@ -26,8 +27,13 @@ export type RecordStore = {
   /** Saves a page and its revision together, so neither is ever ahead. */
   save: (owner: string, page: StoredPage) => Promise<void>;
   game: (owner: string, id: string) => Promise<SavedGame | undefined>;
-  /** Keeps edits on this device until the server has them. */
-  change: (owner: string, changes: readonly RecordChange[]) => Promise<void>;
+  /** Keeps edits on this device until the server has them. The games among
+   * them are `games`, which are also readable at once. */
+  change: (
+    owner: string,
+    changes: readonly RecordChange[],
+    games: readonly StoredGame[],
+  ) => Promise<void>;
   /** Removes the account's data, except edits that were never sent. */
   clear: (owner: string) => Promise<void>;
 };

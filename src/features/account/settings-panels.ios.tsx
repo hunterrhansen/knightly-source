@@ -79,13 +79,13 @@ export function SettingsPanels({
         <>
           <NativeSettingsSection
             title="Status"
-            footer="Sync linked accounts and analyze new games. Daily scheduling is not configurable in this app yet."
+            footer="Knightly looks for new games when you open it. Keep it open while they are analyzed."
           >
             <NativeSettingsRow
               label="Update status"
               value={
                 settings.running
-                  ? 'Queued or running'
+                  ? 'Running'
                   : (settings.last_run?.status ?? 'No update yet')
               }
             />
@@ -136,7 +136,9 @@ export function SettingsPanels({
               description={
                 settings.fsrs.personal
                   ? 'FSRS tuned to your answers'
-                  : `${settings.fsrs.reviews} of ${settings.fsrs.needed} reviews toward personalized FSRS tuning`
+                  : !settings.fsrs.needed
+                    ? 'FSRS with its standard settings'
+                    : `${settings.fsrs.reviews} of ${settings.fsrs.needed} reviews toward personalized FSRS tuning`
               }
             />
           </NativeSettingsSection>
@@ -207,9 +209,11 @@ export function SettingsPanels({
               }
             />
             <NativeSettingsRow
-              label="Analysis limit"
+              label="Analyzed automatically"
               value={
-                settings.limits.max_analysed?.toLocaleString() ?? 'Unlimited'
+                settings.limits.max_analysed === null
+                  ? 'Every game'
+                  : `Newest ${settings.limits.max_analysed} games`
               }
             />
             <NativeSettingsRow
@@ -219,7 +223,7 @@ export function SettingsPanels({
           </NativeSettingsSection>
           <NativeSettingsSection
             title="Data management"
-            footer="Export your PGN/CSV archive before deleting your account."
+            footer="The export holds your games, analysis and learning history."
           >
             {onExport ? (
               <NativeSettingsActionRow
@@ -232,7 +236,7 @@ export function SettingsPanels({
                 label="Export"
                 description={
                   preview
-                    ? 'Sign in to download your PGN/CSV archive.'
+                    ? 'Sign in to download your data.'
                     : 'Export is unavailable on this device.'
                 }
               />
@@ -248,7 +252,7 @@ export function SettingsPanels({
             {deleteUnavailable && (
               <NativeSettingsRow
                 label="Account deletion"
-                description="Account deletion is unavailable for this sign-in provider."
+                description={deleteUnavailable}
               />
             )}
           </NativeSettingsSection>

@@ -242,7 +242,7 @@ function firstNight(
       kind: 'connect',
       state: connected ? 'done' : 'current',
       title: 'Connect your games',
-      detail: connected ? 'Your Chess.com games' : 'From Chess.com',
+      detail: connected ? 'Your games' : 'From Chess.com or Lichess',
     }),
   ];
 }

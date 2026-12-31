@@ -39,10 +39,27 @@ export type SavedRecords = {
 
 /** Pages asked for at once when there is more than one. */
 const PARALLEL = 4;
-/** Edits sent at once; the server takes up to 500. */
+/** Edits sent at once; the server takes up to 500. A game is as large as
+ * many of the others. */
 const MAX_SENT = 200;
+const GAME_SIZE = 8;
 const FLUSH_MS = 5000;
 
+/** The first edits that fit in one request. */
+function firstBatch(edits: Iterable<RecordChange>) {
+  const batch: RecordChange[] = [];
+  let size = 0;
+  for (const edit of edits) {
+    size += edit.kind === 'game' ? GAME_SIZE : 1;
+    if (size > MAX_SENT) break;
+    batch.push(edit);
+  }
+  return batch;
+}
+const storedGame = ({ id, data }: SavedRecord) => {
+  const game = data as SavedGame;
+  return { id, game, facts: gameFacts(game) };
+};
 const keyOf = ({ kind, id }: SavedRecord) => `${kind}/${id}`;
 
 export function createSavedRecords({
@@ -99,7 +116,8 @@ export function createSavedRecords({
     for (const record of stored.records) records.set(keyOf(record), record);
     for (const change of stored.changes) {
       unsent.set(keyOf(change), change);
-      records.set(keyOf(change), change);
+      // An unsent game is stored with the others already.
+      if (change.kind !== 'game') records.set(keyOf(change), change);
     }
   }
   function open() {
@@ -136,7 +154,7 @@ export function createSavedRecords({
       guard();
       const start = revision;
       // The answer to the edits holds them as merged with other devices'.
-      const sent = [...unsent.values()].slice(0, MAX_SENT);
+      const sent = firstBatch(unsent.values());
       for (const next of fetchPages(sent.length ? 1 : count, sent)) {
         const page = await next;
         guard();
@@ -145,12 +163,14 @@ export function createSavedRecords({
         if (revision > start && page.revision <= revision) continue;
         if (page.more && page.revision <= revision)
           throw new ApiError('invalid-response', 'Sync did not advance.');
+        /** An edit made meanwhile is newer; it is sent next. */
+        const isEdited = (record: SavedRecord) => {
+          const waiting = unsent.get(keyOf(record));
+          return !!waiting && !sent.includes(waiting);
+        };
         const games = page.records
-          .filter((record) => record.kind === 'game')
-          .map(({ id, data }) => {
-            const game = data as SavedGame;
-            return { id, game, facts: gameFacts(game) };
-          });
+          .filter((record) => record.kind === 'game' && !isEdited(record))
+          .map(storedGame);
         const rest = page.records.filter((record) => record.kind !== 'game');
         const finished = complete || !page.more;
         if (page.records.length || sent.length || finished !== complete)
@@ -167,7 +187,6 @@ export function createSavedRecords({
         for (const game of games) facts.set(game.facts.key, game.facts);
         for (const record of rest) {
           const key = keyOf(record);
-          // An edit made meanwhile is newer; it is sent next.
           if (unsent.has(key)) continue;
           const old = records.get(key);
           records.set(key, record);
@@ -225,11 +244,15 @@ export function createSavedRecords({
       guard();
       const updated_at = new Date().toISOString();
       const changes = edits.map((edit) => ({ ...edit, updated_at }));
-      await store.change(owner, changes);
+      const games = changes
+        .filter(({ kind }) => kind === 'game')
+        .map(storedGame);
+      await store.change(owner, changes, games);
       for (const change of changes) {
         unsent.set(keyOf(change), change);
-        records.set(keyOf(change), change);
+        if (change.kind !== 'game') records.set(keyOf(change), change);
       }
+      for (const game of games) facts.set(game.facts.key, game.facts);
       library = undefined;
       // Offline, they wait on the device for the next sync.
       sync().catch(() => {});

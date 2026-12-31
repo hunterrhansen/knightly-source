@@ -62,8 +62,12 @@ export const recordStore: RecordStore = {
       return promisifyRequest(entries.transaction);
     }),
   game: (owner, id) => get([owner, 'game', id], store),
-  change: (owner, changes) =>
+  change: (owner, changes, games) =>
     store('readwrite', (entries) => {
+      for (const { id, game, facts } of games) {
+        entries.put(game, [owner, 'game', id]);
+        entries.put(facts, [owner, 'facts', id]);
+      }
       for (const change of changes)
         entries.put(change, [owner, 'change', change.kind, change.id]);
       return promisifyRequest(entries.transaction);

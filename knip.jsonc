@@ -5,7 +5,9 @@
     "e2e/**/*.spec.ts",
     // Spawned by the runtime runner; Metro resolves the production placeholder.
     "scripts/serve-runtime.mjs",
-    "src/features/shell/production-lab-placeholder.tsx"
+    "src/features/shell/production-lab-placeholder.tsx",
+    // Run by hand when the bundled puzzles are picked again.
+    "scripts/puzzle-library.mjs"
   ],
   // Vendored agent skills: their helper scripts are run by agents, not imported.
   "ignore": [".claude/skills/**"],
