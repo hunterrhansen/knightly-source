@@ -747,6 +747,30 @@ describe('practice on the device', () => {
     });
   });
 
+  test('a day keeps its first answers and games, and a coming one what is due', async () => {
+    const { api } = await practiced();
+    const missed = await api.deck();
+    await answer(api, missed, { hinted: true });
+    // Solved again without help: still one answer, and still a miss.
+    await answer(api, missed, { redo: true });
+    await solve(api, await api.deck());
+    const due = (await api.deck()).results[0]?.due ?? '';
+    jest.setSystemTime(new Date('2026-12-13T18:00:00Z'));
+    expect(await api.dayLog?.('2026-12-12')).toMatchObject({
+      state: 'none',
+      answered: 2,
+      right: 1,
+      games: 0,
+    });
+    expect(await api.dayLog?.('2026-12-09')).toMatchObject({
+      answered: 0,
+      games: 1,
+      won: 0,
+    });
+    expect(due > '2026-12-12').toBe(true);
+    expect(await api.dayLog?.(due)).toMatchObject({ due: 1 });
+  });
+
   test('an answer left open past midnight is not saved to the new day', async () => {
     const { api, records } = await practiced();
     const deck = await api.deck();

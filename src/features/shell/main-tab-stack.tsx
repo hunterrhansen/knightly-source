@@ -14,9 +14,12 @@ import { TodayStreakBadge } from '../today/today-api';
 export function MainTabStack({
   brand = false,
   preview = false,
+  account = true,
 }: {
   brand?: boolean;
   preview?: boolean;
+  /** The account picture at the right; Games keeps its bar for searching. */
+  account?: boolean;
 }) {
   const options = useNavigationHeaderOptions();
   const state = useFoundation();
@@ -51,7 +54,7 @@ export function MainTabStack({
         screenOptions={{
           ...options,
           headerShown: Platform.OS !== 'web',
-          headerRight: () => accountAvatar,
+          headerRight: account ? () => accountAvatar : undefined,
         }}
       >
         <Stack.Screen

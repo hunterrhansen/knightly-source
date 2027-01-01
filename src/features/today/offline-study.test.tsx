@@ -122,6 +122,7 @@ test('timer pauses and a mating move counts once', async () => {
     await act(async () => {
       jest.advanceTimersByTime(2000);
     });
+    press('Options');
     press('Pause');
     await act(async () => {
       jest.advanceTimersByTime(3000);
@@ -137,10 +138,36 @@ test('timer pauses and a mating move counts once', async () => {
       fireEvent(board, 'attempt', { ...move, positionId: id });
     });
     expect(screen.getByText(/1 solved/)).toBeTruthy();
-    press('Next puzzle');
+    press('Continue');
     expect(screen.getByTestId('board').props.position.id).not.toBe(id);
   } finally {
     AppState.currentState = previous;
     jest.useRealTimers();
   }
+});
+test('a missed puzzle can be retried, and a shown answer is not counted as solved', async () => {
+  render(<OfflineStudyScreen />);
+  await screen.findByText(/Guest ·/);
+  const solved = Number(
+    /(\d+) solved/.exec(
+      screen.getByText(/solved/).props.children.join(''),
+    )?.[1],
+  );
+  press('Practice puzzles');
+  const miss = async () => {
+    const board = screen.getByTestId('board');
+    const { fen, id } = board.props.position;
+    const move = new Chess(fen)
+      .moves({ verbose: true })
+      .find((m) => !m.san.endsWith('#'));
+    await act(async () => {
+      fireEvent(board, 'attempt', { ...move, positionId: id, attemptId: 'a' });
+    });
+  };
+  await miss();
+  press('Try again');
+  expect(screen.getByText(/to move/)).toBeTruthy();
+  await miss();
+  press('Solution');
+  expect(screen.getByText(`${solved} solved`)).toBeTruthy();
 });

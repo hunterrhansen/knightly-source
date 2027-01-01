@@ -5,11 +5,12 @@ import { z } from 'zod';
 import { schedule } from '../../lib/fsrs';
 import {
   type OpeningStep,
+  openingsOn,
   openingsToday,
   type Schedule,
 } from './opening-library';
 
-export type { OpeningsToday } from './opening-library';
+export type { OpeningsOn, OpeningsToday } from './opening-library';
 
 /** A remembered answer this quick, without a hint, spaces out faster. */
 const EASY_SECONDS = 10;
@@ -60,6 +61,7 @@ const summary = ({ due, reviews }: Saved) => ({
   due,
   firstDay: reviews[0]?.day ?? due,
   lastDay: reviews.at(-1)?.day ?? due,
+  days: reviews.map(({ day }) => day),
 });
 
 type State = { schedule?: Schedule; error?: string };
@@ -177,4 +179,13 @@ export function useOpeningsToday() {
   const { schedule: saved } = useOpeningProgress();
   const today = localDay(new Date());
   return useMemo(() => saved && openingsToday(saved, today), [saved, today]);
+}
+
+/** One day's opening practice: answered, or due when it is still to come. */
+export function useOpeningsOn(date: string, which: 'answered' | 'due') {
+  const { schedule: saved } = useOpeningProgress();
+  return useMemo(
+    () => saved && openingsOn(saved, date, which),
+    [saved, date, which],
+  );
 }

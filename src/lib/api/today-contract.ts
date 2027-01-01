@@ -179,3 +179,17 @@ export const homeTodaySchema = z
 export const streakDaysSchema = z.object({
   days: z.array(streakDay).max(42),
 });
+
+/** One day on its own, for the days beside today. */
+export const dayLogSchema = streakDay.extend({
+  night: z.number().int().positive().nullable(),
+  /** First answers in practice, and how many were right. */
+  answered: count,
+  right: count,
+  /** Games played on your chess sites, and how many you won. */
+  games: count,
+  won: count,
+  /** Positions scheduled for that very day. */
+  due: count,
+});
+export type DayLog = z.infer<typeof dayLogSchema>;

@@ -3,7 +3,9 @@ import type { OpeningsToday } from '../openings/opening-progress';
 import { dailyGame, replay, studySide } from './master-study';
 import { focusNames, type TodayState } from './today-state';
 
-const MINUTES = { item: 0.5, review: 4, game: 30 };
+export const MINUTES = { item: 0.5, review: 4, game: 30 };
+/** Positions in a day's lesson. */
+export const LESSON_ITEMS = 10;
 const LESSON_HREF = '/practice?mode=lesson';
 
 type Side = 'white' | 'black';
@@ -33,7 +35,7 @@ export type DailySession = {
 };
 type Results = Pick<Deck, 'results' | 'card'>;
 
-const plural = (count: number, one: string) =>
+export const plural = (count: number, one: string) =>
   `${count} ${one}${count === 1 ? '' : 's'}`;
 
 /** Your own mistakes first: they are what makes the practice yours. */

@@ -5,3 +5,4 @@ export const EXTRA_WATCH_HREF = '/practice?mode=extra';
 /** The same, kept to Lichess puzzles of one theme or opening. */
 export const themeHref = (theme: string) =>
   `${EXTRA_WATCH_HREF}&theme=${theme}`;
+export { AnalyseButton } from './line-steps';

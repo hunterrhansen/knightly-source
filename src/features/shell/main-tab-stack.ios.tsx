@@ -10,9 +10,12 @@ import { TodayStreakBadge } from '../today/today-api';
 export function MainTabStack({
   brand = false,
   preview = false,
+  account = true,
 }: {
   brand?: boolean;
   preview?: boolean;
+  /** The account picture at the right; Games keeps its bar for searching. */
+  account?: boolean;
 }) {
   const options = useNavigationHeaderOptions();
   const state = useFoundation();
@@ -22,7 +25,6 @@ export function MainTabStack({
     : (state.account ?? 'Your account');
   const openAccount = () =>
     router.push(preview ? '/account-preview' : '/account');
-  // Each destination owns its native stack and Account action.
   return (
     <>
       <Stack screenOptions={options}>
@@ -34,15 +36,17 @@ export function MainTabStack({
               </Stack.Toolbar.View>
             </Stack.Toolbar>
           )}
-          <Stack.Toolbar placement="right">
-            <Stack.Toolbar.View hidesSharedBackground>
-              <NativeAvatarButton
-                name={accountName}
-                label="Account & settings"
-                onPress={openAccount}
-              />
-            </Stack.Toolbar.View>
-          </Stack.Toolbar>
+          {account && (
+            <Stack.Toolbar placement="right">
+              <Stack.Toolbar.View hidesSharedBackground>
+                <NativeAvatarButton
+                  name={accountName}
+                  label="Account & settings"
+                  onPress={openAccount}
+                />
+              </Stack.Toolbar.View>
+            </Stack.Toolbar>
+          )}
         </Stack.Screen>
       </Stack>
     </>

@@ -2,6 +2,7 @@ export { cancelDailyReminders, DailyReminders } from './daily-reminders';
 
 export { climbing, firstNights, noNights, scheduled } from './journey-samples';
 export { ReminderSettings } from './reminder-settings';
+export { SelectedDayProvider } from './selected-day';
 export { useSessionEnd } from './session-end';
 export {
   type RankUp,

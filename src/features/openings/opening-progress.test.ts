@@ -4,6 +4,7 @@ import {
   type Opening,
   type OpeningStep,
   openings,
+  openingsOn,
   openingsToday,
   ready,
 } from './opening-library';
@@ -81,6 +82,15 @@ test('all openings share ten new moves a day, and due reviews are never held bac
   expect(now.returning).toEqual([
     { due: '2027-01-05', title: 'Petrov Defense', count: 9 },
   ]);
+  const titles = ['Petrov Defense'];
+  expect(openingsOn(await progress(), today, 'answered')).toEqual({
+    moves: 9,
+    titles,
+  });
+  expect(openingsOn(await progress(), '2027-01-05', 'due')).toEqual({
+    moves: 9,
+    titles,
+  });
   // Tomorrow the nine missed moves are due beside ten new ones.
   expect(openingsToday(await progress(), '2027-01-05').left).toBe(19);
 });

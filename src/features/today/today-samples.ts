@@ -1,6 +1,7 @@
 import type { Deck } from '../../lib/api/practice-contract';
 import type { DailyReview } from '../../lib/api/today-contract';
 import type { OpeningsToday } from '../openings/opening-progress';
+import type { DayDetail } from './day-log';
 import type { Tonight } from './today-screen';
 import { type TodayState, todayState } from './today-state';
 
@@ -354,3 +355,27 @@ export const sampleSession = {
     deck: Pick<Deck, 'card' | 'results'>;
   }
 >;
+
+/** A day beside the samples' today: practiced before it, planned after it. */
+export function sampleDay(date: string, today: string): DayDetail {
+  const ahead = date > today;
+  const state = base.streak.week.find((day) => day.date === date);
+  const kept = state?.state === 'done';
+  return {
+    log: {
+      date,
+      state: ahead ? 'upcoming' : (state?.state ?? 'none'),
+      night: state?.night ?? null,
+      answered: kept ? 10 : 0,
+      right: kept ? 8 : 0,
+      games: kept ? 3 : 0,
+      won: kept ? 2 : 0,
+      due: ahead ? 6 : 0,
+    },
+    openings:
+      kept || ahead
+        ? { moves: 9, titles: ['Modern Defense'] }
+        : { moves: 0, titles: [] },
+    gamePly: kept ? 12 : 0,
+  };
+}

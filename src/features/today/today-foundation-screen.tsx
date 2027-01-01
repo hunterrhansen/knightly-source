@@ -3,6 +3,7 @@ import { useFoundation } from '../../lib/auth/auth-provider';
 import { useImportProgress } from '../games/games-api';
 import { useOpeningsToday } from '../openings/opening-progress';
 import { EXTRA_WATCH_HREF } from '../practice/practice-api';
+import { LiveDay } from './live-day';
 import { TodayScreen } from './today-screen';
 import { todayState } from './today-state';
 import { LiveStreakHistory } from './today-streak-calendar';
@@ -43,6 +44,9 @@ export function TodayFoundationScreen() {
         openings={openings}
         gamePly={gamePly}
         deck={deck.data}
+        dayCard={(date, today) => (
+          <LiveDay key={date} date={date} today={today} owner={study?.owner} />
+        )}
         actions={{
           open: (href) => router.push(href as Href),
           connectGames: () => router.push('/connect-games'),

@@ -11,8 +11,9 @@ const answer = [
   'overview',
   'patterns',
   'streak-days',
+  'day-log',
 ] as const;
-const imported = ['games', 'overview', 'patterns', 'deck'] as const;
+const imported = ['games', 'overview', 'patterns', 'deck', 'day-log'] as const;
 const groups = {
   /** A practice answer saved: the deck, today's plan and the summaries it
    * counts in. Games show only a review's completion, which it never changes. */
@@ -20,13 +21,14 @@ const groups = {
   /** A game review saved: as an answer, and the game's reviewed state. */
   review: ['games', ...answer],
   /** A position hidden or shown again. */
-  hidden: ['deck', 'daily-review', 'patterns', 'suspended'],
+  hidden: ['deck', 'daily-review', 'day-log', 'patterns', 'suspended'],
   /** The review day moved: every response that counts "today". */
   day: [
     'deck',
     'daily-review',
     'journey',
     'streak-days',
+    'day-log',
     'overview',
     'patterns',
   ],

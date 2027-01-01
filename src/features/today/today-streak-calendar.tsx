@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import {
+  type ComponentProps,
   createContext,
   type PropsWithChildren,
   useContext,
@@ -63,10 +64,13 @@ export function LiveStreakHistory({ children }: PropsWithChildren) {
 export function TodayStreakCalendar({
   streak,
   atRisk = false,
+  selection,
 }: {
   streak: DailyReview['streak'];
   /** Today's socket turns gold, as the hero's does in its last hours. */
   atRisk?: boolean;
+  /** Lets the learner choose a day, up to `last`. */
+  selection?: ComponentProps<typeof StreakCalendar>['selection'];
 }) {
   const useHistory = useContext(StreakHistory);
   const today = todayOf(streak.week);
@@ -94,6 +98,7 @@ export function TodayStreakCalendar({
       nights={nights}
       todayAtRisk={atRisk}
       onVisibleRangeChange={setVisible}
+      selection={selection}
     />
   );
 }

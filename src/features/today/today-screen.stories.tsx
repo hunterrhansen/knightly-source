@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
 import { View } from 'react-native';
+import { DayCard } from './session-card';
 import { StreakPopover } from './streak-popover';
-import { sampleSession, sampleStreak, todaySamples } from './today-samples';
+import {
+  sampleDay,
+  sampleSession,
+  sampleStreak,
+  todaySamples,
+} from './today-samples';
 import { TodayScreen } from './today-screen';
 
 const frame =
@@ -22,7 +28,15 @@ const story = (
   name: keyof typeof todaySamples,
   session: keyof typeof sampleSession = 'ready',
 ): Story => ({
-  args: { state: todaySamples[name], actions, now, ...sampleSession[session] },
+  args: {
+    state: todaySamples[name],
+    actions,
+    now,
+    dayCard: (date, today) => (
+      <DayCard detail={sampleDay(date, today)} today={today} />
+    ),
+    ...sampleSession[session],
+  },
 });
 
 export const Ready = story('Ready');

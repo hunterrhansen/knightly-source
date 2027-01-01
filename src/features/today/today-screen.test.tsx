@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { dailyGame, replay } from './master-study';
-import { sampleSession, todaySamples } from './today-samples';
+import { DayCard } from './session-card';
+import { sampleDay, sampleSession, todaySamples } from './today-samples';
 import { TodayScreen } from './today-screen';
 import type { TodayState } from './today-state';
 
@@ -38,6 +39,29 @@ test('one button starts with the positions from your games, and each step opens 
   expect(actions.open).toHaveBeenLastCalledWith('/openings?today=1');
   press(/^Master game\./);
   expect(actions.open).toHaveBeenLastCalledWith('/master-study');
+});
+
+test('another day is there to read, and Today comes back to the practice', () => {
+  setup(todaySamples.Ready, {
+    ...ready,
+    dayCard: (date, today) => (
+      <DayCard detail={sampleDay(date, today)} today={today} />
+    ),
+  });
+  press(/^Tuesday, October 13/);
+  expect(screen.getByText('Night 12 of your streak')).toBeTruthy();
+  expect(
+    screen.getByLabelText('Your mistakes. 8 of 10 right. Done'),
+  ).toBeTruthy();
+  expect(screen.getByLabelText(/^Master game\..*Started$/)).toBeTruthy();
+  expect(screen.getByLabelText('Your games. 3 games, 2 won')).toBeTruthy();
+  // An old day cannot be practiced afterwards.
+  expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+  press(/^Thursday, October 15/);
+  expect(screen.getByText(/^Planned so far\./)).toBeTruthy();
+  expect(screen.getByText('6 positions due for review')).toBeTruthy();
+  press(/^Wednesday, October 14/);
+  expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();
 });
 
 test('Continue goes to the first unfinished step', () => {

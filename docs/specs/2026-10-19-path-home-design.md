@@ -24,6 +24,24 @@ Connecting games and choosing a first opening are invitations: they are offered
 in the list but never hold up the day. Openings and the master game stay available
 while games are being analyzed, not connected or failing to load.
 
+## Other days
+
+A week strip (`StreakCalendar` with `selection`) sits above the card. Each day shows its
+date over the streak's mark: the night's moon, a dashed blue ring for a freeze, a dash
+for a missed day, today's dashed ring, or a dot for a day to come. Swiping or the arrows
+change the week; the month's name or a downward pull opens the month. Browsing never
+changes the chosen day. The page title names the day and **Today** returns to it: in
+the header's streak place on native, in the page on web. A new day starts on itself.
+
+- **A past day** is a read-only log: first answers right, opening moves, the master
+  game, your games, and what the day did for the streak. Nothing opens from it, so a
+  missed day cannot be filled in afterwards.
+- **A coming day**, up to seven ahead, lists the positions and opening moves already
+  scheduled for it and its master game, and says new mistakes join that morning.
+
+`dayLog` answers both from the account's saved records on the device. Openings history
+is stored per device, so a past day's openings show only where they were answered.
+
 ## Finished
 
 "Done for today" shows how many positions were right, the streak, and when each
@@ -32,8 +50,8 @@ positions, or mate-in-one puzzles. The streak itself still follows the lesson al
 
 ## Layout and scope
 
-Below 1000 px the card is one column, at most 480 px wide, with the top six ranks
-of the board. Wider, the whole board sits beside the list. Native uses the shared
+Below 1000 px the card is one column, at most 480 px wide, with the top four ranks
+of the board (five on an iPad), so Start stays above the tab bar. Wider, the whole board sits beside the list. Native uses the shared
 page header with the streak and account in its toolbar; web shows the streak in the
 page. Games, Progress and reminder settings live in their own places, not on Today.
 

@@ -10,7 +10,8 @@ return with the navigation.
 Today, Games and Progress are peers. On iOS and Android, use Expo Router's
 native bottom tabs with the original full-colour Knightly moon, board and bars
 icons and labels. Each destination has its own stack, native title and Account
-action; Today keeps the streak. Hidden positions is pushed within Progress.
+action; Today keeps the streak. Games has no Account picture: its bar holds the
+search and filters. Hidden positions is pushed within Progress.
 
 Web uses the restored 240px sidebar from 768px, with Today, Games, Progress,
 Settings and the account footer. Narrower layouts use the brand/account header
@@ -18,6 +19,16 @@ and three bottom links. Selected, hovered and keyboard-focused states remain
 visually distinct: a quiet neutral fill marks the selected link, and labels are
 sentence case. The shell uses theme tokens and does not load account data
 in development previews. Existing root URLs remain valid.
+
+## Board screens
+
+Every board you answer or step through uses `LessonFrame`, in one of two forms; a new
+board screen takes one of them rather than its own layout:
+
+- **Puzzle** (practice, extra practice, openings, mate in one): coach, board, Hint in the
+  bar. Puzzles answer in the verdict sheet; openings play on by themselves.
+- **Game** (review, analysis, master study): coach, players, board, move list, with Back
+  and Next in the bar.
 
 ## Focused screens and Account
 

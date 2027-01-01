@@ -39,6 +39,16 @@ test('open, they move by month, focus today in its month and stop there', () => 
   expect(step(today, 1, true, today, 'sunday')).toBeUndefined();
 });
 
+test('with days ahead to choose, they stop at the week and month of the last one', () => {
+  const last = '2026-11-02';
+  const next = (focus: string, expanded: boolean) =>
+    step(focus, 1, expanded, today, 'sunday', last);
+  expect(next(today, false)).toBe('2026-10-18');
+  expect(next(last, false)).toBeUndefined();
+  expect(next(today, true)).toBe('2026-11-01');
+  expect(next('2026-11-01', true)).toBeUndefined();
+});
+
 test('the week and open month span whole weeks from the chosen first day', () => {
   expect(visibleRange(today, false, 'monday')).toEqual({
     start: '2026-10-12',

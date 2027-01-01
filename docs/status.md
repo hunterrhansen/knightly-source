@@ -47,6 +47,14 @@ one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
+## Week strip on Today (not in a build)
+
+Today has a week to swipe and choose a day from; past days are a log and coming days a
+preview ([behavior](specs/2026-10-19-path-home-design.md#other-days)). Checked with sample
+data in Chromium at phone and desktop width. Check on a phone and iPad: swipe, pull to
+the month, scrolling the page from the strip, the header's Today button, real history,
+large text and VoiceOver.
+
 ## New look (staging build 83)
 
 Buttons and panels have a soft bevel, headings use Figtree, other text the device's own
@@ -117,16 +125,21 @@ opponent replies after a pause ([behavior](opening-repertoires.md#learning)). Pl
 in a browser at phone, iPad and desktop sizes. Check on a phone: whether the pause feels
 right, a wrong move going back, and VoiceOver.
 
-## Native Games list and search (unreleased)
+## Mate in one on the puzzle layout (not in a build)
+
+The timed mate-in-one puzzles ("Keep practicing", offline study) use the same screen as every
+other puzzle; Pause is in Options. Played through in a browser at phone, iPad and desktop
+sizes. Check on a phone: a wrong move, Solution, Hint, and the clock pausing when you leave.
+
+## Native Games list and search (staging build 89)
 
 On iPhone and iPad, Games is a SwiftUI list with a magnifying-glass search and a filter menu
-in the navigation bar; staging build 88 has the earlier React Native list and always-visible
-field. Covered by component tests only: none of this is drawn in a browser. Check on a
-device before release: scrolling with several hundred games loaded, tapping a row on the
+in the navigation bar. Covered by component tests only: none of this is drawn in a browser. Check on a
+device: scrolling with several hundred games loaded, tapping a row on the
 opponent's picture, day titles over the rows, opening and cancelling the search, a menu
 filter, pull to refresh, older games loading, and large text.
 
-## Ratings by site (unreleased)
+## Ratings by site (staging build 89)
 
 Progress opens on the rating chart, with Chess.com and Lichess as separate ratings; the "Is
 it working?" section is gone. Check on a device: the site switch and scrubbing the line.
@@ -173,11 +186,12 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **88** (0.1.0), from `86dc455` (the `staging` profile), was built by EAS
+Standalone build **89** (0.1.0), from `d10f0bf` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-88](https://github.com/hunterrhansen/knightly-source/tree/ios-build-88).
-New in this build: Games as a native list, with search and filters in the navigation bar.
+[ios-build-89](https://github.com/hunterrhansen/knightly-source/tree/ios-build-89).
+New in this build: Games as a SwiftUI list with a magnifying-glass search, and separate
+Chess.com and Lichess ratings at the top of Progress.
 It keeps the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime

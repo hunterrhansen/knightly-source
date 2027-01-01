@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { tablet } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
-import { Button, Check, PositionThumbnail } from '../../ui';
+import { Button, Check, KnightlyGlyph, PositionThumbnail } from '../../ui';
 import type { DailySession, Preview, SessionStep } from './daily-session';
+import { type DayDetail, dayHeading, daySummary } from './day-log';
 
 const BOARD_MAX = 480;
-/** Ranks shown above the list, where a whole board would push it off screen. */
-const CROPPED_RANKS = 6;
+const MARKER = tablet ? 36 : 28;
+/** Ranks shown between the week and the list, so Start stays on screen. */
+const CROPPED_RANKS = tablet ? 5 : 4;
 
 /** Today's practice: the position it starts from, its steps and one button. */
 export function SessionCard({
@@ -157,6 +159,55 @@ function Step({
   );
 }
 
+/** A day other than today, to read: what it held, or what is planned so far.
+ * Nothing opens from it, so an old day is never filled in afterwards. */
+export function DayCard({
+  detail,
+  today,
+}: {
+  detail: DayDetail;
+  today: string;
+}) {
+  const styles = useStyles();
+  const { theme } = useTheme();
+  const { line, rows } = daySummary(detail, today);
+  return (
+    <View style={[styles.card, styles.body]}>
+      <View style={styles.dayHeading}>
+        <Text accessibilityRole="header" style={styles.title}>
+          {dayHeading(detail.log.date)}
+        </Text>
+        <Text style={styles.quiet}>{line}</Text>
+      </View>
+      <View>
+        {rows.map(({ key, title, detail, done, side }) => (
+          <View
+            key={key}
+            accessible
+            accessibilityLabel={[title, detail, done ? 'Done' : side]
+              .filter(Boolean)
+              .join('. ')}
+            style={styles.step}
+          >
+            {key === 'played' ? (
+              <KnightlyGlyph name="games" size={MARKER} />
+            ) : (
+              <View style={[styles.marker, done && styles.doneMarker]}>
+                {done && <Check size={18} color={theme.colors.onBrand} />}
+              </View>
+            )}
+            <View style={styles.words}>
+              <Text style={styles.name}>{title}</Text>
+              <Text style={styles.detail}>{detail}</Text>
+            </View>
+            {!!side && <Text style={styles.detail}>{side}</Text>}
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 /** The day is finished: how it went, and when each answer comes back. */
 export function SessionDone({
   session,
@@ -243,6 +294,7 @@ const useStyles = createStyles((theme) => {
       borderRadius: theme.radius.inset,
       overflow: 'hidden',
     },
+    dayHeading: { gap: 4 },
     heading: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -269,8 +321,8 @@ const useStyles = createStyles((theme) => {
     pressed: { backgroundColor: theme.colors.surfaceMuted },
     focused: { borderColor: theme.colors.focus },
     marker: {
-      width: tablet ? 36 : 28,
-      height: tablet ? 36 : 28,
+      width: MARKER,
+      height: MARKER,
       borderRadius: 18,
       borderWidth: 2,
       borderColor: theme.colors.inkMuted,

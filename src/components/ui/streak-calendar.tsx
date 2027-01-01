@@ -1,20 +1,23 @@
 import { fromDateId } from '@marceloterreiro/flash-calendar';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, Text, View, type ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { usePreferences } from '../../theme/preferences';
+import { tablet } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
+import { ActionIcon } from './action-icon';
 import { IconButton } from './icon-button';
 import {
   addDays,
@@ -30,9 +33,9 @@ import {
   weekStartOf,
 } from './streak-calendar-model';
 import { STREAK_DAY, StreakDay } from './streak-day';
+import { DAY_BUTTON, StreakDayButton } from './streak-day-button';
 
 const DOT = STREAK_DAY;
-const ROW = DOT + 10;
 const SWIPE = 48;
 // How far a swipe past today can pull the week before it stops giving.
 const STRETCH = 24;
@@ -51,7 +54,11 @@ const STATE_LABEL: Record<StreakDayState, string> = {
   today: 'Today',
   upcoming: 'Upcoming',
 };
-const clip = { overflow: 'hidden' } as const;
+// `clip` on the web: focusing a day must not scroll the folded weeks.
+const clip: ViewStyle =
+  Platform.OS === 'web'
+    ? ({ overflow: 'clip' } as unknown as ViewStyle)
+    : { overflow: 'hidden' };
 const easing = Easing.bezier(...tokens.motion.popBezier);
 const dayName = new Intl.DateTimeFormat(undefined, {
   weekday: 'long',
@@ -90,7 +97,8 @@ function title(
  * of a session; with `landing`, that done day starts as today's empty socket
  * and its moon drops in after `delay` ms. Done days show their night's moon
  * phase, like the streak hero's medal; today is its empty dashed socket. Weeks start on the day chosen in
- * Appearance.
+ * Appearance. With `selection` its days are buttons that choose the day a page
+ * shows, and it reaches as far ahead as `selection.last`.
  */
 export function StreakCalendar({
   today,
@@ -101,6 +109,7 @@ export function StreakCalendar({
   landing,
   todayAtRisk = false,
   onVisibleRangeChange,
+  selection,
 }: {
   today: string;
   days: StreakDays;
@@ -112,12 +121,21 @@ export function StreakCalendar({
   /** Today's empty socket in gold: the streak runs out within hours. */
   todayAtRisk?: boolean;
   onVisibleRangeChange?: (range: { start: string; end: string }) => void;
+  selection?: {
+    date: string;
+    /** The furthest day that can be chosen. */
+    last: string;
+    onSelect: (date: string) => void;
+  };
 }) {
   const styles = useStyles();
   const { theme } = useTheme();
   const { weekStart } = usePreferences().preferences;
   const reduced = useSystemReducedMotion();
-  const [focus, setFocus] = useState(today);
+  const selected = selection?.date;
+  const last = selection?.last ?? today;
+  const ROW = selection ? DAY_BUTTON + 2 : DOT + 10;
+  const [focus, setFocus] = useState(selected ?? today);
   const [expanded, setExpanded] = useState(initialExpanded);
   const { weeks, focusRow } = useMemo(
     () => monthGrid(focus, weekStart),
@@ -128,6 +146,8 @@ export function StreakCalendar({
   const rows = useSharedValue(weeks.length);
   const row = useSharedValue(focusRow);
   const slide = useSharedValue(0);
+  // A day under a finger that dragged the weeks is not being chosen.
+  const dragging = useSharedValue(0);
   const duration = reduced ? 0 : tokens.motion.sheet;
 
   useEffect(() => {
@@ -140,8 +160,18 @@ export function StreakCalendar({
     onVisibleRangeChange?.({ start: range.start, end: range.end });
   }, [range.start, range.end, onVisibleRangeChange]);
 
-  const canPrevious = step(focus, -1, expanded, today, weekStart) !== undefined;
-  const canNext = step(focus, 1, expanded, today, weekStart) !== undefined;
+  // A day chosen elsewhere, as by a Today button, comes back on screen.
+  const shown = useRef(range);
+  shown.current = range;
+  useEffect(() => {
+    const { start, end } = shown.current;
+    if (selected && (selected < start || selected > end)) setFocus(selected);
+  }, [selected]);
+
+  const canPrevious =
+    step(focus, -1, expanded, today, weekStart, last) !== undefined;
+  const canNext =
+    step(focus, 1, expanded, today, weekStart, last) !== undefined;
   // A release from a drag carries the finger's speed; a press settles calmly.
   const settle = useCallback(
     (to: number, velocity: number) => {
@@ -155,7 +185,7 @@ export function StreakCalendar({
   );
   const go = useCallback(
     (direction: -1 | 1, velocity = 0) => {
-      const next = step(focus, direction, expanded, today, weekStart);
+      const next = step(focus, direction, expanded, today, weekStart, last);
       if (!next) {
         slide.set(settle(0, velocity));
         return;
@@ -165,14 +195,22 @@ export function StreakCalendar({
       slide.set(reduced ? 0 : direction * 40);
       slide.set(settle(0, velocity));
     },
-    [focus, expanded, today, weekStart, reduced, settle, slide],
+    [focus, expanded, today, weekStart, last, reduced, settle, slide],
   );
   const toggle = useCallback(
     (open: boolean, velocity = 0) => {
       setExpanded(open);
       progress.set(settle(open ? 1 : 0, velocity));
+      if (!selected) return;
+      // Folding returns to the chosen day's week, from this month's side when
+      // the week holds two; opening shows the chosen day's own month.
+      const { start, end } = shown.current;
+      const week = weeks.find((days) => days.some(({ id }) => id === selected));
+      if (!open)
+        setFocus(week?.find((day) => !day.isDifferentMonth)?.id ?? selected);
+      else if (selected >= start && selected <= end) setFocus(selected);
     },
-    [settle, progress],
+    [settle, progress, selected, weeks],
   );
 
   const gestures = useMemo(() => {
@@ -180,6 +218,12 @@ export function StreakCalendar({
       .enabled(navigable)
       .activeOffsetX([-12, 12])
       .failOffsetY([-12, 12])
+      .onStart(() => {
+        dragging.set(1);
+      })
+      .onFinalize(() => {
+        dragging.set(withDelay(80, withTiming(0, { duration: 0 })));
+      })
       .onUpdate((event) => {
         const offset = event.translationX * 0.6;
         // Right is the previous week, left the next.
@@ -201,10 +245,16 @@ export function StreakCalendar({
     const verticalDrag = () =>
       Gesture.Pan()
         .enabled(navigable)
-        .activeOffsetY([-10, 10])
+        // Folded, an upward drag is the page's to scroll.
+        .activeOffsetY(expanded ? [-10, 10] : 10)
+        .failOffsetY(expanded ? [-9999, 9999] : -10)
         .failOffsetX([-12, 12])
         .onStart(() => {
           dragStart.set(progress.get());
+          dragging.set(1);
+        })
+        .onFinalize(() => {
+          dragging.set(withDelay(80, withTiming(0, { duration: 0 })));
         })
         .onUpdate((event) => {
           const travel = Math.max(ROW, (rows.get() - 1) * ROW);
@@ -236,7 +286,10 @@ export function StreakCalendar({
     slide,
     progress,
     dragStart,
+    dragging,
     rows,
+    expanded,
+    ROW,
   ]);
 
   const viewport = useAnimatedStyle(() => ({
@@ -262,18 +315,51 @@ export function StreakCalendar({
         dayState(day.id, today, days) === 'done',
     ).length;
 
+  // A folded week names the chosen day's month, or the one most of it is in.
+  const month =
+    expanded || !selected
+      ? focus
+      : selected >= range.start && selected <= range.end
+        ? selected
+        : addDays(range.start, 3);
+  const monthTitle = monthName.format(fromDateId(month));
+
   return (
-    <View style={styles.root} accessibilityLabel="Streak calendar">
+    <View
+      style={[styles.root, selection && styles.choosing]}
+      accessibilityLabel={selection ? 'Choose a day' : 'Streak calendar'}
+    >
       {navigable && (
         <View style={styles.header}>
-          <View style={styles.heading}>
-            <Text style={styles.title} accessibilityRole="header">
-              {title(focus, expanded, today, weekStart)}
-            </Text>
-            <Text style={styles.count}>
-              {done === 1 ? '1 night' : `${done} nights`}
-            </Text>
-          </View>
+          {selection ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${monthTitle}. ${expanded ? 'Show one week' : 'Show the whole month'}`}
+              accessibilityState={{ expanded }}
+              onPress={() => toggle(!expanded)}
+              style={styles.month}
+            >
+              <Text style={[styles.title, styles.monthTitle]}>
+                {monthTitle}
+              </Text>
+              <View style={expanded ? styles.pointUp : styles.pointDown}>
+                <ActionIcon
+                  name="next"
+                  size={14}
+                  color={theme.colors.inkMuted}
+                />
+              </View>
+            </Pressable>
+          ) : (
+            <View style={styles.heading}>
+              <Text style={styles.title} accessibilityRole="header">
+                {title(focus, expanded, today, weekStart)}
+              </Text>
+              <Text style={styles.count}>
+                {done === 1 ? '1 night' : `${done} nights`}
+              </Text>
+            </View>
+          )}
           <ArrowButton
             name="previous"
             label={expanded ? 'Previous month' : 'Previous week'}
@@ -293,7 +379,7 @@ export function StreakCalendar({
           <Text
             // biome-ignore lint/suspicious/noArrayIndexKey: fixed weekday columns.
             key={index}
-            style={styles.weekday}
+            style={[styles.weekday, selection && styles.wideWeekday]}
             aria-hidden
           >
             {letter}
@@ -306,7 +392,7 @@ export function StreakCalendar({
             {weeks.map((week, index) => (
               <View
                 key={week[0]?.id}
-                style={styles.week}
+                style={[styles.week, { height: ROW }]}
                 // Collapsed, only the focus week is on screen.
                 accessibilityElementsHidden={!expanded && index !== focusRow}
                 importantForAccessibility={
@@ -315,20 +401,38 @@ export function StreakCalendar({
                     : 'auto'
                 }
               >
-                {week.map((day) => (
-                  <StreakDay
-                    key={day.id}
-                    label={day.displayLabel}
-                    accessibilityLabel={`${dayName.format(day.date)}: ${STATE_LABEL[dayState(day.id, today, days)]}`}
-                    state={dayState(day.id, today, days)}
-                    faded={expanded && day.isDifferentMonth}
-                    landingDelay={
-                      landing?.date === day.id ? landing.delay : undefined
-                    }
-                    night={nights?.[day.id]}
-                    atRisk={todayAtRisk}
-                  />
-                ))}
+                {week.map((day) => {
+                  const state = dayState(day.id, today, days);
+                  const shared = {
+                    label: day.displayLabel,
+                    accessibilityLabel: `${dayName.format(day.date)}: ${STATE_LABEL[state]}`,
+                    state,
+                    faded: expanded && day.isDifferentMonth,
+                    night: nights?.[day.id],
+                    atRisk: todayAtRisk,
+                  };
+                  return selection ? (
+                    <StreakDayButton
+                      key={day.id}
+                      {...shared}
+                      isToday={day.id === today}
+                      selected={day.id === selection.date}
+                      disabled={day.id > last}
+                      hidden={!expanded && index !== focusRow}
+                      onPress={() => {
+                        if (!dragging.get()) selection.onSelect(day.id);
+                      }}
+                    />
+                  ) : (
+                    <StreakDay
+                      key={day.id}
+                      {...shared}
+                      landingDelay={
+                        landing?.date === day.id ? landing.delay : undefined
+                      }
+                    />
+                  );
+                })}
               </View>
             ))}
           </Animated.View>
@@ -342,6 +446,13 @@ export function StreakCalendar({
             accessibilityState={{ expanded }}
             onPress={() => toggle(!expanded)}
             hitSlop={8}
+            // The month's name already does this for a keyboard or reader.
+            {...(selection && {
+              focusable: false,
+              'aria-hidden': true,
+              importantForAccessibility: 'no',
+              accessibilityElementsHidden: true,
+            })}
             style={styles.handleArea}
           >
             <Animated.View
@@ -386,6 +497,23 @@ function ArrowButton({
 
 const useStyles = createStyles((theme) => ({
   root: { gap: theme.spacing.sm },
+  choosing: { gap: 2 },
+  month: {
+    flex: 1,
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  pointUp: { transform: [{ rotate: '-90deg' }] },
+  pointDown: { transform: [{ rotate: '90deg' }] },
+  monthTitle: tablet ? { fontSize: 20 } : {},
+  // Over the day buttons' columns.
+  wideWeekday: {
+    flex: 1,
+    maxWidth: tablet ? 64 : 44,
+    fontSize: tablet ? 15 : 12,
+  },
   header: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.xs },
   heading: {
     flex: 1,
@@ -416,7 +544,6 @@ const useStyles = createStyles((theme) => ({
     fontSize: 11,
   },
   week: {
-    height: ROW,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

@@ -15,6 +15,7 @@ import {
 import { gradeLocally, trustedLine } from '../local-grade';
 import { type Job, jobsAt, puzzleChoice } from '../puzzle-settings';
 import { lineKey, loadPuzzles, servedPuzzle } from '../puzzles';
+import { dayLogOf } from '../saved-day-log';
 import {
   dayEnd,
   localDay,
@@ -79,6 +80,7 @@ import {
 } from './threat-contract';
 import {
   dailyReviewSchema,
+  dayLogSchema,
   streakDaysSchema,
   watchSchema,
 } from './today-contract';
@@ -1156,6 +1158,19 @@ export function createSavedPractice(
           streakDaysSchema.parse({
             days: streakDays(await days(), localDay(new Date()), from, to),
           }),
+        signal,
+      ),
+    dayLog: (date, signal) =>
+      answer(
+        async () =>
+          dayLogSchema.parse(
+            dayLogOf(
+              await records.library(),
+              await records.all(),
+              date,
+              new Date(),
+            ),
+          ),
         signal,
       ),
   } satisfies Partial<ApiClient>;

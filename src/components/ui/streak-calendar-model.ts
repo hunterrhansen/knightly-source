@@ -78,21 +78,23 @@ export function monthGrid(
 }
 
 /** Where previous/next lead from `focus`: a week collapsed, a month expanded.
- * Never past the week or month holding today. A new month focuses today when
- * it holds it, else its first day. */
+ * Never past the week or month holding `last`, which is today unless days to
+ * come can be chosen. A new month focuses today when it holds it, else its
+ * first day. */
 export function step(
   focus: string,
   direction: -1 | 1,
   expanded: boolean,
   today: string,
   weekStart: WeekStart,
+  last = today,
 ): string | undefined {
   if (!expanded) {
     const next = addDays(weekStartOf(focus, weekStart), direction * 7);
-    return next > weekStartOf(today, weekStart) ? undefined : next;
+    return next > weekStartOf(last, weekStart) ? undefined : next;
   }
   const month = addMonths(focus, direction);
-  if (month > firstOfMonth(today)) return undefined;
+  if (month > firstOfMonth(last)) return undefined;
   return month === firstOfMonth(today) ? today : month;
 }
 

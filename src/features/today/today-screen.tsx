@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import type { Deck } from '../../lib/api/practice-contract';
 import {
@@ -9,27 +9,34 @@ import {
 import { columnMax, tablet } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import {
+  addDays,
   Button,
   Notice,
   Page,
   SettingsPicker,
   SettingsSection,
+  todayOf,
 } from '../../ui';
 import type { OpeningsToday } from '../openings/opening-progress';
 import { themeHref } from '../practice/practice-api';
 import { dailySession, type SessionStep } from './daily-session';
+import { dayTitle } from './day-log';
 import type { TodayActions, TodayLearnMore, Tonight } from './node-card';
+import { useSelectedDay } from './selected-day';
 import { SessionCard, SessionDone } from './session-card';
 import type { TodayState } from './today-state';
 import { StreakButton } from './today-streak-badge';
+import { TodayStreakCalendar } from './today-streak-calendar';
 
 export type { TodayActions, Tonight };
 
 /** Room for the whole board beside the list, next to the web sidebar. */
 const WIDE = 1000;
+/** How far ahead a day can be chosen: later reviews are too likely to move. */
+const AHEAD_DAYS = 7;
 
 /** The day's practice as one session: one list, one button, then when it all
- * comes back. */
+ * comes back. The week above it opens any other day to read. */
 export function TodayScreen({
   state,
   actions,
@@ -39,6 +46,7 @@ export function TodayScreen({
   openings,
   gamePly,
   deck,
+  dayCard,
 }: {
   state: TodayState;
   actions: TodayActions;
@@ -50,10 +58,15 @@ export function TodayScreen({
   /** Moves of the day's master game followed; undefined until read. */
   gamePly?: number;
   deck?: Pick<Deck, 'results' | 'card'>;
+  /** A day other than today; without it there is no week to choose from. */
+  dayCard?: (date: string, today: string) => ReactNode;
 }) {
   const styles = useStyles();
   const wide = useWindowDimensions().width >= WIDE && !tablet;
   const streak = 'review' in state ? state.review.streak : undefined;
+  const today = streak ? todayOf(streak.week) : '';
+  const { date, select } = useSelectedDay(today);
+  const away = date !== today;
   const session =
     state.kind !== 'loading' && openings && gamePly !== undefined
       ? dailySession({ state, openings, gamePly, deck, now })
@@ -63,10 +76,34 @@ export function TodayScreen({
     else if (action) actions.open(action.href);
   };
   return (
-    <Page title="Today" width="wide">
+    <Page title={dayTitle(date, today)} width="wide">
       {Platform.OS === 'web' && streak && (
         <View style={styles.bar}>
-          <StreakButton streak={streak} />
+          {away && (
+            <Button
+              variant="text"
+              style={styles.back}
+              onPress={() => select(today)}
+            >
+              Today
+            </Button>
+          )}
+          <View style={styles.streak}>
+            <StreakButton streak={streak} />
+          </View>
+        </View>
+      )}
+      {streak && dayCard && (
+        <View style={[styles.column, styles.week]}>
+          <TodayStreakCalendar
+            streak={streak}
+            atRisk={state.kind === 'at-risk'}
+            selection={{
+              date,
+              last: addDays(today, AHEAD_DAYS),
+              onSelect: select,
+            }}
+          />
         </View>
       )}
       {notice && <Notice title={notice} />}
@@ -78,7 +115,9 @@ export function TodayScreen({
           onAction={actions.retry}
         />
       )}
-      {!session ? (
+      {away && dayCard ? (
+        <View style={styles.column}>{dayCard(date, today)}</View>
+      ) : !session ? (
         <Notice title="Loading your practice…" />
       ) : session.active ? (
         <View style={!wide && styles.column}>
@@ -186,7 +225,12 @@ function KeepPracticing({
 }
 
 const useStyles = createStyles((theme) => ({
-  bar: { flexDirection: 'row', justifyContent: 'flex-end' },
+  bar: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
+  // Its label lines up with the page.
+  back: { marginLeft: -theme.spacing.md },
+  streak: { marginLeft: 'auto' },
+  // Close under the header and over the card it belongs to.
+  week: { marginTop: -theme.spacing.md, marginBottom: -theme.spacing.md },
   column: { width: '100%', maxWidth: columnMax(480), alignSelf: 'center' },
   done: { gap: theme.spacing.lg },
   error: {

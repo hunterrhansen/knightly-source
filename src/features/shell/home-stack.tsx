@@ -7,7 +7,7 @@ import {
   stackArrivalLayout,
   useNavigationHeaderOptions,
 } from '../../ui';
-import { TodayStreakBadge } from '../today/today-api';
+import { SelectedDayProvider, TodayStreakBadge } from '../today/today-api';
 import { useNodeSheetOptions } from './node-sheet-options';
 
 /**
@@ -24,28 +24,32 @@ export function HomeStack() {
   const styles = useStyles();
   const accountName = state.account ?? 'Your account';
   return (
-    <Stack
-      screenLayout={stackArrivalLayout}
-      screenOptions={{ ...options, headerShown: Platform.OS !== 'web' }}
-    >
-      <Stack.Screen
-        name="index"
-        options={{
-          headerLeft: () => <TodayStreakBadge />,
-          headerRight: () => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Account & settings"
-              onPress={() => router.push('/account')}
-              style={styles.avatar}
-            >
-              {({ pressed }) => <Avatar name={accountName} pressed={pressed} />}
-            </Pressable>
-          ),
-        }}
-      />
-      <Stack.Screen name="node" options={nodeSheet} />
-    </Stack>
+    <SelectedDayProvider>
+      <Stack
+        screenLayout={stackArrivalLayout}
+        screenOptions={{ ...options, headerShown: Platform.OS !== 'web' }}
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            headerLeft: () => <TodayStreakBadge />,
+            headerRight: () => (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Account & settings"
+                onPress={() => router.push('/account')}
+                style={styles.avatar}
+              >
+                {({ pressed }) => (
+                  <Avatar name={accountName} pressed={pressed} />
+                )}
+              </Pressable>
+            ),
+          }}
+        />
+        <Stack.Screen name="node" options={nodeSheet} />
+      </Stack>
+    </SelectedDayProvider>
   );
 }
 

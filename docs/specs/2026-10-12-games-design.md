@@ -42,7 +42,7 @@ Navigation back retains search/filters and the mounted library's scroll position
 iPhone and iPad show only a list: a SwiftUI `List` (Expo UI) with a section a day, the
 system's row press, separators and pull to refresh. The navigation bar holds the native
 search, a magnifying glass at the top right that opens into the field (before iOS 26, the
-field itself), and a filter menu (All / Slipped / Clean, each filter, Clear filters,
+field itself), with no account picture beside it, and a filter menu (All / Slipped / Clean, each filter, Clear filters,
 Accounts & sync). A menu choice applies at once. Older games load as the end comes near.
 One line names the active filters with Clear; the week card and sync row are not shown.
 An opponent's own picture is the app's `Avatar` hosted in the row; initials are SwiftUI.

@@ -23,7 +23,13 @@ export type Opening = {
   cards: readonly string[];
 };
 /** What scheduling needs to know about a position already answered. */
-type Scheduled = { due: string; firstDay: string; lastDay: string };
+type Scheduled = {
+  due: string;
+  firstDay: string;
+  lastDay: string;
+  /** Every day it was answered. */
+  days: readonly string[];
+};
 export type Schedule = ReadonlyMap<string, Scheduled>;
 
 type Move = [
@@ -166,4 +172,24 @@ export function openingsToday(
         : undefined,
     returning: returning.sort((a, b) => a.due.localeCompare(b.due)),
   };
+}
+
+/** The moves answered on a day, or due on one to come, and their openings. */
+export type OpeningsOn = { moves: number; titles: string[] };
+export function openingsOn(
+  schedule: Schedule,
+  date: string,
+  which: 'answered' | 'due',
+): OpeningsOn {
+  let moves = 0;
+  const titles: string[] = [];
+  for (const { cards, title } of openings()) {
+    const count = cards.filter((card) => {
+      const saved = schedule.get(card);
+      return which === 'due' ? saved?.due === date : saved?.days.includes(date);
+    }).length;
+    moves += count;
+    if (count) titles.push(title);
+  }
+  return { moves, titles };
 }

@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import type { DailyReview } from '../../lib/api/today-contract';
+import { Button, todayOf } from '../../ui';
+import { useSelectedDay } from './selected-day';
 import { StreakPill } from './streak-pill';
 import { type PopoverAnchor, StreakPopover } from './streak-popover';
 import { LiveStreakHistory } from './today-streak-calendar';
@@ -30,9 +32,18 @@ export function StreakButton({ streak }: { streak: DailyReview['streak'] }) {
   );
 }
 
-/** The streak for the native Today header; nothing until the review has loaded. */
+/** The streak for the native Today header; nothing until the review has loaded.
+ * On another day, the way back to today takes its place. */
 export function TodayStreakBadge() {
   const streak = useDailyReview().data?.streak;
+  const today = streak ? todayOf(streak.week) : '';
+  const { date, select } = useSelectedDay(today);
+  if (date !== today)
+    return (
+      <Button variant="text" onPress={() => select(today)}>
+        Today
+      </Button>
+    );
   return streak ? (
     <LiveStreakHistory>
       <StreakButton streak={streak} />

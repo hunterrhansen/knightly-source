@@ -72,6 +72,7 @@ import type { PuzzleSite, SitePuzzles } from './site-puzzles-contract';
 import { type ThreatAnswer, threatAnswerSchema } from './threat-contract';
 import {
   type DailyReview,
+  type DayLog,
   homeTodaySchema,
   streakDaysSchema,
   type Watch,
@@ -169,6 +170,9 @@ export type ApiClient = {
     to: string,
     signal?: AbortSignal,
   ) => Promise<z.infer<typeof streakDaysSchema>>;
+  /** What one day held, or what is due on a day to come. Absent from the
+   * retained HTTP service. */
+  dayLog?: (date: string, signal?: AbortSignal) => Promise<DayLog>;
   game: (gameId: number, signal?: AbortSignal) => Promise<GameDetail>;
   finishReview: (
     gameId: number,
