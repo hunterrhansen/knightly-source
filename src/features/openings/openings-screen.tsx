@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Chessboard, type MoveAttempt } from '../../chess/board';
 import { legalMoves, uciOf } from '../../chess/move';
+import { columnMax } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import { Body, Button, Card, Notice, Page } from '../../ui';
 import {
@@ -426,5 +427,5 @@ function Lesson({
 const useStyles = createStyles((theme) => ({
   stack: { gap: theme.spacing.md },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
-  board: { width: '100%', maxWidth: 520, alignSelf: 'center' },
+  board: { width: '100%', maxWidth: columnMax(520), alignSelf: 'center' },
 }));

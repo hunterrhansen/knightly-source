@@ -1,9 +1,11 @@
+import { Chess } from 'chess.js';
 import type { Deck } from './api/practice-contract';
 import type { RecordPage } from './api/record-sync';
 import { createSavedApi } from './api/saved-api';
 import { loadPuzzles, servedPuzzle } from './puzzles';
 import type { RecordStore } from './record-store-types';
 import { savedDays, streakOf } from './saved-days';
+import { isCurrent } from './saved-games';
 import { puzzleTries } from './saved-progress';
 import { createSavedRecords } from './saved-records';
 import { deviceStore } from './test-device-store';
@@ -543,6 +545,92 @@ describe('practice on the device', () => {
     const waiting = (await store.open('a')).changes.map(({ kind }) => kind);
     expect(waiting).not.toContain('game');
     expect(waiting).not.toContain('mistake_card');
+  });
+
+  test('a good move of yours is asked as "Your move", and playing it again counts once', async () => {
+    const store = deviceStore();
+    const found = {
+      ...played,
+      data: {
+        ...played.data,
+        moves_san: 'e4 e5',
+        moves: [
+          {
+            ...played.data.moves[0],
+            san: 'e4',
+            uci: 'e2e4',
+            classification: 'great',
+          },
+          played.data.moves[1],
+        ],
+      },
+    };
+    const { records, api } = openApp(store, async () => ({
+      records: [found],
+      revision: 5,
+      more: false,
+    }));
+    await records.sync();
+    await api.setPuzzles?.({ mix: 'games' });
+    const deck = await api.deck();
+    // Without its kind, practice calls it a mistake and asks for another move.
+    expect(deck.unannounced_item).toMatchObject({
+      san: 'e4',
+      unannounced: 'critical',
+    });
+    const { game_id = 0, ply = 0 } = deck.unannounced_item ?? {};
+    const body = { game_id, ply, moves: ['e2e4'], hinted: false };
+    expect(await api.unannouncedAnswer(body)).toMatchObject({ correct: true });
+    expect((await api.deck()).unannounced_item).toBeFalsy();
+  });
+
+  test('a first download opens Today before its games’ mistakes are named', async () => {
+    const store = deviceStore();
+    const game = {
+      ...played.data,
+      start_fen: '6k1/8/8/8/3n4/8/3Q4/6K1 w - - 0 30',
+      moves_san: 'Qc3 Ne2+',
+      moves: [
+        {
+          ...played.data.moves[0],
+          san: 'Qc3',
+          uci: 'd2c3',
+          best_san: 'Qxd4',
+          best_uci: 'd2d4',
+          eval_before: 900,
+          eval_after: 0,
+          eval_second: 300,
+          best_line: 'd2d4',
+          reply_line: 'd4e2 g1f2 e2c3',
+        },
+      ],
+    };
+    const { records, api } = openApp(store, async () => ({
+      records: Array.from({ length: 30 }, (_, index) => ({
+        kind: 'game',
+        id: `chesscom:${100 + index}`,
+        data: { ...game, source_id: `${100 + index}` },
+      })),
+      revision: 30,
+      more: false,
+    }));
+    const moved = jest.spyOn(Chess.prototype, 'move');
+    const named = new Promise<void>((resolve) => {
+      const stop = records.subscribe(async () => {
+        const { games } = await records.library();
+        if (games.some(({ patterns }) => patterns[1] !== 'hangingPiece'))
+          return;
+        stop();
+        resolve();
+      });
+    });
+    expect((await api.dailyReview()).lesson.total).toBeGreaterThan(0);
+    // Replaying hundreds of games takes a tablet most of a minute.
+    expect(moved).not.toHaveBeenCalled();
+    moved.mockRestore();
+    await named;
+    const saved = await store.open('a');
+    expect(saved.facts.every(isCurrent)).toBe(true);
   });
 
   test('only the first answer of the day schedules a position', async () => {

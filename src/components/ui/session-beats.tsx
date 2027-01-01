@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ReviewMark } from '../../lib/api/review-contract';
+import { columnMax } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
@@ -370,14 +371,14 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.lg,
     padding: theme.spacing.md,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: columnMax(560),
     alignSelf: 'center',
   },
   pinned: {
     paddingHorizontal: theme.spacing.md,
     paddingTop: theme.spacing.sm,
     width: '100%',
-    maxWidth: 560,
+    maxWidth: columnMax(560),
     alignSelf: 'center',
   },
   actions: { gap: theme.spacing.xs },

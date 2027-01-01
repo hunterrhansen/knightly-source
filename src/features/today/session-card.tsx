@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { tablet } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { Button, Check, PositionThumbnail } from '../../ui';
 import type { DailySession, Preview, SessionStep } from './daily-session';
@@ -220,7 +221,9 @@ const useStyles = createStyles((theme) => {
       boxShadow: theme.cardShadow,
       overflow: 'hidden',
     },
-    body: { padding: 20, gap: 12 },
+    body: tablet
+      ? { paddingHorizontal: 28, paddingVertical: 24, gap: 16 }
+      : { padding: 20, gap: 12 },
     split: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -247,14 +250,14 @@ const useStyles = createStyles((theme) => {
       justifyContent: 'space-between',
       columnGap: theme.spacing.md,
     },
-    title: heading(24, 30),
+    title: tablet ? heading(32, 40) : heading(24, 30),
     wideTitle: { fontSize: 32, lineHeight: 40 },
-    quiet: text(15, 20),
+    quiet: tablet ? text(17, 24) : text(15, 20),
     step: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,
-      minHeight: 60,
+      minHeight: tablet ? 72 : 60,
       paddingVertical: theme.spacing.sm,
       borderRadius: theme.radius.inset,
       borderWidth: 2,
@@ -266,9 +269,9 @@ const useStyles = createStyles((theme) => {
     pressed: { backgroundColor: theme.colors.surfaceMuted },
     focused: { borderColor: theme.colors.focus },
     marker: {
-      width: 28,
-      height: 28,
-      borderRadius: 14,
+      width: tablet ? 36 : 28,
+      height: tablet ? 36 : 28,
+      borderRadius: 18,
       borderWidth: 2,
       borderColor: theme.colors.inkMuted,
       alignItems: 'center',
@@ -281,19 +284,19 @@ const useStyles = createStyles((theme) => {
     },
     number: {
       ...theme.typography.bold,
-      fontSize: 14,
+      fontSize: tablet ? 18 : 14,
       color: theme.colors.inkMuted,
     },
     activeNumber: { color: theme.colors.brandText },
     words: { flex: 1, minWidth: 0 },
     name: {
       ...theme.typography.bold,
-      fontSize: 16,
-      lineHeight: 22,
+      fontSize: tablet ? 20 : 16,
+      lineHeight: tablet ? 27 : 22,
       color: theme.colors.ink,
     },
     doneName: { color: theme.colors.inkMuted },
-    detail: text(14, 19),
+    detail: tablet ? text(17, 24) : text(14, 19),
     invitation: { color: theme.colors.brandText },
     finish: { gap: 6, paddingHorizontal: 4 },
     finishTitle: heading(36, 42),
@@ -307,7 +310,7 @@ const useStyles = createStyles((theme) => {
       borderTopWidth: 1,
       borderColor: theme.colors.line,
     },
-    when: { width: 92 },
+    when: { width: tablet ? 128 : 92 },
     what: { ...text(16, 22), flex: 1 },
   };
 });

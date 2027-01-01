@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Chessboard, type MoveAttempt } from '../../chess/board';
 import { legalMoves } from '../../chess/move';
+import { columnMax } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import { Body, Button, Card, Page } from '../../ui';
 import {
@@ -255,7 +256,7 @@ function Lesson({
 const useStyles = createStyles((theme) => ({
   study: {
     width: '100%',
-    maxWidth: 480,
+    maxWidth: columnMax(480),
     alignSelf: 'center',
     gap: theme.spacing.md,
   },

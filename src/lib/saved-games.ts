@@ -160,7 +160,21 @@ const isCalm = (move: SavedMove) =>
   move.phase !== 'opening' &&
   (move.color === 'white' ? 1 : -1) * (move.eval_before ?? 0) <= MATE_BAR;
 
+/** A large download's facts, until each is worked out in full. Replaying a game
+ * takes a tablet about a twentieth of a second, too long for hundreds at once;
+ * this leaves out only what needs the board. */
+export const quickFacts = (game: SavedGame): GameFacts => ({
+  ...factsOf(game, () => []),
+  version: 0,
+});
 export function gameFacts(game: SavedGame): GameFacts {
+  let known: string[] | undefined;
+  return factsOf(game, () => {
+    known ??= positionsBefore(game);
+    return known;
+  });
+}
+function factsOf(game: SavedGame, positions: () => string[]): GameFacts {
   const moves = game.moves ?? [];
   const mine = moves.filter((move) => move.is_user);
   const chances = mine.flatMap((move) => move.win_pct_after ?? []);
@@ -172,10 +186,15 @@ export function gameFacts(game: SavedGame): GameFacts {
     found[motif] = [taken + (chance_found ? 1 : 0), all + 1];
   }
   const wrong = mine.filter((move) => isClass(move, slipped) || move.pattern);
-  const fens = wrong.length ? positionsBefore(game) : [];
+  const fens = wrong.length ? positions() : [];
   const tactics = wrong.map((move) => {
     const fen = fens[move.ply - 1];
-    return { move, ...(fen ? mistakeTactic(move, fen) : { pattern: 'other' }) };
+    return {
+      move,
+      ...(fen
+        ? mistakeTactic(move, fen)
+        : { pattern: move.pattern ?? 'other', side: undefined }),
+    };
   });
   return {
     version: FACTS_VERSION,
@@ -238,7 +257,7 @@ export function gameFacts(game: SavedGame): GameFacts {
         ),
       })),
     chances: found,
-    stats: gameStats(game, () => positionsBefore(game)),
+    stats: gameStats(game, positions),
   };
 }
 

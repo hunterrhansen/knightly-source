@@ -21,6 +21,7 @@ import {
   type ScopedSessions,
   useScopedSession,
 } from '../../lib/use-scoped-session';
+import { columnMax } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
@@ -911,7 +912,7 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.md,
     padding: theme.spacing.md,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   centred: { flexGrow: 1, justifyContent: 'center' },

@@ -47,14 +47,14 @@ one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
-## New look (unreleased)
+## New look (staging build 83)
 
 Buttons and panels have a soft bevel, headings use Figtree, other text the device's own
 font, and the app icon is a green knight on a dark board. Look at these on a phone: the
 button gradient (an experimental React Native style), the account avatar, the Maestro and
 Papercut pieces, and the icon.
 
-## Analysis board (unreleased)
+## Analysis board (staging build 83)
 
 Analyse opens a free board on any game or answered puzzle
 ([behavior](specs/2026-10-22-line-exploration-design.md#analysis-board)). Checked with
@@ -85,10 +85,23 @@ text and VoiceOver.
 
 Your mistakes say "Missed a fork" or "Allowed a fork", and saved games are renamed when the
 app next opens ([rules and scores](specs/2026-10-18-tactic-recognition-design.md#as-built-on-the-device)).
-In build 82 that first open kept Today on "Loading your practice…" on an iPad. Renaming now
-runs in the background, which no build has yet. Check on a phone with the real account:
-that Today opens at once and how many older games
-have no saved lines, and whether the names look right.
+In build 82 that first open kept Today on "Loading your practice…" on an iPad. Since
+build 83 renaming runs in the background. Check on a phone with the real account:
+that Today opens at once, and how many older games have no saved lines, and whether the names look right.
+
+## First open and "Your move" (unreleased)
+
+An iPad took about 30 seconds to open Today in build 83, most likely while it named every
+game of a first download; those are now named after Today opens. Good moves of yours are
+asked as "Your move" again, not as mistakes. Check both on that iPad.
+
+## iPad layout (unreleased)
+
+An iPad gets Knightly's own bottom tab bar, and its screens fill the width as on a phone
+([layout](specs/2026-10-12-knightly-navigation-design.md)). Checked in a browser at 11-inch,
+13-inch and mini sizes only. Check on an iPad: switching tabs and tapping the open tab to go
+back, the streak and avatar in the header, the last row above the bar on Games and Progress,
+the answer sheet clear of the board, VoiceOver and large text.
 
 ## Web controller input (unreleased)
 
@@ -126,12 +139,13 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **82** (0.1.0), from `82e91ee` (the `staging` profile), was built by EAS
+Standalone build **83** (0.1.0), from `3280d8b` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-82](https://github.com/hunterrhansen/knightly-source/tree/ios-build-82).
-It adds puzzle labels and settings, lifetime points and puzzle counts from other sites to
-build 81's mistake labels, daily session, saved games from Supabase staging, import and
+[ios-build-83](https://github.com/hunterrhansen/knightly-source/tree/ios-build-83).
+New in this build: the analysis board, the new look and icon, and Today opening without
+waiting for older games to be renamed. It keeps puzzle labels and settings, lifetime
+points, mistake labels, the daily session, saved games from Supabase staging, import and
 analysis of new games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).
 It shares its app ID with the beta, so it replaces earlier builds on a phone. The web
@@ -515,7 +529,7 @@ Earlier user-reported accessibility passes do not certify later changes.
   gestures and the native share sheet.
 - Review wide layout and keyboard shortcuts ([spec](specs/2026-10-11-game-review-design.md#wide-layout)):
   checked on the web against a local API only, not yet on staging (needs a web
-  export); an iPad in landscape (takes the wide layout), large text, VoiceOver
+  export); large text, VoiceOver
   on the move list and the loading screen, still a narrow column before the
   board layout appears.
 - Session-end beats: motion timing, reduced motion, 320 pt phones, Share sheet;

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { columnMax, tablet } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { useTextBlock } from '../../theme/use-text-block';
 import { ActionIcon } from './action-icon';
@@ -74,9 +75,37 @@ export function VerdictSheet({
   const gap = theme.spacing.sm;
   const reserve =
     Math.max(28, text.lineHeight(24)) +
-    text.height(16, 2) +
-    2 * theme.layout.minControl +
-    3 * gap;
+    (tablet
+      ? text.height(16, 1) + theme.layout.buttonMin + 2 * gap
+      : text.height(16, 2) + 2 * theme.layout.minControl + 3 * gap);
+  // The actions sit where the screen's bottom bar keeps its primary
+  // button, however tall the sheet, as Duolingo keeps CONTINUE.
+  const actions = (
+    <View style={[styles.actions, styles.actionsFill]}>
+      {secondary && (
+        <View style={styles.secondary}>
+          <Button
+            variant="secondary"
+            onPress={secondary.onPress}
+            shortcut={secondary.shortcut}
+          >
+            {secondary.label}
+          </Button>
+        </View>
+      )}
+      <View style={styles.primary}>
+        <Button
+          disabled={primary.disabled}
+          onPress={primary.onPress}
+          shortcut={primary.shortcut}
+          icon={primary.advances ? 'forward' : undefined}
+          iconPlacement="end"
+        >
+          {primary.label}
+        </Button>
+      </View>
+    </View>
+  );
   // Edge to edge and down through the home indicator; the content stays
   // inside the safe area and reading width.
   return (
@@ -141,33 +170,19 @@ export function VerdictSheet({
           )}
         </View>
         {!!body && <Text style={styles.body}>{body}</Text>}
-        {children}
-        {/* The actions sit where the screen's bottom bar keeps its primary
-            button, however tall the sheet, as Duolingo keeps CONTINUE. */}
-        <View style={[styles.actions, styles.actionsFill]}>
-          {secondary && (
-            <View style={styles.secondary}>
-              <Button
-                variant="secondary"
-                onPress={secondary.onPress}
-                shortcut={secondary.shortcut}
-              >
-                {secondary.label}
-              </Button>
-            </View>
-          )}
-          <View style={styles.primary}>
-            <Button
-              disabled={primary.disabled}
-              onPress={primary.onPress}
-              shortcut={primary.shortcut}
-              icon={primary.advances ? 'forward' : undefined}
-              iconPlacement="end"
-            >
-              {primary.label}
-            </Button>
+        {tablet ? (
+          // Side by side, so the sheet is short enough to clear a board that
+          // is as wide as the screen.
+          <View style={styles.row}>
+            <View style={styles.beside}>{children}</View>
+            <View style={styles.besideActions}>{actions}</View>
           </View>
-        </View>
+        ) : (
+          <>
+            {children}
+            {actions}
+          </>
+        )}
       </View>
     </View>
   );
@@ -185,7 +200,7 @@ const useStyles = createStyles((theme) => ({
   inner: {
     gap: theme.spacing.sm,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   // Fills its host at least, and never shrinks below its content: a host
@@ -255,6 +270,14 @@ const useStyles = createStyles((theme) => ({
     fontSize: theme.typography.size.body,
     lineHeight: 22,
   },
+  row: {
+    flexGrow: 1,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: theme.spacing.md,
+  },
+  beside: { flex: 1, minWidth: 0 },
+  besideActions: { flex: 1, minWidth: 0 },
   actions: { flexDirection: 'row', gap: theme.spacing.sm },
   // Grows to fill the sheet but never below its content. `flex: 1` would set
   // a zero basis: native layout (Yoga) then sizes the sheet without its

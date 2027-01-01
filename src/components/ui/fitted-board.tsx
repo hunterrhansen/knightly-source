@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PixelRatio, useWindowDimensions, View } from 'react-native';
 import { type BoardProps, Chessboard } from '../../chess/board';
+import { tablet } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 
 /** The largest size at or under `room` whose eighth is a whole pixel. */
@@ -21,7 +22,7 @@ export function FittedBoard({
   reserve = 0,
   onBottom,
   overlay,
-  maxSize = 560,
+  maxSize = tablet ? Number.POSITIVE_INFINITY : 560,
 }: {
   board?: BoardProps;
   /** A bar drawn to the board's left at the board's height (All moves' eval). */

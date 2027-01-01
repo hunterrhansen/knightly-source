@@ -41,4 +41,8 @@ Inspect narrow and wide web, keyboard focus and selected links. Native icon
 rendering, tab restoration, full-screen lessons, large text and VoiceOver remain
 selected-device checks. Platform exports establish bundling only.
 
+iPad: iPadOS draws native tabs as a text pill at the top, so the iPad uses JavaScript tabs with
+Knightly's bar at the bottom (`tablet-tab-bar.tsx`). It is portrait only and keeps the phone's
+layout at full width, never the wide lesson layout (`src/theme/tablet.ts`).
+
 API reference: [Expo Router SDK 57 native tabs](https://docs.expo.dev/versions/v57.0.0/sdk/router/native-tabs/).

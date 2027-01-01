@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { columnMax, tablet } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { ActionTiles } from './action-bar';
@@ -23,12 +24,12 @@ export function LessonFrame(props: LessonFrameProps) {
   );
 }
 
-/** Room for the board beside a side panel: desktop browsers and landscape
- * tablets. Lichess splits board and tools from 800 px; the panel here needs
+/** Room for the board beside a side panel: desktop browsers. An iPad is
+ * portrait, so it gets the phone's layout. Lichess splits board and tools from 800 px; the panel here needs
  * ~400 of it, so the board keeps at least ~500. */
 export function useWideLesson() {
   const { width, height } = useWindowDimensions();
-  return width >= 960 && height >= 560;
+  return !tablet && width >= 960 && height >= 560;
 }
 
 function WideFrame({
@@ -193,7 +194,7 @@ export const useLessonStyles = createStyles((theme) => ({
     gap: theme.spacing.md,
     padding: theme.spacing.md,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   body: { flex: 1, paddingBottom: 0 },
@@ -203,7 +204,7 @@ export const useLessonStyles = createStyles((theme) => ({
   pinned: {
     paddingHorizontal: theme.spacing.md,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   // Wide: the board's column takes what the panel leaves.

@@ -447,6 +447,7 @@ export function createSavedPractice(
       line,
       line_key: lineKey(fen, line),
       feedback,
+      unannounced: moment.kind,
     });
     return item.success && item.data
       ? { unannounced_item: item.data, mode: 'unannounced' as const }

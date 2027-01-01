@@ -23,6 +23,7 @@ import { useSessionScope } from '../../lib/auth/session-boundary';
 import type { SessionScope } from '../../lib/auth/session-scope';
 import type { EngineLine } from '../../lib/engine/stockfish';
 import { usePreferences } from '../../theme/preferences';
+import { columnMax } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { useTextBlock } from '../../theme/use-text-block';
@@ -488,7 +489,7 @@ const useStyles = createStyles((theme) => ({
   },
   headerInset: {
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   title: {

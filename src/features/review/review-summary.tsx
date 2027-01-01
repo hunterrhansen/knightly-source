@@ -3,6 +3,7 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { BoardProps } from '../../chess/board';
 import type { GameDetail } from '../../lib/api/review-contract';
+import { columnMax } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import {
   Button,
@@ -314,7 +315,7 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.md,
     padding: theme.spacing.md,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
   grid: {
@@ -426,7 +427,7 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.sm,
     padding: theme.spacing.md,
     width: '100%',
-    maxWidth: 640,
+    maxWidth: columnMax(640),
     alignSelf: 'center',
   },
 }));

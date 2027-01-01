@@ -6,6 +6,7 @@ import {
   puzzleOpenings,
   puzzleThemes,
 } from '../../lib/puzzle-settings';
+import { columnMax, tablet } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 import {
   Button,
@@ -51,7 +52,7 @@ export function TodayScreen({
   deck?: Pick<Deck, 'results' | 'card'>;
 }) {
   const styles = useStyles();
-  const wide = useWindowDimensions().width >= WIDE;
+  const wide = useWindowDimensions().width >= WIDE && !tablet;
   const streak = 'review' in state ? state.review.streak : undefined;
   const session =
     state.kind !== 'loading' && openings && gamePly !== undefined
@@ -186,7 +187,7 @@ function KeepPracticing({
 
 const useStyles = createStyles((theme) => ({
   bar: { flexDirection: 'row', justifyContent: 'flex-end' },
-  column: { width: '100%', maxWidth: 480, alignSelf: 'center' },
+  column: { width: '100%', maxWidth: columnMax(480), alignSelf: 'center' },
   done: { gap: theme.spacing.lg },
   error: {
     ...theme.typography.body,

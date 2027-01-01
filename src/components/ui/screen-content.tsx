@@ -1,5 +1,6 @@
 import { type PropsWithChildren, useState } from 'react';
 import { type StyleProp, View, type ViewStyle } from 'react-native';
+import { columnMax } from '../../theme/tablet';
 import { createStyles } from '../../theme/theme';
 
 type ScreenContentProps = PropsWithChildren<{
@@ -36,9 +37,9 @@ const useStyles = createStyles((theme) => ({
     minWidth: 0,
     maxWidth:
       width === 'reading'
-        ? theme.layout.readingMax
+        ? columnMax(theme.layout.readingMax)
         : width === 'wide'
-          ? theme.layout.contentMax
+          ? columnMax(theme.layout.contentMax)
           : undefined,
     alignSelf: 'center',
     paddingVertical: theme.spacing.lg,

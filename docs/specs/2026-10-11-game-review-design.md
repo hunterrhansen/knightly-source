@@ -196,7 +196,7 @@ without changing hints, attempts or progress.
 
 ### Wide layout
 
-Desktop browsers and landscape tablets (`useWideLesson`: at least 960 × 560)
+Desktop browsers (`useWideLesson`: at least 960 × 560)
 follow Chess.com's desktop review: the board fills the window's height on the
 left, the vertical `EvalBar` beside it (28 px, the eval printed at the leading
 side's end) and the player bands above and below,
