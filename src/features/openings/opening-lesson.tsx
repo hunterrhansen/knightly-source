@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
+import { Chess } from 'chess.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import type { BoardProps, MoveAttempt } from '../../chess/board';
 import { gameTree } from '../../chess/line-tree';
@@ -15,10 +16,8 @@ import {
   CoachBubble,
   LessonFrame,
   LessonHeader,
-  praiseFor,
   Screen,
   useWideLesson,
-  VerdictSheet,
 } from '../../ui';
 import {
   MoveStepper,
@@ -33,14 +32,14 @@ import {
   type Schedule,
 } from './opening-library';
 import { OpeningPage } from './opening-page';
-import {
-  answerOpening,
-  localDay,
-  type OpeningAnswer,
-} from './opening-progress';
+import { answerOpening, localDay } from './opening-progress';
 
 /** The answer for giving up: graded Again, like a wrong move. */
 const REVEAL = '0000';
+/** How long an answer's mark stays before the line goes on, or takes another try. */
+const PAUSE = 900;
+/** Wrong tries before the move is shown, so nobody is stuck. */
+const TRIES = 2;
 /** The height kept under the board: the line's name and its moves. */
 const BELOW = 84;
 
@@ -77,8 +76,9 @@ export function SignedInOpeningLesson(props: Omit<Props, 'onAnalyse'>) {
   );
 }
 
-/** One opening on the layout puzzles use: Learn steps through a line, Practice
- * and Review ask for your moves and answer with the verdict sheet. */
+/** One opening on the layout puzzles use. You play every one of your moves: in
+ * Learn an arrow shows it, in Practice and Review you remember it. The answer
+ * is marked on the board, then the opponent replies and the line goes on. */
 export function OpeningLesson({
   opening,
   schedule,
@@ -105,13 +105,16 @@ export function OpeningLesson({
   const [listing, list] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [hinted, setHinted] = useState(false);
-  const [result, setResult] = useState<
-    OpeningAnswer & { uci: string; helped: boolean }
-  >();
-  const [failed, setFailed] = useState<string>();
+  /** The move is shown, to be played. */
+  const [told, setTold] = useState(false);
+  const [misses, setMisses] = useState(0);
+  const [result, setResult] = useState<{
+    correct: boolean;
+    attempt: MoveAttempt;
+  }>();
+  const [failed, setFailed] = useState<MoveAttempt | typeof REVEAL>();
   const [pending, setPending] = useState(false);
   const lock = useRef(false);
-  const attempted = useRef<MoveAttempt | undefined>(undefined);
   const helped = useRef(false);
   const started = useRef(Date.now());
   // Counts every position shown, so a late move or answer never lands on another.
@@ -130,11 +133,10 @@ export function OpeningLesson({
   }, [line]);
   const step = at.done ? undefined : line.steps[ply];
   const card = step?.card;
-  const asking = mode !== 'learn' && !!card;
-  const revealed = result?.uci === REVEAL;
-  const solved = !!result && (result.correct || revealed);
+  const solved = !!result?.correct;
   const wrong = !!result && !solved;
-  const waiting = asking && !result && !pending && !failed;
+  const waiting = !!card && !result && !pending && !failed;
+  const showing = !!card && (mode === 'learn' || told || misses >= TRIES);
   // An answered position shows the opening's move on the board.
   const shown = solved ? ply + 1 : ply;
   const positionId = `${opening.id}:${lineIndex}:${shown}:${visit.current}`;
@@ -143,9 +145,10 @@ export function OpeningLesson({
     visit.current += 1;
     setAt(next);
     setHinted(false);
+    setTold(false);
+    setMisses(0);
     setResult(undefined);
     setFailed(undefined);
-    attempted.current = undefined;
     helped.current = false;
     started.current = Date.now();
   };
@@ -163,49 +166,73 @@ export function OpeningLesson({
       // With none left, the last answer stays on the board.
       return show(next.done ? { ...next, ply: shown } : next);
     }
-    // The opponent's replies play themselves.
-    let next = ply + 1;
-    while (line.steps[next] && !line.steps[next]?.card) next += 1;
-    show({ mode, line: lineIndex, ply: next });
+    // The opponent's reply plays itself.
+    const reply = line.steps[ply + 1];
+    show({ mode, line: lineIndex, ply: ply + (reply && !reply.card ? 2 : 1) });
   };
-  const submit = async (uci: string) => {
+  const submit = async (answer: MoveAttempt | typeof REVEAL) => {
     if (lock.current || !step || !card) return;
     lock.current = true;
     setPending(true);
     setFailed(undefined);
     const token = visit.current;
     const seconds = (Date.now() - started.current) / 1000;
+    const uci = answer === REVEAL ? REVEAL : uciOf(answer);
     try {
-      const saved = await answerOpening(
-        { ...step, card },
-        { uci, hinted: helped.current || uci === REVEAL, seconds },
-      );
+      // Learn shows the moves, so it never counts as remembering them.
+      if (mode !== 'learn')
+        await answerOpening(
+          { ...step, card },
+          { uci, hinted: helped.current || uci === REVEAL, seconds },
+        );
       if (token !== visit.current) return;
-      setResult({ ...saved, uci, helped: helped.current });
-      if (uci !== REVEAL) answerHaptic(saved.correct);
-      if (!saved.correct) helped.current = true;
+      const correct = uci === step.uci;
+      if (!correct) helped.current = true;
+      if (answer === REVEAL) return setTold(true);
+      setResult({ correct, attempt: answer });
+      answerHaptic(correct);
     } catch {
-      if (token === visit.current) setFailed(uci);
+      if (token === visit.current) setFailed(answer);
     } finally {
       lock.current = false;
       setPending(false);
     }
   };
   const attempt = (move: MoveAttempt) => {
-    if (!waiting || move.positionId !== positionId) return;
-    attempted.current = move;
-    void submit(uciOf(move));
+    if (waiting && move.positionId === positionId) void submit(move);
   };
   const hint = () => {
-    if (!waiting) return;
+    if (!waiting || showing) return;
     if (hinted) return void submit(REVEAL);
     helped.current = true;
     setHinted(true);
   };
   const retry = () => {
     setResult(undefined);
-    setHinted(false);
+    setMisses(misses + 1);
   };
+  // Your last move before this one, to play again.
+  const earlier = line.steps.slice(0, ply).findLastIndex((item) => item.card);
+
+  // What happens by itself after a pause: on from a right answer, another try
+  // after a wrong one, and the opponent's move where a line starts with one.
+  const proceed = listing
+    ? undefined
+    : wrong
+      ? retry
+      : solved
+        ? advance
+        : step && !card
+          ? () => goTo(ply + 1)
+          : undefined;
+  const latest = useRef(proceed);
+  latest.current = proceed;
+  const cue = proceed && `${positionId}:${result?.attempt.attemptId ?? ''}`;
+  useEffect(() => {
+    if (!cue) return;
+    const timer = setTimeout(() => latest.current?.(), PAUSE);
+    return () => clearTimeout(timer);
+  }, [cue]);
 
   const orientation = flipped
     ? opening.side === 'w'
@@ -223,35 +250,49 @@ export function OpeningLesson({
             from: path.slice(0, from),
             to: path.slice(0, shown),
             id: positionId,
-            played: !!result?.correct,
+            played: solved,
           }
         : undefined,
     orientation,
     play: waiting ? attempt : undefined,
   });
-  const hintAt = hinted && step ? moveFromUci(step.uci).from : undefined;
-  const target = solved && step ? moveFromUci(step.uci).to : undefined;
+  const answer = step && moveFromUci(step.uci);
   const board: BoardProps | undefined = base && {
     ...base,
     presentation: {
       ...base.presentation,
-      ...(hintAt &&
+      ...(showing &&
+        answer &&
+        !result && { arrows: [{ ...answer, tone: 'hint' }] }),
+      ...(hinted &&
+        answer &&
         !result && {
-          hint: { square: hintAt },
-          highlights: [{ square: hintAt, tone: 'hint' }],
+          hint: { square: answer.from },
+          highlights: [{ square: answer.from, tone: 'hint' }],
         }),
-      ...(result?.correct &&
-        target && { correct: { square: target, id: positionId } }),
-    },
-    ...(wrong &&
-      attempted.current && {
-        feedback: {
-          attemptId: attempted.current.attemptId,
+      ...(solved &&
+        answer && { correct: { square: answer.to, id: positionId } }),
+      // The wrong move stays on the board with its cross, then goes back.
+      ...(wrong && {
+        highlights: [
+          { square: result.attempt.from, tone: 'error', badge: false },
+          { square: result.attempt.to, tone: 'error' },
+        ],
+        preview: {
+          fen: playedFen(base.position.fen, result.attempt),
+          attemptId: result.attempt.attemptId,
           positionId,
-          outcome: 'rejected',
-          message: 'Not your opening’s move.',
         },
       }),
+    },
+    ...(wrong && {
+      feedback: {
+        attemptId: result.attempt.attemptId,
+        positionId,
+        outcome: 'rejected',
+        message: 'Not your opening’s move.',
+      },
+    }),
   };
 
   const analyse =
@@ -259,7 +300,6 @@ export function OpeningLesson({
     (() =>
       onAnalyse({
         key: `opening:${opening.id}:${lineIndex}`,
-        // Learn shows the whole line; otherwise nothing past the answer.
         san: mode === 'learn' ? san : san.slice(0, shown),
         ply: shown,
         color: opening.side === 'w' ? 'white' : 'black',
@@ -270,55 +310,45 @@ export function OpeningLesson({
     short: 'Done',
     onPress: onExit,
   };
-  const primary =
-    mode === 'learn'
-      ? step
+  const primary = failed
+    ? {
+        icon: 'retry' as const,
+        label: 'Save again',
+        accessibilityLabel: 'Try saving again',
+        onPress: () => void submit(failed),
+      }
+    : step
+      ? undefined
+      : mode === 'learn'
         ? {
-            icon: 'next' as const,
-            label: 'Next',
-            accessibilityLabel: 'Next move',
-            onPress: () => goTo(ply + 1),
-          }
-        : {
             icon: 'forward' as const,
             label: 'Practice',
             accessibilityLabel: 'Practice this line',
             onPress: () => begin('practice'),
           }
-      : failed
-        ? {
-            icon: 'retry' as const,
-            label: 'Save again',
-            accessibilityLabel: 'Try saving again',
-            onPress: () => void submit(failed),
-          }
-        : step
-          ? undefined
-          : mode === 'practice' && nextLine
-            ? {
-                icon: 'forward' as const,
-                label: 'Next line',
-                accessibilityLabel: 'Practice the next line',
-                onPress: () => begin('practice', lineIndex + 1),
-              }
-            : {
-                icon: 'forward' as const,
-                label: finish.short,
-                accessibilityLabel: finish.label,
-                onPress: finish.onPress,
-              };
+        : mode === 'practice' && nextLine
+          ? {
+              icon: 'forward' as const,
+              label: 'Next line',
+              accessibilityLabel: 'Practice the next line',
+              onPress: () => begin('practice', lineIndex + 1),
+            }
+          : {
+              icon: 'forward' as const,
+              label: finish.short,
+              accessibilityLabel: finish.label,
+              onPress: finish.onPress,
+            };
   const flip = () => setFlipped(!flipped);
   useReviewKeys(
     {
       back: onExit,
       flip,
-      advance: wrong ? retry : result ? advance : primary?.onPress,
+      advance: primary?.onPress,
       hint,
       ...(!daily && { list: () => list(true) }),
-      ...(wrong && { retry, reveal: () => void submit(REVEAL) }),
       ...(mode === 'learn' && {
-        previous: () => goTo(ply - 1),
-        next: () => goTo(ply + 1),
+        previous: () => goTo(earlier),
         first: () => goTo(0),
       }),
     },
@@ -337,22 +367,7 @@ export function OpeningLesson({
     );
 
   const sideName = (white: boolean) => (white ? 'White' : 'Black');
-  const played = line.steps[shown - 1];
-  const describe = () =>
-    played && {
-      title: played.card
-        ? `You play ${played.san}`
-        : `${sideName(opening.side === 'b')} plays ${played.san}`,
-      body: played.comment,
-    };
   const words = () => {
-    if (mode === 'learn')
-      return (
-        describe() ?? {
-          title: 'Learn this line',
-          body: 'Step forward to see each move and the reason for it.',
-        }
-      );
     if (failed)
       return {
         title: 'Answer not saved',
@@ -364,25 +379,46 @@ export function OpeningLesson({
             title: 'Reviews complete',
             body: 'Nothing else in this opening is due today.',
           }
-        : {
-            title: 'Line complete',
-            body: nextLine
-              ? 'Go on to the next line, or pick one from Lines.'
-              : 'That was the last line of this opening.',
-          };
-    const toMove = `${sideName(opening.side === 'w')} to move`;
-    if (solved) return describe() ?? { title: toMove };
+        : mode === 'learn'
+          ? {
+              title: 'Line learned',
+              body: 'Now practice it from memory.',
+            }
+          : {
+              title: 'Line complete',
+              body: nextLine
+                ? 'Go on to the next line, or pick one from Lines.'
+                : 'That was the last line of this opening.',
+            };
+    if (!card)
+      return {
+        title: line.name,
+        body: `${sideName(opening.side === 'b')} starts.`,
+      };
+    if (solved) return { title: `You play ${step.san}`, body: step.comment };
+    if (wrong)
+      return {
+        title: 'Not your opening’s move',
+        body: 'It can still be a good move, but this opening plays another.',
+      };
+    if (showing) return { title: `Play ${step.san}`, body: step.comment };
+    // Your last move's note stays while you look for the next one.
+    const before = mode === 'practice' ? line.steps[earlier] : undefined;
     return {
-      title: toMove,
-      body: wrong
-        ? 'Another move can be good too, but this opening plays something else.'
-        : hinted
-          ? step.comment || 'Move the highlighted piece.'
+      title: misses ? 'Try again' : `${sideName(opening.side === 'w')} to move`,
+      body: hinted
+        ? step.comment || 'Move the highlighted piece.'
+        : before?.comment && !misses
+          ? `${before.san}: ${before.comment}`
           : 'Find the move your opening plays.',
     };
   };
-  const due = result?.due && `Next review: ${result.due}.`;
-  const moves = { san, start_fen: null, analysed: false, plies: [] };
+  const moves = {
+    san: san.slice(0, shown),
+    start_fen: null,
+    analysed: false,
+    plies: [],
+  };
   const about = (
     <Text style={styles.about} numberOfLines={1}>
       {/* A review names its line only once answered: the name can give
@@ -401,7 +437,8 @@ export function OpeningLesson({
           <LessonHeader
             title={opening.title}
             onBack={onExit}
-            onAnalyse={mode === 'learn' ? analyse : undefined}
+            // Not while a move is asked for: the engine could give it away.
+            onAnalyse={mode === 'learn' || !step ? analyse : undefined}
           />
         }
         coach={
@@ -416,10 +453,10 @@ export function OpeningLesson({
         below={
           <>
             {about}
-            {mode === 'learn' && (
+            {mode === 'learn' && shown > 0 && (
               <MoveStepper
                 game={moves}
-                current={ply}
+                current={shown}
                 onSelect={goTo}
                 arrows={false}
               />
@@ -429,51 +466,13 @@ export function OpeningLesson({
         side={
           wide
             ? {
-                // Only Learn lists the line: its moves are the answers.
                 panel: mode === 'learn' && (
-                  <MoveTable game={moves} current={ply} onSelect={goTo} />
+                  <MoveTable game={moves} current={shown} onSelect={goTo} />
                 ),
               }
             : undefined
         }
         compact={width < 600}
-        fadeSheet
-        sheet={(fill) =>
-          wrong ? (
-            <VerdictSheet
-              fill={fill}
-              tone="wrong"
-              title="Not your opening’s move"
-              body={due}
-              secondary={{
-                label: 'Show move',
-                onPress: () => void submit(REVEAL),
-              }}
-              primary={{ label: 'Try again', onPress: retry }}
-            />
-          ) : result ? (
-            <VerdictSheet
-              fill={fill}
-              tone="right"
-              badge={!revealed}
-              title={
-                revealed
-                  ? 'Here’s the move'
-                  : result.helped
-                    ? 'Solved with help'
-                    : praiseFor(positionId)
-              }
-              body={due}
-              primary={{ label: 'Continue', advances: true, onPress: advance }}
-            >
-              {analyse && (
-                <Button variant="secondary" icon="review" onPress={analyse}>
-                  Analyse
-                </Button>
-              )}
-            </VerdictSheet>
-          ) : undefined
-        }
         actions={
           <ActionBar>
             {!daily && (
@@ -508,11 +507,11 @@ export function OpeningLesson({
                 label="Back"
                 accessibilityLabel="Previous move"
                 shortcut="ArrowLeft"
-                disabled={!ply}
-                onPress={() => goTo(ply - 1)}
+                disabled={earlier < 0}
+                onPress={() => goTo(earlier)}
               />
             )}
-            {asking && !failed && (
+            {mode !== 'learn' && card && !failed && !showing && (
               <ActionButton
                 icon="hint"
                 label={hinted ? 'Show move' : 'Hint'}
@@ -527,6 +526,13 @@ export function OpeningLesson({
       />
     </Screen>
   );
+}
+
+/** The position after a legal move that is not the opening's. */
+function playedFen(fen: string, move: MoveAttempt) {
+  const chess = new Chess(fen);
+  chess.move(move);
+  return chess.fen();
 }
 
 /** Choose a line to learn or practice, or review what is due. */
@@ -566,7 +572,7 @@ function Lines({
       </View>
       <Body>
         {mode === 'learn'
-          ? 'Step through a line with its notes.'
+          ? 'Play a line with its moves shown.'
           : 'Play your moves; the replies play themselves.'}
       </Body>
       {opening.lines.map((line, i) => (

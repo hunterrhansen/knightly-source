@@ -103,12 +103,19 @@ An iPad gets Knightly's own bottom tab bar, and its screens fill the width as on
 back, the streak and avatar in the header, the last row above the bar on Games and Progress,
 the answer sheet clear of the board, VoiceOver and large text.
 
-## Master study and openings layout (unreleased)
+## Master study and openings layout (staging build 85)
 
 Master study uses the same board layout as review and analysis, and openings the same as
-puzzles, both with Analyse. One board stays on screen between moves instead of reloading. Checked in a browser at phone,
-iPad and desktop sizes. Check on a device: stepping without a flicker, playing a move that is
+puzzles, both with Analyse. One board stays on screen between moves instead of reloading.
+Checked in a browser at phone, iPad and desktop sizes. Check on a device: stepping without a flicker, playing a move that is
 not the game's and trying again, and opening analysis and coming back.
+
+## Openings that play on (unreleased)
+
+Learn and Practice go on by themselves: you play each move, the board marks it, and the
+opponent replies after a pause ([behavior](opening-repertoires.md#learning)). Played through
+in a browser at phone, iPad and desktop sizes. Check on a phone: whether the pause feels
+right, a wrong move going back, and VoiceOver.
 
 ## Web controller input (unreleased)
 
@@ -146,14 +153,14 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **84** (0.1.0), from `90a099e` (the `staging` profile), was built by EAS
+Standalone build **85** (0.1.0), from `22a98c7` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-84](https://github.com/hunterrhansen/knightly-source/tree/ios-build-84).
-New in this build: the iPad tab bar and full-width layout, Today opening before a first
-download's games are named, and "Your move" positions asked correctly. It keeps the
-analysis board, the new look and icon,
-puzzle labels and settings, lifetime
+[ios-build-85](https://github.com/hunterrhansen/knightly-source/tree/ios-build-85).
+New in this build: master study and openings on the shared lesson layout, and a master
+study board that no longer flickers. It keeps the iPad tab bar and full-width layout,
+Today opening before a first download's games are named, "Your move" positions asked
+correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and
 analysis of new games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).

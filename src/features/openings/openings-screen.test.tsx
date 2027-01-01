@@ -82,11 +82,19 @@ const move = (from: string, to: string, positionId = board().position.id) =>
     source: 'activation',
   }) as Parameters<BoardProps['onAttempt']>[0];
 const saved = async () => (await AsyncStorage.getAllKeys()).length;
+jest.useFakeTimers();
+/** The moment an answer stays on the board before the line goes on. */
+const pause = () => act(async () => void jest.advanceTimersByTime(1000));
+const play = (from: string, to: string) =>
+  act(async () => board().onAttempt(move(from, to)));
+const placed = () => board().position.fen.split(' ')[0];
+const E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR';
+const E4_E5 = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR';
+const E4_E5_NF3 = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R';
 async function open(name: string) {
   render(<OpeningsScreen />);
   fireEvent.press(await screen.findByRole('button', { name }));
 }
-
 async function practice() {
   await open('Learn Petrov Defense');
   fireEvent.press(screen.getByRole('button', { name: /^Choose from/ }));
@@ -94,20 +102,50 @@ async function practice() {
   fireEvent.press(screen.getByRole('button', { name: /^1\. / }));
 }
 
-test('Learn plays both sides with their notes and saves nothing', async () => {
+test('Learn shows each of your moves, and the opponent replies to them', async () => {
   await open('Learn Petrov Defense');
   mockBoards.opened = 0;
-  for (let i = 0; i < 4; i++) press('Next move');
-  expect(screen.getByText('You play Nf6')).toBeOnTheScreen();
+  // White starts by itself.
+  await pause();
+  expect(placed()).toBe(E4);
+  expect(screen.getByText('Play e5')).toBeOnTheScreen();
+  expect(board().presentation.arrows).toMatchObject([{ from: 'e7', to: 'e5' }]);
+  await play('e7', 'e5');
+  // Your move and its mark first, then the reply and the next move to play.
+  expect(placed()).toBe(E4_E5);
+  expect(board().presentation.correct?.square).toBe('e5');
+  await pause();
+  expect(placed()).toBe(E4_E5_NF3);
   expect(
     screen.getByText('Attack e4 instead of defending e5.'),
   ).toBeOnTheScreen();
+  expect(board().policy.mode).toBe('movable');
   press('Previous move');
-  expect(screen.getByText('White plays Nf3')).toBeOnTheScreen();
-  expect(board().position.fen).toContain(' b ');
-  // One board throughout, so stepping never flickers.
+  expect(placed()).toBe(E4);
+  // One board throughout, so moving on never flickers.
   expect(mockBoards.opened).toBe(0);
   expect(await saved()).toBe(0);
+});
+
+test('a wrong move is marked, taken back and tried again, then shown', async () => {
+  await practice();
+  for (const to of ['d6', 'd5']) {
+    expect(board().presentation.arrows).toEqual([]);
+    await play('d7', to);
+    expect(board().presentation.highlights).toContainEqual({
+      square: to,
+      tone: 'error',
+    });
+    expect(board().policy.mode).toBe('read-only');
+    await pause();
+    expect(placed()).toBe(E4);
+    expect(board().presentation.preview).toBeUndefined();
+    expect(board().policy.mode).toBe('movable');
+  }
+  expect(screen.getByText('Play e5')).toBeOnTheScreen();
+  await play('e7', 'e5');
+  await pause();
+  expect(placed()).toBe(E4_E5_NF3);
 });
 
 test('practice ignores a move from another position and saves a double move once', async () => {
@@ -120,32 +158,22 @@ test('practice ignores a move from another position and saves a double move once
     onAttempt(attempt);
     onAttempt(attempt);
   });
-  await screen.findByRole('button', { name: 'Continue' });
   const [key] = await AsyncStorage.getAllKeys();
   expect(
     JSON.parse((await AsyncStorage.getItem(key ?? '')) ?? '').reviews,
   ).toHaveLength(1);
-  press('Continue');
-  // White's Nf3 has been played, so it is Black's move again.
-  expect(board().position.fen).toContain('5N2');
+  await pause();
+  expect(placed()).toBe(E4_E5_NF3);
   expect(board().policy.mode).toBe('movable');
 });
 
-test('a review moves on through the positions left today', async () => {
+test('a review moves on by itself through the positions left today', async () => {
   await open('Review Petrov Defense');
   const first = board().position.fen;
-  await act(async () => board().onAttempt(move('d7', 'd6')));
-  expect(await screen.findByText('Not your opening’s move')).toBeOnTheScreen();
-  // The same position takes another try, and the answer is not given away.
-  expect(screen.queryByText('You play e5')).toBeNull();
-  press('Try again');
-  expect(board().policy.mode).toBe('movable');
-  await act(async () => board().onAttempt(move('e7', 'e5')));
-  expect(screen.getByText('Solved with help')).toBeOnTheScreen();
-  expect(screen.getByText('You play e5')).toBeOnTheScreen();
-  expect(screen.getByText(/^Next review: /)).toBeOnTheScreen();
-  press('Continue');
+  await play('e7', 'e5');
+  await pause();
   expect(board().position.fen).not.toBe(first);
+  expect(board().policy.mode).toBe('movable');
 });
 
 test('an answer the device could not save can be saved again', async () => {
@@ -153,13 +181,13 @@ test('an answer the device could not save can be saved again', async () => {
   jest
     .mocked(AsyncStorage.setItem)
     .mockImplementationOnce(() => Promise.reject(new Error('full')));
-  await act(async () => board().onAttempt(move('e7', 'e5')));
-  expect(await screen.findByText('Answer not saved')).toBeOnTheScreen();
+  await play('e7', 'e5');
+  expect(screen.getByText('Answer not saved')).toBeOnTheScreen();
+  await pause();
+  expect(placed()).toBe(E4);
   expect(await saved()).toBe(0);
-  press('Try saving again');
-  expect(
-    await screen.findByRole('button', { name: 'Continue' }),
-  ).toBeOnTheScreen();
+  await act(async () => press('Try saving again'));
+  expect(placed()).toBe(E4_E5);
   expect(await saved()).toBe(1);
 });
 
@@ -187,7 +215,10 @@ test('today’s practice reviews each started opening in turn, then returns', as
     expect(screen.queryByRole('button', { name: /^Choose from/ })).toBeNull();
     press('Hint');
     await act(async () => press('Show move'));
-    press('Continue');
+    const [arrow] = board().presentation.arrows;
+    if (!arrow) throw new Error('no move shown');
+    await play(arrow.from, arrow.to);
+    await pause();
     const next = screen.queryByRole('button', { name: /^Next: / });
     if (next) fireEvent.press(next);
   }
@@ -197,19 +228,19 @@ test('today’s practice reviews each started opening in turn, then returns', as
   mockParams = {};
 });
 
-test('analysis opens an answered position without the rest of the line, for an account only', async () => {
-  await practice();
-  await act(async () => board().onAttempt(move('e7', 'e5')));
+test('analysis is for an account, and not while a move is asked for', async () => {
+  await open('Learn Petrov Defense');
   expect(screen.queryByRole('button', { name: 'Analyse' })).toBeNull();
   screen.unmount();
   mockPhase = 'signed-in';
   await practice();
   expect(screen.queryByRole('button', { name: 'Analyse' })).toBeNull();
-  await act(async () => board().onAttempt(move('e7', 'e5')));
+  screen.unmount();
+  await open('Learn Petrov Defense');
+  await pause();
   press('Analyse');
   expect(mockOpenAnalysis.mock.calls[0][1]).toMatchObject({
-    san: ['e4', 'e5'],
-    ply: 2,
+    ply: 1,
     color: 'black',
   });
   mockPhase = 'error';
