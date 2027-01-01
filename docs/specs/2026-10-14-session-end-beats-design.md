@@ -50,12 +50,12 @@ The last beat's button is the session's exit: **Done**.
   count; **Missed** for a puzzles-only session, since missed puzzles do not return). Game review with no find steps shows **Moments** (reviewed steps) and
   Time only.
 - **With points** (approved Oct 17, 2026, practice rewards canvas, "Session
-  end"): when the session earned pattern points, the cards are **Points** (gold,
+  end"): when the session earned points, the cards are **Points** (gold,
   counting up from 0 over 900 ms after the cards land, with a light tick every 10
   points), **First try** (brand green, the same found ÷ answered percent) and the
   third card as above. Under the cards a small breakdown fades in: "N first
-  tries +N", "N with help +N", "Run bonus +N" and "Perfect session +20" (every
-  answer of at least five a first try), leaving out empty rows. Sessions without
+  tries +N", "N with help +N", "Streak bonus +N", "Speed bonus +N" and
+  "Perfect lesson +50" (once a day), leaving out empty rows. Sessions without
   points keep Found and Accuracy. Under reduced motion the number shows straight away.
 - The per-position results list moves behind a **See details** control under the
   cards (it expands in place). Game review's **Review again** is a quiet link

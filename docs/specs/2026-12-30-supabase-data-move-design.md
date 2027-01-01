@@ -62,6 +62,11 @@ function. The merge rule depends on the kind:
 - Not covered yet: removing records, such as when an account is deleted. Required
   before production.
 
+- A linked account's ratings are saved once a day while games are checked
+  (`rating_snapshot`, `source:handle/day`), because the sites do not keep all of
+  them: by speed, Lichess puzzles, and Chess.com's highest and lowest puzzle rating.
+  Nothing shows them yet. Other profile data is not saved; it can be fetched again.
+
 ## Practice on the device
 
 - An answer is saved on the device first and sent with the next sync. Its ID is the
@@ -71,10 +76,12 @@ function. The merge rule depends on the kind:
 - A move without a prepared grade is judged by the device's Stockfish at depth 14 against
   the saved evaluation. On 36 borderline moves it agreed with a depth-24 desktop search on
   26; the prepared grades agreed on 13. A failed search is never saved as a wrong answer.
-- A lesson is ten places with the old mix: look for threats, the post's idea, your own
-  mistakes, and unannounced review. Puzzles fill what your positions leave.
-- 15,265 puzzles come with the app (0.6 MB compressed), spread evenly over themes and
-  difficulty by `scripts/puzzle-library.mjs`. A first try is one record per puzzle, so two
+- A lesson is ten places, laid out by the [puzzle
+  mix](2026-10-11-daily-practice-design.md#puzzle-settings). If one kind of puzzle runs
+  out, the other fills its places.
+- 18,873 puzzles come with the app (0.7 MB compressed), spread evenly over themes,
+  openings and difficulty by `scripts/puzzle-library.mjs`, then
+  `scripts/puzzle-openings.mjs`. A first try is one record per puzzle, so two
   devices cannot count it twice.
 - Not made on the device: written coaching for new positions and puzzles, multi-move
   solutions for new mistakes (they ask for the first move), and FSRS fitted to your answers.

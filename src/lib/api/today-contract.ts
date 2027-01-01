@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { journeySummarySchema } from './journey-contract';
+import { puzzleSitesSchema } from './site-puzzles-contract';
 
 const count = z.number().int().nonnegative();
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -77,6 +78,17 @@ export const dailyReviewSchema = z.object({
     /** Every night kept, all time. Older servers omit it. */
     nights_total: count.optional(),
   }),
+  /** Lifetime points, and the puzzles and mistakes from your games solved at
+   * least once. Only records kept on the device have them. */
+  earned: z
+    .object({
+      points: count,
+      puzzles: count,
+      mistakes: count,
+      /** Puzzles solved on other sites, which earn no points here. */
+      sites: puzzleSitesSchema,
+    })
+    .optional(),
   /** The daily lesson: practice items answered today against its size (0: none). */
   lesson: z.object({ done: count, total: count }),
   memory: z.object({

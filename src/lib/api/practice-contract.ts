@@ -2,6 +2,7 @@ import { Chess } from 'chess.js';
 import { z } from 'zod';
 import { principles } from '../../chess/mistake-layers';
 import { moveFromUci, passedFen, playUci } from '../../chess/move';
+import type { PuzzleDifficulty } from '../lesson-points';
 import { wardSchema } from './journey-contract';
 import type { components } from './schema';
 import { legalFrom, threatItemSchema, threatSchema } from './threat-contract';
@@ -169,6 +170,8 @@ const puzzleSchema = z
     line_key: lineKey,
     /** The solution from `fen_before`, for instant answers; the server re-grades. */
     line: z.array(uci).min(1).max(40).optional(),
+    /** How hard it is for your level, for its points. */
+    difficulty: z.enum(['standard', 'hard', 'extra']).optional(),
     /** Coaching the worker prepared for this puzzle, or null until it has. */
     feedback: z.object(coachingFields).nullable().optional().catch(null),
     /**
@@ -260,6 +263,8 @@ const cardSchema = z
     opponent_avatar: z.string().nullable().optional(),
     /** When its game was played; older servers omit it. */
     played_at: z.string().nullable().optional(),
+    /** Its game's speed, such as `blitz`. */
+    speed: z.string().nullable().optional(),
     // The opponent's move that led here, and the position before it, so the
     // board can play it in. Absent for a game's first move.
     prev_uci: uci.nullable().optional(),
@@ -310,9 +315,18 @@ export const deckSchema = z.object({
    * a puzzle of the current post's idea, `volume` more of an idea already met,
    * `defend` a threat question, `unannounced` "Your move", `review` a puzzle
    * of an earlier post's idea, unannounced, for mixed review, `challenge` a
-   * position of the post's test. Null for a review card; older servers omit it. */
+   * position of the post's test, `theme` a puzzle of the theme chosen for
+   * extra practice. Null for a review card; older servers omit it. */
   mode: z
-    .enum(['taught', 'volume', 'defend', 'unannounced', 'review', 'challenge'])
+    .enum([
+      'taught',
+      'volume',
+      'defend',
+      'unannounced',
+      'review',
+      'challenge',
+      'theme',
+    ])
     .nullable()
     .optional()
     .catch(null),
@@ -333,6 +347,8 @@ export const deckSchema = z.object({
   /** Positions hidden with "Don't show this again"; older servers omit it. */
   suspended: count.optional(),
   today: z.object({ done: count, total: count }),
+  /** Today's lesson was all first tries, which pays a bonus. */
+  perfect: z.boolean().optional(),
   /** The daily lesson's progress (backend daily.lesson). */
   lesson: z.object({ done: count, total: count }).optional(),
   card: cardSchema.nullable(),
@@ -363,7 +379,20 @@ export const deckSchema = z.object({
   /** Tonight's extra watch (`mode=extra`): its progress, and the extra
    * watches kept tonight (this one once done). */
   extra: z
-    .object({ done: count, total: count, kept: count })
+    .object({
+      done: count,
+      total: count,
+      kept: count,
+      /** The theme or opening it keeps to, and what is left of it: untried puzzles near
+       * your level, only further from it, or none. */
+      theme: z
+        .object({
+          name: z.string(),
+          opening: z.boolean().optional(),
+          left: z.enum(['near', 'far', 'none']),
+        })
+        .optional(),
+    })
     .refine((t) => t.done <= t.total, 'More done than the watch holds')
     .nullish(),
   /** The post's test (`mode=challenge`, backend challenge.py): `passed` is
@@ -470,17 +499,25 @@ export type Deck = z.infer<typeof deckSchema>;
 export type PracticeCard = z.infer<typeof cardSchema>;
 export type CardFeedback = z.infer<typeof cardFeedbackSchema>;
 export type PracticeAnswer = z.infer<typeof answerSchema>;
-export type AnswerInput = components['schemas']['AnswerIn'];
+/** What an answer's points need beyond its verdict. Only records kept on the
+ * device save points. */
+type PointsInput = {
+  /** First tries in a row just before this answer. */
+  run?: number;
+  difficulty?: PuzzleDifficulty;
+};
+export type AnswerInput = components['schemas']['AnswerIn'] & PointsInput;
 export type PracticePuzzle = z.infer<typeof puzzleSchema>;
 export type CoachExplanation = z.infer<typeof explanationSchema>;
 export type Candidate = z.infer<typeof candidateSchema>;
 export type PracticeStep = z.infer<typeof stepSchema>;
 export type PracticeResult = z.infer<typeof terminalSchema>;
 export type HintInput = components['schemas']['HintIn'];
-export type PuzzleAnswerInput = components['schemas']['PuzzleAnswerIn'];
+export type PuzzleAnswerInput = components['schemas']['PuzzleAnswerIn'] &
+  PointsInput & { seconds?: number };
 export type PuzzleHintInput = components['schemas']['PuzzleHintIn'];
 export type UnannouncedAnswerInput =
-  components['schemas']['UnannouncedAnswerIn'];
+  components['schemas']['UnannouncedAnswerIn'] & PointsInput;
 
 /** Why a position was hidden ("Don't show this again"). */
 const suspendReasons = ['engine_wrong', 'not_useful', 'already_known'] as const;

@@ -55,11 +55,13 @@ function rest(ms: number, signal: AbortSignal) {
 }
 
 /** A site's answer as text, or undefined when it has no such page. */
-async function get(
+export async function get(
   source: Source,
   url: string,
   signal: AbortSignal,
   accept = 'application/json',
+  /** A Lichess sign-in, for what only its owner may read. */
+  token?: string,
 ): Promise<string | undefined> {
   const site = siteNames[source];
   for (let attempt = 1; ; attempt++) {
@@ -70,7 +72,10 @@ async function get(
     try {
       if (signal.aborted) throw new ApiError('cancelled', 'Import stopped.');
       const response = await fetch(url, {
-        headers: { Accept: accept },
+        headers: {
+          Accept: accept,
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
         signal: call.signal,
       });
       if (response.ok) return await response.text();
@@ -100,7 +105,7 @@ async function get(
 }
 /** Reads what `get` found. An account's games are there even when it has none,
  * so a missing page is a fault, not an empty list. */
-function parse(source: Source, body: string | undefined): Json {
+export function parse(source: Source, body: string | undefined): Json {
   if (body === undefined)
     throw new ApiError(
       'server',
@@ -182,6 +187,49 @@ export async function findAccount(
     ...headline(speeds),
     since: first?.replace('/', '-') ?? null,
   };
+}
+
+/** The account's ratings now, by speed and for puzzles. Chess.com gives only
+ * the highest and lowest puzzle rating. Undefined when it shows none. */
+export async function ratingsOf(
+  source: Source,
+  handle: string,
+  signal: AbortSignal,
+): Promise<Record<string, number> | undefined> {
+  const user = encodeURIComponent(handle.toLowerCase());
+  const lichess = source === 'lichess';
+  const body = await get(
+    source,
+    lichess ? `${LICHESS}/user/${user}` : `${CHESSCOM}/${user}/stats`,
+    signal,
+  );
+  if (body === undefined) return;
+  const found = parse(source, body);
+  const perfs = object(found.perfs);
+  const tactics = object(found.tactics);
+  const ratings = lichess
+    ? ['bullet', 'blitz', 'rapid', 'classical', 'correspondence', 'puzzle'].map(
+        (kind) => {
+          const { games, rating } = object(perfs[kind]);
+          // Lichess shows a starting rating before the first game.
+          return [kind, number(games) ? number(rating) : undefined] as const;
+        },
+      )
+    : [
+        ...['bullet', 'blitz', 'rapid', 'daily'].map(
+          (kind) =>
+            [
+              kind,
+              number(object(object(found[`chess_${kind}`]).last).rating),
+            ] as const,
+        ),
+        ['puzzle_highest', number(object(tactics.highest).rating)] as const,
+        ['puzzle_lowest', number(object(tactics.lowest).rating)] as const,
+      ];
+  const known = ratings.flatMap(([kind, rating]) =>
+    rating === undefined ? [] : [[kind, rating] as const],
+  );
+  return known.length ? Object.fromEntries(known) : undefined;
 }
 
 /** The months a Chess.com account has games in, as `2026/12`. */

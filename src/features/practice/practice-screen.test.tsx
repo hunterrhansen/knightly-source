@@ -303,3 +303,70 @@ test('a passed test ends on “Practice complete” with the score, and never th
   expect(screen.getByText('11 of 12 right')).toBeTruthy();
   expect(screen.queryByText(/streak/i)).toBeNull();
 });
+
+test('a position from your game says which game, and not what you played, before you answer', async () => {
+  const { session } = testSession({
+    ...testing,
+    challenge: undefined,
+    mode: null,
+    puzzle: null,
+    card: {
+      game_id: 4,
+      ply: 31,
+      reviews: 0,
+      fen_before: 'r4r1k/6pp/8/6N1/2Q5/8/6PP/6K1 w - - 1 16',
+      color: 'white',
+      san: 'Qc7',
+      uci: 'c4c7',
+      move_number: 16,
+      classification: 'miss',
+      opponent: 'kd_88',
+      played_at: '2026-10-12T12:00:00Z',
+      speed: 'blitz',
+      line_key: 'fedcba9876543210',
+    },
+  });
+  await session.load();
+  render(
+    <PracticeLayout
+      session={session}
+      state={session.getSnapshot()}
+      onExit={jest.fn()}
+    />,
+  );
+  await act(async () => {});
+  expect(screen.queryByRole('button', { name: 'From Lichess' })).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'From your game' }));
+  expect(
+    screen.getByText('From your blitz game against kd_88 on Oct 12, 2026.'),
+  ).toBeTruthy();
+  expect(screen.queryByText(/Qc7/)).toBeNull();
+});
+
+test('a Lichess puzzle is labeled, and a chosen theme that ran out near your level says so', async () => {
+  const { session } = testSession({
+    ...testing,
+    challenge: undefined,
+    mode: 'theme',
+    extra: {
+      done: 1,
+      total: 10,
+      kept: 0,
+      theme: { name: 'Skewers', left: 'far' },
+    },
+  });
+  await session.load();
+  render(
+    <PracticeLayout
+      session={session}
+      state={session.getSnapshot()}
+      onExit={jest.fn()}
+      extra
+    />,
+  );
+  await act(async () => {});
+  expect(screen.getByRole('button', { name: 'Theme: Skewers' })).toBeTruthy();
+  expect(screen.getByText(/No new skewers near your level/)).toBeTruthy();
+  fireEvent.press(screen.getByRole('button', { name: 'From Lichess' }));
+  expect(screen.getByText(/Lichess puzzle library/)).toBeTruthy();
+});

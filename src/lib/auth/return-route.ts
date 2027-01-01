@@ -1,13 +1,17 @@
+import { puzzleChoice } from '../puzzle-settings';
+
 export function parseReturnRoute(input: string | undefined): string {
   if (!input) return '/';
   if (
-    /^\/account-settings\?section=(appearance|connections|reminders|updates|analysis|data)$/.test(
+    /^\/account-settings\?section=(appearance|connections|reminders|updates|puzzles|analysis|data)$/.test(
       input,
     ) ||
     /^\/account-settings\?section=appearance&choice=board$/.test(input) ||
     // Tonight's watch, an extra watch and a post's test keep their mode on reload.
     input === '/practice?mode=lesson' ||
     input === '/practice?mode=extra' ||
+    (/^\/practice\?mode=extra&theme=[\w,-]+$/.test(input) &&
+      !!puzzleChoice(input.split('theme=')[1])) ||
     input === '/practice?mode=challenge'
   )
     return input;

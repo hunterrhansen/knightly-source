@@ -20,6 +20,7 @@ export function ProgressScreen() {
     <ProgressView
       journey={useJourney()}
       streak={review?.streak}
+      earned={review?.earned}
       onTheirWay={review?.memory.learning}
       importWorking={working}
       range={range}

@@ -9,6 +9,7 @@ import {
   type SessionResults,
   timeOrRevisit,
 } from '../../ui';
+import { SourceMark } from './source-mark';
 
 /** The Results beat for today's answers: found without help, accuracy, and
  * this visit's time (or what to revisit when the time is unknown). */
@@ -98,6 +99,7 @@ function ResultList({
           <Text style={[styles.muted, styles.fill]} numberOfLines={1}>
             vs {r.opponent ?? 'Unknown opponent'}
           </Text>
+          <SourceMark kind="game" />
           <Text style={styles.resultMark}>{markLabels[r.mark]}</Text>
         </View>
       ))}
@@ -112,6 +114,7 @@ function ResultList({
               .filter(Boolean)
               .join(' · ')}
           </Text>
+          <SourceMark kind="lichess" />
           {/* A missed puzzle is not revisited: it says so plainly. */}
           <Text style={styles.resultMark}>
             {r.correct ? 'Found' : 'Missed'}

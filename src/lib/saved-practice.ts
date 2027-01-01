@@ -1,5 +1,9 @@
 import type { Deck } from './api/practice-contract';
 import type { SavedRecord } from './api/record-sync';
+import {
+  type PuzzleSettings,
+  puzzleSettingsSchema,
+} from './api/settings-contract';
 import { type Memory, type Rating, recall, schedule } from './fsrs';
 import { addDays, localDay, stamp } from './saved-days';
 import {
@@ -28,6 +32,8 @@ export type Watch = {
   puzzles: number;
   total: number;
   kept: number;
+  /** The one puzzle theme it keeps to, when one was chosen. */
+  theme?: string | null;
 };
 
 const PACES = { light: 3, standard: 5, intense: 10 };
@@ -139,6 +145,15 @@ export const settingRecord = (key: string, value: unknown): SavedRecord => ({
   id: key,
   data: { key, value: JSON.stringify(value) },
 });
+
+/** The saved choice of puzzles; a choice never made is the default. */
+export const puzzlesOf = (
+  records: ReadonlyMap<string, SavedRecord>,
+): PuzzleSettings =>
+  puzzleSettingsSchema.parse({
+    mix: settingOf(records, 'puzzle_mix'),
+    difficulty: settingOf(records, 'puzzle_difficulty'),
+  });
 
 /** The account's practice at one moment. */
 export type Practice = ReturnType<typeof practiceAt>;

@@ -2,7 +2,7 @@ import { Text, View } from 'react-native';
 import type { JourneyMap } from '../../lib/api/journey-contract';
 import type { DailyReview } from '../../lib/api/today-contract';
 import { createStyles } from '../../theme/theme';
-import { Card, Page, StatTile } from '../../ui';
+import { Button, Card, Page, StarShard, StatTile } from '../../ui';
 import {
   IsItWorking,
   type ProgressSectionsProps,
@@ -14,6 +14,7 @@ import type { ProgressResource } from './section-state';
 export type ProgressViewProps = ProgressSectionsProps & {
   journey: ProgressResource<JourneyMap>;
   streak?: DailyReview['streak'];
+  earned?: DailyReview['earned'];
   onTheirWay?: number;
   importWorking?: boolean;
   onClose?: () => void;
@@ -23,12 +24,16 @@ export type ProgressViewProps = ProgressSectionsProps & {
 export function ProgressView({
   journey,
   streak,
+  earned,
   importWorking,
   onClose,
   ...sections
 }: ProgressViewProps) {
   const styles = useStyles();
   const total = streak?.nights_total ?? journey.data?.nights.total;
+  const { chesscom, lichess } = earned?.sites ?? {};
+  const solved =
+    (earned?.puzzles ?? 0) + (chesscom?.solved ?? 0) + (lichess?.solved ?? 0);
   return (
     <Page title="Progress" onBack={onClose}>
       {importWorking && (
@@ -38,6 +43,62 @@ export function ProgressView({
         </Text>
       )}
       <IsItWorking {...sections} />
+      {earned && (
+        <View style={styles.group}>
+          <Text accessibilityRole="header" style={styles.heading}>
+            Points
+          </Text>
+          <Card>
+            <View
+              accessible
+              accessibilityLabel={`${earned.points.toLocaleString()} points in all`}
+              style={styles.points}
+            >
+              <StarShard size={36} />
+              <Text style={styles.total}>{earned.points.toLocaleString()}</Text>
+            </View>
+            <View style={styles.tiles}>
+              <StatTile
+                value={solved.toLocaleString()}
+                label={solved === 1 ? 'puzzle solved' : 'puzzles solved'}
+              />
+              <StatTile
+                value={earned.mistakes.toLocaleString()}
+                label={
+                  earned.mistakes === 1 ? 'mistake fixed' : 'mistakes fixed'
+                }
+              />
+            </View>
+            <View style={styles.sites}>
+              {(chesscom || lichess) && (
+                <Text style={styles.quiet}>
+                  {`Puzzles on Knightly: ${earned.puzzles.toLocaleString()}`}
+                </Text>
+              )}
+              {chesscom && (
+                <Text style={styles.quiet}>
+                  {`Chess.com: ${chesscom.solved.toLocaleString()} · entered by you`}
+                </Text>
+              )}
+              {lichess && (
+                <Text style={styles.quiet}>
+                  {`Lichess: ${lichess.solved.toLocaleString()} · counted ${lichess.on}`}
+                </Text>
+              )}
+              <Button
+                variant="secondary"
+                onPress={() =>
+                  sections.onOpen('/account-settings?section=connections')
+                }
+              >
+                {chesscom || lichess
+                  ? 'Update puzzle counts'
+                  : 'Add Chess.com and Lichess puzzles'}
+              </Button>
+            </View>
+          </Card>
+        </View>
+      )}
       {streak && (
         <View style={styles.group}>
           <Text accessibilityRole="header" style={styles.heading}>
@@ -72,6 +133,20 @@ const useStyles = createStyles((theme) => ({
     lineHeight: 28,
     paddingTop: theme.spacing.sm,
   },
+  points: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.sm,
+    marginBottom: theme.spacing.sm,
+  },
+  total: {
+    color: theme.colors.goldText,
+    fontFamily: theme.typography.heading,
+    fontSize: 32,
+    lineHeight: 40,
+    fontVariant: ['tabular-nums'],
+  },
+  sites: { gap: theme.spacing.sm, marginTop: theme.spacing.md },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
   quiet: {
     color: theme.colors.inkMuted,

@@ -37,6 +37,15 @@ const props: ProgressViewProps = {
     week: [],
     nights_total: 4,
   },
+  earned: {
+    points: 21480,
+    puzzles: 212,
+    mistakes: 64,
+    sites: {
+      chesscom: { solved: 3400, on: '2026-12-31' },
+      lichess: { solved: 1210, on: '2026-12-31', handle: 'AlexMorgan' },
+    },
+  },
   onTheirWay: 14,
   range: '90d',
   onRange: () => {},

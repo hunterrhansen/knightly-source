@@ -7,6 +7,7 @@ import type {
   PracticeStep,
 } from '../../lib/api/practice-contract';
 import type { ThreatItem } from '../../lib/api/threat-contract';
+import { puzzleOpenings } from '../../lib/puzzle-settings';
 import { PracticeLayout } from './practice-screen';
 import { PracticeSession } from './practice-session';
 import type { QuestionKind } from './threat-copy';
@@ -261,8 +262,13 @@ function createPreviewSession(
   loadDelay = 0,
   watch = false,
   question?: QuestionKind,
+  theme?: string,
 ) {
-  const samples = watch ? [raidSample, ...previewSamples] : previewSamples;
+  const samples = theme
+    ? []
+    : watch
+      ? [raidSample, ...previewSamples]
+      : previewSamples;
   let index = 0;
   // Storybook's slow network: only the first deck waits.
   let delay = loadDelay;
@@ -308,6 +314,19 @@ function createPreviewSession(
       threat_item: asking ?? null,
       puzzle: !sample && puzzles < 1 ? served : null,
       puzzles: { done: puzzleResults.length, session: 1, available: true },
+      ...(theme && {
+        mode: 'theme' as const,
+        extra: {
+          done: puzzleResults.length,
+          total: 1,
+          kept: 0,
+          theme: {
+            name: theme,
+            opening: puzzleOpenings.some(({ label }) => label === theme),
+            left: 'far' as const,
+          },
+        },
+      }),
       results: [...results],
       puzzle_results: [...puzzleResults],
     };
@@ -412,7 +431,10 @@ export function PracticePreview({
   loadDelay,
   watch,
   question,
+  theme,
 }: {
+  /** Extra practice on this theme, with none left near the learner's level. */
+  theme?: string;
   /** A threat question of this kind first. */
   question?: QuestionKind;
   /** Seen from the castle wall, as the daily lesson is. */
@@ -422,7 +444,13 @@ export function PracticePreview({
   loadDelay?: number;
 }) {
   const [session] = useState(() => {
-    const created = createPreviewSession(empty, loadDelay, watch, question);
+    const created = createPreviewSession(
+      empty,
+      loadDelay,
+      watch,
+      question,
+      theme,
+    );
     void created.load();
     return created;
   });

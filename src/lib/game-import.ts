@@ -5,6 +5,7 @@ import {
   cursorAt,
   findAccount,
   gamesSince,
+  ratingsOf,
   readPgn,
   type SiteAccount,
   type Source,
@@ -13,7 +14,7 @@ import {
 import { getStockfish } from './engine/stockfish';
 import type { UciEngine } from './engine/uci';
 import { analyzeGame, stopIfAborted } from './game-analysis';
-import { stamp } from './saved-days';
+import { localDay, stamp } from './saved-days';
 import { type GameFacts, gameKey, type SavedGame } from './saved-games';
 import { settingOf } from './saved-practice';
 import type { SavedRecords } from './saved-records';
@@ -141,6 +142,29 @@ export function createGameImport(
     }
   }
 
+  /** Saves the account's ratings once a day: the sites do not say later what
+   * they were. */
+  async function saveRatings({ id, source, handle }: Account) {
+    const now = new Date();
+    const day = `${id}/${localDay(now)}`;
+    if ((await records.all()).has(`rating_snapshot/${day}`)) return;
+    const ratings = await ratingsOf(source, handle, lifetime);
+    if (ratings)
+      await records.change([
+        {
+          kind: 'rating_snapshot',
+          id: day,
+          data: {
+            source,
+            account: handle,
+            kind: 'ratings',
+            taken_at: stamp(now),
+            data: JSON.stringify(ratings),
+          },
+        },
+      ]);
+  }
+
   async function analyze(facts: GameFacts) {
     const game = await records.game(facts.key);
     if (!game || game.analysis) return;
@@ -187,7 +211,10 @@ export function createGameImport(
             error,
             `Could not save games from ${siteNames[account.source]}.`,
           );
+          continue;
         }
+        // The next check tries again; missing a day is not worth an alert.
+        await saveRatings(account).catch(() => stopIfAborted(lifetime));
       }
     }
     try {

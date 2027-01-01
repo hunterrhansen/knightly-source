@@ -9,11 +9,11 @@ import { applyMove, moveFromUci } from '../chess/move';
 import { ApiError } from './api/api-error';
 import type { CoachExplanation } from './api/practice-contract';
 import {
-  type AnswerOutcome,
   landingSquare,
   type PointsAward,
   PointsLedger,
   pointsFor,
+  type ScoredAnswer,
 } from './lesson-points';
 
 /** What practice and review sessions share: the store the screen subscribes
@@ -86,7 +86,7 @@ export type LessonState<E, P extends string = never> = {
   exercise?: E;
   /** Consecutive clean answers this session: first try, no hint or solution. */
   combo?: number;
-  /** Pattern points earned this session (not saved). */
+  /** Points earned this session. */
   points?: number;
   /** The latest answer's points, for the shard's flight. */
   award?: PointsAward;
@@ -116,9 +116,10 @@ export class LessonStore<
       this.listeners.delete(listener);
     };
   };
-  /** This session's points, for the results beat. */
-  pointsSummary() {
-    return this.ledger.summary();
+  /** This session's points, for the results beat; `perfect` when it finished
+   * the day's perfect lesson. */
+  pointsSummary(perfect = false) {
+    return this.ledger.summary(perfect);
   }
   protected set(state: S) {
     if (!this.isCurrent()) return;
@@ -133,15 +134,10 @@ export class LessonStore<
     return this.isCurrent() && this.state.exercise === exercise;
   }
   /** Records an answer's points at `positionId`; shown with the next state. */
-  protected score(
-    positionId: string,
-    outcome: AnswerOutcome,
-    combo: number,
-    uci: string,
-  ) {
+  protected score(positionId: string, answer: ScoredAnswer, uci?: string) {
     const award = this.ledger.record(
       positionId,
-      pointsFor(outcome, combo),
+      pointsFor(answer),
       landingSquare(uci),
     );
     if (award) this.award = award;

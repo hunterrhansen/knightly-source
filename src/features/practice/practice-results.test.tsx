@@ -24,4 +24,6 @@ test('practice results name each saved answer as review does, never by its raw m
   expect(screen.getByText('Good move')).toBeTruthy();
   expect(screen.getByText('Missed')).toBeTruthy();
   expect(screen.queryByText('helped')).toBeNull();
+  expect(screen.getAllByText('Your game')).toHaveLength(3);
+  expect(screen.getAllByText('Lichess')).toHaveLength(1);
 });

@@ -291,6 +291,8 @@ const actionIcons: ActionIconName[] = [
   'up',
   'down',
   'board',
+  'person',
+  'puzzle',
 ];
 
 /** The line icons in the glyphs' cel at their shipped sizes: 24 pt in

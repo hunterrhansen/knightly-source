@@ -6,7 +6,7 @@ recurring mistakes, and apply what you learn in future games.
 ## Product presentation
 
 Keep the segmented lesson progress bar, streak and calendar, points counter,
-star icon, session score breakdown and brief reward feedback. Keep meaningful
+star icon, lifetime points, session score breakdown and brief reward feedback. Keep meaningful
 move grades, hints, explanations and spaced-repetition results. Preserve the
 existing scoring, scheduling, saved learning history and account isolation.
 

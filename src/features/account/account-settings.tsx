@@ -7,6 +7,7 @@ import { Button, SettingsActionRow, SettingsConfirmation } from '../../ui';
 import { createAccountDeletion } from './account-deletion';
 import { ConnectionForm } from './connection-form';
 import { DeleteConfirmationForm } from './delete-confirmation-form';
+import { PuzzleCounts } from './puzzle-counts';
 import { SettingsPanels } from './settings-panels';
 import { SettingsStatus } from './settings-status';
 import { canExport, saveExport, useDeleteIdentity } from './user-data';
@@ -146,10 +147,20 @@ export function AccountSettingsPanels({ section }: { section?: string }) {
             }}
           />
         }
+        puzzleCounts={
+          query.data.puzzle_sites && (
+            <PuzzleCounts settings={query.data} disabled={busy || deleteOpen} />
+          )
+        }
         busy={busy || deleteOpen}
         message={message || query.error?.message}
         onAnalysis={(nodes) => void action(() => scope.api.setAnalysis(nodes))}
         onPace={(pace) => void action(() => scope.api.setPractice(pace))}
+        onPuzzles={
+          scope.api.setPuzzles &&
+          ((puzzles) =>
+            void action(async () => scope.api.setPuzzles?.(puzzles)))
+        }
         onSync={() => void action(() => scope.api.sync())}
         onRemove={(source, handle) => {
           if (Platform.OS === 'ios')

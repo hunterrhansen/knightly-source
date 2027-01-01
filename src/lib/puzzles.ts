@@ -4,7 +4,7 @@ import { readPuzzles } from './puzzle-file';
 import { gameId } from './saved-games';
 
 /** Lichess's puzzles, a share of which comes with the app
- * (scripts/puzzle-library.mjs), so practice works offline. */
+ * (scripts/puzzle-library.mjs, scripts/puzzle-openings.mjs), so practice works offline. */
 export type Puzzle = {
   id: string;
   /** The position one move early: `moves` starts with the opponent's. */
@@ -12,6 +12,8 @@ export type Puzzle = {
   moves: string[];
   rating: number;
   themes: string[];
+  /** The app's openings it came from, by course id. */
+  openings: string[];
 };
 export type PuzzleLibrary = {
   puzzles: Puzzle[];
@@ -25,14 +27,23 @@ export function loadPuzzles(): Promise<PuzzleLibrary> {
   library ??= readPuzzles()
     .then((file) => {
       const puzzles = file.puzzles.split('\n').map((row): Puzzle => {
-        const [id = '', fen = '', moves = '', rating = '', themes = ''] =
-          row.split('|');
+        const [
+          id = '',
+          fen = '',
+          moves = '',
+          rating = '',
+          themes = '',
+          openings,
+        ] = row.split('|');
         return {
           id,
           fen: `${fen} 0 1`,
           moves: moves.split(' '),
           rating: Number(rating),
           themes: themes.split(' ').map((n) => file.themes[Number(n)] ?? ''),
+          openings:
+            openings?.split(' ').map((n) => file.openings[Number(n)] ?? '') ??
+            [],
         };
       });
       return {
@@ -76,18 +87,18 @@ export const servedPuzzle = ({ id, fen, moves, rating, themes }: Puzzle) => ({
 
 /** Puzzles this near the wanted rating come first, then ever further ones. */
 const SPREADS = [150, 450, 10_000];
-/** An untried puzzle on a theme near `target`; `seed` keeps the choice the
+/** An untried puzzle on a theme (or any) near `target`; `seed` keeps the choice the
  * same however often it is asked. */
 export function pickPuzzle(
   puzzles: readonly Puzzle[],
-  theme: string,
+  theme: string | undefined,
   target: number,
   seed: string,
   fits: (puzzle: Puzzle) => boolean,
 ): Puzzle | undefined {
   const found = puzzles.filter(
     (puzzle) =>
-      puzzle.themes.includes(theme) &&
+      (theme === undefined || puzzle.themes.includes(theme)) &&
       // Back-rank mates are a tactic of their own.
       (theme !== 'mate' || !puzzle.themes.includes('backRankMate')) &&
       fits(puzzle),

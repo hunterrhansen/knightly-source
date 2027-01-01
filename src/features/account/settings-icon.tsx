@@ -7,6 +7,7 @@ type SettingsIconName =
   | 'connections'
   | 'reminders'
   | 'updates'
+  | 'puzzles'
   | 'analysis'
   | 'data'
   | 'privacy'
@@ -51,6 +52,11 @@ export function SettingsIcon({ name }: { name: SettingsIconName }) {
     updates: (
       <>
         <Path d="M20 8a8 8 0 0 0-13-2L4 9m0-5v5h5M4 16a8 8 0 0 0 13 2l3-3m0 5v-5h-5" />
+      </>
+    ),
+    puzzles: (
+      <>
+        <Path d="M4 9h4.2a2.6 2.6 0 1 1 5 0H17v3.8a2.6 2.6 0 1 1 0 5V21H4Z" />
       </>
     ),
     analysis: (

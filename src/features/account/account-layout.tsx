@@ -61,6 +61,7 @@ export function AccountLayout({
             // itself is chosen everywhere.
             ['reminders', 'Practice reminders', 'Time, habit and reminder'],
             ['updates', 'Daily update', 'Sync and analysis status'],
+            ['puzzles', 'Puzzles', 'Mix and Lichess difficulty'],
             ['analysis', 'Analysis', 'Depth and practice scheduling'],
             ['data', 'Your data', 'Usage, export and account deletion'],
           ] as const

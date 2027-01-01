@@ -116,7 +116,8 @@ arrow) only while no answer is on the board: any move clears it and Try again
 brings it back, as on Chess.com. An answer slides a verdict sheet over the bar
 ([answer feedback](2026-10-14-answer-feedback-design.md)): praise with Continue
 (and the solution's steps and tactic tag), or **Not quite** with Solution and Try
-again. A puzzle's rating is a label above the bubble, not on the meta line. Correct answers show the board's
+again. A puzzle's rating is a label above the bubble, not on the meta line. Beside it
+every item says **Your game** or **Lichess** ([puzzle settings](#puzzle-settings)). Correct answers show the board's
 Chess.com's answer marks: both squares tinted (green `#acce59` or salmon
 `#ff7769`, 50%) and a check or cross badge on the destination's top-right
 corner (0.40 of a square, overhanging by 0.14, tucked in on the top rank and
@@ -247,6 +248,43 @@ other move is wrong. On the first move, the existing `judge` still applies:
 an alternative that passes ends the position as solved with its quality.
 Every card's first move beats the second by `CARD_GAP`, at least `HARD_DROP`
 (5), so that is effectively only an alternative mate.
+
+### Puzzle settings
+
+Settings → Puzzles saves two choices with the account's other settings, so they
+sync (`src/lib/puzzle-settings.ts`). They apply from the next puzzle fetched; the
+one on screen, and one already loaded behind it, stay.
+
+| Mix | Your mistakes | Threat questions | "Your move" | Lichess |
+| --- | --- | --- | --- | --- |
+| Only my games | 4 | 4 | 2 | 0 |
+| Mostly my games | 4 | 3 | 1 | 2 |
+| Balanced (default) | 2 | 2 | 1 | 5 |
+| Mostly Lichess | 1 | 1 | 0 | 8 |
+| Only Lichess | 0 | 0 | 0 | 10 |
+
+- An empty place tries its own kind, then the other. Daily pace still limits new
+  positions, and threat questions and "Your move" have daily limits of their own.
+- A "Same idea" puzzle is from Lichess, so it takes a Lichess place: at most one a
+  lesson. Only my games serves none, so a mistake with a named tactic cannot
+  become mastered there. The post's lessons also wait.
+- A post taught by your own loose pieces moves on only by them, so in every mix but
+  Only Lichess they also take its idea places.
+- Lichess difficulty sets how far below your level puzzles are: Easier 382 points
+  (solved about 90%), Standard 241 (80%), Harder 108 (65%), Hardest 0 (50%).
+  Positions from games have no rating, and the practice check keeps its own level.
+- The source label says **Your game** or **Lichess**; tapping it says which game
+  (speed, opponent, date) or that it is from the library. It never says what you
+  played. Results rows carry the same label.
+- Once the day's lesson is done, Today offers a puzzle theme for extra practice only.
+  Automatic is the default. A theme serves only Lichess puzzles, says when the
+  untried ones left are over 450 points from the wanted rating, and returns to the
+  mix when none is left. Offer only themes with hundreds of bundled puzzles.
+- It offers an opening the same way, instead of a theme: one of the twelve courses,
+  or **Your openings**, every one started on this device, once there are two. They
+  come from Lichess's own opening names, from the side the course teaches:
+  40 for each 200 points of rating (`scripts/puzzle-openings.mjs`). Lichess names an
+  opening only for puzzles early in a game.
 
 ### Lichess puzzles in the session
 

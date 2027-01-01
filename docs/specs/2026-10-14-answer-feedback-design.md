@@ -106,23 +106,53 @@ The progress bar's accessible name is "N of M done", adding "N in a row" from 2
 upward, announced once per change. This is the only gold on the practice view,
 consistent with Today's gold rule. The combo is session state only: it is not
 saved, sent or shown after the session. Review plays the same success and error
-haptics as practice. Pattern points follow below; the session-end tally is the next step.
+haptics as practice. Points follow below.
 
-## Pattern points
+## Points
 
-Approved Oct 17, 2026 (practice rewards canvas, "Pattern points" and "Motion"),
-after Chess.com's puzzle points (their guest-loaded puzzle code: the move
-icon flies 500 ms from the square's corner to the bar, then bursts there).
-Points are earned, predictable and session-only: not saved, sent or shown after
-the session. One award per position (`PointsLedger`), so a re-judged answer
-replaces its points rather than adding more.
+Approved Dec 31, 2026, modeled on Chess.com's puzzle points. Points are earned,
+predictable and never taken away. One award per position (`PointsLedger`), so a
+re-judged answer replaces its points rather than adding more.
 
 | Answer | Points |
 | --- | --- |
-| First try, no hint or solution | 10 |
-| With a hint, on a retry or in a redo | 5 |
-| Missed or solution shown | 0 (never negative) |
-| Run bonus: reaching 5 / 10 clean in a row | +10 / +20 |
+| Puzzle, first try: standard / hard / extra hard for your level | 60 / 75 / 90 |
+| Mistake from your games, first try | 75 |
+| Threat question or "Your move", first try | 30 |
+| Any of them with a hint or on a retry (a threat question has neither) | 20 |
+| Missed or solution shown | 0 |
+| Streak bonus, first tries only: 2nd in a row, 3rd, … | +5, +10, … up to +50 |
+| Speed bonus, puzzles solved first try in under 10 / 20 / 30 s | +15 / +10 / +5 |
+| Perfect lesson: at least five answers that day, all first tries | +50, once a day |
+
+A puzzle more than 175 below your level is standard, more than 50 below is hard,
+and the rest are extra hard. Threat questions earn no streak bonus and leave the
+run as it was, but a missed one ends a perfect lesson. Openings and the master
+game earn none.
+
+**Saved totals.** Each answer's record keeps its `points`; `saved-points.ts` adds
+them up, so there is no counter to fall out of step and an answer synced from two
+devices counts once. A puzzle or "Your move" solved after a miss has its own
+`/retry` record. The perfect lesson is a flag on the day. First tries saved before
+points were (60, 75 or 30, and 20 for a solved miss) count without bonuses.
+Progress shows lifetime points, puzzles solved and mistakes fixed.
+
+**Other sites.** Progress adds puzzles solved on Chess.com and Lichess to the
+total, with a line per site; they earn no points. Both are set in Account →
+Linked accounts and saved as one synced setting per site (`puzzles_chesscom`,
+`puzzles_lichess`).
+
+- Chess.com's public API has no solved count, so you type it in.
+- Lichess shows puzzle activity only to its owner: you sign in there (OAuth with
+  PKCE, `puzzle:read` only, no client secret), the app counts distinct solved
+  puzzles, then revokes the access. No token is saved, so counting again signs in
+  again. The phone returns through `app.knightlychess://`, since Lichess refuses
+  schemes that are not reverse domains. The web goes to Lichess and back (`/lichess`) in the same tab, because
+  Lichess isolates its pages from popups' openers.
+- That sign-in also saves the newest 5,000 results as `puzzle_attempt` records
+  (`lichess/<puzzle>`: solved, date, rating, themes). Practice already counts
+  Lichess results from the last 90 days toward weak themes and clearing lessons,
+  and all of them toward your puzzle level.
 
 - **Counter.** Practice and review show a star shard and the session total at
   the right of the lesson bar. A new award counts in when its shard lands,
@@ -131,14 +161,11 @@ replaces its points rather than adding more.
 - **Shard flight.** A star shard pops onto the solving move's square at its
   top-right corner (300 ms), then flies to the counter (500 ms from 350 ms,
   ease-in 0.5, 0, 0.8, 0), turning 90° and fading to 20%.
-- **Run bonus.** After the shard lands, the board dims, a gold bloom grows past
-  its edges (600 ms), and a shooting star showing "+10" over its head
-  (`ShootingStar`) slams in from 2× (350 ms ease-in, at 700 ms, with a success
-  haptic). "Run bonus" rises under it, then the star flies to the counter
-  tilting 45° (500 ms from 1350 ms). The bonus counts in when it lands, with a
-  brighter coin cascade and a medium haptic.
-- **Verdict sheet.** A gold "+10" chip beside the title, and "+10 run bonus"
-  when a run pays out. The chips pop in on the `pop` spring (the bonus 120 ms
+- **Bonuses.** They fly with the answer's own shard, without covering the board.
+  The 5th and 10th first try in a row land with a brighter coin cascade and a
+  medium haptic.
+- **Verdict sheet.** A gold "+60" chip beside the title, and "+15 bonus"
+  for its streak and speed together. The chips pop in on the `pop` spring (the bonus 120 ms
   later) with gold sparkles and a shine, on the answer's own success haptic
   and correct sound, so they add no cue of their own.
 - **Reduced motion.** No flight, slam, burst, sparkles or shine; the counter just
@@ -147,7 +174,7 @@ replaces its points rather than adding more.
 - Timings above are measured and fixed; the effects come from the shared
   reward kit ([foundation](2026-10-10-app-foundation-design.md)).
 - Our own art (the star shard, `StarShard`); no Chess.com assets or sounds. The results beat
-  shows the points, the breakdown and the perfect-session bonus
+  shows the points, the breakdown and the perfect-lesson bonus
   ([session-end beats](2026-10-14-session-end-beats-design.md)).
 
 ## Header and lesson label

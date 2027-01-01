@@ -53,6 +53,8 @@ export const threatItemSchema = z
     threats: z.array(threatSchema),
     opponent: z.string().nullable(),
     played_at: z.string().nullable(),
+    /** The game's speed, such as `blitz`. */
+    speed: z.string().nullable().optional(),
     played_san: z.string(),
     best_san: z.string().nullable(),
     // For threat items: the card's grade for each of your moves afterwards.

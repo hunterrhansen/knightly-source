@@ -720,6 +720,12 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
       deck.results.some((r) => r.game_id === this.gameId && r.ply === step.ply)
     );
   }
+  private solvedToday(step: ReviewStep) {
+    return !!this.state.deck?.results.some(
+      (r) =>
+        r.game_id === this.gameId && r.ply === step.ply && r.mark !== 'missed',
+    );
+  }
   /** Background saves, in order; Continue waits for them to land. */
   private saving?: Promise<void>;
   private async submit(e: Exercise, uci: string) {
@@ -729,8 +735,9 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
     if (local) {
       // Shown at once, as practice does; the server re-grades as it saves.
       const prior = this.answeredBefore(e, step, this.state.deck as Deck);
+      const run = this.state.combo;
       this.show(e, step, uci, local, prior);
-      this.save(e, step, uci, local);
+      this.save(e, step, uci, local, run);
       return;
     }
     this.running = true;
@@ -768,7 +775,14 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
       this.running = false;
     }
   }
-  private post(e: Exercise, step: ReviewStep, uci: string, deck: Deck) {
+  private post(
+    e: Exercise,
+    step: ReviewStep,
+    uci: string,
+    deck: Deck,
+    /** First tries in a row before this answer. */
+    run = this.state.combo,
+  ) {
     return this.api.answer({
       game_id: this.gameId,
       ply: step.ply,
@@ -776,6 +790,7 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
       expected_day: deck.server_day,
       hinted: e.hinted,
       redo: false,
+      run,
       seconds: thinkingSeconds(this.now() - e.started),
     });
   }
@@ -792,7 +807,13 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
   /** Saves an answer already shown. The server's verdict replaces the shown
    * one when they differ (a stale map); a failed save takes the verdict back
    * with the usual recovery, and Continue waits until the save lands. */
-  private save(e: Exercise, step: ReviewStep, uci: string, shown: Answer) {
+  private save(
+    e: Exercise,
+    step: ReviewStep,
+    uci: string,
+    shown: Answer,
+    run?: number,
+  ) {
     const deck = this.state.deck;
     if (!deck) return;
     const key = e.key;
@@ -800,7 +821,7 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
     const saving = (this.saving ?? Promise.resolve()).then(async () => {
       const prior = this.answeredBefore(e, step, deck);
       try {
-        const saved = await this.post(e, step, uci, deck);
+        const saved = await this.post(e, step, uci, deck, run);
         const current = this.state.exercise;
         if (!this.isCurrent() || current?.key !== key) return;
         if (saved.correct !== shown.correct || saved.quality !== shown.quality)
@@ -863,8 +884,16 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
     if (mark)
       this.score(
         e.id,
-        clean ? 'clean' : mark === 'helped' ? 'helped' : 'none',
-        combo,
+        {
+          kind: 'mistake',
+          // Solved before today, it has already earned its points.
+          outcome: clean
+            ? 'clean'
+            : mark === 'helped' && !this.solvedToday(step)
+              ? 'helped'
+              : 'none',
+          run: this.state.combo,
+        },
         uci,
       );
     this.set({

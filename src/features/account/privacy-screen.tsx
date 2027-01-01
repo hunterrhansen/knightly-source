@@ -27,7 +27,11 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
         Knightly uses Clerk for account sign-in. Your games, analysis, practice
         and review progress are kept on this device and in your account online.
         To import games, this device asks Chess.com and Lichess for the public
-        games of the accounts you connect.
+        games of the accounts you connect. It also saves those accounts’ ratings
+        once a day. If you sign in to Lichess to count your solved puzzles, this
+        device reads your puzzle activity, saves your Lichess name, the total
+        and your newest 5,000 results (puzzle, date, rating, themes and whether
+        you solved it) to your account, then ends that access.
       </Body>
       <Body>
         Offline study saves the date, game position, time and number solved on

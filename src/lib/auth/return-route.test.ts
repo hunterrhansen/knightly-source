@@ -58,7 +58,12 @@ test('restores a settings detail and its choice while rejecting unregistered par
 });
 
 test('tonight’s watch and an extra watch keep their mode, and nothing else gets through', () => {
-  for (const route of ['/practice?mode=lesson', '/practice?mode=extra'])
+  for (const route of [
+    '/practice?mode=lesson',
+    '/practice?mode=extra',
+    '/practice?mode=extra&theme=fork',
+    '/practice?mode=extra&theme=london-white,modern-black',
+  ])
     expect(parseReturnRoute(route)).toBe(route);
   for (const route of [
     '/practice?daily=1',
@@ -66,6 +71,8 @@ test('tonight’s watch and an extra watch keep their mode, and nothing else get
     '/review/7?mode=lesson',
     '/practice?mode=lesson&next=https://evil.example',
     '/practice?mode=tactic&tactic=fork',
+    '/practice?mode=extra&theme=unknown',
+    '/practice?mode=extra&theme=london-white,unknown',
     '/practice?mode=replay',
   ])
     expect(parseReturnRoute(route)).toBe('/');

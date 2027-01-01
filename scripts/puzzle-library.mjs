@@ -2,7 +2,7 @@
 // puzzle_id, fen, moves, rating, popularity, plays, themes and url:
 //   node scripts/puzzle-library.mjs <lichess_puzzles.tsv>
 // Every theme the course or a review position can ask for gets the same number
-// at each difficulty, short ones first.
+// at each difficulty, short ones first. Then run scripts/puzzle-openings.mjs.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const PER_BAND = 40;

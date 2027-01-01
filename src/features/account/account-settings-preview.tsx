@@ -46,6 +46,7 @@ export function AccountSettingsPreview({ section }: { section?: string }) {
           engine: 'Stockfish',
           nodes: 500000,
           pace: 'standard',
+          puzzles: { mix: 'balanced', difficulty: 'standard' },
           fsrs: {
             personal: false,
             reviews: 48,

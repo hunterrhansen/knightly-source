@@ -25,7 +25,7 @@ import {
   type ThreatItem,
   threatText,
 } from '../../lib/api/threat-contract';
-import type { AnswerOutcome } from '../../lib/lesson-points';
+import type { AnswerOutcome, PointsKind } from '../../lib/lesson-points';
 import {
   definiteRejection,
   type LessonState,
@@ -273,6 +273,8 @@ export class PracticeSession extends LessonStore<
      * extra watch) and `challenge` (the post's test) likewise, started (or
      * resumed) on the server by the visit that opens them. */
     private mode: DeckMode = 'lesson',
+    /** The Lichess theme an `extra` lesson keeps to. */
+    private theme?: string,
   ) {
     super(
       { phase: 'loading', message: 'Loading today’s practice…' },
@@ -290,7 +292,7 @@ export class PracticeSession extends LessonStore<
   private extraStarted = false;
   private async fetchDeck() {
     if (this.mode === 'extra' && !this.extraStarted) {
-      const deck = await this.api.extraWatch();
+      const deck = await this.api.extraWatch(undefined, this.theme);
       this.extraStarted = true;
       return deck;
     }
@@ -573,7 +575,13 @@ export class PracticeSession extends LessonStore<
   /** Sends an answer. A stalled request gives up after ANSWER_TIMEOUT_MS
    * rather than spin: its outcome becomes uncertain, which checks saved
    * progress and never resends. */
-  private post(exercise: Exercise, moves: string[], deck: Deck) {
+  private post(
+    exercise: Exercise,
+    moves: string[],
+    deck: Deck,
+    /** First tries in a row before this answer. */
+    run = this.state.combo,
+  ) {
     const { item } = exercise;
     // A threat question has no move to submit; it never reaches here.
     if (item.kind === 'question') return Promise.reject(new Error('No move'));
@@ -588,6 +596,7 @@ export class PracticeSession extends LessonStore<
               ply: item.ply,
               moves,
               hinted: exercise.hinted,
+              run,
               seconds: thinkingSeconds(exercise.thought),
             },
             stall.signal,
@@ -602,6 +611,7 @@ export class PracticeSession extends LessonStore<
                 line_key: item.line_key,
                 hinted: exercise.hinted,
                 redo: false,
+                run,
                 seconds: thinkingSeconds(exercise.thought),
               },
               stall.signal,
@@ -614,6 +624,9 @@ export class PracticeSession extends LessonStore<
                 line_key: item.line_key,
                 hinted: exercise.hinted,
                 redo: false,
+                run,
+                difficulty: item.difficulty,
+                seconds: thinkingSeconds(exercise.thought),
               },
               stall.signal,
             );
@@ -659,7 +672,7 @@ export class PracticeSession extends LessonStore<
     this.saves = this.saves.then(async () => {
       if (this.saveFailed === key || !this.isCurrent()) return;
       try {
-        const saved = await this.post(exercise, moves, deck);
+        const saved = await this.post(exercise, moves, deck, combo);
         if (!this.isCurrent()) return;
         if (saved.status === 'continue')
           throw new Error('The saved answer did not match this position.');
@@ -843,10 +856,24 @@ export class PracticeSession extends LessonStore<
         : clean
           ? 'clean'
           : 'helped';
+    const { item } = exercise;
+    const kind: PointsKind =
+      item.kind === 'puzzle'
+        ? 'puzzle'
+        : item.kind === 'card' && !item.unannounced
+          ? 'mistake'
+          : 'question';
     this.score(
       exercise.positionId,
-      outcome,
-      outcome === 'clean' ? combo : 0,
+      {
+        kind,
+        outcome,
+        run: this.state.combo,
+        ...(item.kind === 'puzzle' && {
+          difficulty: item.difficulty,
+          seconds: thinkingSeconds(exercise.thought),
+        }),
+      },
       uci,
     );
     if (uci === '0000') {
@@ -1149,6 +1176,12 @@ export class PracticeSession extends LessonStore<
       ...exercise,
       threat: { ...threat, answer: given, correct },
     };
+    // A question pays the same every time; it leaves the run as it was.
+    this.score(
+      exercise.positionId,
+      { kind: 'question', outcome: correct ? 'clean' : 'none' },
+      correct && first ? given : undefined,
+    );
     // Why the move played is not their threat, so a wrong answer teaches the
     // definition: it has to win material once you reply. A loose piece to take
     // is your own move: there is no "them" to explain.

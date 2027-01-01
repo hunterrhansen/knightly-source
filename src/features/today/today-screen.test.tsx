@@ -71,7 +71,7 @@ test('a finished day says how it went and when each answer comes back', () => {
     screen.getByText('8 of 10 positions right. You kept your 13-day streak.'),
   ).toBeTruthy();
   const rows = screen
-    .getAllByText(/you missed|you found|Modern Defense/)
+    .getAllByText(/you missed|you found|moves, Modern Defense/)
     .map((row) => row.props.children);
   expect(rows).toEqual([
     '2 positions you missed',
@@ -84,7 +84,13 @@ test('a finished day says how it went and when each answer comes back', () => {
 });
 
 test('openings and the master game stay available without games or a connection', () => {
-  const unstarted = { started: false, answered: 0, left: 0, returning: [] };
+  const unstarted = {
+    started: false,
+    studying: [],
+    answered: 0,
+    left: 0,
+    returning: [],
+  };
   const { actions, view } = setup(todaySamples.New, {
     openings: unstarted,
     gamePly: 0,
@@ -109,4 +115,42 @@ test('openings and the master game stay available without games or a connection'
   expect(actions.retry).toHaveBeenCalledTimes(1);
   press('Start');
   expect(actions.open).toHaveBeenLastCalledWith('/openings?today=1');
+});
+
+test('extra practice can keep to one theme once the lesson is finished', () => {
+  const { actions } = setup(todaySamples.Done, {
+    ...done,
+    gamePly: gameLength,
+  });
+  fireEvent(screen.getByLabelText('Puzzle theme'), 'valueChange', 'fork');
+  press('Practice: Forks');
+  expect(actions.open).toHaveBeenLastCalledWith(
+    '/practice?mode=extra&theme=fork',
+  );
+  // Choosing an opening takes the theme's place.
+  fireEvent(screen.getByLabelText('Opening'), 'valueChange', 'caro-kann-black');
+  press('Practice: Caro-Kann Defense');
+  expect(actions.open).toHaveBeenLastCalledWith(
+    '/practice?mode=extra&theme=caro-kann-black',
+  );
+});
+
+test('the openings you study can be practiced together', () => {
+  const { actions } = setup(todaySamples.Done, {
+    ...done,
+    gamePly: gameLength,
+    openings: {
+      ...sampleSession.done.openings,
+      studying: ['london-white', 'modern-black'],
+    },
+  });
+  fireEvent(
+    screen.getByLabelText('Opening'),
+    'valueChange',
+    'london-white,modern-black',
+  );
+  press('Practice: Your openings');
+  expect(actions.open).toHaveBeenLastCalledWith(
+    '/practice?mode=extra&theme=london-white,modern-black',
+  );
 });

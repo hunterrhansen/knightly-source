@@ -25,10 +25,11 @@ export function RootNavigator() {
   const reducedMotion = useSystemReducedMotion();
   const push = usePushTransition();
   const path = usePathname();
-  const { section, choice, mode } = useGlobalSearchParams<{
+  const { section, choice, mode, theme } = useGlobalSearchParams<{
     section?: string;
     choice?: string;
     mode?: string;
+    theme?: string;
   }>();
   const modal = {
     presentation:
@@ -54,11 +55,13 @@ export function RootNavigator() {
       ].includes(path)
     )
       rememberReturnRoute(
-        path === '/account-settings' && typeof section === 'string'
-          ? `${path}?section=${section}${typeof choice === 'string' ? `&choice=${choice}` : ''}`
-          : mode === 'lesson' || mode === 'extra'
-            ? `${path}?mode=${mode}`
-            : path,
+        path === '/lichess'
+          ? '/account-settings?section=connections'
+          : path === '/account-settings' && typeof section === 'string'
+            ? `${path}?section=${section}${typeof choice === 'string' ? `&choice=${choice}` : ''}`
+            : mode === 'lesson' || mode === 'extra'
+              ? `${path}?mode=${mode}${typeof theme === 'string' ? `&theme=${theme}` : ''}`
+              : path,
       );
     captured.current = true;
   }
@@ -107,6 +110,7 @@ export function RootNavigator() {
         {/* Openings live on the device, so they open without an account. */}
         <Stack.Screen name="openings" />
         <Stack.Screen name="privacy" />
+        <Stack.Screen name="lichess" />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="board-lab" />
           <Stack.Screen name="shell-lab" />

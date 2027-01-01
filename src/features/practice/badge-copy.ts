@@ -8,6 +8,7 @@ export type Badge =
   | { kind: 'taught'; place: string; lesson: string }
   | { kind: 'review' }
   | { kind: 'test' }
+  | { kind: 'theme'; name: string }
   | { kind: 'rated'; rating: number };
 
 const SAFETY_PART: Record<string, string> = {
@@ -49,10 +50,48 @@ export function badgeAbout(badge: Badge): BadgeAbout {
         title: 'Mixed review',
         body: 'A previously practiced idea, not named. Recognize it in a new position.',
       };
+    case 'theme':
+      return {
+        title: badge.name,
+        body: 'What you chose for this extra practice.',
+      };
     case 'rated':
       return {
         title: `Rated ${badge.rating}`,
-        body: 'The puzzle’s Lichess rating. Yours are picked a little below your level.',
+        body: 'The puzzle’s Lichess rating. Choose how hard yours are in Settings, Puzzles.',
       };
   }
+}
+
+/** Where a puzzle comes from: a position from one of your games, or Lichess. */
+export type Source =
+  | {
+      kind: 'game';
+      opponent: string | null;
+      speed?: string | null;
+      played_at?: string | null;
+    }
+  | { kind: 'lichess'; test: boolean };
+export const sourceNames = { game: 'Your game', lichess: 'Lichess' } as const;
+
+/** Which game it was, and never what you played in it: that would give away
+ * the question before it is answered. */
+export function sourceAbout(source: Source): BadgeAbout {
+  const title = sourceNames[source.kind];
+  if (source.kind === 'lichess')
+    return {
+      title,
+      body: source.test
+        ? 'From the Lichess puzzle library, picked for this practice check.'
+        : 'From the Lichess puzzle library, picked for your level.',
+    };
+  const { opponent, speed, played_at } = source;
+  const played = new Date(played_at ?? '');
+  const on = Number.isNaN(played.getTime())
+    ? ''
+    : ` on ${played.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+  return {
+    title,
+    body: `From your ${speed ? `${speed} ` : ''}game against ${opponent ?? 'an unknown opponent'}${on}.`,
+  };
 }

@@ -1,6 +1,7 @@
 import { DEFAULT_NODES, type GameImport, limits } from '../game-import';
 import { localDay } from '../saved-days';
-import { settingOf, settingRecord } from '../saved-practice';
+import { puzzleSites } from '../saved-points';
+import { puzzlesOf, settingOf, settingRecord } from '../saved-practice';
 import type { SavedRecords } from '../saved-records';
 import type { ApiClient } from './client';
 import { settingsSchema } from './settings-contract';
@@ -48,6 +49,7 @@ export function createSavedSettings(
           engine: 'Stockfish 19, on this device',
           nodes: Number(settingOf(all, 'analysis_nodes')) || DEFAULT_NODES,
           pace: settingOf(all, 'review_pace') ?? 'standard',
+          puzzles: puzzlesOf(all),
           // This device cannot fit the schedule to your answers.
           fsrs: { personal: false, reviews, needed: 0, tuned_reviews: null },
           your_data: {
@@ -57,6 +59,7 @@ export function createSavedSettings(
             approx_bytes: games.length * GAME_BYTES,
           },
           limits,
+          puzzle_sites: puzzleSites(all),
         });
       }, signal),
     setAnalysis: (nodes, signal) =>
@@ -69,6 +72,15 @@ export function createSavedSettings(
         await save('review_pace', pace);
         return { pace };
       }, signal),
+    setPuzzles: (chosen, signal) =>
+      answer(async () => {
+        await records.change(
+          Object.entries(chosen).map(([key, value]) =>
+            settingRecord(`puzzle_${key}`, value),
+          ),
+        );
+        return puzzlesOf(await records.all());
+      }, signal),
     // The device's own calendar already decides the day.
     setTimezone: async (timezone) => ({ timezone, day: localDay(new Date()) }),
     setWatch: ({ time, anchor }, signal) =>
@@ -76,6 +88,39 @@ export function createSavedSettings(
         const watch = { time, anchor, set_on: localDay(new Date()) };
         await save('watch', watch);
         return watchSchema.parse(watch);
+      }, signal),
+    setSitePuzzles: (site, count, signal) =>
+      answer(async () => {
+        await save(
+          `puzzles_${site}`,
+          count && { ...count, on: localDay(new Date()) },
+        );
+      }, signal),
+    saveLichessResults: (results, signal) =>
+      answer(async () => {
+        const known = new Set(
+          [...(await records.all()).values()].flatMap(({ kind, data }) =>
+            kind === 'puzzle_attempt' && data.source === 'lichess'
+              ? [data.puzzle_id]
+              : [],
+          ),
+        );
+        const fresh = results.filter(({ id }) => !known.has(id));
+        // The old server's records, without what the puzzle's ID already says.
+        await records.change(
+          fresh.map(({ id, at, correct, rating, themes }) => ({
+            kind: 'puzzle_attempt',
+            id: `lichess/${id}`,
+            data: {
+              source: 'lichess',
+              puzzle_id: id,
+              attempted_at: at,
+              success: correct,
+              puzzle_rating: rating,
+              themes: JSON.stringify(themes),
+            },
+          })),
+        );
       }, signal),
     exportData: (signal) =>
       answer(async () => {

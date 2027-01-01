@@ -294,6 +294,7 @@ export const sampleSession = {
   ready: {
     openings: {
       started: true,
+      studying: ['modern-black'],
       answered: 0,
       left: 9,
       next: {
@@ -326,6 +327,7 @@ export const sampleSession = {
   done: {
     openings: {
       started: true,
+      studying: ['modern-black'],
       answered: 9,
       left: 0,
       returning: [{ due: '2026-10-18', title: 'Modern Defense', count: 9 }],

@@ -1,5 +1,6 @@
 import type { SavedRecord } from './api/record-sync';
 import { type Lesson, posts } from './curriculum';
+import { easierBy, type PuzzleChoice } from './puzzle-settings';
 import {
   type Puzzle,
   type PuzzleLibrary,
@@ -14,6 +15,7 @@ import {
   memoryOf,
   type Practice,
   type PracticePosition,
+  puzzlesOf,
   settingOf,
   settingRecord,
   weaknesses,
@@ -31,8 +33,6 @@ const RECENT_DAYS = 90;
 const RATED_GAMES = 40;
 const FIRST_RATING = 1200;
 const LOWEST_TARGET = 500;
-/** How far below your level a puzzle is solved four times out of five. */
-const EASIER_BY = 241;
 /** Your level moves fast until this many answers have placed it. */
 const PROVISIONAL = 20;
 const PROVISIONAL_STEP = 80;
@@ -41,6 +41,8 @@ const THEME_STEP = 32;
 const UNKNOWN = 250;
 /** Days until a passed lesson comes back, by its right answers in a row. */
 const REVIEW_DAYS = [2, 4, 8, 16, 32, 64, 128];
+/** A puzzle this close to the wanted rating still feels like your level. */
+const NEAR = 450;
 const TEST_PAGE = 12;
 const TEST_RIGHT = 10;
 const SUGGEST_ABOVE = 150;
@@ -96,7 +98,7 @@ const expected = (puzzle: number, you: number) =>
   1 / (1 + 10 ** ((puzzle - you) / 400));
 
 /** The puzzle level your first tries show, starting from your game rating. */
-function levelOf(library: Library, records: Records) {
+export function levelOf(library: Library, records: Records) {
   const ratings = library.games
     .filter((game) => game.rated && game.stats.rating !== null)
     .slice(0, RATED_GAMES)
@@ -163,7 +165,10 @@ export function lessonsAt(
   const tries = puzzleTries(records);
   const tried = new Set(tries.flatMap(({ own, id }) => (own ? [id] : [])));
   const level = levelOf(library, records);
-  const target = Math.max(LOWEST_TARGET, level - EASIER_BY);
+  const target = Math.max(
+    LOWEST_TARGET,
+    level - easierBy[puzzlesOf(records).difficulty],
+  );
   const recent = `${addDays(today, -RECENT_DAYS)}T00:00:00Z`;
   const lately = tries.filter(({ at }) => at >= recent);
   const isNew = ({ id }: Puzzle) => !tried.has(id);
@@ -330,6 +335,28 @@ export function lessonsAt(
     return;
   }
 
+  /** The next puzzle on a chosen theme or opening, and whether it is near
+   * your level. */
+  function onTheme({ value, openings }: PuzzleChoice) {
+    const puzzle = openings
+      ? pickPuzzle(
+          puzzles,
+          undefined,
+          target,
+          today,
+          (other) =>
+            isNew(other) &&
+            other.openings.some((opening) => openings.includes(opening)),
+        )
+      : pickPuzzle(puzzles, value, target, today, isNew);
+    return (
+      puzzle && {
+        puzzle: servedPuzzle(puzzle),
+        near: Math.abs(puzzle.rating - target) <= NEAR,
+      }
+    );
+  }
+
   const seen = (settingOf(records, 'lesson_intros') ?? {}) as Record<
     string,
     string
@@ -395,6 +422,7 @@ export function lessonsAt(
     fromGames: lessons.some(({ themes }) => !themes.length),
     idea,
     earlier,
+    onTheme,
     familyDue,
     familyHeld,
     /** The post's first lesson not introduced yet. */

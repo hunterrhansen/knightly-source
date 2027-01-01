@@ -96,7 +96,7 @@ export function PointsCounter({
     if (reduced) {
       // Reduced motion skips the flight, not the reward: it lands at once.
       setShown(total);
-      if (award.bonus) {
+      if (award.milestone) {
         bonusHaptic();
         playSound('coin-bonus', latest.current.sounds);
       } else {
@@ -130,8 +130,8 @@ export function PointsCounter({
         () =>
           land(
             total,
-            award.bonus ? bonusHaptic : coinHaptic,
-            award.bonus ? 'coin-bonus' : 'coin',
+            award.milestone ? bonusHaptic : coinHaptic,
+            award.milestone ? 'coin-bonus' : 'coin',
             true,
           ),
         LAND_MS,

@@ -4,6 +4,7 @@ export const settingsSectionTitles: Record<string, string> = {
   connections: 'Linked accounts',
   reminders: 'Practice reminders',
   updates: 'Daily update',
+  puzzles: 'Puzzles',
   analysis: 'Analysis',
   data: 'Your data',
 };

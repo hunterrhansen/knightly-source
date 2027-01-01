@@ -12,6 +12,7 @@ const symbols = {
   connections: 'link',
   reminders: 'bell',
   updates: 'arrow.triangle.2.circlepath',
+  puzzles: 'puzzlepiece',
   analysis: 'chart.bar',
   data: 'doc.text',
   privacy: 'lock.shield',

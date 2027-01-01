@@ -49,7 +49,12 @@ function Playground() {
     const combo = clean ? state.combo + 1 : 0;
     const award = ledger.current.record(
       `p${count.current}`,
-      pointsFor(clean ? 'clean' : 'helped', combo),
+      pointsFor({
+        kind: 'puzzle',
+        outcome: clean ? 'clean' : 'helped',
+        run: state.combo,
+        seconds: 15,
+      }),
       ['c7', 'f7', 'e4', 'g5', 'b8'][count.current % 5],
     );
     setState({

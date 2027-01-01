@@ -836,7 +836,7 @@ test('the combo counts clean answers in a row and resets after a miss, a hint or
   await session.reveal();
   expect(combo()).toBe(0);
 });
-test('points: 10 for a first try, 5 with help or on a retry, nothing for a shown line', async () => {
+test('points: 75 and a streak bonus for your own mistake first try, 20 with help or on a retry, nothing for a shown line', async () => {
   const { api, session, move, pause } = setup();
   await session.load();
   const points = () => session.getSnapshot().points ?? 0;
@@ -845,31 +845,31 @@ test('points: 10 for a first try, 5 with help or on a retry, nothing for a shown
     await session.next();
   };
   await answer();
-  expect(points()).toBe(10);
+  expect(points()).toBe(75);
   // The shard takes off from the square the move landed on.
-  expect(session.getSnapshot().award).toMatchObject({ base: 10, bonus: 0 });
+  expect(session.getSnapshot().award).toMatchObject({ base: 75, bonus: 0 });
   expect(session.getSnapshot().award?.square).toMatch(/^[a-h][1-8]$/);
   await answer();
-  expect(points()).toBe(20);
-  // A miss earns nothing; finding it on the retry earns half.
+  expect(points()).toBe(155);
+  // A miss earns nothing; finding it on the retry earns a little.
   api.answerLine.mockResolvedValueOnce(wrong);
   await session.attempt(move('e1', 'e2'));
-  expect(points()).toBe(20);
+  expect(points()).toBe(155);
   session.retry();
   await session.attempt(move());
-  expect(points()).toBe(25);
+  expect(points()).toBe(175);
   await session.next();
-  // A hint also earns half.
+  // So does a hint.
   pause();
   await session.hint();
   await session.attempt(move());
-  expect(points()).toBe(30);
+  expect(points()).toBe(195);
   await session.next();
   // A shown solution earns nothing, and points never go down.
   api.answerLine.mockResolvedValueOnce({ ...correct, quality: 'shown' });
   pause();
   await session.reveal();
-  expect(points()).toBe(30);
+  expect(points()).toBe(195);
 });
 test('the board held while the next position loads is accepted, not shown as unavailable', async () => {
   const { session, move } = setup();

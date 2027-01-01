@@ -111,7 +111,11 @@ export function WatchWallDemo({
   // A clean answer's reward, as a real lesson pays it when the piece lands.
   const reward = (square: string, tag: string) => {
     const next = combo + 1;
-    const { base, bonus } = pointsFor('clean', next);
+    const { base, streak: bonus } = pointsFor({
+      kind: 'puzzle',
+      outcome: 'clean',
+      run: combo,
+    });
     setCombo(next);
     setPoints((value) => value + base + bonus);
     setAward({ id: `wall-${run}-${tag}`, base, bonus, square });

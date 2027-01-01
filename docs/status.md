@@ -40,14 +40,33 @@ Before release, verify native SQLite across restarts and VoiceOver, configure
 a separate Supabase project with Clerk, test two signed-in devices, and verify
 the web cache on the deployment host. See [deployment](deploy.md#offline-study).
 
-## Daily session (staging build 80)
+## Daily session (staging builds 80 and 81)
 
 Today is one session: your mistakes, openings and the master game in one list with
 one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-design.md)).
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
-## Mistake labels (unreleased)
+## Points (unreleased)
+
+Answers earn 20 to 90 points plus streak and speed bonuses, saved with each answer
+and synced; Progress shows lifetime points, puzzles solved and mistakes fixed.
+[Rules](specs/2026-10-14-answer-feedback-design.md#points).
+Not yet tried on a phone or across two real devices. Puzzle totals from Chess.com (typed in) and
+Lichess (counted after sign-in) are in Linked accounts. Lichess results inform
+practice, and linked accounts' ratings are saved daily but not shown yet; a full Lichess sign-in is
+not yet tried on a phone or the web.
+
+## Puzzle labels and settings (unreleased)
+
+Every puzzle says Your game or Lichess, Settings → Puzzles sets the mix and Lichess
+difficulty, and extra practice can keep to one theme, one opening or the openings
+being studied
+([behavior](specs/2026-10-11-daily-practice-design.md#puzzle-settings)). Looked at on web only.
+Still to check: every iPhone screen, a signed-in account, two synced devices, large
+text and VoiceOver.
+
+## Mistake labels (staging build 81)
 
 Your mistakes say "Missed a fork" or "Allowed a fork", and saved games are renamed when the
 app next opens ([rules and scores](specs/2026-10-18-tactic-recognition-design.md#as-built-on-the-device)).
@@ -90,17 +109,18 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **80** (0.1.0), from `9c682ae` (the `staging` profile), is uploaded to
-App Store Connect; TestFlight availability is not confirmed. Its source is published as
-[ios-build-80](https://github.com/hunterrhansen/knightly-source/tree/ios-build-80).
-It has the daily session, saved games from Supabase staging, import and analysis of new
-games, practice with puzzles, and settings
+Standalone build **81** (0.1.0), from `b9438f3` (the `staging` profile), was built by EAS
+cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
+source is published as
+[ios-build-81](https://github.com/hunterrhansen/knightly-source/tree/ios-build-81).
+It adds mistake labels to build 80's daily session, saved games from Supabase staging,
+import and analysis of new games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).
 It shares its app ID with the beta, so it replaces earlier builds on a phone. The web
-staging site runs the same code. Import, analysis, puzzles, settings and export
-were checked in the iPhone simulator, before the daily session was merged in. Still to
-check: a real iPhone, the daily session with puzzles, imported games reaching Supabase
-staging, and syncing two real devices.
+staging site still runs build 80's code (`9c682ae`). Import, analysis, puzzles, settings
+and export were checked in the iPhone simulator, before the daily session was merged in.
+Still to check: a real iPhone, the daily session with puzzles, imported games reaching
+Supabase staging, and syncing two real devices.
 
 ## Current iOS beta
 

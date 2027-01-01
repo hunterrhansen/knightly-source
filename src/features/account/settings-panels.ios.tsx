@@ -6,6 +6,12 @@ import {
   NativeSettingsSection,
 } from '../../ui/native-settings';
 import { practicePaceFooter, practicePaceOptions } from './practice-pace';
+import {
+  puzzleDifficultyFooter,
+  puzzleDifficultyOptions,
+  puzzleMixFooter,
+  puzzleMixOptions,
+} from './puzzle-choices';
 import type { SettingsPanelsProps } from './settings-panels-types';
 export function SettingsPanels({
   section,
@@ -14,12 +20,14 @@ export function SettingsPanels({
   message,
   onAnalysis,
   onPace,
+  onPuzzles,
   onSync,
   onRemove,
   onExport,
   onDeleteAccount,
   deleteUnavailable,
   connectionForm,
+  puzzleCounts,
   preview = false,
   onRetry,
 }: SettingsPanelsProps) {
@@ -73,6 +81,7 @@ export function SettingsPanels({
             )}
           </NativeSettingsSection>
           {connectionForm}
+          {puzzleCounts}
         </>
       )}
       {(!section || section === 'updates') && (
@@ -122,6 +131,31 @@ export function SettingsPanels({
               ))}
             </NativeSettingsSection>
           )}
+        </>
+      )}
+      {(!section || section === 'puzzles') && (
+        <>
+          <NativeSettingsSection title="Puzzle mix" footer={puzzleMixFooter}>
+            <NativeSettingsPickerRow
+              label="Puzzles from"
+              value={settings.puzzles.mix}
+              disabled={busy || !onPuzzles}
+              onChange={(mix) => onPuzzles?.({ mix })}
+              options={puzzleMixOptions}
+            />
+          </NativeSettingsSection>
+          <NativeSettingsSection
+            title="Lichess difficulty"
+            footer={puzzleDifficultyFooter}
+          >
+            <NativeSettingsPickerRow
+              label="Difficulty"
+              value={settings.puzzles.difficulty}
+              disabled={busy || !onPuzzles}
+              onChange={(difficulty) => onPuzzles?.({ difficulty })}
+              options={puzzleDifficultyOptions}
+            />
+          </NativeSettingsSection>
         </>
       )}
       {(!section || section === 'analysis') && (

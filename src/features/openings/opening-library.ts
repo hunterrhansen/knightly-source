@@ -106,6 +106,8 @@ export function findCard(opening: Opening, card: string) {
 export type OpeningsToday = {
   /** Whether any opening has been started; new moves come only from those. */
   started: boolean;
+  /** The openings started, by id. */
+  studying: string[];
   answered: number;
   left: number;
   /** The opening to answer next, and its first position. */
@@ -122,12 +124,12 @@ export function openingsToday(
   let answered = 0;
   let due = 0;
   let fresh = 0;
-  let started = false;
+  const studying: string[] = [];
   let next: { opening: Opening; card: string; due: boolean } | undefined;
   const returning: OpeningsToday['returning'] = [];
   for (const opening of openings()) {
     if (!opening.cards.some((card) => schedule.has(card))) continue;
-    started = true;
+    studying.push(opening.id);
     const now = ready(opening, schedule, today);
     due += now.due.length;
     fresh += now.fresh.length;
@@ -149,7 +151,8 @@ export function openingsToday(
   const at = next && findCard(next.opening, next.card);
   const fen = at && next?.opening.lines[at.line]?.steps[at.ply]?.fen;
   return {
-    started,
+    started: studying.length > 0,
+    studying,
     answered,
     left: due + Math.min(fresh, newLeft(schedule, today)),
     next:

@@ -102,6 +102,7 @@ export { SettingsConfirmation } from '../components/ui/settings-confirmation';
 export { SettingsNavigationRow } from '../components/ui/settings-navigation-row';
 export { SettingsRow } from '../components/ui/settings-row';
 export { SettingsSection } from '../components/ui/settings-section';
+export { StarShard } from '../components/ui/star-shard';
 export { StatTile } from '../components/ui/stat-tile';
 export { StreakCalendar } from '../components/ui/streak-calendar';
 export {

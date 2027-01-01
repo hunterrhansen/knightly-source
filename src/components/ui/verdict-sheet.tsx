@@ -59,7 +59,7 @@ export function VerdictSheet({
   fill?: boolean;
   /** Extra content above the actions, such as a solution's ‹ › steps. */
   children?: ReactNode;
-  /** The answer's pattern points, as gold chips beside the title. */
+  /** The answer's points, as gold chips beside the title. */
   points?: { base: number; bonus: number };
 }) {
   const styles = useStyles();
@@ -143,7 +143,7 @@ export function VerdictSheet({
           {!!points?.bonus && (
             <PopIn delay={CHIP_DELAY + 120}>
               <View style={styles.chip}>
-                <Text style={styles.bonus}>{`+${points.bonus} run bonus`}</Text>
+                <Text style={styles.bonus}>{`+${points.bonus} bonus`}</Text>
                 <Shine fire={1} delay={CHIP_SHINE + 120} />
               </View>
             </PopIn>

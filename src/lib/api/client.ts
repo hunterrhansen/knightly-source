@@ -1,5 +1,6 @@
 import createClient from 'openapi-fetch';
 import { z } from 'zod';
+import type { LichessResult } from '../lichess-puzzles';
 import { ApiError, httpError } from './api-error';
 import {
   gamesSchema,
@@ -64,8 +65,10 @@ import type { paths } from './schema';
 import {
   type AccountSettings,
   type PracticePace,
+  type PuzzleSettings,
   settingsSchema,
 } from './settings-contract';
+import type { PuzzleSite, SitePuzzles } from './site-puzzles-contract';
 import { type ThreatAnswer, threatAnswerSchema } from './threat-contract';
 import {
   type DailyReview,
@@ -77,6 +80,14 @@ import {
 
 type ThreatAnswerInput =
   paths['/api/threats/answer']['post']['requestBody']['content']['application/json'];
+/** The old server has no place for puzzles from other sites. */
+async function noPuzzleCounts(): Promise<never> {
+  throw new ApiError(
+    'validation',
+    'This account cannot save puzzle counts yet.',
+    405,
+  );
+}
 export type ApiOptions = {
   baseUrl: string;
   getToken: () => Promise<string | null>;
@@ -101,6 +112,12 @@ export type ApiClient = {
     pace: PracticePace,
     signal?: AbortSignal,
   ) => Promise<{ pace: PracticePace }>;
+  /** Saves which puzzles practice asks. Only records kept on the device have
+   * these settings. */
+  setPuzzles?: (
+    puzzles: Partial<PuzzleSettings>,
+    signal?: AbortSignal,
+  ) => Promise<PuzzleSettings>;
   /** Saves the IANA zone that decides when the user's review day starts. */
   setTimezone: (
     timezone: string,
@@ -114,6 +131,18 @@ export type ApiClient = {
   removeConnection: (
     source: string,
     handle: string,
+    signal?: AbortSignal,
+  ) => Promise<void>;
+  /** Saves how many puzzles you solved on a chess site; null removes it. */
+  setSitePuzzles: (
+    site: PuzzleSite,
+    count: Pick<SitePuzzles, 'solved' | 'handle'> | null,
+    signal?: AbortSignal,
+  ) => Promise<void>;
+  /** Saves results from Lichess that are not here yet. Practice reads them to
+   * judge your level and weak themes, as it does puzzles solved here. */
+  saveLichessResults: (
+    results: LichessResult[],
     signal?: AbortSignal,
   ) => Promise<void>;
 
@@ -165,8 +194,9 @@ export type ApiClient = {
   /** `lesson`: the daily lesson, the positions most likely forgotten first. */
   deck: (signal?: AbortSignal, mode?: DeckMode) => Promise<Deck>;
   /** Starts tonight's next extra watch (or resumes the open one) and serves
-   * it as `deck(signal, 'extra')` does. 409 until tonight's watch is kept. */
-  extraWatch: (signal?: AbortSignal) => Promise<Deck>;
+   * it as `deck(signal, 'extra')` does. 409 until tonight's watch is kept.
+   * With `theme` it keeps to Lichess puzzles of that theme. */
+  extraWatch: (signal?: AbortSignal, theme?: string) => Promise<Deck>;
   /** Starts (or resumes) the current post's test and serves it as
    * `deck(signal, 'challenge')` does. 409 when the post has nothing to test. */
   startChallenge: (signal?: AbortSignal) => Promise<Deck>;
@@ -415,6 +445,8 @@ export function createApi({
         signal,
       );
     },
+    setSitePuzzles: noPuzzleCounts,
+    saveLichessResults: noPuzzleCounts,
     overview: (range, signal) =>
       request(
         overviewSchema.refine((data) => data.range === range, 'Wrong range'),

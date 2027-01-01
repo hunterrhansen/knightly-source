@@ -31,6 +31,8 @@ const config: ExpoConfig = {
     infoPlist: { ITSAppUsesNonExemptEncryption: false },
   },
   android: {
+    // Where Lichess returns after sign-in; iOS adds its own ID by itself.
+    scheme: 'app.knightlychess',
     package: 'app.knightlychess',
     adaptiveIcon: {
       foregroundImage: './assets/app-icon/adaptive-foreground.png',

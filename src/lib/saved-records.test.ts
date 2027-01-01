@@ -1,7 +1,10 @@
+import type { Deck } from './api/practice-contract';
 import type { RecordPage } from './api/record-sync';
 import { createSavedApi } from './api/saved-api';
+import { loadPuzzles, servedPuzzle } from './puzzles';
 import type { RecordStore } from './record-store-types';
 import { savedDays, streakOf } from './saved-days';
+import { puzzleTries } from './saved-progress';
 import { createSavedRecords } from './saved-records';
 import { deviceStore } from './test-device-store';
 
@@ -337,6 +340,126 @@ describe('practice on the device', () => {
     expect((await store.open('a')).changes).toEqual([]);
   });
 
+  const solve = async (api: ReturnType<typeof createSavedApi>, deck: Deck) => {
+    const { id = '', line = [] } = deck.puzzle ?? {};
+    await api.puzzleAnswer({ id, moves: line, hinted: false, redo: false });
+  };
+
+  test('Only Lichess leaves your own positions waiting, and Only my games asks them first', async () => {
+    const { api } = await practiced();
+    await api.setPuzzles?.({ mix: 'lichess' });
+    for (let place = 0; place < 10; place++) {
+      const deck = await api.deck();
+      expect(deck).toMatchObject({
+        card: null,
+        puzzle: { id: expect.any(String) },
+      });
+      await solve(api, deck);
+    }
+    const other = (await practiced()).api;
+    await other.setPuzzles?.({ mix: 'games' });
+    const deck = await other.deck();
+    expect(deck.card).toMatchObject({ san: 'f3', opponent: 'Cy' });
+    await answer(other, deck);
+    // With no more of yours to ask, Lichess fills the lesson.
+    expect((await other.deck()).puzzle).toBeTruthy();
+  });
+
+  test('a harder setting serves harder Lichess puzzles, and leaves the mix alone', async () => {
+    const { api } = await practiced();
+    await api.setPuzzles?.({ mix: 'lichess' });
+    const ratings: number[] = [];
+    for (const difficulty of [
+      'easier',
+      'standard',
+      'harder',
+      'hardest',
+    ] as const) {
+      expect(await api.setPuzzles?.({ difficulty })).toEqual({
+        mix: 'lichess',
+        difficulty,
+      });
+      ratings.push((await api.deck()).puzzle?.rating ?? 0);
+    }
+    // A new account is taken to be 1200; a pick is within 150 of its target.
+    for (const [index, below] of [380, 240, 110, 0].entries())
+      expect(Math.abs((ratings[index] ?? 0) - (1200 - below))).toBeLessThan(
+        155,
+      );
+  });
+
+  test('extra practice keeps to a chosen theme, and the daily lesson does not', async () => {
+    const { api, records } = await practiced();
+    await api.setPuzzles?.({ mix: 'lichess' });
+    for (let place = 0; place < 10; place++) await solve(api, await api.deck());
+    const themed = await api.extraWatch(undefined, 'skewer');
+    expect(themed).toMatchObject({
+      mode: 'theme',
+      extra: { theme: { name: 'Skewers', left: 'near' } },
+    });
+    expect(themed.puzzle?.themes).toContain('skewer');
+    await solve(api, themed);
+    expect((await api.deck(undefined, 'extra')).puzzle?.themes).toContain(
+      'skewer',
+    );
+
+    // Every skewer near this level tried, then every skewer there is.
+    const { puzzles } = await loadPuzzles();
+    const tried = (from: number, to: number) =>
+      records.change(
+        puzzles
+          .filter(
+            ({ rating, themes }) =>
+              themes.includes('skewer') && rating >= from && rating < to,
+          )
+          .map(({ id }) => ({
+            kind: 'puzzle_attempt',
+            id: `knightly/${id}`,
+            data: {
+              source: 'knightly',
+              puzzle_id: id,
+              attempted_at: '2026-12-01T10:00:00Z',
+              success: true,
+            },
+          })),
+      );
+    await tried(0, 1900);
+    expect((await api.deck(undefined, 'extra')).extra?.theme?.left).toBe('far');
+    await tried(1900, 9999);
+    const mixed = await api.deck(undefined, 'extra');
+    expect(mixed.extra?.theme?.left).toBe('none');
+    expect(mixed.puzzle).toBeTruthy();
+    // Choosing Automatic goes on with the usual mix.
+    expect((await api.extraWatch()).extra?.theme).toBeUndefined();
+  });
+
+  test('extra practice keeps to chosen openings, from the side you play', async () => {
+    const { api } = await practiced();
+    await api.setPuzzles?.({ mix: 'lichess' });
+    for (let place = 0; place < 10; place++) await solve(api, await api.deck());
+    const one = await api.extraWatch(undefined, 'caro-kann-black');
+    expect(one).toMatchObject({
+      mode: 'theme',
+      puzzle: { color: 'black' },
+      extra: {
+        theme: { name: 'Caro-Kann Defense', opening: true, left: 'near' },
+      },
+    });
+    const { byId } = await loadPuzzles();
+    expect(byId.get(one.puzzle?.id ?? '')?.openings).toContain(
+      'caro-kann-black',
+    );
+    const both = 'london-white,modern-black';
+    let deck = await api.extraWatch(undefined, both);
+    expect(deck.extra?.theme?.name).toBe('Your openings');
+    for (let place = 0; place < 4; place++) {
+      const openings = byId.get(deck.puzzle?.id ?? '')?.openings ?? [];
+      expect(openings.some((id) => both.split(',').includes(id))).toBe(true);
+      await solve(api, deck);
+      deck = await api.deck(undefined, 'extra');
+    }
+  });
+
   test('positions named by an older version are renamed and keep their schedule', async () => {
     const store = deviceStore();
     const old = {
@@ -413,6 +536,94 @@ describe('practice on the device', () => {
       schedule,
     );
     expect((await api.deck()).results).toMatchObject([{ mark: 'helped' }]);
+  });
+
+  test('an answer keeps its points, a miss solved on a retry earns 20 once, and the total survives a relaunch', async () => {
+    const { api, store } = await practiced();
+    const deck = await api.deck();
+    await answer(api, deck, { moves: ['0000'] });
+    expect((await api.dailyReview()).earned?.points).toBe(0);
+    await answer(api, deck);
+    await answer(api, deck);
+    const earned = { points: 20, puzzles: 0, mistakes: 1, sites: {} };
+    expect((await api.dailyReview()).earned).toEqual(earned);
+    const relaunched = openApp(store, offline).api;
+    expect((await relaunched.dailyReview()).earned).toEqual(earned);
+
+    const first = await practiced();
+    await answer(first.api, await first.api.deck(), { run: 2 });
+    expect((await first.api.dailyReview()).earned?.points).toBe(85);
+  });
+
+  test('a puzzle missed, then solved, counts once and stays one first try', async () => {
+    const { api, records } = await practiced();
+    const { byId } = await loadPuzzles();
+    const [id = ''] = byId.keys();
+    const puzzle = byId.get(id);
+    if (!puzzle) throw new Error('No puzzle');
+    const { line } = servedPuzzle(puzzle);
+    const solve = (moves: string[]) =>
+      api.puzzleAnswer({ id, moves, hinted: false, redo: false, seconds: 8 });
+    const solution = line.map((_, index) => line.slice(0, index + 1));
+    await solve(['0000']);
+    for (const moves of solution) if (moves.length % 2) await solve(moves);
+    for (const moves of solution) if (moves.length % 2) await solve(moves);
+    expect((await api.dailyReview()).earned).toEqual({
+      points: 20,
+      puzzles: 1,
+      mistakes: 0,
+      sites: {},
+    });
+    expect(puzzleTries(await records.all())).toHaveLength(1);
+  });
+
+  test('puzzle totals from chess sites are kept per site and can be removed', async () => {
+    const { api, store } = await practiced();
+    await api.setSitePuzzles('chesscom', { solved: 3400 });
+    await api.setSitePuzzles('lichess', { solved: 1210, handle: 'me' });
+    const relaunched = openApp(store, offline).api;
+    expect((await relaunched.dailyReview()).earned).toMatchObject({
+      points: 0,
+      puzzles: 0,
+      sites: {
+        chesscom: { solved: 3400, on: '2026-12-12' },
+        lichess: { solved: 1210, on: '2026-12-12', handle: 'me' },
+      },
+    });
+    await relaunched.setSitePuzzles('chesscom', null);
+    expect((await relaunched.settings()).puzzle_sites).toEqual({
+      lichess: { solved: 1210, on: '2026-12-12', handle: 'me' },
+    });
+  });
+
+  test('Lichess results are saved once, inform practice and earn nothing here', async () => {
+    const { api, records } = await practiced();
+    const result = (id: string, correct: boolean) => ({
+      id,
+      at: '2026-12-10T18:00:00Z',
+      correct,
+      rating: 1500,
+      themes: ['fork'],
+    });
+    await api.saveLichessResults([result('a', true), result('b', false)]);
+    // Reading them again adds only what is new.
+    await api.saveLichessResults([result('a', false), result('c', true)]);
+    expect(
+      puzzleTries(await records.all()).map(({ id, correct, own, themes }) => ({
+        id,
+        correct,
+        own,
+        themes,
+      })),
+    ).toEqual([
+      { id: 'a', correct: true, own: false, themes: ['fork'] },
+      { id: 'b', correct: false, own: false, themes: ['fork'] },
+      { id: 'c', correct: true, own: false, themes: ['fork'] },
+    ]);
+    expect((await api.dailyReview()).earned).toMatchObject({
+      points: 0,
+      puzzles: 0,
+    });
   });
 
   test('a right answer after a hint comes back as if it was missed', async () => {

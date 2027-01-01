@@ -1,8 +1,21 @@
+import { useState } from 'react';
 import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import type { Deck } from '../../lib/api/practice-contract';
+import {
+  puzzleChoice,
+  puzzleOpenings,
+  puzzleThemes,
+} from '../../lib/puzzle-settings';
 import { createStyles } from '../../theme/theme';
-import { Button, Notice, Page } from '../../ui';
+import {
+  Button,
+  Notice,
+  Page,
+  SettingsPicker,
+  SettingsSection,
+} from '../../ui';
 import type { OpeningsToday } from '../openings/opening-progress';
+import { themeHref } from '../practice/practice-api';
 import { dailySession, type SessionStep } from './daily-session';
 import type { TodayActions, TodayLearnMore, Tonight } from './node-card';
 import { SessionCard, SessionDone } from './session-card';
@@ -82,6 +95,7 @@ export function TodayScreen({
             state={state}
             actions={actions}
             learnMore={learnMore}
+            studying={openings?.studying ?? []}
           />
         </View>
       )}
@@ -95,29 +109,75 @@ function KeepPracticing({
   state,
   actions,
   learnMore,
+  studying,
 }: {
   state: TodayState;
   actions: TodayActions;
   learnMore?: TodayLearnMore;
+  /** The openings started on this device, by id. */
+  studying: readonly string[];
 }) {
   const styles = useStyles();
   const game = state.kind === 'done' ? state.next : null;
   const more =
     'review' in state && state.review.learn_more > 0 ? learnMore : undefined;
+  // One choice for both menus: picking a theme clears the opening, and back.
+  const [choice, setChoice] = useState('any');
+  const chosen = puzzleChoice(choice);
+  const studied = puzzleOpenings.filter(({ value }) =>
+    studying.includes(value),
+  );
+  // Extra practice opens once the day's lesson is finished.
+  const lesson = 'review' in state ? state.review.lesson : undefined;
+  const extra = !!lesson?.total && lesson.done >= lesson.total;
   return (
     <>
+      {extra && (
+        <SettingsSection>
+          <SettingsPicker
+            label="Puzzle theme"
+            value={chosen && !chosen.openings ? choice : 'any'}
+            onChange={setChoice}
+            options={[{ value: 'any', label: 'Automatic' }, ...puzzleThemes]}
+          />
+          <SettingsPicker
+            label="Opening"
+            value={chosen?.openings ? choice : 'any'}
+            onChange={setChoice}
+            options={[
+              { value: 'any', label: 'Any' },
+              ...(studied.length > 1
+                ? [
+                    {
+                      value: studied.map(({ value }) => value).join(','),
+                      label: 'Your openings',
+                    },
+                  ]
+                : []),
+              ...studied,
+              ...puzzleOpenings.filter((other) => !studied.includes(other)),
+            ]}
+          />
+        </SettingsSection>
+      )}
       <Button
         variant="secondary"
         disabled={more?.busy}
         onPress={() =>
-          game?.kind === 'game'
-            ? actions.open(game.href)
-            : more
-              ? more.onPress()
-              : actions.open('/offline-study')
+          chosen
+            ? actions.open(themeHref(chosen.value))
+            : game?.kind === 'game'
+              ? actions.open(game.href)
+              : more
+                ? more.onPress()
+                : actions.open('/offline-study')
         }
       >
-        {game?.kind === 'game' ? 'Review your latest game' : 'Keep practicing'}
+        {chosen
+          ? `Practice: ${chosen.label}`
+          : game?.kind === 'game'
+            ? 'Review your latest game'
+            : 'Keep practicing'}
       </Button>
       {more?.error && <Text style={styles.error}>{more.error}</Text>}
     </>

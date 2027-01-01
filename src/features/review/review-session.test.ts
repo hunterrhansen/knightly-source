@@ -511,12 +511,12 @@ test('Next plays the moves before the next moment one at a time; Next again skip
     expect(queue).toHaveLength(0);
   });
 });
-test('the combo counts a clean find and resets after a miss; a retried find stays at zero, earning half points', async () => {
+test('the combo counts a clean find and resets after a miss; a retried find stays at zero, earning only the help points', async () => {
   const clean = setup();
   await clean.session.load();
   await clean.session.attempt(clean.move());
   expect(clean.session.getSnapshot().combo).toBe(1);
-  expect(clean.session.getSnapshot().points).toBe(10);
+  expect(clean.session.getSnapshot().points).toBe(75);
 
   const { api, session, move } = setup();
   await session.load();
@@ -532,7 +532,7 @@ test('the combo counts a clean find and resets after a miss; a retried find stay
   await session.attempt(move());
   expect(session.getSnapshot().exercise?.mark).toBe('helped');
   expect(session.getSnapshot().combo).toBe(0);
-  expect(session.getSnapshot().points).toBe(5);
+  expect(session.getSnapshot().points).toBe(20);
 });
 
 test('a found move plays the correct sound and badge, as a solved practice puzzle does; a wrong one does not', async () => {

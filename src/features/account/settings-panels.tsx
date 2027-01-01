@@ -7,6 +7,12 @@ import {
   SettingsSection,
 } from '../../ui';
 import { practicePaceFooter, practicePaceOptions } from './practice-pace';
+import {
+  puzzleDifficultyFooter,
+  puzzleDifficultyOptions,
+  puzzleMixFooter,
+  puzzleMixOptions,
+} from './puzzle-choices';
 import type { SettingsPanelsProps } from './settings-panels-types';
 
 export function SettingsPanels({
@@ -16,6 +22,7 @@ export function SettingsPanels({
   message,
   onAnalysis,
   onPace,
+  onPuzzles,
   onSync,
   onRemove,
   onExport,
@@ -23,6 +30,7 @@ export function SettingsPanels({
   deleteUnavailable,
   onRetry,
   connectionForm,
+  puzzleCounts,
   preview = false,
 }: SettingsPanelsProps) {
   const styles = useStyles();
@@ -79,6 +87,7 @@ export function SettingsPanels({
           )}
         </SettingsSection>
       )}
+      {(!section || section === 'connections') && puzzleCounts}
       {(!section || section === 'updates') && (
         <SettingsSection
           title="Status"
@@ -118,6 +127,26 @@ export function SettingsPanels({
             />
           ))}
         </SettingsSection>
+      )}
+      {(!section || section === 'puzzles') && (
+        <>
+          <SettingsChoiceList
+            title="Puzzle mix"
+            value={settings.puzzles.mix}
+            disabled={busy || !onPuzzles}
+            onChange={(mix) => onPuzzles?.({ mix })}
+            footer={puzzleMixFooter}
+            options={puzzleMixOptions}
+          />
+          <SettingsChoiceList
+            title="Lichess difficulty"
+            value={settings.puzzles.difficulty}
+            disabled={busy || !onPuzzles}
+            onChange={(difficulty) => onPuzzles?.({ difficulty })}
+            footer={puzzleDifficultyFooter}
+            options={puzzleDifficultyOptions}
+          />
+        </>
       )}
       {(!section || section === 'analysis') && (
         <>

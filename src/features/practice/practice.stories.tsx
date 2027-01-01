@@ -42,6 +42,16 @@ export const VisionQuestion: Story = {
   ...Narrow,
   args: { question: 'vision' },
 };
+/** Extra practice on one theme, once its puzzles near your level ran out. */
+export const ThemeRanOut: Story = {
+  ...Narrow,
+  args: { theme: 'Discovered attacks' },
+};
+/** The same on the opening with the longest name. */
+export const OpeningRanOut: Story = {
+  ...Narrow,
+  args: { theme: "King's Indian Defense" },
+};
 export const EmptyDeckAnalyzing: Story = {
   ...Narrow,
   args: { empty: { games: { analyzed: 3, pending: 9 } } },

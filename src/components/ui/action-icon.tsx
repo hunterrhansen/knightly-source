@@ -20,7 +20,9 @@ export type ActionIconName =
   | 'clock'
   | 'up'
   | 'down'
-  | 'board';
+  | 'board'
+  | 'person'
+  | 'puzzle';
 
 const glyphs: Record<ActionIconName, React.ReactNode> = {
   check: <Path d="m5 12.5 4.5 4.5L19 7.5" />,
@@ -68,6 +70,15 @@ const glyphs: Record<ActionIconName, React.ReactNode> = {
   flip: <Path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" />,
   up: <Path d="M12 19V6m-6 6 6-6 6 6" />,
   down: <Path d="M12 5v13m-6-6 6 6 6-6" />,
+  person: (
+    <>
+      <Circle cx={12} cy={8} r={4} />
+      <Path d="M4.5 20a7.5 7.5 0 0 1 15 0Z" />
+    </>
+  ),
+  puzzle: (
+    <Path d="M4 9h4.2a2.6 2.6 0 1 1 5 0H17v3.8a2.6 2.6 0 1 1 0 5V21H4Z" />
+  ),
   // A small board, for steps that open a game rather than count positions.
   board: (
     <>

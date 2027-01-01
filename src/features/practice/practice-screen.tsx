@@ -51,7 +51,7 @@ import {
   taughtAt,
   useSessionEnd,
 } from '../today/today-api';
-import { type Badge, badgeAbout } from './badge-copy';
+import { type Badge, badgeAbout, type Source, sourceAbout } from './badge-copy';
 import { HideCard } from './hide-card';
 import { useLessonIntro } from './lesson-intro';
 import { LineSteps } from './line-steps';
@@ -65,6 +65,7 @@ import {
   questionKind,
   yourMoveVerdict,
 } from './practice-session';
+import { SourceMark } from './source-mark';
 import { QUESTION_COPY } from './threat-copy';
 import { TopMoves, topMovesTitle } from './top-moves';
 import { useStepKeys } from './use-step-keys';
@@ -92,8 +93,11 @@ const sessions: ScopedSessions<string, PracticeSession> = new WeakMap();
 
 export function PracticeScreen({
   extra = false,
+  theme,
   challenge = false,
 }: {
+  /** The Lichess theme or openings an extra lesson keeps to. */
+  theme?: string;
   /** An extra watch after tonight's is kept: the same lesson from the wall,
    * never the streak's beats. Otherwise tonight's watch (the daily lesson). */
   extra?: boolean;
@@ -103,7 +107,7 @@ export function PracticeScreen({
   const mode = challenge ? 'challenge' : extra ? 'extra' : 'lesson';
   const { session, state } = useScopedSession(
     sessions,
-    mode,
+    theme ? `${mode}:${theme}` : mode,
     (scope) =>
       new PracticeSession(
         scope.api,
@@ -120,6 +124,7 @@ export function PracticeScreen({
         },
         undefined,
         mode,
+        theme,
       ),
   );
   const end = useSessionEnd(state.phase === 'complete');
@@ -271,6 +276,18 @@ export function PracticeLayout({
                   : phase === 'error'
                     ? 'Reload to continue'
                     : 'Practice';
+  // A chosen theme that ran out near the learner's level says so.
+  const kept = state.deck?.extra?.theme;
+  const keptTo = kept?.opening
+    ? `ones in ${kept.name === 'Your openings' ? 'your openings' : 'this opening'}`
+    : kept?.name.toLowerCase();
+  const themeLeft = !puzzle
+    ? undefined
+    : kept?.left === 'far'
+      ? `No new ${keptTo} near your level, so this one is rated ${puzzle.rating}.`
+      : kept?.left === 'none'
+        ? `No new ${keptTo} left, so this is mixed practice.`
+        : undefined;
   const body = asking
     ? question.prompt(item?.kind === 'question' ? item.played_san : '')
     : threatShown
@@ -278,11 +295,13 @@ export function PracticeLayout({
       : phase === 'ready' && e && !e.hint && !e.acknowledged
         ? e.played.length
           ? 'Keep going. Find the next move.'
-          : card
-            ? cardPrompt(card)
-            : puzzle?.mode === 'taught' && taughtAt(state.deck?.ward)
-              ? `${taughtAt(state.deck?.ward)?.lesson}: find it for ${toMove.toLowerCase()}.`
-              : `Find the best move for ${toMove.toLowerCase()}.`
+          : themeLeft
+            ? themeLeft
+            : card
+              ? cardPrompt(card)
+              : puzzle?.mode === 'taught' && taughtAt(state.deck?.ward)
+                ? `${taughtAt(state.deck?.ward)?.lesson}: find it for ${toMove.toLowerCase()}.`
+                : `Find the best move for ${toMove.toLowerCase()}.`
         : solved
           ? [e?.why, state.message.replace(/^Found it[.!] ?/, '')]
               .filter(Boolean)
@@ -468,8 +487,15 @@ export function PracticeLayout({
     answered: !!shown?.acknowledged,
   });
   const misses = useMissCount(phase === 'wrong');
-  // The item whose badge was tapped: its explanation stays until the next item, or a tap.
-  const [explained, setExplained] = useState<typeof shown>(undefined);
+  // The item whose label was tapped, and which of its two: the explanation
+  // stays until the next item, or a tap.
+  const [explained, setExplained] = useState<{
+    item: typeof shown;
+    label: 'badge' | 'source';
+  }>();
+  const explaining = explained?.item === shown ? explained?.label : undefined;
+  const explain = (label: 'badge' | 'source') =>
+    setExplained(explaining === label ? undefined : { item: shown, label });
   const squish = usePressSquish({ squash: tokens.motion.squash.control });
   // A family puzzle: the tactic of the position just solved, somewhere else. Saying so is
   // what makes it read as deliberate rather than as a random puzzle.
@@ -497,6 +523,12 @@ export function PracticeLayout({
         ? question.check
         : null;
 
+  // Extra practice kept to a theme: named, since it was chosen.
+  const chosen =
+    shownItem?.kind === 'puzzle' && shownItem.mode === 'theme'
+      ? state.deck?.extra?.theme?.name
+      : undefined;
+
   // The badge for the item shown, if it has one; tapping it explains it in the bubble.
   const badge: Badge | null = safety
     ? { kind: 'safety', part: safety }
@@ -510,10 +542,22 @@ export function PracticeLayout({
             ? { kind: 'taught', place: taught.place, lesson: taught.lesson }
             : review
               ? { kind: 'review' }
-              : { kind: 'rated', rating: shownItem.rating };
-  const about = badge && explained === shown ? badgeAbout(badge) : null;
+              : chosen
+                ? { kind: 'theme', name: chosen }
+                : { kind: 'rated', rating: shownItem.rating };
+  const source: Source | undefined =
+    shownItem &&
+    (shownItem.kind === 'puzzle'
+      ? { kind: 'lichess', test }
+      : { ...shownItem, kind: 'game' });
+  const about =
+    explaining === 'source' && source
+      ? sourceAbout(source)
+      : explaining === 'badge' && badge
+        ? badgeAbout(badge)
+        : null;
 
-  const label = !intro && shown && badge && (
+  const badgeLabel = badge && (
     // A lesson label above the prompt, as Duolingo marks a hard puzzle.
     <Pressable
       accessibilityRole="button"
@@ -530,12 +574,15 @@ export function PracticeLayout({
                 ? `Lesson: ${taught.lesson}`
                 : review
                   ? 'Mixed review'
-                  : `Puzzle rated ${shownItem?.kind === 'puzzle' ? shownItem.rating : ''}`
+                  : chosen
+                    ? `Theme: ${chosen}`
+                    : `Puzzle rated ${shownItem?.kind === 'puzzle' ? shownItem.rating : ''}`
       }
       accessibilityHint="Explains this label"
-      accessibilityState={{ expanded: !!about }}
+      accessibilityState={{ expanded: explaining === 'badge' }}
       hitSlop={6}
-      onPress={() => setExplained(about ? undefined : (shown ?? undefined))}
+      style={styles.badge}
+      onPress={() => explain('badge')}
       onPressIn={squish.onPressIn}
       onPressOut={squish.onPressOut}
     >
@@ -547,9 +594,9 @@ export function PracticeLayout({
             size={14}
           />
         </View>
-        <Text style={styles.labelText}>
+        <Text style={styles.labelText} numberOfLines={1}>
           {safety
-            ? `Safety check · ${safety}`
+            ? `Safety · ${safety}`
             : test
               ? 'Practice check'
               : sameIdea
@@ -560,10 +607,24 @@ export function PracticeLayout({
                   ? taught.lesson
                   : review
                     ? 'Mixed review'
-                    : `Rated ${shownItem?.kind === 'puzzle' ? shownItem.rating : ''}`}
+                    : chosen
+                      ? chosen
+                      : `Rated ${shownItem?.kind === 'puzzle' ? shownItem.rating : ''}`}
         </Text>
       </Animated.View>
     </Pressable>
+  );
+  const label = !intro && shown && (
+    <View style={styles.labels}>
+      {source && (
+        <SourceMark
+          kind={source.kind}
+          expanded={explaining === 'source'}
+          onPress={() => explain('source')}
+        />
+      )}
+      {badgeLabel}
+    </View>
   );
   const bubble = (
     <CoachBubble
@@ -625,7 +686,11 @@ export function PracticeLayout({
         <SessionBeats
           // The watch ends over the wall before its Results.
           results={{
-            ...practiceResults(ended, elapsed, session.pointsSummary()),
+            ...practiceResults(
+              ended,
+              elapsed,
+              session.pointsSummary(lesson && !!ended.perfect),
+            ),
             ...(end?.tomorrowDue
               ? {
                   note: `${end.tomorrowDue} ${end.tomorrowDue === 1 ? 'position' : 'positions'} due tomorrow`,
@@ -855,7 +920,15 @@ const useStyles = createStyles((theme) => ({
     justifyContent: 'center',
     backgroundColor: theme.colors.sky,
   },
+  labels: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.md,
+  },
+  // The source keeps its words; a long badge gives way.
+  badge: { flexShrink: 1 },
   labelText: {
+    flexShrink: 1,
     color: theme.colors.sky,
     fontFamily: theme.typography.bold,
     fontSize: theme.typography.size.small,

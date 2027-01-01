@@ -34,6 +34,7 @@ and an honest stopping point.
 The lesson is the day's minimum: tonight's watch, `GOAL` (10) items answered today in
 [the watch's mix](2026-10-19-path-home-design.md#what-a-watch-holds-decided-2026-10-22)
 (two look first, four on the post's idea, two mixed review, two from your games),
+changed by the [puzzle mix](2026-10-11-daily-practice-design.md#puzzle-settings),
 counting first answers to positions, threat questions, "Your move" items and puzzles.
 With puzzles stored it is always ten; without them it is every position there is, and
 with none there is no lesson and a waiting game review is the day's main action.

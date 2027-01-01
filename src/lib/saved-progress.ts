@@ -17,6 +17,7 @@ import {
   parsed,
   playedTactic,
 } from './saved-games';
+import { PUZZLE_RETRY } from './saved-points';
 import { memoryOf, type Practice, positionKey } from './saved-practice';
 
 /** Progress, worked out from the account's saved records. The rules are the
@@ -109,7 +110,7 @@ export function gradedAnswers(library: Library, records: Records) {
 export const puzzleTries = (records: Records) =>
   [...records.values()]
     .flatMap(({ kind, id, data }) =>
-      kind === 'puzzle_attempt'
+      kind === 'puzzle_attempt' && data.source !== PUZZLE_RETRY
         ? {
             at: String(data.attempted_at),
             order: Number(id.split(':')[2]) || 0,

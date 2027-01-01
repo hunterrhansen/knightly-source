@@ -25,10 +25,20 @@ const siteGame = (id: string, day: number) => ({
   pgn: pgn(id, day),
 });
 
-/** Chess.com, with each month's games. */
-function site(months: Record<string, unknown[]>, failing: string[] = []) {
+/** Chess.com, with each month's games and the account's stats. */
+function site(
+  months: Record<string, unknown[]>,
+  failing: string[] = [],
+  stats = {},
+) {
   const asked: string[] = [];
   global.fetch = jest.fn(async (url: string) => {
+    if (url.endsWith('/stats'))
+      return {
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify(stats),
+      };
     const path = url.split('/games/')[1] ?? '';
     asked.push(path);
     if (failing.includes(path)) throw new TypeError('offline');
@@ -138,6 +148,28 @@ test('an import cut off half way keeps its games and goes on without duplicates'
   const other = await device(fetchPage);
   expect(await other.run()).toMatchObject({ new_games: 0 });
   expect((await other.api.games(1)).total).toBe(3);
+});
+
+test('each day keeps the first ratings an update saw', async () => {
+  const { records, run } = await device(server());
+  await records.change([account('2026/12')]);
+  const rated = (rating: number) => ({
+    chess_rapid: { last: { rating } },
+    tactics: { highest: { rating: 2100 }, lowest: { rating: 800 } },
+  });
+  site({}, [], rated(1500));
+  await run();
+  site({}, [], rated(1510));
+  await run();
+  const snapshots = [...(await records.all()).values()].filter(
+    ({ kind }) => kind === 'rating_snapshot',
+  );
+  expect(snapshots).toHaveLength(1);
+  expect(JSON.parse(String(snapshots[0]?.data.data))).toEqual({
+    rapid: 1500,
+    puzzle_highest: 2100,
+    puzzle_lowest: 800,
+  });
 });
 
 test('a mistake in a new game becomes a practice position', async () => {

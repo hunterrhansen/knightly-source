@@ -5,7 +5,15 @@ import { winPct } from '../../chess/win-pct';
 import { posts } from '../curriculum';
 import { getStockfish } from '../engine/stockfish';
 import type { Rating } from '../fsrs';
+import {
+  difficultyFor,
+  type PointsKind,
+  pointsFor,
+  type ScoredAnswer,
+  totalOf,
+} from '../lesson-points';
 import { gradeLocally, trustedLine } from '../local-grade';
+import { type Job, jobsAt, puzzleChoice } from '../puzzle-settings';
 import { lineKey, loadPuzzles, servedPuzzle } from '../puzzles';
 import {
   dayEnd,
@@ -23,7 +31,13 @@ import {
   type SavedGame,
   type SavedMove,
 } from '../saved-games';
-import { introOf, type Lessons, lessonsAt } from '../saved-lessons';
+import { introOf, type Lessons, lessonsAt, levelOf } from '../saved-lessons';
+import {
+  isPerfectDay,
+  PUZZLE_RETRY,
+  pointsTotals,
+  puzzleSites,
+} from '../saved-points';
 import {
   answerRecords,
   memoryOf,
@@ -32,6 +46,7 @@ import {
   type PracticePosition,
   positionKey,
   practiceAt,
+  puzzlesOf,
   settingRecord,
   type Watch,
 } from '../saved-practice';
@@ -78,22 +93,25 @@ const MASTERED_DAYS = 60;
 /** A position missed this often opens with what to look at first. */
 const LEECH_LAPSES = 4;
 const NEW_GAME_DAYS = 3;
-/** What each place in a lesson is for: looking for threats, the post's idea,
- * your own mistakes, or an earlier idea with nothing said about it. */
-type Job = 'look' | 'idea' | 'games' | 'review';
-const SLOTS: Job[] = [
-  'look',
-  'idea',
-  'games',
-  'idea',
-  'review',
-  'look',
-  'idea',
-  'games',
-  'review',
-  'idea',
-];
-const FALLBACK: Job[] = ['games', 'review', 'look', 'idea'];
+/** What the first answer at a position earned. */
+const earnedBy = (
+  kind: PointsKind,
+  body: Omit<ScoredAnswer, 'kind' | 'outcome' | 'seconds'> & {
+    hinted?: boolean;
+    seconds?: number | null;
+  },
+  result: { correct: boolean },
+) =>
+  totalOf(
+    pointsFor({
+      kind,
+      outcome: !result.correct ? 'none' : body.hinted ? 'helped' : 'clean',
+      run: body.run,
+      difficulty: body.difficulty,
+      seconds: body.seconds ?? undefined,
+    }),
+  );
+const retryPoints = totalOf(pointsFor({ kind: 'puzzle', outcome: 'helped' }));
 const ratings = ['again', 'hard', 'good', 'easy'] as const;
 
 type Threat = ThreatItem['threats'][number];
@@ -219,6 +237,7 @@ function threatItem(
     threats: threatsOf(answered ? asked : passedFen(asked), data),
     opponent: facts.opponent,
     played_at: facts.played_at,
+    speed: facts.speed,
     played_san: move.san,
     best_san: move.best_san ?? null,
     grades:
@@ -308,7 +327,8 @@ export function createSavedPractice(
         total: puzzles.session,
       },
     ];
-    const old = (await records.all()).get(`day/${today}`)?.data;
+    const all = await records.all();
+    const old = all.get(`day/${today}`)?.data;
     const flags = {
       // A game review keeps only a day that has no lesson.
       game: !!old?.game || (reviewed && !lesson.total),
@@ -316,6 +336,9 @@ export function createSavedPractice(
       positions: !!old?.positions || positions,
       puzzles: !!old?.puzzles || puzzles.done >= puzzles.session,
       planned: plan.length,
+      ...(lesson.total > 0 &&
+        lesson.done >= lesson.total &&
+        isPerfectDay(all, today) && { perfect: true }),
     };
     if (
       !old ||
@@ -359,6 +382,7 @@ export function createSavedPractice(
       classification: move.classification ?? 'mistake',
       opponent: card.game.opponent,
       played_at: card.game.played_at,
+      speed: card.game.speed,
       pattern: card.game.patterns[card.ply] ?? null,
       pattern_side: card.game.sides[card.ply] ?? null,
       line_key: keyOf(exercise),
@@ -417,6 +441,8 @@ export function createSavedPractice(
       move_number: move.move_number ?? Math.ceil(moment.ply / 2),
       classification: move.classification ?? 'good',
       opponent: moment.game.opponent,
+      played_at: moment.game.played_at,
+      speed: moment.game.speed,
       pattern: null,
       line,
       line_key: lineKey(fen, line),
@@ -426,17 +452,23 @@ export function createSavedPractice(
       ? { unannounced_item: item.data, mode: 'unannounced' as const }
       : undefined;
   }
-  /** A due position, then a puzzle like one just met; an extra lesson goes on
-   * with new positions and puzzles like ones you hold. */
-  async function askOwn(practice: Practice, lessons: Lessons, extra: boolean) {
-    const first = async (positions: PracticePosition[]) => {
-      for (const position of positions) {
-        const card = await cardOf(practice, position);
-        if (card) return { card };
-      }
-      return;
-    };
-    const like = (found: ReturnType<Lessons['familyDue']>) =>
+  /** A due position; an extra lesson goes on with new ones. */
+  async function askOwn(practice: Practice, extra: boolean) {
+    for (const position of [
+      ...practice.lessonQueue(),
+      ...(extra ? practice.unseen : []),
+    ]) {
+      const card = await cardOf(practice, position);
+      if (card) return { card };
+    }
+    return;
+  }
+  /** A Lichess puzzle like a position just met; in an extra lesson, also like
+   * one you hold. */
+  function askLike(lessons: Lessons, extra: boolean) {
+    const found =
+      lessons.familyDue() ?? (extra ? lessons.familyHeld() : undefined);
+    return (
       found && {
         puzzle: {
           ...servedPuzzle(found.puzzle),
@@ -447,44 +479,38 @@ export function createSavedPractice(
           },
         },
         mode: 'volume' as const,
-      };
-    return (
-      (await first(practice.lessonQueue())) ??
-      like(lessons.familyDue()) ??
-      (extra
-        ? ((await first(practice.unseen)) ?? like(lessons.familyHeld()))
-        : undefined)
+      }
     );
   }
 
-  /** The item for a place in the lesson: each place has its job, and when
-   * that has nothing left another takes it. */
+  /** The item for a place in the lesson: the puzzle mix gives each place its
+   * job, and when that has nothing left another takes it. */
   async function pick(
     practice: Practice,
     lessons: Lessons,
     place: number,
     extra: boolean,
   ) {
-    const slot = SLOTS[place % SLOTS.length] ?? 'idea';
-    const earlierFirst =
-      SLOTS.slice(0, place % SLOTS.length).filter((s) => s === 'review')
-        .length %
-        2 ===
-      0;
-    const jobs = {
-      look: () => askThreat(practice.asked),
+    const { mix } = puzzlesOf(await records.all());
+    // A post taught by your own loose pieces moves on by nothing else.
+    const askLoose = async () => {
+      const loose = lessons.fromGames && practice.looseItem();
+      return loose ? askThreat([loose]) : undefined;
+    };
+    const jobs: Record<Job, () => unknown> = {
+      look: async () =>
+        (mix === 'games' && (await askLoose())) || askThreat(practice.asked),
+      games: () => askOwn(practice, extra),
+      move: () => askMoment(practice),
       idea: async () => {
-        const loose = lessons.fromGames && practice.looseItem();
-        const item = (loose && (await askThreat([loose]))) || lessons.idea();
+        const item =
+          (mix !== 'lichess' && (await askLoose())) || lessons.idea();
         return item && { ...item, intro: lessons.intro() };
       },
-      games: () => askOwn(practice, lessons, extra),
-      review: async () =>
-        earlierFirst
-          ? (lessons.earlier() ?? (await askMoment(practice)))
-          : ((await askMoment(practice)) ?? lessons.earlier()),
+      review: () => lessons.earlier(),
+      like: () => askLike(lessons, extra),
     };
-    for (const job of [slot, ...FALLBACK.filter((other) => other !== slot)]) {
+    for (const job of jobsAt(mix, place)) {
       const item = await jobs[job]();
       if (item) return item;
     }
@@ -502,9 +528,13 @@ export function createSavedPractice(
     const extra = mode === 'extra' ? watch : undefined;
     const done = extra ? answeredIn(practice, extra) : lesson.done;
     let total = extra ? extra.total : lesson.total;
+    const theme = puzzleChoice(extra?.theme);
+    const themed = theme && done < total ? lessons.onTheme(theme) : undefined;
     const item = test
       ? test.puzzle && { puzzle: test.puzzle, mode: 'challenge' as const }
-      : done < total && (await pick(practice, lessons, done, !!extra));
+      : themed
+        ? { puzzle: themed.puzzle, mode: 'theme' as const }
+        : done < total && (await pick(practice, lessons, done, !!extra));
     const saves = [...lessons.saves, ...(test?.saves ?? [])];
     if (extra && !item && done < total) {
       // Nothing is left to serve, so the extra lesson ends where it is.
@@ -512,9 +542,11 @@ export function createSavedPractice(
       saves.push(settingRecord('extra_watch', { ...extra, total }));
     }
     if (saves.length) await records.change(saves);
-    const { games } = await records.library();
+    const library = await records.library();
+    const { games } = library;
     const analyzed = games.filter((game) => game.analysed).length;
-    return deckSchema.parse({
+    const all = await records.all();
+    const deck = deckSchema.parse({
       server_day: today,
       ...counts,
       suspended: practice.suspended,
@@ -523,6 +555,7 @@ export function createSavedPractice(
       ward: lessons.ward,
       card: null,
       ...(item || {}),
+      perfect: !!all.get(`day/${today}`)?.data.perfect,
       challenge: test?.progress,
       games: { analyzed, pending: games.length - analyzed },
       results: practice.results().slice(extra?.cards ?? 0),
@@ -541,9 +574,18 @@ export function createSavedPractice(
           done: Math.min(done, total),
           total,
           kept: extra.kept + (total > 0 && done >= total ? 1 : 0),
+          theme: theme && {
+            name: theme.label,
+            opening: !!theme.openings,
+            left: !themed ? 'none' : themed.near ? 'near' : 'far',
+          },
         },
       }),
     });
+    const { puzzle } = deck;
+    if (!puzzle) return deck;
+    const difficulty = difficultyFor(puzzle.rating, levelOf(library, all));
+    return { ...deck, puzzle: { ...puzzle, difficulty } };
   }
 
   const cardAt = (practice: Practice, facts: GameFacts, ply: number) => {
@@ -609,6 +651,7 @@ export function createSavedPractice(
           solved: result.correct,
           moves: moves.join(' '),
           line_key: keyOf(exercise),
+          points: earnedBy('mistake', body, result),
         },
         now,
       );
@@ -628,6 +671,7 @@ export function createSavedPractice(
             answer_uci: moves.at(-1),
             correct: false,
             solved: true,
+            points: retryPoints,
           },
         },
       ]);
@@ -700,10 +744,28 @@ export function createSavedPractice(
     });
     if (!result) throw changed();
     if (result.status === 'continue') return stepSchema.parse(result);
-    const isTried = puzzleTries(await records.all()).some(
-      (attempt) => attempt.own && attempt.id === id,
+    const all = await records.all();
+    const tried = [...all.values()].find(
+      ({ kind, data }) =>
+        kind === 'puzzle_attempt' &&
+        data.source === 'knightly' &&
+        data.puzzle_id === id,
     );
-    if (!body.redo && !isTried) {
+    if (tried && result.correct && !tried.data.success && !tried.data.points)
+      await records.change([
+        {
+          kind: 'puzzle_attempt',
+          id: `knightly/${id}/retry`,
+          data: {
+            source: PUZZLE_RETRY,
+            puzzle_id: id,
+            attempted_at: stamp(practice.now),
+            success: true,
+            points: retryPoints,
+          },
+        },
+      ]);
+    if (!body.redo && !tried) {
       const like = [lessons.familyDue(), practice.watch && lessons.familyHeld()]
         .flatMap((found) => found || [])
         .find(({ puzzle }) => puzzle.id === id)?.card;
@@ -718,6 +780,7 @@ export function createSavedPractice(
             success: result.correct && !body.hinted,
             puzzle_rating: rating,
             themes: JSON.stringify(themes),
+            points: earnedBy('puzzle', body, result),
             ...(like && { family_game: like.game.key, family_ply: like.ply }),
           },
         },
@@ -758,11 +821,31 @@ export function createSavedPractice(
       local({ [first]: await judge(exercise, first) });
     if (!result || result.status === 'continue') throw changed();
     const key = positionKey(facts.key, ply);
+    const id = `${key}/${practice.today}`;
+    const earlier = (await records.all()).get(`unannounced_answer/${id}`)?.data;
+    if (earlier && result.correct && !earlier.correct && !earlier.points)
+      await records.change([
+        {
+          kind: 'unannounced_answer',
+          id: `${id}/retry`,
+          data: {
+            game: facts.key,
+            ply,
+            // Not `critical` or `calm`: Progress counts first tries at those.
+            kind: 'retry',
+            answer_uci: first,
+            correct: false,
+            solved: true,
+            answered_at: stamp(practice.now),
+            points: retryPoints,
+          },
+        },
+      ]);
     if (!practice.momentAnswered(key)) {
       await records.change([
         {
           kind: 'unannounced_answer',
-          id: `${key}/${practice.today}`,
+          id,
           data: {
             game: facts.key,
             ply,
@@ -770,6 +853,7 @@ export function createSavedPractice(
             answer_uci: first,
             correct: result.correct && !body.hinted,
             answered_at: stamp(practice.now),
+            points: earnedBy('question', body, result),
           },
         },
       ]);
@@ -848,10 +932,11 @@ export function createSavedPractice(
         return hintIn(fen_before, line, body.moves ?? [], body.line_key);
       }, signal),
     unannouncedAnswer: (body, signal) => edit(() => gradeMoment(body), signal),
-    extraWatch: (signal) =>
+    extraWatch: (signal, chosen) =>
       edit(async () => {
         const { practice, lessons } = await loadLessons();
         const { today, lesson, watch, progress } = practice;
+        const theme = puzzleChoice(chosen)?.value ?? null;
         if (!lesson.total || lesson.done < lesson.total)
           throw refuse('Finish today’s lesson first.', 409);
         if (!watch?.total || isFinished(practice, watch))
@@ -863,7 +948,12 @@ export function createSavedPractice(
               ...progress,
               total: lesson.total,
               kept: watch ? watch.kept + (watch.total ? 1 : 0) : 0,
+              theme,
             }),
+          ]);
+        else if ((watch.theme ?? null) !== theme)
+          await records.change([
+            settingRecord('extra_watch', { ...watch, theme }),
           ]);
         return serve('extra');
       }, signal),
@@ -916,7 +1006,16 @@ export function createSavedPractice(
             'threat',
             position,
             rating,
-            { answer: body.answer, correct },
+            {
+              answer: body.answer,
+              correct,
+              points: totalOf(
+                pointsFor({
+                  kind: 'question',
+                  outcome: correct ? 'clean' : 'none',
+                }),
+              ),
+            },
             practice.now,
           );
           await records.change(edits);
@@ -1011,6 +1110,10 @@ export function createSavedPractice(
           day_ends_at: dayEnd(now).toISOString(),
           plan,
           streak: streakOf(await days(), today),
+          earned: {
+            ...pointsTotals(await records.all()),
+            sites: puzzleSites(await records.all()),
+          },
           lesson: practice.lesson,
           memory: {
             ...counts,
