@@ -97,6 +97,7 @@ async function open(name: string) {
 }
 async function practice() {
   await open('Learn Petrov Defense');
+  press('Options');
   fireEvent.press(screen.getByRole('button', { name: /^Choose from/ }));
   press('Practice');
   fireEvent.press(screen.getByRole('button', { name: /^1\. / }));
@@ -212,7 +213,9 @@ test('today’s practice reviews each started opening in turn, then returns', as
   // Two due moves and ten new ones, whichever opening they come from.
   for (let i = 0; i < 12; i++) {
     titles.add(String(screen.getByTestId('title').props.children));
+    press('Options');
     expect(screen.queryByRole('button', { name: /^Choose from/ })).toBeNull();
+    press('Flip board');
     press('Hint');
     await act(async () => press('Show move'));
     const [arrow] = board().presentation.arrows;
@@ -230,14 +233,19 @@ test('today’s practice reviews each started opening in turn, then returns', as
 
 test('analysis is for an account, and not while a move is asked for', async () => {
   await open('Learn Petrov Defense');
+  press('Options');
+  expect(screen.getByRole('button', { name: 'Flip board' })).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: 'Analyse' })).toBeNull();
   screen.unmount();
   mockPhase = 'signed-in';
   await practice();
+  press('Options');
+  expect(screen.getByRole('button', { name: 'Flip board' })).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: 'Analyse' })).toBeNull();
   screen.unmount();
   await open('Learn Petrov Defense');
   await pause();
+  press('Options');
   press('Analyse');
   expect(mockOpenAnalysis.mock.calls[0][1]).toMatchObject({
     ply: 1,

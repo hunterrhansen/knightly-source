@@ -16,6 +16,7 @@ import {
   CoachBubble,
   LessonFrame,
   LessonHeader,
+  OptionsButton,
   Screen,
   useWideLesson,
 } from '../../ui';
@@ -387,7 +388,7 @@ export function OpeningLesson({
           : {
               title: 'Line complete',
               body: nextLine
-                ? 'Go on to the next line, or pick one from Lines.'
+                ? 'Go on to the next line, or pick one in Options.'
                 : 'That was the last line of this opening.',
             };
     if (!card)
@@ -433,14 +434,7 @@ export function OpeningLesson({
   return (
     <Screen preset="fixed" safeAreaEdges={Platform.OS === 'web' ? ['top'] : []}>
       <LessonFrame
-        bars={
-          <LessonHeader
-            title={opening.title}
-            onBack={onExit}
-            // Not while a move is asked for: the engine could give it away.
-            onAnalyse={mode === 'learn' || !step ? analyse : undefined}
-          />
-        }
+        bars={<LessonHeader title={opening.title} onBack={onExit} />}
         coach={
           <>
             <CoachBubble {...words()} lines={2} />
@@ -475,31 +469,40 @@ export function OpeningLesson({
         compact={width < 600}
         actions={
           <ActionBar>
-            {!daily && (
-              <ActionButton
-                icon="list"
-                label="Lines"
-                accessibilityLabel={`Choose from ${opening.lines.length} lines`}
-                shortcut="L"
-                disabled={pending}
-                onPress={() => list(true)}
-              />
-            )}
-            {mode !== 'review' && (
-              <ActionButton
-                icon="first"
-                label="Start"
-                accessibilityLabel="Restart line"
-                disabled={pending || (mode === 'learn' && !ply)}
-                onPress={() => begin(mode)}
-              />
-            )}
-            <ActionButton
-              icon="flip"
-              label="Flip"
-              accessibilityLabel="Flip board"
-              shortcut="F"
-              onPress={flip}
+            <OptionsButton
+              options={[
+                { icon: 'flip', label: 'Flip board', onPress: flip },
+                // Not while a move is asked for: the engine could give it away.
+                ...(analyse && (mode === 'learn' || !step)
+                  ? [
+                      {
+                        icon: 'review' as const,
+                        label: 'Analyse',
+                        onPress: analyse,
+                      },
+                    ]
+                  : []),
+                ...(mode === 'review'
+                  ? []
+                  : [
+                      {
+                        icon: 'first' as const,
+                        label: 'Restart line',
+                        disabled: pending,
+                        onPress: () => begin(mode),
+                      },
+                    ]),
+                ...(daily
+                  ? []
+                  : [
+                      {
+                        icon: 'list' as const,
+                        label: `Choose from ${opening.lines.length} lines`,
+                        disabled: pending,
+                        onPress: () => list(true),
+                      },
+                    ]),
+              ]}
             />
             {mode === 'learn' && (
               <ActionButton
@@ -507,6 +510,7 @@ export function OpeningLesson({
                 label="Back"
                 accessibilityLabel="Previous move"
                 shortcut="ArrowLeft"
+                secondary
                 disabled={earlier < 0}
                 onPress={() => goTo(earlier)}
               />
@@ -516,6 +520,7 @@ export function OpeningLesson({
                 icon="hint"
                 label={hinted ? 'Show move' : 'Hint'}
                 shortcut="H"
+                secondary
                 disabled={!waiting}
                 onPress={hint}
               />

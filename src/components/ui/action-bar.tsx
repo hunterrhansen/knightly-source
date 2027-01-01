@@ -43,6 +43,7 @@ export function ActionButton({
   onPress,
   disabled = false,
   primary = false,
+  secondary = false,
   accessibilityLabel,
   shortcut,
 }: {
@@ -54,6 +55,8 @@ export function ActionButton({
   disabled?: boolean;
   /** The step most people take next, filled with the brand color. */
   primary?: boolean;
+  /** A wide bevelled button too, beside the primary (Back beside Next). */
+  secondary?: boolean;
   /** Its web keyboard shortcut, shown on hover ("Best (B)"). */
   shortcut?: string;
 }) {
@@ -72,19 +75,31 @@ export function ActionButton({
             : trailing
               ? 'end'
               : 'start'
-          : !primary && !stone
+          : !primary && !secondary && !stone
             ? 'top'
             : icon === 'forward'
               ? 'end'
               : 'start'
       }
-      variant={primary ? 'primary' : stone || tiles ? 'secondary' : 'ghost'}
+      variant={
+        primary
+          ? 'primary'
+          : secondary || stone || tiles
+            ? 'secondary'
+            : 'ghost'
+      }
       paint={primary ? undefined : stone}
       accessibilityLabel={accessibilityLabel ?? label}
       disabled={disabled}
       onPress={onPress}
       shortcut={shortcut}
-      style={primary && !tiles ? styles.primary : styles.target}
+      style={
+        !tiles && primary
+          ? styles.primary
+          : !tiles && secondary
+            ? styles.secondary
+            : styles.target
+      }
     >
       {label}
     </Button>
@@ -101,5 +116,6 @@ const useStyles = createStyles((theme) => ({
   },
   tileBar: { gap: theme.spacing.sm },
   target: { flex: 1 },
+  secondary: { flex: 1.5 },
   primary: { flex: 2 },
 }));

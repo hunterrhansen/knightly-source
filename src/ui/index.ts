@@ -68,6 +68,7 @@ export { Moon } from '../components/ui/moon';
 export { MoonPhase } from '../components/ui/moon-phase';
 export { NavigationHeader } from '../components/ui/navigation-header';
 export { useNavigationHeaderOptions } from '../components/ui/navigation-header-options';
+export { OptionsButton } from '../components/ui/options-button';
 export {
   PointsFlight,
   PointsFlightProvider,

@@ -16,9 +16,10 @@ export function FittedBoard({
   board,
   beside,
   below,
-  above,
-  under,
+  above: aboveBand,
+  under: underBand,
   bandHeight = 0,
+  optional = false,
   reserve = 0,
   onBottom,
   overlay,
@@ -34,6 +35,9 @@ export function FittedBoard({
   above?: React.ReactNode;
   under?: React.ReactNode;
   bandHeight?: number;
+  /** On a phone or iPad too short for the bands, leaves them out instead of
+   * narrowing the board. */
+  optional?: boolean;
   /** Height kept free under the board for `below`. */
   reserve?: number;
   /** Where the board's bottom edge sits in the parent, for a sheet below it. */
@@ -53,6 +57,13 @@ export function FittedBoard({
   const phone = width < 600 && !beside;
   const gutter = beside ? 18 : 0;
   const across = phone ? width : Math.min(maxSize, (room?.width ?? 0) - gutter);
+  const tight =
+    optional &&
+    (phone || tablet) &&
+    !!room &&
+    room.height - reserve - 2 * bandHeight < squareAligned(across);
+  const above = tight ? undefined : aboveBand;
+  const under = tight ? undefined : underBand;
   const bands = (above ? bandHeight : 0) + (under ? bandHeight : 0);
   // Whole device pixels per square: 8 squares of an unequal size leave the
   // page showing through as hairlines between them (a 393pt board on a 3x

@@ -22,7 +22,8 @@ export type ActionIconName =
   | 'down'
   | 'board'
   | 'person'
-  | 'puzzle';
+  | 'puzzle'
+  | 'more';
 
 const glyphs: Record<ActionIconName, React.ReactNode> = {
   check: <Path d="m5 12.5 4.5 4.5L19 7.5" />,
@@ -74,6 +75,13 @@ const glyphs: Record<ActionIconName, React.ReactNode> = {
     <>
       <Circle cx={12} cy={8} r={4} />
       <Path d="M4.5 20a7.5 7.5 0 0 1 15 0Z" />
+    </>
+  ),
+  more: (
+    <>
+      <Circle cx={5} cy={12} r={1.2} />
+      <Circle cx={12} cy={12} r={1.2} />
+      <Circle cx={19} cy={12} r={1.2} />
     </>
   ),
   puzzle: (

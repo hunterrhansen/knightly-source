@@ -15,6 +15,7 @@ import {
   CoachBubble,
   LessonFrame,
   LessonHeader,
+  OptionsButton,
   Screen,
   ScreenContent,
   useWideLesson,
@@ -198,7 +199,7 @@ function Lesson({
 }) {
   const styles = useStyles();
   const wide = useWideLesson();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const { ply, seen, flipped, motion, other } = study.state;
   const { moves, points } = useMemo(() => replay(game), [game]);
   const line = useMemo(() => {
@@ -334,9 +335,12 @@ function Lesson({
     };
   }
   const list = { san, start_fen: null, analysed: false, plies: [] };
+  const total = Math.ceil(moves.length / 2);
+  const move = Math.min(Math.floor(ply / 2) + 1, total);
+  // Phones and iPads give this room to the board.
   const about = (
     <Text style={styles.about} numberOfLines={1}>
-      {`Move ${Math.min(Math.floor(ply / 2) + 1, Math.ceil(moves.length / 2))} of ${Math.ceil(moves.length / 2)} · ${game.opening} · ${game.event} ${game.date.slice(0, 4)}`}
+      {`${game.opening} · ${game.event} ${game.date.slice(0, 4)}`}
     </Text>
   );
   return (
@@ -344,68 +348,71 @@ function Lesson({
       <LessonFrame
         bars={
           <LessonHeader
-            title="Master study"
+            title={`${game.white} – ${game.black}`}
             onBack={saved.exit}
-            onAnalyse={analyse}
           />
         }
         coach={
           <>
-            <CoachBubble {...words} lines={2} />
+            <CoachBubble {...words} evalText={`${move} / ${total}`} lines={2} />
             {wide && about}
           </>
         }
         board={board}
         orientation={orientation}
-        // A short phone keeps the room for its board.
-        bands={
-          height < 700
-            ? undefined
-            : playerBands(detail, line.fens, ply, orientation)
-        }
-        reserve={STRIP + 36}
+        bands={{
+          ...playerBands(detail, line.fens, ply, orientation),
+          optional: true,
+        }}
+        reserve={STRIP}
         below={
-          <>
-            {about}
-            {san.length > 0 && (
-              <MoveStepper
-                game={list}
-                current={ply}
-                onSelect={study.jump}
-                arrows={false}
-              />
-            )}
-          </>
+          san.length > 0 && (
+            <MoveStepper
+              game={list}
+              current={ply}
+              onSelect={study.jump}
+              arrows={false}
+            />
+          )
         }
         compact={width < 600}
         actions={
           <ActionBar>
-            <ActionButton
-              icon="list"
-              label="Games"
-              accessibilityLabel={`Browse all ${library.length} games`}
-              onPress={onBrowse}
-            />
-            <ActionButton
-              icon="first"
-              label="Start"
-              accessibilityLabel="Restart game"
-              shortcut="ArrowUp Home"
-              disabled={!ply}
-              onPress={() => study.jump(0)}
-            />
-            <ActionButton
-              icon="flip"
-              label="Flip"
-              accessibilityLabel="Flip board"
-              shortcut="F"
-              onPress={study.flip}
+            <OptionsButton
+              options={[
+                {
+                  icon: 'flip',
+                  label: 'Flip board',
+                  onPress: study.flip,
+                },
+                ...(analyse
+                  ? [
+                      {
+                        icon: 'review' as const,
+                        label: 'Analyse',
+                        onPress: analyse,
+                      },
+                    ]
+                  : []),
+                {
+                  icon: 'first',
+                  label: 'Restart game',
+                  disabled: !ply,
+                  onPress: () => study.jump(0),
+                },
+                {
+                  icon: 'list',
+                  label: `Browse all ${library.length} games`,
+                  onPress: onBrowse,
+                },
+              ]}
             />
             <ActionButton
               icon="previous"
               label="Back"
               accessibilityLabel="Previous move"
               shortcut="ArrowLeft"
+              secondary
               disabled={!ply}
               onPress={() => step(-1)}
             />

@@ -17,7 +17,13 @@ export type LessonFrameProps = {
   orientation: 'w' | 'b';
   award?: PointsAward;
   /** Player rows against the board's top and bottom edges. */
-  bands?: { above: ReactNode; under: ReactNode; bandHeight: number };
+  bands?: {
+    above: ReactNode;
+    under: ReactNode;
+    bandHeight: number;
+    /** Left out on a phone or iPad too short for them, so the board keeps its width. */
+    optional?: boolean;
+  };
   /** Height kept free under the board for `below`. */
   reserve: number;
   /** Under the board; kept for layout under a sheet, but hidden and inert. */

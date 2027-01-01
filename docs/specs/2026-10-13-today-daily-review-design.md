@@ -373,7 +373,10 @@ calendar alternates White and Black. White cycles through 40 London wins.
 Black rotates through Pirc, Modern and King’s Indian, ten games each.
 Each side repeats only after exhausting its own games. The library lets the player choose a different opening.
 The study uses the lesson layout that review and analysis use: the coach above one board,
-the players beside it, the moves seen so far under it and one bar of actions.
+the moves seen so far under it and one bar of actions. The board takes the full width; the
+player rows beside it give way on a phone or iPad too short for them, and the title names
+the players. The bar is Options, Back and Next; Options holds Flip, Analyse, Restart and the
+other games.
 Each game begins in the initial position. Step through every move, optionally
 predicting the studied side’s moves. At two annotated positions, play or show
 the move to continue. The final position links to practice. Finding the game's move plays it; another

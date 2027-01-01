@@ -109,6 +109,7 @@ const guess = (from: string, to: string) =>
   });
 function studyCarlsen(saved = {}, onAnalyse?: (start: AnalysisStart) => void) {
   render(<MasterStudyScreen saved={lesson(saved)} onAnalyse={onAnalyse} />);
+  press('Options');
   press('Browse all 70 games');
   press('London');
   press('Carlsen – Anand · 2016');
@@ -160,6 +161,7 @@ test('analysis opens at the move on the board without giving away later moves', 
   studyCarlsen({}, onAnalyse);
   advance(4);
   press('Previous move');
+  press('Options');
   press('Analyse');
   const start = onAnalyse.mock.calls[0][0];
   expect(start).toMatchObject({ ply: 3, color: 'white' });

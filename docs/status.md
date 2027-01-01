@@ -110,12 +110,18 @@ puzzles, both with Analyse. One board stays on screen between moves instead of r
 Checked in a browser at phone, iPad and desktop sizes. Check on a device: stepping without a flicker, playing a move that is
 not the game's and trying again, and opening analysis and coming back.
 
-## Openings that play on (unreleased)
+## Openings that play on (staging build 86)
 
 Learn and Practice go on by themselves: you play each move, the board marks it, and the
 opponent replies after a pause ([behavior](opening-repertoires.md#learning)). Played through
 in a browser at phone, iPad and desktop sizes. Check on a phone: whether the pause feels
 right, a wrong move going back, and VoiceOver.
+
+## Options in the lesson bar (unreleased)
+
+Master study's board fills the width, and its bar is Options, Back and Next; openings have
+the same Options. Measured in a browser at five iPhone and two iPad sizes. Check on a phone:
+the board's width, and opening Analyse from Options.
 
 ## Web controller input (unreleased)
 
@@ -153,12 +159,12 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **85** (0.1.0), from `22a98c7` (the `staging` profile), was built by EAS
+Standalone build **86** (0.1.0), from `9cf5471` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-85](https://github.com/hunterrhansen/knightly-source/tree/ios-build-85).
-New in this build: master study and openings on the shared lesson layout, and a master
-study board that no longer flickers. It keeps the iPad tab bar and full-width layout,
+[ios-build-86](https://github.com/hunterrhansen/knightly-source/tree/ios-build-86).
+New in this build: openings that play on by themselves, with every move played in Learn
+too. It keeps master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and

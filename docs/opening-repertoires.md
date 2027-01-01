@@ -15,7 +15,7 @@ The Petrov also answers White's other tries after 1.e4 e5.
 ## Learning
 
 Every mode uses the layout puzzles use: the coach above one board and one bar of actions.
-Lines lists the opening's lines and switches mode. You play every one of your moves. The
+Options holds Flip, Analyse, Restart and the opening's lines, where the mode also changes. You play every one of your moves. The
 board marks the answer, and after a short pause the opponent replies and the line goes on
 by itself; no sheet opens and there is no Continue.
 
