@@ -372,10 +372,13 @@ These are suggested durations. The available lesson still depends on the server.
 calendar alternates White and Black. White cycles through 40 London wins.
 Black rotates through Pirc, Modern and King’s Indian, ten games each.
 Each side repeats only after exhausting its own games. The library lets the player choose a different opening.
+The study uses the lesson layout that review and analysis use: the coach above one board,
+the players beside it, the moves seen so far under it and one bar of actions.
 Each game begins in the initial position. Step through every move, optionally
-predicting the studied side’s moves. At two annotated positions, play or reveal
-the move to continue. The final position links to practice. The board compares a legal move with the historical
-move, without assigning a grade. Leaving the screen resets the session. Study
+predicting the studied side’s moves. At two annotated positions, play or show
+the move to continue. The final position links to practice. Finding the game's move plays it; another
+legal move is compared with it, without a grade. Analyse opens the analysis board with the
+moves seen so far, so it gives nothing away; it needs an account. Study
 does not change daily completion, streaks or the review queue.
 
 The game records in `src/features/today/master-games.json` use factual scores

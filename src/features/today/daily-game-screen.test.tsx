@@ -6,6 +6,8 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
+import type { BoardProps } from '../../chess/board';
 import { DailyGameScreen } from './daily-game-screen';
 import { localDay, useGameProgress } from './use-study-progress';
 
@@ -21,16 +23,52 @@ jest.mock('../../lib/auth/auth-provider', () => ({
     study: { owner: mockOwner, token: async () => null },
   }),
 }));
+jest.mock('../../lib/auth/session-boundary', () => ({
+  useSessionScope: () => ({ scope: {} }),
+}));
 jest.mock('expo-router', () => ({
   router: { canGoBack: () => true, back: jest.fn() },
-  Stack: { Screen: () => null },
+  Stack: {
+    Screen: () => null,
+    Toolbar: Object.assign(
+      ({ children }: { children: ReactNode }) => children,
+      {
+        Button: (props: {
+          accessibilityLabel: string;
+          onPress: () => void;
+        }) => {
+          const { Pressable } = require('react-native');
+          return <Pressable accessibilityRole="button" {...props} />;
+        },
+      },
+    ),
+  },
   useRouter: () => ({ canGoBack: () => true }),
   useFocusEffect: (effect: () => void) =>
     jest.requireActual('react').useEffect(effect, [effect]),
 }));
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+// The board waits for its measured size, which tests do not have.
+jest.mock('../../components/ui/fitted-board', () => ({
+  FittedBoard: ({ board, below }: { board: BoardProps; below: ReactNode }) => {
+    const { Chessboard } = require('../../chess/board');
+    return (
+      <>
+        <Chessboard {...board} />
+        {below}
+      </>
+    );
+  },
+}));
 jest.mock('../../chess/board', () => {
   const { View } = require('react-native');
-  return { Chessboard: (props: object) => <View testID="board" {...props} /> };
+  return {
+    ...jest.requireActual('../../chess/board'),
+    Chessboard: (props: object) => <View testID="board" {...props} />,
+  };
 });
 
 const followed = async (owner: string) => {

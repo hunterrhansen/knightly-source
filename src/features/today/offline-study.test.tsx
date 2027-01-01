@@ -6,6 +6,7 @@ import {
   waitFor,
 } from '@testing-library/react-native';
 import { Chess } from 'chess.js';
+import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 import type { BoardProps } from '../../chess/board';
 import { mergeRuns, totals } from '../../lib/api/study-sync';
@@ -22,10 +23,41 @@ jest.mock('../../lib/auth/auth-provider', () => ({
 }));
 jest.mock('expo-router', () => ({
   router: {},
-  Stack: { Screen: () => null },
+  Stack: {
+    Screen: () => null,
+    Toolbar: Object.assign(
+      ({ children }: { children: ReactNode }) => children,
+      {
+        Button: (props: {
+          accessibilityLabel: string;
+          onPress: () => void;
+        }) => {
+          const { Pressable } = require('react-native');
+          return <Pressable accessibilityRole="button" {...props} />;
+        },
+      },
+    ),
+  },
   useRouter: () => ({ canGoBack: () => true }),
 }));
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+// The board waits for its measured size, which tests do not have.
+jest.mock('../../components/ui/fitted-board', () => ({
+  FittedBoard: ({ board, below }: { board: BoardProps; below: ReactNode }) => {
+    const { Chessboard } = require('../../chess/board');
+    return (
+      <>
+        <Chessboard {...board} />
+        {below}
+      </>
+    );
+  },
+}));
 jest.mock('../../chess/board', () => ({
+  ...jest.requireActual('../../chess/board'),
   Chessboard: (props: BoardProps) => {
     const { View } = require('react-native');
     return <View testID="board" {...props} />;

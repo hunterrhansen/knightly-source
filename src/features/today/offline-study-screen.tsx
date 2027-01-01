@@ -8,7 +8,7 @@ import type { StudyIdentity } from '../../lib/api/study-sync';
 import { useFoundation } from '../../lib/auth/auth-provider';
 import { Body, Button, Card, Page } from '../../ui';
 import { dailyGame, studySide } from './master-study';
-import { MasterStudyScreen } from './master-study-screen';
+import { MasterStudyScreen, SignedInMasterStudy } from './master-study-screen';
 import mates from './mates.json';
 import { useStudyProgress, useToday } from './use-study-progress';
 
@@ -20,6 +20,7 @@ export function OfflineStudyScreen() {
       key={JSON.stringify([study?.owner, day])}
       day={day}
       identity={study}
+      signedIn={phase === 'signed-in'}
       exit={() =>
         router.canGoBack()
           ? router.back()
@@ -30,10 +31,12 @@ export function OfflineStudyScreen() {
 }
 function Study({
   identity,
+  signedIn,
   day,
   exit,
 }: {
   identity?: StudyIdentity;
+  signedIn: boolean;
   day: string;
   exit: () => void;
 }) {
@@ -45,16 +48,18 @@ function Study({
   };
   const game = dailyGame(new Date(`${day}T12:00:00`));
   const length = game.score.split(' ').length;
+  // The analysis board belongs to an account.
+  const MasterStudy = signedIn ? SignedInMasterStudy : MasterStudyScreen;
   if (mode === 'game')
     return (
-      <MasterStudyScreen
+      <MasterStudy
         saved={{
           exit: menu,
-          status: progress.status,
           resume: progress.ply,
           record: (ply) => progress.record({ ply }),
           finish: {
             label: 'Practice puzzles · 15 min',
+            short: 'Puzzles',
             onPress: () => open('mates'),
           },
         }}

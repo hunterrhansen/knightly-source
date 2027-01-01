@@ -89,19 +89,26 @@ In build 82 that first open kept Today on "Loading your practice…" on an iPad.
 build 83 renaming runs in the background. Check on a phone with the real account:
 that Today opens at once, and how many older games have no saved lines, and whether the names look right.
 
-## First open and "Your move" (unreleased)
+## First open and "Your move" (staging build 84)
 
 An iPad took about 30 seconds to open Today in build 83, most likely while it named every
 game of a first download; those are now named after Today opens. Good moves of yours are
 asked as "Your move" again, not as mistakes. Check both on that iPad.
 
-## iPad layout (unreleased)
+## iPad layout (staging build 84)
 
 An iPad gets Knightly's own bottom tab bar, and its screens fill the width as on a phone
 ([layout](specs/2026-10-12-knightly-navigation-design.md)). Checked in a browser at 11-inch,
 13-inch and mini sizes only. Check on an iPad: switching tabs and tapping the open tab to go
 back, the streak and avatar in the header, the last row above the bar on Games and Progress,
 the answer sheet clear of the board, VoiceOver and large text.
+
+## Master study and openings layout (unreleased)
+
+Master study uses the same board layout as review and analysis, and openings the same as
+puzzles, both with Analyse. One board stays on screen between moves instead of reloading. Checked in a browser at phone,
+iPad and desktop sizes. Check on a device: stepping without a flicker, playing a move that is
+not the game's and trying again, and opening analysis and coming back.
 
 ## Web controller input (unreleased)
 
@@ -139,12 +146,14 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **83** (0.1.0), from `3280d8b` (the `staging` profile), was built by EAS
+Standalone build **84** (0.1.0), from `90a099e` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-83](https://github.com/hunterrhansen/knightly-source/tree/ios-build-83).
-New in this build: the analysis board, the new look and icon, and Today opening without
-waiting for older games to be renamed. It keeps puzzle labels and settings, lifetime
+[ios-build-84](https://github.com/hunterrhansen/knightly-source/tree/ios-build-84).
+New in this build: the iPad tab bar and full-width layout, Today opening before a first
+download's games are named, and "Your move" positions asked correctly. It keeps the
+analysis board, the new look and icon,
+puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and
 analysis of new games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).

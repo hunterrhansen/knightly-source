@@ -14,12 +14,17 @@ The Petrov also answers White's other tries after 1.e4 e5.
 
 ## Learning
 
+Every mode uses the layout puzzles use: the coach above one board, one bar of actions, and
+the answer sheet over it. Lines lists the opening's lines and switches mode. Analyse opens
+the analysis board with an account, and after an answer holds nothing past it.
+
 - **Learn** steps through a line with its notes and never affects scheduling.
 - **Practice** asks for your moves in a line and plays the opponent's replies.
 - **Review** asks the positions due today, then new ones, once each.
 
 A move is right when it is the one this opening plays; another good move is still
-"not your opening move". Hint and Show solution count as forgetting.
+"not your opening move", and the same position takes another try or shows the move. Hint (the piece and the
+note) and Show move count as forgetting.
 
 ## Scheduling
 

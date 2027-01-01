@@ -1,11 +1,31 @@
 import { Chess } from 'chess.js';
 import { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
-import { Chessboard, type MoveAttempt } from '../../chess/board';
-import { legalMoves } from '../../chess/move';
-import { columnMax } from '../../theme/tablet';
+import { Platform, Text, useWindowDimensions, View } from 'react-native';
+import type { BoardProps, Feedback } from '../../chess/board';
+import { gameTree, nodesAlong } from '../../chess/line-tree';
+import { type AnalysisStart, openAnalysis } from '../../lib/analysis-start';
+import type { GameDetail } from '../../lib/api/review-contract';
+import { useSessionScope } from '../../lib/auth/session-boundary';
 import { createStyles } from '../../theme/theme';
-import { Body, Button, Card, Page } from '../../ui';
+import {
+  ActionBar,
+  ActionButton,
+  Body,
+  Button,
+  CoachBubble,
+  LessonFrame,
+  LessonHeader,
+  Screen,
+  ScreenContent,
+  useWideLesson,
+} from '../../ui';
+import {
+  MoveStepper,
+  MoveTable,
+  playerBands,
+  treeBoard,
+  useReviewKeys,
+} from '../review/review-api';
 import {
   dailyGame,
   library,
@@ -18,253 +38,420 @@ import {
 type SavedLesson = {
   resume: number;
   record: (ply: number) => void;
-  finish: { label: string; onPress: () => void };
+  /** What follows the game; `label` is spoken and `short` fits the bar. */
+  finish: { label: string; short: string; onPress: () => void };
   exit: () => void;
-  status?: string;
+};
+type Props = {
+  saved: SavedLesson;
+  /** Opens the analysis board; absent without an account. */
+  onAnalyse?: (start: AnalysisStart) => void;
 };
 
-export function MasterStudyScreen({ saved }: { saved: SavedLesson }) {
+/** Master study with the analysis board, for a signed-in account. */
+export function SignedInMasterStudy({ saved }: Pick<Props, 'saved'>) {
+  const { scope } = useSessionScope();
+  return (
+    <MasterStudyScreen
+      saved={saved}
+      onAnalyse={(start) => openAnalysis(scope, start)}
+    />
+  );
+}
+
+export function MasterStudyScreen({ saved, onAnalyse }: Props) {
   const [daily] = useState(() => dailyGame(new Date()));
   const [game, select] = useState(daily);
-  const [browse, setBrowse] = useState(false);
-  const [opening, filter] = useState(game.opening);
-  const styles = useStyles();
+  const [browsing, browse] = useState(false);
+  const study = useStudy(game, game === daily ? saved : undefined);
+  if (browsing)
+    return (
+      <Library
+        opening={game.opening}
+        onBack={() => browse(false)}
+        onSelect={(next) => {
+          if (next !== game) study.reset(next === daily ? saved.resume : 0);
+          select(next);
+          browse(false);
+        }}
+      />
+    );
   return (
-    <Page
-      safeArea
-      title={browse ? 'Master games' : 'Master study'}
-      onBack={saved.exit}
-    >
-      {saved.status && <Body>{saved.status}</Body>}
-      {browse ? (
-        <>
-          <Button onPress={() => setBrowse(false)}>Return to study</Button>
-          <View style={styles.row}>
-            {openings.map((name) => (
-              <Button
-                key={name}
-                variant={opening === name ? 'primary' : 'secondary'}
-                onPress={() => filter(name)}
-              >
-                {name}
-              </Button>
-            ))}
-          </View>
-          <Body>
-            {opening} · Play as {opening === 'London' ? 'White' : 'Black'}
-          </Body>
-          {library
-            .filter((g) => g.opening === opening)
-            .map((g) => (
-              <Button
-                key={g.score}
-                variant="secondary"
-                onPress={() => {
-                  select(g);
-                  setBrowse(false);
-                }}
-              >
-                {`${g.white} – ${g.black} · ${g.date.slice(0, 4)}`}
-              </Button>
-            ))}
-        </>
-      ) : null}
-      <View style={browse ? styles.hidden : styles.study}>
-        <Lesson
-          key={game.score}
-          game={game}
-          saved={saved}
-          daily={game === daily}
-          browse={() => {
-            filter(game.opening);
-            setBrowse(true);
-          }}
-        />
-      </View>
-    </Page>
+    <Lesson
+      game={game}
+      study={study}
+      saved={saved}
+      onBrowse={() => browse(true)}
+      onAnalyse={onAnalyse}
+    />
   );
 }
 
-function Lesson({
-  game,
-  browse,
-  saved,
-  daily,
+function Library({
+  opening: first,
+  onBack,
+  onSelect,
 }: {
-  game: MasterGame;
-  browse: () => void;
-  saved: SavedLesson;
-  daily: boolean;
+  opening: string;
+  onBack: () => void;
+  onSelect: (game: MasterGame) => void;
 }) {
   const styles = useStyles();
-  const { moves, start, points } = useMemo(() => replay(game), [game]);
-  const side = studySide(game);
-  const [ply, seek] = useState(() =>
-    Math.min(moves.length, daily ? saved.resume : 0),
-  );
-  const [guess, setGuess] = useState<string>();
-  const previous = moves[ply - 1],
-    next = moves[ply];
-  const fen = previous?.after ?? start;
-  const note = game.points[ply];
-  const asking = next?.color === side && guess === undefined;
-
-  const jump = (p: number) => {
-    seek(p);
-    if (daily && p > ply) saved.record(p);
-    setGuess(undefined);
-  };
-  const attempt = (move: MoveAttempt) => {
-    if (asking && move.positionId === String(ply))
-      setGuess(new Chess(fen).move(move).san);
-  };
-  const recent = moves
-    .slice(Math.max(0, ply - 6), ply)
-    .map((move, index) => {
-      const n = Math.floor((ply - Math.min(ply, 6) + index) / 2) + 1;
-      return move.color === 'w'
-        ? `${n}. ${move.san}`
-        : index === 0
-          ? `${n}… ${move.san}`
-          : move.san;
-    })
-    .join(' ');
-  const master = side === 'w' ? game.white : game.black;
+  const [opening, filter] = useState(first);
   return (
-    <>
-      <View>
-        <Text style={styles.title} accessibilityRole="header">
-          {game.white} – {game.black}
-        </Text>
-        <Body>
-          {game.event} · {game.date.slice(0, 4)}
-        </Body>
-        <Body>
-          {game.opening} · {master} as {side === 'w' ? 'White' : 'Black'}
-        </Body>
-        <Body>
-          30 min study · Move{' '}
-          {Math.min(Math.floor(ply / 2) + 1, Math.ceil(moves.length / 2))} of{' '}
-          {Math.ceil(moves.length / 2)}
-        </Body>
-      </View>
-      <Chessboard
-        key={asking ? 'guess' : 'replay'}
-        orientation={side}
-        position={{ id: String(ply), fen }}
-        policy={
-          asking
-            ? {
-                mode: 'movable',
-                sides: [side],
-                moves: legalMoves(fen),
-                submissionEnabled: true,
-              }
-            : { mode: 'read-only' }
-        }
-        presentation={{
-          showDestinations: true,
-          lastMove: previous
-            ? { from: previous.from, to: previous.to }
-            : undefined,
-          highlights: [],
-          arrows:
-            guess !== undefined && next
-              ? [{ from: next.from, to: next.to, tone: 'line' }]
-              : [],
-        }}
-        onAttempt={attempt}
-      />
-      <View style={styles.row}>
-        <Button
-          variant="secondary"
-          disabled={!ply}
-          onPress={() => jump(ply - 1)}
-        >
-          Previous
-        </Button>
-        {next &&
-          (note && asking ? (
-            <Button onPress={() => setGuess('')}>Reveal move</Button>
-          ) : (
-            <Button onPress={() => jump(ply + 1)}>Next move</Button>
+    <Screen
+      safeAreaEdges={Platform.OS === 'web' ? ['top', 'bottom'] : ['bottom']}
+    >
+      <LessonHeader title="Master games" onBack={onBack} />
+      <ScreenContent style={styles.library}>
+        <View style={styles.row}>
+          {openings.map((name) => (
+            <Button
+              key={name}
+              variant={opening === name ? 'primary' : 'secondary'}
+              onPress={() => filter(name)}
+            >
+              {name}
+            </Button>
           ))}
-      </View>
-      <Card
-        eyebrow={
-          next
-            ? `${next.color === 'w' ? 'White' : 'Black'} to play`
-            : `Final position · ${side === 'w' ? '1–0' : '0–1'}`
-        }
-      >
-        <Body>{recent || 'Starting position'}</Body>
-        {!next ? (
-          <>
-            <Body>
-              {master} won. Which idea could you use in your own games?
-            </Body>
-            <Button onPress={saved.finish.onPress}>{saved.finish.label}</Button>
-            <Button variant="text" onPress={browse}>
-              Study another game
+        </View>
+        <Body>
+          {opening} · Play as {opening === 'London' ? 'White' : 'Black'}
+        </Body>
+        {library
+          .filter((g) => g.opening === opening)
+          .map((g) => (
+            <Button
+              key={g.score}
+              variant="secondary"
+              onPress={() => onSelect(g)}
+            >
+              {`${g.white} – ${g.black} · ${g.date.slice(0, 4)}`}
             </Button>
-          </>
-        ) : guess !== undefined ? (
-          <>
-            <Body>
-              {guess === next.san
-                ? 'You found it! '
-                : guess
-                  ? `You chose ${guess}. `
-                  : ''}
-              {master} played {next.san}.
-            </Body>
-            {note && <Body>{note}</Body>}
-            {guess && guess !== next.san ? (
-              <Body>
-                Other moves may work too. This comparison is ungraded.
-              </Body>
-            ) : null}
-            <Button variant="text" onPress={() => setGuess(undefined)}>
-              Try again
-            </Button>
-          </>
-        ) : note ? (
-          <Body>
-            Key position {points.indexOf(ply) + 1} of {points.length} · What
-            would you play? Make your move or reveal the game move.
-          </Body>
-        ) : asking ? (
-          <Body>
-            Try your move on the board or step forward to see what {master}{' '}
-            played.
-          </Body>
-        ) : (
-          <Body>
-            What is your opponent threatening? Step forward to see their move.
-          </Body>
-        )}
-      </Card>
-      <Button variant="text" disabled={!ply} onPress={() => jump(0)}>
-        Restart game
-      </Button>
-      <Button variant="text" onPress={browse}>
-        {`Browse all ${library.length} games`}
-      </Button>
-    </>
+          ))}
+      </ScreenContent>
+    </Screen>
   );
 }
+
+type Motion = { from: number; to: number; id: string; played: boolean };
+type StudyState = {
+  /** Moves played on the board. */
+  ply: number;
+  /** The furthest move shown: the list stops there, so it gives nothing away. */
+  seen: number;
+  flipped: boolean;
+  motion?: Motion;
+  /** A move of yours that was not the game's, at `ply`. */
+  other?: { san: string; feedback: Feedback };
+};
+const opening = (ply: number): StudyState => ({
+  ply,
+  seen: ply,
+  flipped: false,
+});
+
+/** Where the study of one game stands; `saved` keeps the day's game. */
+function useStudy(game: MasterGame, saved?: SavedLesson) {
+  const length = game.score.split(' ').length;
+  const [state, set] = useState(() =>
+    opening(Math.min(length, saved?.resume ?? 0)),
+  );
+  const jump = (to: number, played = false) => {
+    if (to < 0 || to > length || to === state.ply) return;
+    set({
+      ply: to,
+      seen: Math.max(state.seen, to),
+      flipped: state.flipped,
+      motion: {
+        from: state.ply,
+        to,
+        id: `master-step:${state.ply}:${to}:${(Number(state.motion?.id.split(':')[3]) || 0) + 1}`,
+        played,
+      },
+    });
+    if (to > state.ply) saved?.record(to);
+  };
+  return {
+    state,
+    jump,
+    reset: (ply: number) => set(opening(ply)),
+    flip: () => set({ ...state, flipped: !state.flipped }),
+    missed: (other: StudyState['other']) => set({ ...state, other }),
+  };
+}
+
+/** One game on the board layout every other game uses. You play the studied
+ * side's moves or step through them; nothing is graded. */
+function Lesson({
+  game,
+  study,
+  saved,
+  onBrowse,
+  onAnalyse,
+}: {
+  game: MasterGame;
+  study: ReturnType<typeof useStudy>;
+  saved: SavedLesson;
+  onBrowse: () => void;
+  onAnalyse?: Props['onAnalyse'];
+}) {
+  const styles = useStyles();
+  const wide = useWideLesson();
+  const { width, height } = useWindowDimensions();
+  const { ply, seen, flipped, motion, other } = study.state;
+  const { moves, points } = useMemo(() => replay(game), [game]);
+  const line = useMemo(() => {
+    const tree = gameTree(
+      null,
+      moves.map((move) => move.san),
+    );
+    const path = moves.map((move) => move.lan);
+    return {
+      tree,
+      path,
+      fens: [tree.fen, ...nodesAlong(tree, path).map((node) => node.fen)],
+    };
+  }, [moves]);
+  const side = studySide(game);
+  const orientation = flipped ? (side === 'w' ? 'b' : 'w') : side;
+  const master = side === 'w' ? game.white : game.black;
+  const fen = line.fens[ply] ?? line.tree.fen;
+  const previous = moves[ply - 1];
+  const next = moves[ply];
+  const asking = next?.color === side;
+  const key = asking && game.points[ply] !== undefined;
+  const found = !!motion?.played && motion.to === ply;
+
+  const shown = treeBoard({
+    id: String(ply),
+    tree: line.tree,
+    path: line.path.slice(0, ply),
+    motion: motion && {
+      ...motion,
+      from: line.path.slice(0, motion.from),
+      to: line.path.slice(0, motion.to),
+    },
+    orientation,
+    play: asking
+      ? (attempt) => {
+          if (attempt.positionId !== String(ply)) return;
+          const san = new Chess(fen).move(attempt).san;
+          if (san === next.san) study.jump(ply + 1, true);
+          else
+            study.missed({
+              san,
+              feedback: {
+                attemptId: attempt.attemptId,
+                positionId: attempt.positionId,
+                // Not "rejected": another move can be as good as the game's.
+                outcome: 'resolved',
+                message: `You chose ${san}. ${master} played ${next.san}.`,
+              },
+            });
+        }
+      : undefined,
+  });
+  const board: BoardProps | undefined = shown && {
+    ...shown,
+    ...(other && { feedback: other.feedback }),
+    presentation: {
+      ...shown.presentation,
+      ...(other &&
+        next && { arrows: [{ from: next.from, to: next.to, tone: 'line' }] }),
+      ...(found &&
+        motion &&
+        previous && { correct: { square: previous.to, id: motion.id } }),
+    },
+  };
+
+  const san = moves.slice(0, seen).map((move) => move.san);
+  const detail: GameDetail = {
+    id: 1,
+    white: game.white,
+    black: game.black,
+    color: side === 'w' ? 'white' : 'black',
+    analysed: false,
+    start_fen: null,
+    san,
+    reviewed_at: null,
+    review_marks: [],
+    accuracy: null,
+    deck_plies: [],
+    plies: [],
+  };
+  const analyse =
+    onAnalyse &&
+    (() =>
+      onAnalyse({
+        key: `master:${game.score}`,
+        san,
+        ply,
+        color: detail.color ?? 'white',
+        game: detail,
+      }));
+  const step = (delta: -1 | 1) => study.jump(ply + delta);
+  useReviewKeys({
+    previous: () => step(-1),
+    next: () => step(1),
+    first: () => study.jump(0),
+    flip: study.flip,
+    back: saved.exit,
+  });
+
+  const words = coachWords();
+  function coachWords() {
+    if (other && next)
+      return {
+        title: `You chose ${other.san}`,
+        body: `${master} played ${next.san}. Other moves may work too, so this is not graded.`,
+      };
+    if (!next)
+      return {
+        title: `${master} won`,
+        body: 'Which idea could you use in your own games?',
+      };
+    if (key)
+      return {
+        title: `Key position ${points.indexOf(ply) + 1} of ${points.length}`,
+        body: 'What would you play? Make your move, or show the one from the game.',
+      };
+    if (asking)
+      return {
+        title: 'Your move',
+        body: `Find ${master}’s move on the board, or step forward to see it.`,
+      };
+    if (!previous)
+      return {
+        title: `Study ${master} as Black`,
+        body: 'Step forward to see White’s first move.',
+      };
+    return {
+      title: found ? 'You found it!' : `${master} played ${previous.san}`,
+      body:
+        game.points[ply - 1] ??
+        'What is your opponent threatening? Step forward to see their move.',
+    };
+  }
+  const list = { san, start_fen: null, analysed: false, plies: [] };
+  const about = (
+    <Text style={styles.about} numberOfLines={1}>
+      {`Move ${Math.min(Math.floor(ply / 2) + 1, Math.ceil(moves.length / 2))} of ${Math.ceil(moves.length / 2)} · ${game.opening} · ${game.event} ${game.date.slice(0, 4)}`}
+    </Text>
+  );
+  return (
+    <Screen preset="fixed" safeAreaEdges={Platform.OS === 'web' ? ['top'] : []}>
+      <LessonFrame
+        bars={
+          <LessonHeader
+            title="Master study"
+            onBack={saved.exit}
+            onAnalyse={analyse}
+          />
+        }
+        coach={
+          <>
+            <CoachBubble {...words} lines={2} />
+            {wide && about}
+          </>
+        }
+        board={board}
+        orientation={orientation}
+        // A short phone keeps the room for its board.
+        bands={
+          height < 700
+            ? undefined
+            : playerBands(detail, line.fens, ply, orientation)
+        }
+        reserve={STRIP + 36}
+        below={
+          <>
+            {about}
+            {san.length > 0 && (
+              <MoveStepper
+                game={list}
+                current={ply}
+                onSelect={study.jump}
+                arrows={false}
+              />
+            )}
+          </>
+        }
+        compact={width < 600}
+        actions={
+          <ActionBar>
+            <ActionButton
+              icon="list"
+              label="Games"
+              accessibilityLabel={`Browse all ${library.length} games`}
+              onPress={onBrowse}
+            />
+            <ActionButton
+              icon="first"
+              label="Start"
+              accessibilityLabel="Restart game"
+              shortcut="ArrowUp Home"
+              disabled={!ply}
+              onPress={() => study.jump(0)}
+            />
+            <ActionButton
+              icon="flip"
+              label="Flip"
+              accessibilityLabel="Flip board"
+              shortcut="F"
+              onPress={study.flip}
+            />
+            <ActionButton
+              icon="previous"
+              label="Back"
+              accessibilityLabel="Previous move"
+              shortcut="ArrowLeft"
+              disabled={!ply}
+              onPress={() => step(-1)}
+            />
+            {next ? (
+              <ActionButton
+                icon="next"
+                label={key && !other ? 'Show' : 'Next'}
+                accessibilityLabel={key && !other ? 'Reveal move' : 'Next move'}
+                shortcut="ArrowRight"
+                primary
+                onPress={() => step(1)}
+              />
+            ) : (
+              <ActionButton
+                icon="forward"
+                label={saved.finish.short}
+                accessibilityLabel={saved.finish.label}
+                primary
+                onPress={saved.finish.onPress}
+              />
+            )}
+          </ActionBar>
+        }
+        side={
+          wide
+            ? {
+                panel: (
+                  <MoveTable game={list} current={ply} onSelect={study.jump} />
+                ),
+              }
+            : undefined
+        }
+      />
+    </Screen>
+  );
+}
+
+/** The move list's height under the board. */
+const STRIP = 48;
+
 const useStyles = createStyles((theme) => ({
-  study: {
-    width: '100%',
-    maxWidth: columnMax(480),
-    alignSelf: 'center',
-    gap: theme.spacing.md,
-  },
-  hidden: { display: 'none' },
-  title: {
-    color: theme.colors.ink,
-    ...theme.typography.heading,
-    fontSize: 23,
+  library: { gap: theme.spacing.md },
+  about: {
+    color: theme.colors.inkMuted,
+    ...theme.typography.body,
+    fontSize: theme.typography.size.small,
   },
   row: {
     flexDirection: 'row',
