@@ -44,13 +44,13 @@ export function ProgressBar({
 
 const useStyles = createStyles((theme) => ({
   track: (size: 'sm' | 'md') => ({
-    height: size === 'sm' ? 10 : 12,
+    height: size === 'sm' ? 6 : 8,
     borderRadius: theme.radius.control,
-    backgroundColor: theme.colors.surfaceMuted,
+    backgroundColor: theme.colors.track,
     overflow: 'hidden',
   }),
   fill: (size: 'sm' | 'md') => ({
-    height: size === 'sm' ? 10 : 12,
+    height: size === 'sm' ? 6 : 8,
     borderRadius: theme.radius.control,
   }),
 }));

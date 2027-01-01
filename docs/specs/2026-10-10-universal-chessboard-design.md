@@ -360,8 +360,9 @@ variants, cream-and-green board, knight-and-moon mark and two-tone icons.
 White/black piece colors do not invert with app theme. One shared geometry and
 palette representation replaces separate DOM/native artwork components.
 
-Device appearance preferences choose Classic (default; Lichess's cburnett set by
-Colin M.L. Burnett, CC BY-SA 3.0) or Knightly pieces, four board colors, coordinates inside the
+Device appearance preferences choose the pieces (Staunty by default, eight more
+sets from Lichess, Classic by Colin M.L. Burnett, or Knightly; licences in
+[asset licenses](../../assets/licenses/README.md)), four board colors, coordinates inside the
 squares, outside the board or hidden, piece animation, legal-move hints,
 last-move highlight and move sounds. Hints and the
 last-move highlight show only when both the feature and the preference allow.
@@ -377,8 +378,8 @@ Keep full-width phone board outer corners square;
 rounded framed surfaces can retain the existing web identity. Screen placement
 and responsive layout remain feature responsibilities.
 
-Carry forward Fredoka/Nunito font families and solid-ledged controls. The current
-bundled weights are Fredoka 600 and Nunito 600/800. Preserve source attribution
+Use the app's type styles (Figtree 800 headings, the device font for text) and softly bevelled controls. The current
+bundled weights are Figtree 800 and Fredoka 600 (wordmark only). Preserve source attribution
 in [asset licenses](../../assets/licenses/README.md).
 
 ## Motion

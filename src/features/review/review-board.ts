@@ -1,5 +1,10 @@
 import type { BoardProps, MoveAttempt } from '../../chess/board';
-import { isMove, type LinePath, nodeAt } from '../../chess/line-tree';
+import {
+  isMove,
+  type LinePath,
+  type LineTree,
+  nodeAt,
+} from '../../chess/line-tree';
 import { legalMoves, moveFromUci } from '../../chess/move';
 import { answerLayers, refutationBoard } from '../../lib/lesson-board';
 import type { LessonActions } from '../../lib/lesson-session';
@@ -92,16 +97,14 @@ export function reviewBoard(
 export function withBestArrow(
   board: BoardProps | undefined,
   bestUci: string | null | undefined,
+  tone: 'best' | 'analysis' = 'best',
 ): BoardProps | undefined {
   if (!board || !bestUci) return board;
   return {
     ...board,
     presentation: {
       ...board.presentation,
-      arrows: [
-        ...board.presentation.arrows,
-        { ...moveFromUci(bestUci), tone: 'best' },
-      ],
+      arrows: [...board.presentation.arrows, { ...moveFromUci(bestUci), tone }],
     },
   };
 }
@@ -159,7 +162,12 @@ function explorable(
   board: BoardProps | undefined,
   play: (attempt: MoveAttempt) => void,
 ): BoardProps | undefined {
-  if (!board || !canExplore(state)) return board;
+  return board && canExplore(state) ? movable(board, play) : board;
+}
+function movable(
+  board: BoardProps,
+  play: (attempt: MoveAttempt) => void,
+): BoardProps {
   return {
     ...board,
     policy: {
@@ -181,11 +189,39 @@ function lineBoard(
   play: (attempt: MoveAttempt) => void,
 ): BoardProps | undefined {
   const { tree, line } = state;
-  const node = tree && line ? nodeAt(tree, line.path) : undefined;
-  if (!tree || !line || !node) return;
-  const id = shownPositionId(state);
+  if (!tree || !line) return;
+  return treeBoard({
+    id: shownPositionId(state),
+    tree,
+    path: line.path,
+    motion: line.motion,
+    orientation,
+    lineMode: true,
+    play: canExplore(state) ? play : undefined,
+  });
+}
+/** Any position of a line tree, its last move marked and a one-move step
+ * animated; without `play` it is read-only. */
+export function treeBoard({
+  id,
+  tree,
+  path,
+  motion,
+  orientation,
+  lineMode = false,
+  play,
+}: {
+  id: string;
+  tree: LineTree;
+  path: LinePath;
+  motion?: { from: LinePath; to: LinePath; id: string; played?: boolean };
+  orientation: 'w' | 'b';
+  lineMode?: boolean;
+  play?: (attempt: MoveAttempt) => void;
+}): BoardProps | undefined {
+  const node = nodeAt(tree, path);
+  if (!node) return;
   const last = isMove(node) ? moveFromUci(node.uci) : undefined;
-  const motion = line.motion;
   const step = motion && adjacent(motion.from, motion.to);
   const transition =
     motion && step
@@ -201,24 +237,21 @@ function lineBoard(
           },
         )
       : undefined;
-  return explorable(
-    state,
-    {
-      position: { id, fen: node.fen },
-      orientation,
-      policy: { mode: 'read-only' },
-      presentation: {
-        showDestinations: false,
-        lineMode: true,
-        highlights: [],
-        arrows: [],
-        ...(last ? { lastMove: last } : {}),
-        ...(transition ? { transition } : {}),
-      },
-      onAttempt: () => {},
+  const board: BoardProps = {
+    position: { id, fen: node.fen },
+    orientation,
+    policy: { mode: 'read-only' },
+    presentation: {
+      showDestinations: false,
+      lineMode,
+      highlights: [],
+      arrows: [],
+      ...(last ? { lastMove: last } : {}),
+      ...(transition ? { transition } : {}),
     },
-    play,
-  );
+    onAttempt: () => {},
+  };
+  return play ? movable(board, play) : board;
 }
 /** The move between two paths one move apart, and the position before it. */
 function adjacent(a: LinePath, b: LinePath) {

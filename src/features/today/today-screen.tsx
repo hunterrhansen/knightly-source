@@ -189,7 +189,7 @@ const useStyles = createStyles((theme) => ({
   column: { width: '100%', maxWidth: 480, alignSelf: 'center' },
   done: { gap: theme.spacing.lg },
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },

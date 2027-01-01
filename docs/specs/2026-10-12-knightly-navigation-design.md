@@ -15,7 +15,8 @@ action; Today keeps the streak. Hidden positions is pushed within Progress.
 Web uses the restored 240px sidebar from 768px, with Today, Games, Progress,
 Settings and the account footer. Narrower layouts use the brand/account header
 and three bottom links. Selected, hovered and keyboard-focused states remain
-visually distinct. The shell uses theme tokens and does not load account data
+visually distinct: a quiet neutral fill marks the selected link, and labels are
+sentence case. The shell uses theme tokens and does not load account data
 in development previews. Existing root URLs remain valid.
 
 ## Focused screens and Account

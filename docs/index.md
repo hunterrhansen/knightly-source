@@ -20,7 +20,7 @@ Start with [README](../README.md) and [agent instructions](../AGENTS.md).
 | [Opening repertoires](opening-repertoires.md) | The twelve bundled openings, Learn/Practice/Review, on-device progress and how to change the lines |
 | [Daily practice design](specs/2026-10-11-daily-practice-design.md) | Implemented real-session contract, multi-move lines, puzzles, progression and save recovery |
 | [Game review](specs/2026-10-11-game-review-design.md) | Real replay, guided lesson, engine explanations and completion recovery |
-| [Line exploration](specs/2026-10-22-line-exploration-design.md) | Side lines in review (merged) evaluated by on-device Stockfish 19 Lite: web worker deployed, iOS/Android Expo module implemented; GPL obligations |
+| [Line exploration](specs/2026-10-22-line-exploration-design.md) | Side lines in review (merged) and the analysis board for games and answered puzzles, evaluated by on-device Stockfish 19 Lite: web worker deployed, iOS/Android Expo module implemented; GPL obligations |
 | [Coaching explanations](specs/2026-10-15-coaching-explanations-design.md) | Engine-backed reasons for wrong first moves (reply played first) and a why for solutions |
 | [Safety-habit training](specs/2026-10-16-safety-habit-training-design.md) | Approved "what do they threaten?" drill and mistakes tagged by skill layer in review and Progress |
 | [Blunder causes](specs/2026-10-16-blunder-causes-design.md) | Why you missed it (missed threat, back rank, loose piece), top-3 candidate moves and principle labels; practice and review's Every move |

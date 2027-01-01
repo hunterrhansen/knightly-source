@@ -129,7 +129,7 @@ const useStyles = createStyles((theme) => ({
   fill: { flex: 1 },
   muted: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   result: {
@@ -142,12 +142,12 @@ const useStyles = createStyles((theme) => ({
   },
   resultMove: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   resultMark: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
 }));

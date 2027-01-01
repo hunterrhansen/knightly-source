@@ -318,22 +318,22 @@ const useStyles = createStyles((theme) => ({
   banner: { paddingHorizontal: theme.spacing.lg, gap: theme.spacing.sm },
   label: (scale: number) => ({
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body * scale,
   }),
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.title,
   },
   rejection: (scale: number) => ({
     color: theme.colors.dangerText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body * scale,
   }),
   body: (scale: number) => ({
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body * scale,
   }),
   columns: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.lg },

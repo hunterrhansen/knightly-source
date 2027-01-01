@@ -23,7 +23,7 @@ const useStyles = createStyles((theme) => ({
         : tone === 'muted'
           ? theme.colors.inkMuted
           : theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.eyebrow,
     letterSpacing: 0.8,
     textTransform: 'uppercase',

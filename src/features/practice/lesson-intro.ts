@@ -84,7 +84,6 @@ export type IntroView = {
   board: BoardProps;
   title: string;
   body: string;
-  tone: 'plain' | 'right' | 'wrong';
   actions: IntroAction[];
 };
 
@@ -214,7 +213,6 @@ export function useLessonIntro(
       ),
       title: intro.name,
       body: words.line,
-      tone: 'plain',
       actions: [
         { label: 'Continue', icon: 'forward', primary: true, onPress: finish },
       ],
@@ -245,7 +243,6 @@ export function useLessonIntro(
       ),
       title: step === 'explain' ? intro.name : 'Watch from the wall',
       body: words.line,
-      tone: 'plain',
       actions:
         step === 'explain'
           ? [
@@ -338,7 +335,6 @@ export function useLessonIntro(
         : step === 'wrong'
           ? 'The arrow shows the move. Your practice positions follow.'
           : words.look,
-    tone: step === 'right' ? 'right' : step === 'wrong' ? 'wrong' : 'plain',
     actions:
       step === 'right' || step === 'wrong'
         ? [

@@ -64,7 +64,7 @@ const useStyles = createStyles((theme) => ({
     borderColor: theme.colors.line,
   },
   instructions: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 12,
     color: theme.colors.inkMuted,
   },

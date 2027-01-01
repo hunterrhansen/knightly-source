@@ -1,7 +1,8 @@
 # Art and motion direction
 
 Proposed. The brief for commissioning or guiding Knightly's illustration,
-animation and UI sound. The look is Duolingo's friendly, flat 2D UI. The motion
+animation and UI sound. The illustrations are friendly, flat 2D; controls are calmer and softly
+bevelled, closer in feel to Chess.com. The motion
 and reward feel come from Supercell's games (Clash of Clans, Clash Royale):
 chunky, warm, tactile and celebratory. Everything is original Knightly
 work. Never trace, paint over, sample or imitate Supercell characters,
@@ -9,13 +10,14 @@ icons, fonts, sounds, logos or screen layouts, and never use their
 assets as references inside delivered files. The same rule applies to Chess.com
 and Duolingo (see [asset licenses](../assets/licenses/README.md)).
 
-What already exists and is kept: the cream/green identity, Fredoka 600 headings,
-Nunito 600/800 body, the colour roles in `src/theme/themes.ts` (`brand`
+What already exists and is kept: the cream/green identity, the Fredoka 600 wordmark,
+Figtree 800 headings, the device's own font for text, the colour roles in `src/theme/themes.ts` (`brand`
 `#6cc23a`, `gold` `#ffc233`, `sky` `#49a8f2`, `flame` `#ff9600`, each with a
-darker `…Ledge`), the 4 dp ledge under pressable controls, the moon streak symbol,
-the brand mark (knight and moon on a 2×2 green board), and the Knightly piece
-set (geometry and side colours in `tokens.pieces`). The Classic cburnett pieces
-stay the default board set and are not restyled (CC BY-SA 3.0).
+darker `…Ledge`), the soft bevel on pressable controls, the moon streak symbol,
+the brand mark (knight and moon on a 2×2 green board; the app icon uses a green
+knight on a dark board), and the Knightly piece
+set (geometry and side colours in `tokens.pieces`). Staunty from Lichess is
+the default board set; third-party sets are not restyled.
 
 ## Purpose
 
@@ -41,8 +43,8 @@ theme's tone. This brief covers how the art and motion are made.
   ([dark-only theme](technology-decisions.md#dark-only-theme)).
 - **Light.** Soft light from top-left: a broad highlight shape on the upper
   third, a cel-shaded core shadow on the lower right, a thin rim of reflected
-  light on dark materials. Matches the ledge: things look like they sit on the
-  surface and could be pressed.
+  light on dark materials. Controls are lit from straight above instead
+  (`theme.bevels`).
 - **Detail budget.** Detail lives in the top half of an object where the eye
   lands; the lower half stays simple. Texture is drawn shapes, not noise or
   photo textures.
@@ -67,15 +69,15 @@ them so drawn animation and code animation feel like one hand.
 - **Anticipation.** A short wind-up opposite the action before it moves: a chest
   squats before it opens, a coin dips before it flies. 60–120 ms, never longer
   than the action.
-- **Squash and stretch.** Volume is preserved. Presses squash by
-  `squash.control` (3%) or `squash.surface` (1.2%); landings squash up to 15%
-  for objects, then recover. Stretch along the direction of fast travel.
+- **Squash and stretch.** Volume is preserved. Landings squash up to 15%
+  for objects, then recover. Controls never squash: a press sinks 1 pt and
+  darkens. Stretch along the direction of fast travel.
 - **Overshoot.** Arrivals pass their rest and settle once (`springs.pop`,
-  damping 0.55). Releases bounce once (`springs.release`). Calm movement such as
+  damping 0.55). Controls release without a bounce. Calm movement such as
   repositioning uses `springs.settle` with no overshoot. One bounce, not three.
 - **Follow-through.** Loose parts lag and settle after the body stops: ribbons,
   the mascot's mane and ears, sparkles drifting after a burst.
-- **Timing.** `press` 80, `pop` 300, `sheet` 320, `fill` 400, `celebrate` 900 ms.
+- **Timing.** `press` 80, `release` 150, `pop` 300, `sheet` 320, `fill` 400, `celebrate` 900 ms.
   Board travel is the exception: 180 ms linear (`move`), no squash, so moves
   stay crisp.
 - **Never blocks.** Motion never delays a move, grade or the next exercise.

@@ -86,20 +86,24 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       # The official Stockfish build, downloaded once and then restored from the Actions cache
-      # (about a second, where apt took eleven), and pinned: bump the version in both places.
+      # and pinned: bump the version and checksum together. Keep the major version the app
+      # uses; the positional drills' margins differ on older ones (17.1 fails two).
       - name: Restore Stockfish
         id: stockfish
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/stockfish
-          key: stockfish-17.1-ubuntu-x86-64-avx2
+          key: stockfish-19-linux-x86-64-universal
       - name: Download Stockfish
         if: steps.stockfish.outputs.cache-hit != 'true'
         run: |
-          mkdir -p ~/stockfish
-          curl -sSfL https://github.com/official-stockfish/Stockfish/releases/download/sf_17.1/stockfish-ubuntu-x86-64-avx2.tar \
-            | tar -xO stockfish/stockfish-ubuntu-x86-64-avx2 > ~/stockfish/stockfish
-          chmod +x ~/stockfish/stockfish
+          set -euo pipefail
+          curl -sSfL https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz -o "$RUNNER_TEMP/stockfish.tar.gz"
+          echo "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f  $RUNNER_TEMP/stockfish.tar.gz" | sha256sum -c -
+          mkdir -p ~/stockfish "$RUNNER_TEMP/stockfish"
+          tar -xzf "$RUNNER_TEMP/stockfish.tar.gz" -C "$RUNNER_TEMP/stockfish"
+          install -m 755 "$(find "$RUNNER_TEMP/stockfish" -type f -name 'stockfish-linux-x86-64*' | head -1)" ~/stockfish/stockfish
+          echo quit | ~/stockfish/stockfish | grep 'Stockfish 19'
       - run: echo "$HOME/stockfish" >> "$GITHUB_PATH"
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
       - run: uv sync --locked --python 3.11

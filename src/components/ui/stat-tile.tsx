@@ -50,6 +50,7 @@ const useStyles = createStyles((theme) => ({
     paddingHorizontal: 14,
     borderRadius: theme.radius.control,
     backgroundColor: theme.colors.surfaceMuted,
+    boxShadow: 'inset 0px 1px 0px rgba(255, 255, 255, 0.06)',
   },
   valueRow: {
     flexDirection: 'row',
@@ -59,7 +60,7 @@ const useStyles = createStyles((theme) => ({
   },
   value: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.stat,
     fontVariant: ['tabular-nums'],
   },
@@ -69,7 +70,7 @@ const useStyles = createStyles((theme) => ({
   },
   label: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.eyebrow,
     lineHeight: 18,
   },

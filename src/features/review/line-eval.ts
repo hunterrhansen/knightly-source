@@ -23,6 +23,8 @@ export type LineEval =
       best?: string;
       /** The search stopped at its limit. */
       done: boolean;
+      /** The engine's top lines, best first, as the engine scored them. */
+      lines: readonly EngineLine[];
     };
 
 // Phones stop sooner, to spare the battery; the browser searches a little deeper.
@@ -47,16 +49,12 @@ export function engineRequest(tree: LineTree, path: LinePath) {
 }
 
 /** An engine line, scored from the side to move, as the review shows it. */
-export function fromWhite(
-  line: EngineLine,
-  turn: 'w' | 'b',
-  done: boolean,
-): Extract<LineEval, { status: 'ready' }> {
+export function fromWhite(line: EngineLine, turn: 'w' | 'b', done: boolean) {
   const sign = turn === 'w' ? 1 : -1;
   const value = line.score.value * sign;
   const mate = line.score.type === 'mate';
   return {
-    status: 'ready',
+    status: 'ready' as const,
     white: mate ? (value > 0 ? 100 : 0) : winPct(value),
     text: mate
       ? `${value < 0 ? '−' : ''}M${Math.abs(value)}`
@@ -67,13 +65,25 @@ export function fromWhite(
   };
 }
 
+/** The eval bar for an evaluation: the device engine's, level with "…" while
+ * it starts, empty where there is no engine. */
+export const barFor = (ev: LineEval) =>
+  ev.status === 'ready'
+    ? { white: ev.white, evalText: ev.text }
+    : { white: 50, evalText: ev.status === 'thinking' ? '…' : '' };
+
 /**
  * Evaluates the side line on the board with the device's Stockfish: a search
  * starts when the line's position changes and stops when it changes again or
  * the review closes. A result for a position the board has left is dropped;
- * finished results are kept for the visit.
+ * finished results are kept for the visit. Without a path nothing is searched.
  */
-export function useLineEval(tree: LineTree | undefined, path?: LinePath) {
+export function useLineEval(
+  tree: LineTree | undefined,
+  path?: LinePath,
+  /** How many of the engine's top lines to search. */
+  multipv = 1,
+) {
   const key = path ? pathKey(path) : undefined;
   const cache = useRef(new Map<string, LineEval>());
   const [shown, setShown] = useState<{ key: string; eval: LineEval }>();
@@ -107,10 +117,14 @@ export function useLineEval(tree: LineTree | undefined, path?: LinePath) {
           fen,
           moves,
           limit,
+          multipv,
           onUpdate: (lines) => {
             const first = lines[0];
             if (first && !controller.signal.aborted)
-              setShown({ key, eval: fromWhite(first, turn, false) });
+              setShown({
+                key,
+                eval: { ...fromWhite(first, turn, false), lines },
+              });
           },
         },
         controller.signal,
@@ -120,7 +134,7 @@ export function useLineEval(tree: LineTree | undefined, path?: LinePath) {
           const first = result.lines[0];
           // No line: the game is over on the board (mate or stalemate).
           const final: LineEval = first
-            ? fromWhite(first, turn, true)
+            ? { ...fromWhite(first, turn, true), lines: result.lines }
             : { status: 'idle' };
           cache.current.set(key, final);
           if (!controller.signal.aborted) setShown({ key, eval: final });

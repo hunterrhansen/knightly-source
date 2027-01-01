@@ -12,12 +12,12 @@ import { ScreenContent } from './screen-content';
 const useStyles = createStyles((theme) => ({
   stack: { gap: theme.spacing.lg },
   title: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.title,
     color: theme.colors.ink,
   },
   heading: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },

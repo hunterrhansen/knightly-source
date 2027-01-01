@@ -300,7 +300,7 @@ const useStyles = createStyles((theme) => ({
     alignItems: 'center',
   },
   scoreText: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
     color: theme.colors.gold,
     textShadowColor: c.outline,
@@ -326,7 +326,7 @@ const useStyles = createStyles((theme) => ({
   },
   praise: { position: 'absolute', left: 0, alignItems: 'center' },
   praiseText: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 52,
     color: theme.colors.gold,
     textShadowColor: c.outline,

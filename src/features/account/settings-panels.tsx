@@ -281,7 +281,7 @@ export function SettingsPanels({
 }
 const useStyles = createStyles((theme) => ({
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.dangerText,
   },

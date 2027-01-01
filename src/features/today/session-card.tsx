@@ -202,13 +202,13 @@ export function SessionDone({
 
 const useStyles = createStyles((theme) => {
   const text = (size: number, lineHeight: number) => ({
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: size,
     lineHeight,
     color: theme.colors.inkMuted,
   });
   const heading = (size: number, lineHeight: number) => ({
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: size,
     lineHeight,
     color: theme.colors.ink,
@@ -217,6 +217,7 @@ const useStyles = createStyles((theme) => {
     card: {
       backgroundColor: theme.colors.surface,
       borderRadius: theme.radius.panel,
+      boxShadow: theme.cardShadow,
       overflow: 'hidden',
     },
     body: { padding: 20, gap: 12 },
@@ -236,7 +237,7 @@ const useStyles = createStyles((theme) => {
       minWidth: 0,
       maxWidth: BOARD_MAX,
       aspectRatio: 1,
-      borderRadius: 12,
+      borderRadius: theme.radius.inset,
       overflow: 'hidden',
     },
     heading: {
@@ -279,14 +280,14 @@ const useStyles = createStyles((theme) => {
       backgroundColor: theme.colors.brand,
     },
     number: {
-      fontFamily: theme.typography.bold,
+      ...theme.typography.bold,
       fontSize: 14,
       color: theme.colors.inkMuted,
     },
     activeNumber: { color: theme.colors.brandText },
     words: { flex: 1, minWidth: 0 },
     name: {
-      fontFamily: theme.typography.bold,
+      ...theme.typography.bold,
       fontSize: 16,
       lineHeight: 22,
       color: theme.colors.ink,

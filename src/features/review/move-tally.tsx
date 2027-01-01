@@ -91,19 +91,19 @@ const useStyles = createStyles((theme) => ({
   badge: { width: 36, alignItems: 'center' },
   head: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 12,
     letterSpacing: 0.7,
     textTransform: 'uppercase',
   },
   label: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   value: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 20,
     fontVariant: ['tabular-nums'],
   },

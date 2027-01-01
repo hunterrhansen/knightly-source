@@ -101,6 +101,7 @@ export function RootNavigator() {
           <Stack.Screen name="games/[gameId]" />
           <Stack.Screen name="practice" />
           <Stack.Screen name="review/[gameId]" />
+          <Stack.Screen name="analysis" />
           <Stack.Screen name="connect-games" />
           <Stack.Screen name="watch" />
           <Stack.Screen name="master-study" />

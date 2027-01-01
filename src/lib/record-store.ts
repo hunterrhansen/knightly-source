@@ -92,6 +92,19 @@ export const recordStore: RecordStore = {
       );
     });
   },
+  async rework(owner, facts) {
+    const db = await open();
+    await db.withExclusiveTransactionAsync(async (transaction) => {
+      for (const game of facts)
+        await transaction.runAsync(
+          "update records set facts = ? where owner = ? and kind = 'game' and id = ? and json_extract(facts, '$.version') < ?",
+          JSON.stringify(game),
+          owner,
+          game.key,
+          game.version,
+        );
+    });
+  },
   async game(owner, id) {
     const db = await open();
     const row = await db.getFirstAsync<{ data: string }>(

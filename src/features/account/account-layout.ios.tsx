@@ -44,7 +44,7 @@ export function AccountLayout({
               <Text
                 modifiers={[
                   font({
-                    family: 'Nunito-SemiBold',
+                    weight: 'medium',
                     size: 14,
                     textStyle: 'footnote',
                   }),

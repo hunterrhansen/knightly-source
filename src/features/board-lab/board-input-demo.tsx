@@ -36,7 +36,7 @@ const useStyles = createStyles((theme) => ({
   root: { gap: theme.spacing.md },
   label: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
 }));

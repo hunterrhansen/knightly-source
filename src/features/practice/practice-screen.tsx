@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   StyleSheet as NativeStyleSheet,
@@ -13,6 +13,8 @@ import type { BoardProps } from '../../chess/board';
 import { principleLabels } from '../../chess/mistake-layers';
 import { mistakeName, tacticNames } from '../../chess/tactics';
 import { invalidateAccount } from '../../lib/account-queries';
+import { type AnalysisStart, openAnalysis } from '../../lib/analysis-start';
+import { useSessionScope } from '../../lib/auth/session-boundary';
 import { deckGrowth } from '../../lib/deck-growth';
 import { answerHaptic } from '../../lib/haptics';
 import {
@@ -39,7 +41,7 @@ import {
   SkeletonLine,
   useLoadingCoach,
   useMissCount,
-  usePressSquish,
+  usePressSink,
   useSessionTime,
   VerdictSheet,
 } from '../../ui';
@@ -54,7 +56,8 @@ import {
 import { type Badge, badgeAbout, type Source, sourceAbout } from './badge-copy';
 import { HideCard } from './hide-card';
 import { useLessonIntro } from './lesson-intro';
-import { LineSteps } from './line-steps';
+import { AnalyseButton, LineSteps } from './line-steps';
+import { puzzleAnalysis } from './practice-analysis';
 import { heldBoard, practiceBoard } from './practice-board';
 import { practiceProgress } from './practice-progress';
 import { challengeEnd, practiceResults } from './practice-results';
@@ -128,6 +131,8 @@ export function PracticeScreen({
       ),
   );
   const end = useSessionEnd(state.phase === 'complete');
+  const { scope } = useSessionScope();
+  const focused = useIsFocused();
   return (
     <PracticeLayout
       session={session}
@@ -138,6 +143,8 @@ export function PracticeScreen({
       challenge={challenge}
       end={end}
       canHide
+      onAnalyse={(start) => openAnalysis(scope, start)}
+      covered={!focused}
       // Tonight's watch, and an extra watch another: seen from the castle wall.
     />
   );
@@ -155,6 +162,8 @@ export function PracticeLayout({
   challenge = false,
   end,
   canHide = false,
+  onAnalyse,
+  covered = false,
 }: {
   session: PracticeSession;
   state: PracticeState;
@@ -169,6 +178,10 @@ export function PracticeLayout({
   /** "Don't show this again" in a card's verdict: it saves to the account,
    * so only the signed-in screen offers it (not the Storybook preview). */
   canHide?: boolean;
+  /** Opens the analysis board on an answered position. */
+  onAnalyse?: (start: AnalysisStart) => void;
+  /** Another screen is on top, with the arrow keys its own. */
+  covered?: boolean;
   /** The lesson seen from the castle wall (the watch's frame). */
   watch?: boolean;
 }) {
@@ -236,7 +249,9 @@ export function PracticeLayout({
   const showWhy = topMoves !== undefined && whyFor === e?.positionId;
   const solved = phase === 'answered' && passed(e?.quality);
   const line = phase === 'answered' ? e?.line : undefined;
-  useStepKeys(Boolean(line), session.step);
+  useStepKeys(Boolean(line) && !covered, session.step);
+  const analysis = onAnalyse && puzzleAnalysis(state);
+  const analyse = analysis && (() => onAnalyse(analysis));
 
   // Success and error haptics, once per answer.
   const attemptId = e?.attempt?.attemptId;
@@ -336,7 +351,9 @@ export function PracticeLayout({
             ? { label: 'Find your move', onPress: session.findMove }
             : { label: 'Continue', onPress: () => void session.next() }
         }
-      />
+      >
+        {analyse && <AnalyseButton onPress={analyse} />}
+      </VerdictSheet>
     ) : phase === 'answered' && e ? (
       <VerdictSheet
         fill={filled}
@@ -390,14 +407,15 @@ export function PracticeLayout({
             playing={e.candidate?.uci}
             onPlay={session.playCandidate}
           />
+        ) : line ? (
+          <LineSteps
+            view={e.view ?? line.uci.length}
+            san={line.san}
+            onStep={session.step}
+            onAnalyse={analyse}
+          />
         ) : (
-          line && (
-            <LineSteps
-              view={e.view ?? line.uci.length}
-              san={line.san}
-              onStep={session.step}
-            />
-          )
+          analyse && <AnalyseButton onPress={analyse} />
         )}
         {canHide && card && !card.unannounced && !showWhy && (
           <HideCard gameId={card.game_id} ply={card.ply} />
@@ -496,7 +514,7 @@ export function PracticeLayout({
   const explaining = explained?.item === shown ? explained?.label : undefined;
   const explain = (label: 'badge' | 'source') =>
     setExplained(explaining === label ? undefined : { item: shown, label });
-  const squish = usePressSquish({ squash: tokens.motion.squash.control });
+  const sink = usePressSink();
   // A family puzzle: the tactic of the position just solved, somewhere else. Saying so is
   // what makes it read as deliberate rather than as a random puzzle.
   const sameIdea = shownItem?.kind === 'puzzle' && !!shownItem.family;
@@ -583,10 +601,10 @@ export function PracticeLayout({
       hitSlop={6}
       style={styles.badge}
       onPress={() => explain('badge')}
-      onPressIn={squish.onPressIn}
-      onPressOut={squish.onPressOut}
+      onPressIn={sink.onPressIn}
+      onPressOut={sink.onPressOut}
     >
-      <Animated.View style={[styles.label, squish.style]}>
+      <Animated.View style={[styles.label, sink.style]}>
         <View style={styles.labelIcon}>
           <ActionIcon
             name={safety ? 'check' : 'best'}
@@ -638,15 +656,6 @@ export function PracticeLayout({
       // An error fills the screen on its own: no board to keep still under it,
       // so the plaque takes the height its reason needs instead of clipping it.
       lines={phase === 'error' ? undefined : 2}
-      tone={
-        intro
-          ? intro.tone
-          : phase === 'wrong' || (threatShown && !e?.threat?.correct)
-            ? 'wrong'
-            : solved || threatShown
-              ? 'right'
-              : 'plain'
-      }
     />
   );
   const coach = (
@@ -915,7 +924,7 @@ const useStyles = createStyles((theme) => ({
   labelIcon: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.sky,
@@ -930,10 +939,8 @@ const useStyles = createStyles((theme) => ({
   labelText: {
     flexShrink: 1,
     color: theme.colors.sky,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
-    letterSpacing: 0.7,
-    textTransform: 'uppercase',
   },
   meta: {
     flexDirection: 'row',
@@ -949,17 +956,17 @@ const useStyles = createStyles((theme) => ({
   },
   muted: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   tag: {
     overflow: 'hidden',
-    borderRadius: theme.radius.control,
+    borderRadius: 6,
     backgroundColor: theme.colors.surfaceMuted,
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: 2,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
   summary: { gap: theme.spacing.md },

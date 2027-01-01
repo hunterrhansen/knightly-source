@@ -13,7 +13,8 @@ refutation and is not part of this slice.
 ## Verdict sheet
 
 The shared `VerdictSheet` replaces the action bar while an answer's outcome is
-on screen. It never resizes the board.
+on screen. It never resizes the board. The sheet is a neutral raised panel; the
+colour below is its badge's and title's.
 
 | Outcome | Sheet | Primary | Secondary |
 | --- | --- | --- | --- |
@@ -47,8 +48,8 @@ on screen. It never resizes the board.
   read-only with its label, meta line, progress and a disabled action bar, so
   nothing shifts; then it morphs into the new one (nearby pieces slide, the
   rest fade). The sheet rises from the bottom edge and fades as the next
-  position arrives; the coach bubble's words cross-fade and its border eases
-  between tones; the session summary fades in.
+  position arrives; the coach bubble's words cross-fade (it has no
+  coloured border: the sheet carries the verdict); the session summary fades in.
 - Saving, uncertain-save, error and complete states keep their existing
   action bars. The sheet is announced politely once.
 
@@ -82,8 +83,8 @@ replay, the daily lesson's steps and game review all use the shared
 - **Miss.** The current segment shakes once (360 ms, ±5 pt) and the run label
   leaves. Nothing moves back or changes colour; a missed item comes back as
   before.
-- **Almost there.** With two items or fewer left, the current segment's
-  outline turns gold and glows softly (1.4 s loop).
+- **Almost there.** With two items or fewer left, the current segment
+  glows gold softly (1.4 s loop).
 - **Complete.** The last fill lands and one sweep runs across the whole bar,
   with a success haptic.
 - **Reduced motion** fills instantly and keeps colours, labels and haptics: no
@@ -186,7 +187,7 @@ single row with the title inline at the native 20 pt between icon buttons. Tab
 root pages keep their large titles.
 
 Above the coach bubble, a puzzle shows its rating as a lesson label (icon
-disc plus caps text, sky blue: "RATED 1200"), as Duolingo marks "HARD PUZZLE".
+tile plus sentence-case text, sky blue: "Rated 1200").
 A redo shows "ONE MORE GO" in gold instead. The rating no longer appears in the
 meta line under the board.
 

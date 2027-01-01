@@ -34,9 +34,9 @@ The last beat's button is the session's exit: **Done**.
 
 - Title ("Practice complete", "Review complete") and a coach line beside the
   brand mark, chosen from the numbers (no praise for a session of misses).
-- Up to three **stat cards** side by side. Each card has a coloured header band
-  with a caps label, over a surface-coloured inner panel with an icon and the
-  value, with a 2 dp border in the band colour:
+- Up to three **stat cards** side by side. Each card is a raised neutral
+  panel: a quiet sentence-case label over an icon and the value, both in the
+  card's colour:
 
   | Card | Colour | Value |
   | --- | --- | --- |

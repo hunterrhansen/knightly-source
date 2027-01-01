@@ -61,7 +61,7 @@ const useStyles = createStyles((theme) => ({
   accessory: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   value: {
     flexShrink: 1,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.inkMuted,
   },

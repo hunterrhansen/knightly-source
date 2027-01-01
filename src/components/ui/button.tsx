@@ -8,19 +8,19 @@ import {
 } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { pressHaptic } from '../../lib/haptics';
+import { bevel, focusRing, ownFocusRing } from '../../theme/bevel';
 import { createStyles, useTheme } from '../../theme/theme';
-import { tokens } from '../../theme/tokens';
 import { ActionIcon, type ActionIconName } from './action-icon';
-import { usePressSquish } from './press-squish';
+import { pressShade, usePressSink } from './press-sink';
 import { useShortcut } from './use-shortcut';
 
 export type ButtonVariant = 'primary' | 'gold' | 'secondary' | 'text' | 'ghost';
 
 /**
  * The app's one button. Every labelled action uses it, so they all share the
- * same press: a soft haptic on touch-down and the squash-and-stretch spring.
- * Primary and secondary sit on a ledge the face drops onto; text has no
- * ledge or fill, for quiet alternatives such as "Not now" or "See details";
+ * same press: a soft haptic on touch-down as the face sinks a point and darkens.
+ * Primary and secondary have a soft bevel; text has no fill, for quiet
+ * alternatives such as "Not now" or "See details";
  * ghost is the same in quiet ink, for a bar's side actions beside its primary.
  * Gold is a primary for the one urgent moment: saving a streak at risk.
  */
@@ -62,14 +62,10 @@ export function Button({
   const [focused, setFocused] = useState(false);
   const text = variant === 'text' || variant === 'ghost';
   const stacked = !!icon && iconPlacement === 'top';
-  const squish = usePressSquish(
-    text
-      ? { squash: tokens.motion.squash.surface }
-      : { drop: tokens.layout.ledge },
-  );
+  const sink = usePressSink();
   const ink =
     variant === 'primary'
-      ? theme.colors.onBrand
+      ? theme.onPrimary
       : variant === 'gold'
         ? theme.colors.onGold
         : variant === 'text'
@@ -88,41 +84,54 @@ export function Button({
       onPress={onPress}
       onPressIn={() => {
         pressHaptic();
-        squish.onPressIn();
+        sink.onPressIn();
       }}
-      onPressOut={squish.onPressOut}
+      onPressOut={sink.onPressOut}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      style={[
-        styles.ledge(variant),
-        paint && { backgroundColor: paint.ledge },
-        disabled && styles.disabled,
-        style,
-      ]}
+      style={[ownFocusRing, disabled && styles.disabled, style]}
     >
       <Animated.View
         style={[
           styles.face(variant),
-          paint && { backgroundColor: paint.fill, borderColor: paint.edge },
+          paint &&
+            bevel({
+              top: paint.fill,
+              bottom: paint.fill,
+              light: 'rgba(255, 255, 255, 0.25)',
+              dark: paint.ledge,
+            }),
           stacked && styles.stackedFace,
           focused && styles.focused,
-          squish.style,
+          sink.style,
         ]}
       >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            text ? pressShade.flat : pressShade.raised,
+            styles.shade,
+            sink.shade,
+          ]}
+        />
         <View style={[styles.content, stacked && styles.stackedContent]}>
           {icon && iconPlacement !== 'end' && (
-            <ActionIcon name={icon} color={ink} />
+            <ActionIcon name={icon} color={ink} plain={!text} />
           )}
           <Text
             style={[
-              styles.label(textScale * (stacked ? 0.875 : 1)),
+              styles.label(
+                variant,
+                textScale * (stacked ? 0.875 : 1),
+                stacked || !!paint,
+              ),
               { color: ink },
             ]}
           >
             {children}
           </Text>
           {icon && iconPlacement === 'end' && (
-            <ActionIcon name={icon} color={ink} />
+            <ActionIcon name={icon} color={ink} plain={!text} />
           )}
         </View>
       </Animated.View>
@@ -131,41 +140,20 @@ export function Button({
 }
 
 const useStyles = createStyles((theme) => ({
-  ledge: (variant: ButtonVariant) => ({
-    backgroundColor:
-      variant === 'primary'
-        ? theme.colors.brandLedge
-        : variant === 'gold'
-          ? theme.colors.goldLedge
-          : variant === 'secondary'
-            ? theme.colors.line
-            : 'transparent',
-    borderRadius: theme.radius.control,
-    paddingBottom:
-      variant === 'text' || variant === 'ghost' ? 0 : theme.layout.ledge,
-  }),
-  face: (variant: ButtonVariant) => ({
-    flexGrow: 1,
-    minHeight: theme.layout.minControl,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal:
-      variant === 'text' || variant === 'ghost'
-        ? theme.spacing.md
-        : theme.spacing.lg,
-    borderRadius: theme.radius.control,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor:
-      variant === 'primary'
-        ? theme.colors.brand
-        : variant === 'gold'
-          ? theme.colors.gold
-          : variant === 'secondary'
-            ? theme.colors.surfaceMuted
-            : 'transparent',
-    borderWidth: 2,
-    borderColor: 'transparent',
-  }),
+  face: (variant: ButtonVariant) => {
+    const text = variant === 'text' || variant === 'ghost';
+    return {
+      flexGrow: 1,
+      minHeight: text ? theme.layout.minControl : theme.layout.buttonMin,
+      paddingVertical: theme.spacing.sm,
+      paddingHorizontal: text ? theme.spacing.md : theme.spacing.lg,
+      borderRadius: theme.radius.control,
+      alignItems: 'center',
+      justifyContent: 'center',
+      ...(text ? null : bevel(theme.bevels[variant])),
+    };
+  },
+  shade: { borderRadius: theme.radius.control },
   stackedFace: {
     minHeight: 56,
     paddingVertical: theme.spacing.xs,
@@ -177,11 +165,23 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.sm,
   },
   stackedContent: { flexDirection: 'column', gap: 2 },
-  focused: { borderColor: theme.colors.focus },
+  focused: focusRing(theme.colors.focus),
   disabled: { opacity: 0.5 },
-  label: (scale: number) => ({
-    fontFamily: theme.typography.bold,
-    fontSize: theme.typography.size.body * scale,
+  // Primary and gold labels are larger: white on the green needs the size.
+  label: (variant: ButtonVariant, scale: number, plain: boolean) => ({
+    // Small stacked labels read better in the text font.
+    ...(plain || variant === 'text' || variant === 'ghost'
+      ? theme.typography.bold
+      : theme.typography.heading),
+    fontSize:
+      (!plain && (variant === 'primary' || variant === 'gold')
+        ? theme.typography.size.button
+        : theme.typography.size.body) * scale,
     textAlign: 'center',
+    ...(variant === 'primary' && {
+      textShadowColor: 'rgba(0, 0, 0, 0.25)',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 0,
+    }),
   }),
 }));

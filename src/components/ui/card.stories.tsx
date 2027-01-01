@@ -17,7 +17,7 @@ const useStyles = createStyles((theme) => ({
   roomy: { minHeight: 320 },
   meta: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   columns: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.md },

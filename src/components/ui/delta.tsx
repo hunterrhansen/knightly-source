@@ -63,7 +63,7 @@ export function Delta({
 const useStyles = createStyles((theme) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   text: (size: 'small' | 'body') => ({
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize:
       size === 'small'
         ? theme.typography.size.eyebrow

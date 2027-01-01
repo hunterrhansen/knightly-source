@@ -26,12 +26,12 @@ export function MainLayout(_props: { preview?: boolean }) {
       labelVisibilityMode="labeled"
       labelStyle={{
         default: {
-          fontFamily: theme.typography.bold,
+          ...theme.typography.bold,
           fontSize: 11,
           color: theme.colors.inkMuted,
         },
         selected: {
-          fontFamily: theme.typography.bold,
+          ...theme.typography.bold,
           fontSize: 11,
           color: theme.colors.ink,
         },

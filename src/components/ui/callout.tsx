@@ -52,9 +52,9 @@ const useStyles = createStyles((theme) => ({
   text: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },
-  strong: { color: theme.colors.brandText, fontFamily: theme.typography.bold },
+  strong: { color: theme.colors.brandText, ...theme.typography.bold },
 }));

@@ -395,12 +395,12 @@ const useStyles = createStyles((theme) => ({
   },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   count: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 12,
   },
   weekdays: {
@@ -412,7 +412,7 @@ const useStyles = createStyles((theme) => ({
     width: DOT,
     textAlign: 'center',
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 11,
   },
   week: {

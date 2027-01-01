@@ -17,12 +17,12 @@ const useStyles = createStyles((theme) => ({
   },
   heading: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   icon: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.title,
   },
   largeTitle: { fontSize: theme.typography.size.title * 1.5 },

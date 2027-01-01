@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Button } from './button';
 
 const meta = {
-  title: 'UI/Solid ledge button',
+  title: 'UI/Button',
   component: Button,
   args: { children: 'Continue learning', onPress: () => {} },
   decorators: [
@@ -17,6 +17,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
+export const Gold: Story = { args: { variant: 'gold' } };
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Disabled: Story = { args: { disabled: true } };
 export const DoubleText: Story = { args: { textScale: 2 } };

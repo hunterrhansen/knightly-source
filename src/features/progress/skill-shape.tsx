@@ -128,7 +128,7 @@ export function SkillShape({
 const useStyles = createStyles((theme) => ({
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },
@@ -156,7 +156,7 @@ const useStyles = createStyles((theme) => ({
   focusText: { flex: 1, minWidth: 0, gap: 2 },
   focusTitle: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     lineHeight: theme.typography.lineHeight.body,
   },
@@ -165,7 +165,7 @@ const useStyles = createStyles((theme) => ({
   lockedTitle: {
     textAlign: 'center',
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     lineHeight: theme.typography.lineHeight.body,
   },

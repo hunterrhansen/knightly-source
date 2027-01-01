@@ -73,7 +73,7 @@ export {
   PointsFlightProvider,
 } from '../components/ui/points-flight';
 export { PositionThumbnail } from '../components/ui/position-thumbnail';
-export { usePressSquish } from '../components/ui/press-squish';
+export { usePressSink } from '../components/ui/press-sink';
 export { ProgressBar } from '../components/ui/progress-bar';
 export { Sparkles, useRewardMoment } from '../components/ui/reward-effects';
 export { Screen } from '../components/ui/screen';

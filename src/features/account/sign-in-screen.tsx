@@ -137,9 +137,8 @@ const useStyles = createStyles((theme) => ({
     justifyContent: 'center',
     gap: 10,
   },
-  // The original sign-in sets the wordmark and headline in Nunito.
   wordmark: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.wordmark,
     fontSize: 32,
     color: theme.colors.ink,
   },
@@ -155,20 +154,20 @@ const useStyles = createStyles((theme) => ({
     borderColor: theme.colors.line,
   },
   title: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.heading,
     fontSize: 26,
     color: theme.colors.ink,
     textAlign: 'center',
   },
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 17,
     lineHeight: 25,
     color: theme.colors.inkMuted,
     textAlign: 'center',
   },
   cardTitle: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.heading,
     fontSize: 20,
     color: theme.colors.ink,
     textAlign: 'center',
@@ -177,19 +176,19 @@ const useStyles = createStyles((theme) => ({
   privacy: {
     alignSelf: 'center',
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     minHeight: 44,
     paddingVertical: 12,
   },
   link: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     minHeight: 44,
     paddingVertical: 12,
   },
   launchLink: {
     color: theme.colors.onBrand,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     minHeight: 44,
     paddingVertical: 12,
   },

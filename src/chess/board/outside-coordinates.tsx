@@ -45,7 +45,7 @@ const useStyles = createStyles((theme) => ({
     textAlign: 'center',
     textAlignVertical: 'center',
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 11,
     lineHeight: theme.spacing.md,
   },

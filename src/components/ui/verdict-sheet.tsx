@@ -26,8 +26,9 @@ export const praiseFor = (seed: string) =>
     [...seed].reduce((sum, c) => sum + c.charCodeAt(0), 0) % praise.length
   ] ?? 'Great find!';
 
-/** A lesson answer's verdict, pinned under the board: green when right, red
- * when not, with the step's two actions. */
+/** A lesson answer's verdict, pinned under the board: a neutral
+ * panel whose badge and title are green when right and red when not, with the
+ * step's two actions. */
 export function VerdictSheet({
   tone,
   badge = true,
@@ -84,7 +85,6 @@ export function VerdictSheet({
       style={[
         styles.sheet,
         fill && styles.filled,
-        wrong ? styles.wrongBorder : styles.rightBorder,
         {
           paddingLeft: insets.left + 16,
           paddingRight: insets.right + 16,
@@ -92,15 +92,6 @@ export function VerdictSheet({
         },
       ]}
     >
-      {/* A solid base under the tint: the sheet covers the bar beneath it. */}
-      <View
-        pointerEvents="none"
-        style={[
-          styles.tint,
-          fill && styles.square,
-          wrong ? styles.wrongTint : styles.rightTint,
-        ]}
-      />
       <View
         style={[styles.inner, fill ? styles.innerFill : { minHeight: reserve }]}
       >
@@ -184,9 +175,10 @@ export function VerdictSheet({
 
 const useStyles = createStyles((theme) => ({
   sheet: {
-    backgroundColor: theme.colors.page,
-    paddingTop: theme.spacing.sm + 4,
-    borderTopWidth: 2,
+    backgroundColor: theme.colors.raised,
+    boxShadow:
+      'inset 0px 1px 0px rgba(255, 255, 255, 0.09), 0px -4px 12px rgba(0, 0, 0, 0.25)',
+    paddingTop: theme.spacing.sm + 6,
     borderTopLeftRadius: theme.radius.panel,
     borderTopRightRadius: theme.radius.panel,
   },
@@ -205,20 +197,6 @@ const useStyles = createStyles((theme) => ({
     borderTopLeftRadius: 0,
     borderTopRightRadius: 0,
   },
-  square: { borderTopLeftRadius: 0, borderTopRightRadius: 0 },
-  rightBorder: { borderColor: theme.colors.brand },
-  wrongBorder: { borderColor: theme.boardAnnotations.danger },
-  tint: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
-    borderTopLeftRadius: theme.radius.panel,
-    borderTopRightRadius: theme.radius.panel,
-  },
-  rightTint: { backgroundColor: 'rgba(108, 194, 58, 0.16)' },
-  wrongTint: { backgroundColor: 'rgba(255, 107, 94, 0.14)' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -227,27 +205,27 @@ const useStyles = createStyles((theme) => ({
   },
   chip: {
     overflow: 'hidden',
-    borderRadius: 999,
-    backgroundColor: theme.colors.surface,
+    borderRadius: 6,
+    backgroundColor: theme.colors.sunken,
   },
   points: {
     paddingHorizontal: 10,
     paddingVertical: 2,
     color: theme.colors.goldText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 16,
   },
   bonus: {
     paddingHorizontal: 10,
     paddingVertical: 3,
     color: theme.colors.flame,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 13,
   },
   badge: {
     width: 28,
     height: 28,
-    borderRadius: 14,
+    borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -255,25 +233,25 @@ const useStyles = createStyles((theme) => ({
   wrongBadge: { backgroundColor: theme.colors.dangerText },
   title: {
     flex: 1,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
   },
   rightTitle: { color: theme.colors.brandText },
   wrongTitle: { color: theme.colors.dangerText },
   eval: {
     overflow: 'hidden',
-    borderRadius: 8,
-    backgroundColor: theme.colors.surface,
+    borderRadius: 6,
+    backgroundColor: theme.colors.sunken,
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: 2,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     fontVariant: ['tabular-nums'],
   },
   body: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
   },

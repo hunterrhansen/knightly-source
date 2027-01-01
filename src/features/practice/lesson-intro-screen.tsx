@@ -56,7 +56,6 @@ export function LessonIntroScreen() {
                 ? 'This lesson has nothing to show yet. Its positions come in practice.'
                 : '')
             }
-            tone={view?.tone ?? 'plain'}
             lines={2}
           />
         }

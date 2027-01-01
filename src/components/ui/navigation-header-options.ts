@@ -11,7 +11,7 @@ export function useNavigationHeaderOptions() {
     headerTintColor: theme.colors.brandText,
     headerShadowVisible: false,
     headerTitleStyle: {
-      fontFamily: theme.typography.heading,
+      ...theme.typography.heading,
       fontSize: 20,
       color: theme.colors.ink,
     },

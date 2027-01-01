@@ -75,19 +75,19 @@ const useStyles = createStyles((theme) => ({
   san: {
     minWidth: 44,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   chip: {
     minWidth: 40,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
   reason: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
 }));

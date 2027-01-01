@@ -209,7 +209,7 @@ the learner continues until the line ends. A wrong move anywhere fails the
 position. Show Solution replays the whole line from the start at about 800 ms
 per move. Continue, Try again and Find your move sit over Hint, so
 for one second after the position they open becomes playable it ignores
-presses; a repeated press must not save a position as assisted unseen. After a solve or reveal, `‹` `›` buttons step through the line; on
+presses; a repeated press must not save a position as assisted unseen. After a solve or reveal, `‹` `›` buttons step through the line, with **Analyse** beside them ([analysis board](2026-10-22-line-exploration-design.md#analysis-board)); on
 web the Left/Right arrow keys do too, unless the board's square focus or a text
 field already handled them. Native has no app-wide hardware key events without
 a native module, so native hardware keyboards use the buttons.

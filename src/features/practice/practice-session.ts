@@ -153,7 +153,8 @@ export type Exercise = {
 export type PracticeState = LessonState<Exercise, Phase> & {
   deck?: Deck;
 };
-const itemKey = (item: PracticeItem) =>
+/** Names an item, whichever session serves it. */
+export const itemKey = (item: PracticeItem) =>
   item.kind === 'card'
     ? `${item.game_id}:${item.ply}`
     : item.kind === 'question'

@@ -226,13 +226,13 @@ const useStyles = createStyles((theme) => ({
   remindText: { flex: 1, gap: 2 },
   remindTitle: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 16,
     lineHeight: 22,
   },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: 20,
   },

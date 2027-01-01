@@ -248,7 +248,8 @@ describe('practice on the device', () => {
   beforeEach(() => {
     jest.useFakeTimers({
       now: new Date('2026-12-12T18:00:00Z'),
-      doNotFake: ['setImmediate', 'queueMicrotask', 'nextTick'],
+      // Sync and renaming let the app breathe between games with a timeout.
+      doNotFake: ['setImmediate', 'queueMicrotask', 'nextTick', 'setTimeout'],
     });
   });
   afterEach(() => jest.useRealTimers());
@@ -496,18 +497,40 @@ describe('practice on the device', () => {
     const saved = await store.open('a');
     const [facts] = saved.facts;
     if (!facts) throw new Error('No game was saved.');
+    let read = () => {};
+    const reading = new Promise<void>((resolve) => {
+      read = resolve;
+    });
     const reopened = createSavedRecords({
       owner: 'a',
       store: {
         ...store,
         open: async () => ({
           ...saved,
-          facts: [{ ...facts, version: 3, patterns: { 1: 'pin' }, sides: {} }],
+          // As build 78 saved it, before there were sides, moments or stats.
+          facts: [
+            {
+              ...facts,
+              version: 2,
+              patterns: { 1: 'pin' },
+              sides: undefined,
+              phases: undefined,
+              moments: undefined,
+              stats: undefined,
+            } as unknown as typeof facts,
+          ],
         }),
+        game: (owner, id) => reading.then(() => store.game(owner, id)),
       },
       fetchPage: offline,
     });
     const api = createSavedApi(reopened, () => true);
+    const renamed = new Promise<void>((resolve) => reopened.subscribe(resolve));
+    // Today opens on the old name instead of waiting for every game.
+    expect((await api.dailyReview()).lesson.total).toBeGreaterThan(0);
+    expect((await reopened.library()).games[0]?.patterns).toEqual({ 1: 'pin' });
+    read();
+    await renamed;
     // The solution takes the loose knight, so that is what was missed.
     expect((await api.deck()).card).toMatchObject({
       pattern: 'hangingPiece',

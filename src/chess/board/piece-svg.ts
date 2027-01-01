@@ -1,7 +1,22 @@
 import type { Color, PieceSymbol } from 'chess.js';
+import type { Preferences } from '../../theme/preferences';
 import { tokens } from '../../theme/tokens';
 import { cburnettPieces } from './cburnett-art';
-import { pieceBodies, pieceDetails, type Shape } from './piece-art';
+import {
+  type PieceArt,
+  pieceBodies,
+  pieceDetails,
+  type Shape,
+} from './piece-art';
+import { celticPieces } from './piece-sets/celtic';
+import { chessnutPieces } from './piece-sets/chessnut';
+import { cookePieces } from './piece-sets/cooke';
+import { giocoPieces } from './piece-sets/gioco';
+import { maestroPieces } from './piece-sets/maestro';
+import { papercutPieces } from './piece-sets/papercut';
+import { rhosgfxPieces } from './piece-sets/rhosgfx';
+import { spatialPieces } from './piece-sets/spatial';
+import { stauntyPieces } from './piece-sets/staunty';
 
 const shapeMarkup = (shape: Shape) => {
   switch (shape.type) {
@@ -33,7 +48,21 @@ function knightlySvg(kind: PieceSymbol, color: Color) {
 }
 
 /** The piece artwork sets the board can draw. */
-export type PieceSet = 'knightly' | 'cburnett';
+export type PieceSet = Preferences['pieces'];
+
+/** Every set but Knightly, which is drawn from its own geometry. */
+export const pieceSets: Record<Exclude<PieceSet, 'knightly'>, PieceArt> = {
+  staunty: stauntyPieces,
+  gioco: giocoPieces,
+  cooke: cookePieces,
+  maestro: maestroPieces,
+  celtic: celticPieces,
+  spatial: spatialPieces,
+  rhosgfx: rhosgfxPieces,
+  chessnut: chessnutPieces,
+  papercut: papercutPieces,
+  cburnett: cburnettPieces,
+};
 
 /**
  * Piece art as SVG markup for canvas renderers.
@@ -43,7 +72,7 @@ export function pieceSvg(
   color: Color,
   set: PieceSet,
 ): string {
-  return set === 'cburnett'
-    ? cburnettPieces[color][kind]
-    : knightlySvg(kind, color);
+  return set === 'knightly'
+    ? knightlySvg(kind, color)
+    : pieceSets[set][color][kind];
 }

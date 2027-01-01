@@ -2,7 +2,7 @@
 
 Piece geometry and fixed side colors are adapted from Hunter Hansen’s Knightly: `../knightly/mobile/src/components/piece.tsx` and `../knightly/web/src/styles/tokens.css`. The source MIT notice is preserved as `knightly-MIT.txt`. Only artwork geometry and colors are carried over; rendering and theme code are owned here.
 
-Fredoka 600, Nunito 600 and Nunito 800 TTFs are copied from the sibling app’s installed `@expo-google-fonts/fredoka` and `@expo-google-fonts/nunito` packages. Their original SIL Open Font License notices are preserved beside this file.
+The Fredoka 600 TTF is copied from the sibling app’s installed `@expo-google-fonts/fredoka` package, and the Figtree 800 TTF from `@expo-google-fonts/figtree` 0.4.1. Their original SIL Open Font License notices are preserved beside this file.
 
 The inspected Expo default SDK 57 scaffold carries the Expo MIT notice, preserved as `expo-template-MIT.txt`.
 
@@ -44,6 +44,24 @@ Classic board pieces (`src/chess/board/cburnett-art.ts`) are Colin M.L. Burnett'
 normalized to attribute-only SVG markup without changing the artwork; that file
 and any derivative remain under CC BY-SA 3.0 with this attribution.
 
+Nine more board sets (`src/chess/board/piece-sets/`) come from Lichess
+(the piece folder under `public/` in <https://github.com/lichess-org/lila>, commit `eb421c6`), with
+authors and licences as listed in its `COPYING.md`. They were normalized to
+attribute-only SVG markup without redrawing; each file stays under its licence.
+
+| Set | Author | Licence |
+| --- | --- | --- |
+| `staunty` (default), `gioco`, `maestro` | sadsnake1 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| `cooke` | [fejfar](https://github.com/fejfar) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| `celtic`, `spatial` | [Maurizio Monge](https://github.com/maurimo/chess-art) | [MIT](chess-art-MIT.txt) |
+| `rhosgfx` | [RhosGFX](https://rhosgfx.itch.io/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `chessnut` | [Alexis Luengas](https://github.com/LexLuengas/chessnut-pieces) | [Apache 2.0](chessnut-APACHE.txt) |
+| `papercut` | [Nikolay Anzarov](https://nikoichu.itch.io/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**The NC sets forbid commercial use.** Remove `staunty`, `gioco`, `maestro` and
+`cooke`, and choose another default, before Knightly charges, shows ads or is
+otherwise used commercially.
+
 Sounds in `assets/audio/` are built by `npm run sounds:generate`
 (`scripts/generate-board-sounds.mjs`). Feedback, the run-bonus coin cascade and
 the UI sounds (pop, tick, fanfare) are original Knightly audio synthesized in
@@ -78,7 +96,7 @@ Android's adaptive icon layers and the native splash tile
 (`assets/splash/launch-mark.png`) are rasterised from the brand-mark geometry
 (`src/components/ui/brand-mark-geometry.ts`, adapted from the original Knightly
 mark under the preserved [MIT notice](knightly-MIT.txt)) by
-`npm run brand:generate`. The icon's 2×2 green board is original Knightly work.
+`npm run brand:generate`. The icon's dark 2×2 board is original Knightly work.
 Regenerate them whenever that geometry or the brand colours change.
 The star shard reward (`assets/reward-art/star-shard.svg` and `.png`) is original
 Knightly art drawn in code (`src/components/kit/art/star-shard-art.ts`) and exported

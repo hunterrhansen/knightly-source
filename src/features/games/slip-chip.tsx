@@ -39,7 +39,7 @@ const useStyles = createStyles((theme) => {
     }),
     label: (tone: SlipTone) => ({
       color: inks[tone],
-      fontFamily: theme.typography.bold,
+      ...theme.typography.bold,
       fontSize: 12,
       lineHeight: 16,
     }),

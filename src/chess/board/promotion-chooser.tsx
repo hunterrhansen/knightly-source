@@ -133,7 +133,7 @@ const useStyles = createStyles((theme) => ({
   pressed: { backgroundColor: theme.colors.surfaceMuted },
   cancel: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 26,
   },
 }));

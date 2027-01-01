@@ -1,6 +1,7 @@
 import type { Preferences } from '../../theme/preferences';
 
-export type AppearanceChoice = keyof Preferences;
+// The analysis board's engine has its own switch there, not a setting here.
+export type AppearanceChoice = Exclude<keyof Preferences, 'analysisEngine'>;
 type Choice<K extends AppearanceChoice> = Readonly<{
   label: string;
   options: readonly Readonly<{ value: Preferences[K]; label: string }>[];
@@ -20,6 +21,15 @@ export const appearanceChoices: { [K in AppearanceChoice]: Choice<K> } = {
   pieces: {
     label: 'Pieces',
     options: [
+      { value: 'staunty', label: 'Staunty' },
+      { value: 'gioco', label: 'Gioco' },
+      { value: 'cooke', label: 'Cooke' },
+      { value: 'maestro', label: 'Maestro' },
+      { value: 'celtic', label: 'Celtic' },
+      { value: 'spatial', label: 'Spatial' },
+      { value: 'rhosgfx', label: 'RhosGFX' },
+      { value: 'chessnut', label: 'Chessnut' },
+      { value: 'papercut', label: 'Papercut' },
       { value: 'cburnett', label: 'Classic' },
       { value: 'knightly', label: 'Knightly' },
     ],

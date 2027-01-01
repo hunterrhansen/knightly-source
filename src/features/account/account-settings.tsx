@@ -241,7 +241,7 @@ export function AccountSettingsPanels({ section }: { section?: string }) {
 }
 const useStyles = createStyles((theme) => ({
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     lineHeight: 21,
     color: theme.colors.inkMuted,

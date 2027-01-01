@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { Pressable } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { pressHaptic } from '../../lib/haptics';
+import { bevel, focusRing, ownFocusRing } from '../../theme/bevel';
 import { createStyles, useTheme } from '../../theme/theme';
-import { tokens } from '../../theme/tokens';
 import { ActionIcon, type ActionIconName } from './action-icon';
-import { usePressSquish } from './press-squish';
+import { pressShade, usePressSink } from './press-sink';
 import { useShortcut } from './use-shortcut';
 
 export type IconButtonTone = 'ink' | 'muted' | 'brand';
 
 /**
  * The app's one icon-only button (✕, ‹ ›, the list toggle). It presses like
- * `Button`: a soft haptic on touch-down and the control squash. The target is
+ * `Button`: a soft haptic on touch-down and the same sink. The target is
  * at least 44 points whatever the glyph size, web shows the focus ring, and
  * the spoken label is required because there is no visible one.
  */
@@ -36,7 +36,7 @@ export function IconButton({
   iconSize?: number;
   /** A 44-point target instead of 48, for tight rows. */
   compact?: boolean;
-  /** `surface` sits the glyph on a rounded tile; otherwise it is bare and round. */
+  /** `surface` sits the glyph on a bevelled tile; otherwise it is bare and round. */
   backdrop?: 'none' | 'surface';
   /** Its web keyboard shortcut, as `aria-keyshortcuts` names it ("L"). */
   shortcut?: string;
@@ -45,7 +45,7 @@ export function IconButton({
   const keys = useShortcut(accessibilityLabel, shortcut);
   const { theme } = useTheme();
   const [focused, setFocused] = useState(false);
-  const squish = usePressSquish({ squash: tokens.motion.squash.control });
+  const sink = usePressSink();
   const color = {
     ink: theme.colors.ink,
     muted: theme.colors.inkMuted,
@@ -63,16 +63,24 @@ export function IconButton({
       onPress={onPress}
       onPressIn={() => {
         pressHaptic();
-        squish.onPressIn();
+        sink.onPressIn();
       }}
-      onPressOut={squish.onPressOut}
+      onPressOut={sink.onPressOut}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       style={[styles.target(compact), disabled && styles.disabled]}
     >
       <Animated.View
-        style={[styles.face(backdrop), focused && styles.focused, squish.style]}
+        style={[styles.face(backdrop), focused && styles.focused, sink.style]}
       >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            backdrop === 'surface' ? pressShade.raised : pressShade.flat,
+            styles.shade(backdrop),
+            sink.shade,
+          ]}
+        />
         <ActionIcon name={icon} size={iconSize} color={color} />
       </Animated.View>
     </Pressable>
@@ -81,6 +89,7 @@ export function IconButton({
 
 const useStyles = createStyles((theme) => ({
   target: (compact: boolean) => ({
+    ...ownFocusRing,
     width: compact ? 44 : theme.layout.minControl,
     height: compact ? 44 : theme.layout.minControl,
   }),
@@ -89,11 +98,11 @@ const useStyles = createStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: backdrop === 'surface' ? theme.radius.control : 999,
-    backgroundColor:
-      backdrop === 'surface' ? theme.colors.surface : 'transparent',
-    borderWidth: 2,
-    borderColor: 'transparent',
+    ...(backdrop === 'surface' && bevel(theme.bevels.secondary)),
   }),
-  focused: { borderColor: theme.colors.focus },
+  shade: (backdrop: 'none' | 'surface') => ({
+    borderRadius: backdrop === 'surface' ? theme.radius.control : 999,
+  }),
+  focused: focusRing(theme.colors.focus),
   disabled: { opacity: 0.3 },
 }));

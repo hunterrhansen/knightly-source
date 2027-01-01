@@ -13,12 +13,12 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.lg,
   },
   title: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.title,
     color: theme.colors.ink,
   },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
@@ -42,7 +42,7 @@ const useStyles = createStyles((theme) => ({
     borderRadius: theme.radius.control,
     color: theme.colors.ink,
     backgroundColor: theme.colors.surface,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
 }));

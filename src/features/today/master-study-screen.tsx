@@ -262,7 +262,7 @@ const useStyles = createStyles((theme) => ({
   hidden: { display: 'none' },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 23,
   },
   row: {

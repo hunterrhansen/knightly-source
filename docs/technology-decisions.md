@@ -98,9 +98,13 @@ account mutations, routes or feature state. Shared ownership boundaries include
 The board uses React Native views/SVG, Gesture Handler and Reanimated. Lichess and
 Chess.com are behavior references; never copy their code, artwork or sounds
 (see asset licenses).
-Knightly's cream/green identity, Fredoka and Nunito stay the default. Pieces
-default to the Classic set (Colin M.L. Burnett's CC BY-SA 3.0 cburnett pieces, as
-on Lichess), with Knightly artwork as an option; move sounds are
+Knightly's cream/green identity stays the default. Headings and raised buttons use
+Figtree ExtraBold (bundled, OFL), other text the device's own font, and the
+wordmark Fredoka. Chess Sans is Chess.com's own font; do not bundle it. Pieces
+default to Lichess's Staunty set, with eight more Lichess sets, Classic (Colin M.L.
+Burnett's CC BY-SA 3.0 cburnett pieces) and Knightly artwork as options. Staunty,
+Gioco, Cooke and Maestro are CC BY-NC-SA: they must go before any commercial use
+(see asset licenses); move sounds are
 Knightly-generated and played with `expo-audio` (playback only, no config plugin).
 Daily reminders use `expo-notifications` local scheduling only (no push); web has
 none. Expo auto-applies its plugin, which adds the iOS push entitlement, so

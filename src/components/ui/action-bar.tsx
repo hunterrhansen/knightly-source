@@ -36,7 +36,7 @@ export function ActionTiles({ children }: PropsWithChildren) {
 
 /** One action in the bar, on the shared Button so it presses like every
  * other. Side actions are ghosts with the icon over the label; the primary is
- * the wide ledge button, its forward arrow trailing the label. */
+ * the wide bevelled button, its forward arrow trailing the label. */
 export function ActionButton({
   icon,
   label,
@@ -92,7 +92,7 @@ export function ActionButton({
 }
 
 const useStyles = createStyles((theme) => ({
-  // No divider: the ledge buttons separate themselves, as Chess.com's do.
+  // No divider: the bevelled buttons separate themselves, as Chess.com's do.
   bar: {
     flexDirection: 'row',
     alignItems: 'center',

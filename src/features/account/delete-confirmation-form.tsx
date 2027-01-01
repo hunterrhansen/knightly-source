@@ -51,18 +51,18 @@ export function DeleteConfirmationForm({
 }
 const useStyles = createStyles((theme) => ({
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 16,
     color: theme.colors.ink,
   },
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     lineHeight: 21,
     color: theme.colors.inkMuted,
   },
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.dangerText,
   },

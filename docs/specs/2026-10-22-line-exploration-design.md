@@ -159,6 +159,47 @@ with an `AbortError`, so a late `bestmove` never answers the newer position.
   in the app on an iPhone, an Android build (no Android SDK on the Mac that
   built it), and the size it adds per ABI.
 
+## Analysis board
+
+Accepted 2026-12-31 and implemented; not checked on a phone. A free board on any
+game or answered puzzle (`src/features/analysis/`, route `/analysis`), as
+Lichess's analysis board and Chess.com's Analysis. It reuses this spec's tree,
+engine controller, eval bar and move lists through `review-api.ts`.
+
+- **Nothing is graded.** `AnalysisSession` only holds a tree in memory; it has no
+  API, so its moves cannot change grades, points, progress or saved answers.
+- **Opening it.** A screen calls `openAnalysis(scope, start)`
+  (`src/lib/analysis-start.ts`), which pushes the board over that screen. The
+  lesson or review stays mounted underneath with its keys and engine paused
+  (`covered`), so Back returns to the same place. What to open is kept per
+  account in memory; a web reload of `/analysis` goes Home.
+- **Games.** **Analyse** is on the summary (from the start of the game), in All
+  moves' header and on the notice of a game without analysis (from the move
+  shown). The main line is the game.
+- **Puzzles.** **Analyse** sits beside the verdict sheet's ‹ › steps once an
+  answer is right or the solution is shown, and on a threat question of its own
+  once answered (`puzzleAnalysis`). It is never offered after a miss, while
+  answering, or at a card's threat step. The main line is the solution.
+- **Unsolved review finds.** At the position of any find this review still asks,
+  the engine is off and the board takes no moves, behind **Show it · counts as
+  with help**, which marks the find helped (`ReviewSession.answerSeen`), even one
+  that has not come up yet. An engine line that reaches such a position stops
+  before its answer.
+- **Engine.** MultiPV 3 with the limits above. Each row is one line: its score,
+  first move and continuation; a tap plays the first move. The best-move arrow is
+  blue (green is hard to see on the board) and follows the Best move preference.
+  The **Engine** switch is remembered on the device (`analysisEngine`, on by
+  default). The search stops when the position changes, on switching off, in the
+  background and on leaving.
+- **Controls.** Start (the position it was opened at), Flip, Back and Forward; ← →
+  step, ↑ and Home go to Start, ↓ and End to the line's end, F flips, Esc leaves.
+  Lines you try are kept until the app closes; long-press deletes one.
+- **Layout.** Phones: eval bar and depth, board, three lines, move strip, bar.
+  Wide: the eval bar beside the board, player bands for a game, and the lines,
+  move table and controls in the panel.
+
+Not built: an empty board, pasted FEN or PGN, and sharing.
+
 ## Licence
 
 Stockfish is GPL-3.0, and the Expo module links it into the iOS and Android

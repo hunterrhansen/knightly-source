@@ -128,7 +128,7 @@ const useStyles = createStyles((theme) => ({
   group: { gap: theme.spacing.md },
   heading: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 22,
     lineHeight: 28,
     paddingTop: theme.spacing.sm,
@@ -141,7 +141,7 @@ const useStyles = createStyles((theme) => ({
   },
   total: {
     color: theme.colors.goldText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 32,
     lineHeight: 40,
     fontVariant: ['tabular-nums'],
@@ -150,7 +150,7 @@ const useStyles = createStyles((theme) => ({
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
 }));

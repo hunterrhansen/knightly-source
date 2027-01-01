@@ -134,18 +134,18 @@ const useStyles = createStyles((theme) => ({
   lead: {
     marginLeft: 2,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
   name: {
     flexShrink: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small + 1,
   },
   rating: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   // Chess.com: 3 px corners, the side's colour, the waiting clock at half strength.
@@ -163,7 +163,7 @@ const useStyles = createStyles((theme) => ({
   clockBlack: { backgroundColor: tokens.clock.black },
   waiting: { opacity: 0.5 },
   time: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 20,
     fontVariant: ['tabular-nums'],
   },

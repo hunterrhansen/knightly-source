@@ -61,6 +61,17 @@ export const recordStore: RecordStore = {
       entries.put({ revision, complete }, [owner, 'account']);
       return promisifyRequest(entries.transaction);
     }),
+  rework: (owner, facts) =>
+    store('readwrite', (entries) => {
+      for (const game of facts) {
+        const key = [owner, 'facts', game.key];
+        const saved = entries.get(key);
+        saved.onsuccess = () => {
+          if (saved.result?.version < game.version) entries.put(game, key);
+        };
+      }
+      return promisifyRequest(entries.transaction);
+    }),
   game: (owner, id) => get([owner, 'game', id], store),
   change: (owner, changes, games) =>
     store('readwrite', (entries) => {

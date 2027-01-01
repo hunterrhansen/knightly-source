@@ -1,17 +1,23 @@
 export const tokens = {
   spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 },
   /** inset: callouts and tinted rows inside a card. */
-  radius: { inset: 12, control: 16, panel: 24 },
+  radius: { inset: 8, control: 10, panel: 12 },
   typography: {
-    body: 'Nunito_600SemiBold',
-    bold: 'Nunito_800ExtraBold',
-    heading: 'Fredoka_600SemiBold',
+    // Spread these into a text style. Text is the device's own font, which
+    // needs its weight; the bundled files are one weight each, so they reset it.
+    body: { fontFamily: 'System', fontWeight: '500' },
+    bold: { fontFamily: 'System', fontWeight: '700' },
+    /** Headings, big numbers and raised buttons' labels. */
+    heading: { fontFamily: 'Figtree_800ExtraBold', fontWeight: 'normal' },
+    /** The Knightly name only. */
+    wordmark: { fontFamily: 'Fredoka_600SemiBold', fontWeight: 'normal' },
     // eyebrow: caps labels over a card; cardTitle: a card's heading; stat: a
     // tile's number; display: a page's headline number (Progress rating).
     size: {
       eyebrow: 13,
       small: 14,
       body: 16,
+      button: 19,
       cardTitle: 20,
       stat: 30,
       title: 32,
@@ -30,13 +36,16 @@ export const tokens = {
     contentBreakpoint: 768,
     headerBreakpoint: 400,
     minControl: 48,
+    /** A labelled button's face. */
+    buttonMin: 52,
     listItemMin: 56,
-    ledge: 4,
   },
   // Board travel: 180ms at an even pace, as on Chess.com, so a piece leaves its
   // square on the next frame instead of easing in (which reads as a pause).
   motion: {
+    // A control sinking under the finger and easing back.
     press: 80,
+    release: 150,
     move: 180,
     moveBezier: [0, 0, 1, 1],
     pop: 300,
@@ -70,13 +79,11 @@ export const tokens = {
     sheet: 320,
     fill: 400,
     celebrate: 900,
-    // Springs for touch and UI (not board travel). Durations are perceptual:
+    // Springs for UI (not board travel or presses). Durations are perceptual:
     // Reanimated runs a spring about 1.5× as long. Use these, not one-off
     // configs, so every control shares one feel.
     springs: {
-      // Touch-down: drops fast and stays down, no wobble.
-      press: { duration: 90, dampingRatio: 1 },
-      // Release: springs back past rest and settles with one bounce.
+      // A nudge let go: springs back past rest and settles with one bounce.
       release: { duration: 380, dampingRatio: 0.45 },
       // Something arriving on screen: one lively overshoot.
       pop: { duration: 420, dampingRatio: 0.55 },
@@ -86,9 +93,6 @@ export const tokens = {
       // and overshoots only as far as that momentum takes it.
       fling: { duration: 300, dampingRatio: 0.8 },
     },
-    // How far a pressed surface widens and flattens. Large flat surfaces
-    // (cards, rows) squash less than buttons and chips so the edges barely move.
-    squash: { control: 0.03, surface: 0.012 },
   },
   boardDrawings: {
     yellow: '#ffaa00',

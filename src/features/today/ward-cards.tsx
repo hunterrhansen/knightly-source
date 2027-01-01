@@ -2,8 +2,7 @@ import { type Href, router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { createStyles, useTheme } from '../../theme/theme';
-import { tokens } from '../../theme/tokens';
-import { Button, Card, usePressSquish } from '../../ui';
+import { Button, Card, usePressSink } from '../../ui';
 import type { comingUp } from './path-model';
 import { TrackGlyph } from './track-glyph';
 import {
@@ -64,7 +63,7 @@ function LessonRow({
 }) {
   const styles = useStyles();
   const { theme } = useTheme();
-  const squish = usePressSquish({ squash: tokens.motion.squash.surface });
+  const sink = usePressSink();
   const label = `${lesson.name}, ${trackName(lesson.track)}. ${lessonDetail(lesson)}`;
   const content = (
     <>
@@ -107,12 +106,10 @@ function LessonRow({
           `/lesson-intro?key=${encodeURIComponent(lesson.key)}` as Href,
         )
       }
-      onPressIn={squish.onPressIn}
-      onPressOut={squish.onPressOut}
+      onPressIn={sink.onPressIn}
+      onPressOut={sink.onPressOut}
     >
-      <Animated.View style={[styles.row, squish.style]}>
-        {content}
-      </Animated.View>
+      <Animated.View style={[styles.row, sink.style]}>{content}</Animated.View>
     </Pressable>
   );
 }
@@ -209,7 +206,7 @@ export function ComingUp({ rows }: { rows: ReturnType<typeof comingUp> }) {
 const useStyles = createStyles((theme) => ({
   clears: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -219,25 +216,25 @@ const useStyles = createStyles((theme) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   intro: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 13,
   },
   rowName: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 15,
   },
   rowState: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 13,
   },
   held: { color: theme.colors.brandText },
   muted: { color: theme.colors.inkMuted },
   line: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontStyle: 'italic',
     fontSize: 15,
     lineHeight: 22,
@@ -250,21 +247,21 @@ const useStyles = createStyles((theme) => ({
   },
   eyebrow: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.eyebrow,
     letterSpacing: 0.8,
     textTransform: 'uppercase',
   },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     lineHeight: 20,
   },
   coming: { gap: theme.spacing.sm, paddingHorizontal: theme.spacing.xs },
   comingTitle: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 15,
   },
 }));

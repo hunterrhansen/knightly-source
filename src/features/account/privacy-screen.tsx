@@ -16,6 +16,22 @@ const sources = [
     label: 'Stockfish source',
     url: 'https://github.com/official-stockfish/Stockfish',
   },
+  {
+    label: 'Chess pieces from Lichess',
+    url: 'https://github.com/lichess-org/lila/tree/master/public/piece',
+  },
+  {
+    label: 'CC BY-NC-SA 4.0',
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  },
+  {
+    label: 'CC BY 4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  {
+    label: 'CC BY-SA 3.0',
+    url: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
 ] as const;
 
 export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
@@ -62,6 +78,15 @@ export function PrivacyScreen({ inAccount = false }: { inAccount?: boolean }) {
         Chess.com, LLC. It is free software under the GNU General Public
         License, version 3: you may share and change it under that licence, and
         it comes with no warranty.
+      </Body>
+      {/* Each licence asks for the author, the licence and that we changed it. */}
+      <Body>
+        Chess pieces: Staunty, Gioco and Maestro by sadsnake1 and Cooke by
+        fejfar (CC BY-NC-SA 4.0); Papercut by Nikolay Anzarov (CC BY 4.0);
+        Classic by Colin M.L. Burnett (CC BY-SA 3.0); Celtic and Spatial by
+        Maurizio Monge (MIT); Chessnut by Alexis Luengas (Apache 2.0); RhosGFX
+        by RhosGFX (CC0). Their files were simplified for Knightly; the artwork
+        is unchanged.
       </Body>
       {sources.map(({ label, url }) => (
         <Link key={url} href={url} asChild>

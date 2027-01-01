@@ -52,13 +52,13 @@ const useStyles = createStyles((theme) => ({
   },
   errorTitle: {
     color: theme.colors.dangerText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.body,
   },
   errorCopy: { gap: theme.spacing.sm },
   errorMessage: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
 }));

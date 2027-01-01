@@ -49,7 +49,7 @@ const useStyles = createStyles((theme) => ({
   icon: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.inkMuted,
@@ -57,7 +57,7 @@ const useStyles = createStyles((theme) => ({
   own: { backgroundColor: theme.colors.brand },
   text: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
   ownText: { color: theme.colors.brandText },

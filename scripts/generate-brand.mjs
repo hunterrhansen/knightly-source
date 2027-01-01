@@ -41,9 +41,13 @@ const brandLedge = '#4a9620';
 const brandSquare = '#5eb22f';
 const onBrand = '#13200c';
 const gold = '#ffc233';
+// The app icon's night board: darkTheme.colors line and surfaceMuted.
+const iconLight = '#3b3834';
+const iconDark = '#302d29';
+const iconShadow = '#1f1d1a';
+// The knight's side away from the light.
+const brandShade = '#4fa028';
 const size = 1024;
-// The icon's ledge strip, matching the tile's 4-unit ledge.
-const ledgeTop = 96;
 // Android masks the adaptive foreground to its centre, so the mark shrinks.
 const adaptiveScale = 0.59;
 
@@ -92,8 +96,8 @@ function render(file, draw, { px = size, units = 100 } = {}) {
       fill(color);
       canvas.drawCircle(cx, cy, r, paint);
     },
-    knight: () => {
-      fill(onBrand);
+    knight: (color) => {
+      fill(color);
       canvas.save();
       canvas.translate(knightTransform.x, knightTransform.y);
       canvas.scale(knightTransform.scale, knightTransform.scale);
@@ -106,45 +110,82 @@ function render(file, draw, { px = size, units = 100 } = {}) {
   writeFileSync(file, png);
 }
 
-/** Knight and moon; the moon's cutout takes the colour behind it. */
-function mark(d, behindMoon) {
+/** The splash's knight and moon; the cutout takes the colour behind it. */
+function mark(d) {
   d.circle(moon, gold);
-  d.circle(moonCutout, behindMoon);
-  d.knight();
+  d.circle(moonCutout, brandSquare);
+  d.knight(onBrand);
   d.circle(knightEye, brand);
 }
 
-/** A 2×2 board whose light squares are brand green, split at (x, y). */
-function board(d, x, y, bottom) {
-  d.rect(0, 0, 100, bottom, brand);
-  d.rect(x, 0, 100, y, brandSquare);
-  d.rect(0, y, x, bottom, brandSquare);
+/** The icon's dark 2×2 board, split at (x, y). */
+function board(d, x, y) {
+  d.rect(0, 0, 100, 100, iconLight);
+  d.rect(x, 0, 100, y, iconDark);
+  d.rect(0, y, x, 100, iconDark);
 }
 
-// iOS and web: full-bleed tile with its ledge; iOS rounds the corners.
+/** The icon's knight and moon, lit from the top left, with a flat shadow. */
+function litMark(d) {
+  const { canvas } = d;
+  const clipped = (path, op, draw) => {
+    canvas.save();
+    canvas.clipPath(path, op, true);
+    draw();
+    canvas.restore();
+  };
+  const at = (x, y, draw) => {
+    canvas.save();
+    canvas.translate(x, y);
+    draw();
+    canvas.restore();
+  };
+  const bite = kit.Path.MakeFromSVGString(circlePath(moonCutout));
+  const crescent = (color) =>
+    clipped(bite, kit.ClipOp.Difference, () => d.circle(moon, color));
+
+  at(1.8, 1.8, () => {
+    crescent(iconShadow);
+    d.knight(iconShadow);
+  });
+  crescent(gold);
+  d.knight(brandShade);
+  // The lit side: the knight again, up and to the left, kept inside itself.
+  at(knightTransform.x, knightTransform.y, () => {
+    canvas.scale(knightTransform.scale, knightTransform.scale);
+    clipped(knight, kit.ClipOp.Intersect, () => {
+      at(-10, -3.5, () => d.path(knightPath, brand));
+      // The muzzle faces the light, so none of it is shaded.
+      d.rect(0, 20, 50, 60, brand);
+    });
+  });
+  d.circle(knightEye, iconDark);
+}
+const circlePath = ({ cx, cy, r }) =>
+  `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
+
+// iOS and web: a green knight on a full-bleed board; iOS rounds the corners.
 render('assets/app-icon/icon.png', (d) => {
-  d.rect(0, 0, 100, 100, brandLedge);
-  board(d, boardSplit.x, boardSplit.y, ledgeTop);
-  mark(d, brandSquare);
+  board(d, boardSplit.x, 50);
+  litMark(d);
 });
 
 // Android: the board behind, the mark scaled about the centre in front.
-const adaptiveSplitY = 50 + (boardSplit.y - 50) * adaptiveScale;
 render('assets/app-icon/adaptive-background.png', (d) =>
-  board(d, boardSplit.x, adaptiveSplitY, 100),
+  board(d, boardSplit.x, 50),
 );
 render('assets/app-icon/adaptive-foreground.png', (d) => {
   d.canvas.translate(50, 50);
   d.canvas.scale(adaptiveScale, adaptiveScale);
   d.canvas.translate(-50, -50);
-  mark(d, brandSquare);
+  litMark(d);
 });
 
 // Native splash: the board tile, as in BrandMark, over the launch screen's green.
 render('assets/splash/launch-mark.png', (d) => {
   d.tile();
   for (const square of tileDarkSquares) d.path(square, brandSquare);
-  mark(d, brandSquare);
+  mark(d);
 });
 
 /** Art layers ({d, fill, stroke, strokeWidth}) with round joins and caps;

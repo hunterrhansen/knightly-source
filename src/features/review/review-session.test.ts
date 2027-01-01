@@ -882,3 +882,44 @@ test('the live engine skips a find’s position until it is answered or revealed
   session.revealAnswer();
   expect(liveEnginePath(session.getSnapshot(), 0)).toEqual([]);
 });
+
+test('an answer seen on the analysis board counts as helped, now or when its find comes up', async () => {
+  const base = game.plies[2];
+  const two: GameDetail = {
+    ...game,
+    deck_plies: [1, 3],
+    plies: [
+      ...game.plies.slice(0, 2),
+      {
+        ...base,
+        classification: 'mistake',
+        best_san: 'Nc3',
+        best_uci: 'b1c3',
+      } as GameDetail['plies'][number],
+    ],
+  };
+  const { api, session, move } = setup(two);
+  await session.load();
+  session.begin();
+  expect(session.unsolvedFinds()).toEqual([1, 3]);
+  // The later find's answer is seen first; the open one is solved unaided.
+  session.answerSeen(3);
+  expect(session.unsolvedFinds()).toEqual([1]);
+  session.goTo(1);
+  await session.attempt(move());
+  await flush();
+  session.next();
+  session.goTo(3);
+  await session.attempt(move('b1', 'c3'));
+  await flush();
+  expect(
+    api.answer.mock.calls.map(([body]: unknown[]) => {
+      const { ply, hinted } = body as { ply: number; hinted: boolean };
+      return [ply, hinted];
+    }),
+  ).toEqual([
+    [1, false],
+    [3, true],
+  ]);
+  expect(session.unsolvedFinds()).toEqual([]);
+});

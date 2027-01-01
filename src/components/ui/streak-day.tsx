@@ -131,7 +131,7 @@ const useStyles = createStyles((theme) => ({
   faded: { opacity: 0.35 },
   number: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 12,
   },
   numberMuted: { color: theme.colors.inkMuted },

@@ -68,13 +68,13 @@ const useStyles = createStyles((theme) => ({
   title: {
     flex: 1,
     minWidth: 150,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
     color: theme.colors.ink,
   },
   cancel: { minHeight: 44, justifyContent: 'center' },
   cancelText: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 16,
     color: theme.colors.brandText,
   },

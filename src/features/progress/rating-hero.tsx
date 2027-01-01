@@ -140,13 +140,13 @@ const useStyles = createStyles((theme) => ({
   },
   number: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.display,
     fontVariant: ['tabular-nums'],
   },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },
@@ -162,7 +162,7 @@ const useStyles = createStyles((theme) => ({
   readoutText: {
     flex: 1,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
 }));

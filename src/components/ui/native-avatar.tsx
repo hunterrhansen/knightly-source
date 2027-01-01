@@ -1,36 +1,43 @@
-import { Button, Circle, Host, Text, ZStack } from '@expo/ui/swift-ui';
+import {
+  Button,
+  Host,
+  RoundedRectangle,
+  Text,
+  ZStack,
+} from '@expo/ui/swift-ui';
 import {
   accessibilityHidden,
   accessibilityLabel,
   buttonStyle,
-  clipShape,
   contentShape,
   font,
   foregroundStyle,
   frame,
-  offset,
   shapes,
 } from '@expo/ui/swift-ui/modifiers';
 import { useTheme } from '../../theme/theme';
-/** Decorative SwiftUI counterpart of Avatar (brand disc on its ledge), for native forms and toolbar content. */
+/** Decorative SwiftUI counterpart of Avatar (a shaded brand tile), for native forms and toolbar content. */
 export function NativeAvatar({ name }: { name: string }) {
   const { theme } = useTheme();
   return (
     <ZStack
-      modifiers={[
-        frame({ width: 36, height: 36 }),
-        clipShape('circle'),
-        accessibilityHidden(true),
-      ]}
+      modifiers={[frame({ width: 36, height: 36 }), accessibilityHidden(true)]}
     >
-      <Circle modifiers={[foregroundStyle(theme.colors.brandLedge)]} />
-      <Circle
-        modifiers={[foregroundStyle(theme.colors.brand), offset({ y: -3 })]}
+      <RoundedRectangle
+        cornerRadius={theme.radius.inset}
+        modifiers={[
+          foregroundStyle({
+            type: 'linearGradient',
+            colors: [theme.bevels.primary.top, theme.bevels.primary.bottom],
+            startPoint: { x: 0.5, y: 0 },
+            endPoint: { x: 0.5, y: 1 },
+          }),
+        ]}
       />
       <Text
         modifiers={[
-          font({ family: 'Fredoka-SemiBold', size: 20 }),
-          foregroundStyle(theme.colors.onBrand),
+          font({ family: 'Figtree-ExtraBold', size: 20 }),
+          foregroundStyle(theme.onPrimary),
         ]}
       >
         {name.trim().slice(0, 1).toUpperCase() || '?'}

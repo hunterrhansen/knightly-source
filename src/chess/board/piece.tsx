@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 import Svg, { Circle, G, Path, Rect, SvgXml } from 'react-native-svg';
 import { usePreferences } from '../../theme/preferences';
 import { tokens } from '../../theme/tokens';
-import { cburnettPieces } from './cburnett-art';
 import { pieceBodies, pieceDetails, type Shape } from './piece-art';
+import { pieceSets } from './piece-svg';
 
 const hidden =
   Platform.OS === 'web'
@@ -43,10 +43,11 @@ export function Piece({
   color: Color;
   size: number;
 }) {
-  if (usePreferences().preferences.pieces === 'cburnett')
+  const set = usePreferences().preferences.pieces;
+  if (set !== 'knightly')
     return (
       <SvgXml
-        xml={cburnettPieces[color][kind]}
+        xml={pieceSets[set][color][kind]}
         width={size}
         height={size}
         {...hidden}

@@ -287,12 +287,12 @@ const useStyles = createStyles((theme) => ({
   content: { paddingHorizontal: theme.spacing.lg, gap: theme.spacing.lg },
   heading: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 28,
   },
   body: (scale: number) => ({
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 16 * scale,
   }),
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.md },

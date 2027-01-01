@@ -62,13 +62,13 @@ const useStyles = createStyles((theme) => ({
   head: { gap: theme.spacing.sm },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 30,
     lineHeight: 36,
   },
   coach: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
   },

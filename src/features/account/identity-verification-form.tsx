@@ -90,18 +90,18 @@ export function IdentityVerificationForm({
 const useStyles = createStyles((theme) => ({
   content: { gap: 12 },
   title: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 22,
     color: theme.colors.ink,
   },
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.inkMuted,
   },
 
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.dangerText,
   },

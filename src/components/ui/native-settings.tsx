@@ -54,8 +54,7 @@ export function NativeSettingsFormContent({ children }: PropsWithChildren) {
         scrollDismissesKeyboard('interactively'),
         background(theme.colors.page),
         font({
-          // SwiftUI resolves the embedded PostScript name, not Expo Font’s alias.
-          family: 'Nunito-SemiBold',
+          weight: 'medium',
           size: 17,
           textStyle: 'body',
         }),
@@ -183,7 +182,7 @@ export function NativeSettingsNavigationRow({
               <Text
                 modifiers={[
                   font({
-                    family: 'Nunito-SemiBold',
+                    weight: 'medium',
                     size: 14,
                     textStyle: 'footnote',
                   }),
@@ -302,7 +301,7 @@ export function NativeSettingsRow({
         <Text
           modifiers={[
             font({
-              family: 'Nunito-SemiBold',
+              weight: 'medium',
               size: 14,
               textStyle: 'footnote',
             }),

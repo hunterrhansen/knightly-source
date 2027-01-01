@@ -224,7 +224,7 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
         ? {
             id,
             key: id,
-            hinted: false,
+            hinted: this.seenAnswers.has(moment.ply),
             hintLevel: 0,
             attempted: false,
             started: this.now(),
@@ -322,6 +322,7 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
   restart = () => {
     if (this.running || this.state.phase !== 'complete' || this.state.blocked)
       return;
+    this.seenAnswers.clear();
     this.set({ ...this.state, marks: [] });
     this.open(0);
   };
@@ -356,6 +357,32 @@ export class ReviewSession extends LessonStore<Exercise, Phase, ReviewState> {
       message:
         'You viewed the answer. This lesson answer will count as helped.',
     });
+  };
+  /** Finds whose answer was seen on the analysis board before they came up. */
+  private seenAnswers = new Set<number>();
+  /** The plies of this review's finds still to answer: the analysis board
+   * keeps the engine off the position before each. */
+  unsolvedFinds = (): number[] => {
+    const { steps, step, exercise: e } = this.state;
+    if (!this.activeStep()) return [];
+    return steps.flatMap((s, i) =>
+      s.type !== 'find' ||
+      i < step ||
+      (i === step && (!e || e.mark || e.hinted)) ||
+      this.seenAnswers.has(s.ply)
+        ? []
+        : [s.ply],
+    );
+  };
+  /** The analysis board showed a find's answer: it counts as helped, as
+   * Reveal in All moves does. False while an answer is being saved. */
+  answerSeen = (ply: number) => {
+    const e = this.state.exercise;
+    if (this.running) return false;
+    if (this.activeStep()?.ply !== ply) this.seenAnswers.add(ply);
+    else if (e && !e.mark)
+      this.set({ ...this.state, exercise: { ...e, hinted: true } });
+    return true;
   };
   private activeStep() {
     return activeStep(this.state);

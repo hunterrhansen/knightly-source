@@ -5,6 +5,7 @@ import { PracticePreview } from './practice-preview';
 const meta = {
   title: 'Practice/Daily practice',
   component: PracticePreview,
+  args: { onAnalyse: () => {} },
   decorators: [
     (Story) => (
       <View style={{ minHeight: 900, width: '100%' }}>

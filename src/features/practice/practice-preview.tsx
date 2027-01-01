@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { useState, useSyncExternalStore } from 'react';
+import { type ComponentProps, useState, useSyncExternalStore } from 'react';
 import { moveFromUci, playUci } from '../../chess/move';
 import type {
   Deck,
@@ -432,7 +432,9 @@ export function PracticePreview({
   watch,
   question,
   theme,
-}: {
+  onAnalyse,
+  covered,
+}: Pick<ComponentProps<typeof PracticeLayout>, 'onAnalyse' | 'covered'> & {
   /** Extra practice on this theme, with none left near the learner's level. */
   theme?: string;
   /** A threat question of this kind first. */
@@ -466,6 +468,8 @@ export function PracticePreview({
       onExit={() => {}}
       lesson
       watch={watch}
+      onAnalyse={onAnalyse}
+      covered={covered}
     />
   );
 }

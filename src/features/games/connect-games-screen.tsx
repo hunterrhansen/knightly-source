@@ -223,7 +223,7 @@ export function ConnectGamesScreen() {
 const useStyles = createStyles((theme) => ({
   label: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
 }));

@@ -106,12 +106,12 @@ const useStyles = createStyles((theme) => ({
   },
   identity: { flex: 1, minWidth: 0, gap: theme.spacing.xs },
   name: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 18,
     color: theme.colors.ink,
   },
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     lineHeight: 21,
     color: theme.colors.inkMuted,

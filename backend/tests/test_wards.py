@@ -5,11 +5,15 @@ drills is not evidence; still having the idea is.
 """
 
 import json
+from datetime import date, timedelta
 
 import pytest
 from conftest import add_threat_game, insert_game, write_csv
 
 from knightly import curriculum, db, deck, puzzles, wards
+
+# Evidence counts for patterns.RECENT_DAYS, so it is dated from today: a fixed date ages out.
+LATELY = (date.today() - timedelta(days=30)).isoformat() + "T12:00:00Z"
 
 LONG_AGO = {"entered": "2000-01-01", "entered_at": "2000-01-01T00:00:00Z", "cleared": None}
 
@@ -32,7 +36,7 @@ def puzzle_row(pid, rating, themes):
     return f"{pid},{fen},e8d8 b5c7,{rating},75,95,1000,{themes},https://lichess.org/x,\n"
 
 
-def solved(conn, pid, themes, success=True, at="2026-10-01T12:00:00Z"):
+def solved(conn, pid, themes, success=True, at=LATELY):
     conn.execute(
         """INSERT INTO puzzle_attempts (source, puzzle_id, attempted_at, success, themes, puzzle_rating)
            VALUES (%s, %s, %s, %s, %s, 900)""",
@@ -42,7 +46,7 @@ def solved(conn, pid, themes, success=True, at="2026-10-01T12:00:00Z"):
 
 def held_card(conn, gid, ply, pattern, stability=999.0):
     """A card of the learner's own that is held: past the bar and its family met elsewhere."""
-    insert_game(conn, gid, rated=True, played_at="2026-10-01T12:00:00Z")
+    insert_game(conn, gid, rated=True, played_at=LATELY)
     conn.execute(
         """INSERT INTO moves (game_id, ply, move_number, color, is_user, phase, san, uci,
                               best_uci, classification, pattern)
@@ -55,8 +59,8 @@ def held_card(conn, gid, ply, pattern, stability=999.0):
     )
     conn.execute(
         """INSERT INTO puzzle_attempts (source, puzzle_id, attempted_at, success, family_game_id, family_ply)
-           VALUES (%s, %s, '2026-10-01T12:00:00Z', true, %s, %s)""",
-        (puzzles.SOURCE, f"fam{gid}", gid, ply),
+           VALUES (%s, %s, %s, true, %s, %s)""",
+        (puzzles.SOURCE, f"fam{gid}", LATELY, gid, ply),
     )
 
 
@@ -64,7 +68,7 @@ def clear_ward_one(conn):
     """Hold ward 1's vision lessons, so a test can start where the themed wards begin."""
     from knightly import drill
 
-    add_threat_game(conn, 900, "3r3k/5ppp/8/8/8/8/5PPP/3Q3K w - - 0 1", "Qxd8+", "2026-10-01T12:00:00Z")
+    add_threat_game(conn, 900, "3r3k/5ppp/8/8/8/8/5PPP/3Q3K w - - 0 1", "Qxd8+", LATELY)
     conn.execute(
         """INSERT INTO moves (game_id, ply, move_number, color, is_user, phase, san, uci,
                               best_uci, classification)
@@ -234,8 +238,6 @@ def test_a_puzzle_solved_on_lichess_counts_as_evidence(db_url):
 
 def test_solves_older_than_the_window_do_not_hold_a_lesson(db_url):
     # Holding an idea is a claim about now: a year-old solve must not skip the ward.
-    from datetime import date, timedelta
-
     from knightly import patterns
 
     conn = db.connect(db_url)
@@ -265,7 +267,7 @@ def test_correct_vision_answers_hold_ward_one(db_url):
     from knightly import drill
 
     conn = db.connect(db_url)
-    add_threat_game(conn, 1, "3r3k/5ppp/8/8/8/8/5PPP/3Q3K w - - 0 1", "Qxd8+", "2026-10-01T12:00:00Z")
+    add_threat_game(conn, 1, "3r3k/5ppp/8/8/8/8/5PPP/3Q3K w - - 0 1", "Qxd8+", LATELY)
     conn.execute(
         """INSERT INTO moves (game_id, ply, move_number, color, is_user, phase, san, uci,
                               best_uci, classification)
@@ -288,7 +290,7 @@ def vision_chances(conn, taken: int, missed: int):
     fen = "3r3k/5ppp/8/8/8/8/5PPP/3Q3K w - - 0 1"
     for i in range(taken + missed):
         gid = 500 + i
-        add_threat_game(conn, gid, fen, "Qxd8+", "2026-10-01T12:00:00Z")
+        add_threat_game(conn, gid, fen, "Qxd8+", LATELY)
         played = "d1d8" if i < taken else "d1a1"  # took it, or played something else
         conn.execute(
             """INSERT INTO moves (game_id, ply, move_number, color, is_user, phase, san, uci,

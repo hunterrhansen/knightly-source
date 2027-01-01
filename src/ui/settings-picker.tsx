@@ -1,6 +1,6 @@
 import { Column, Picker, Row, Spacer, Text } from '@expo/ui';
 import type { ReactNode } from 'react';
-import { Platform, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import { useTheme } from '../theme/theme';
 import { ControlHost } from './control-host';
 
@@ -40,8 +40,8 @@ export function SettingsPicker<T extends string>({
           textStyle={{
             color: theme.colors.ink,
             fontSize: theme.typography.size.body,
-            fontFamily:
-              Platform.OS === 'ios' ? 'Nunito-SemiBold' : theme.typography.body,
+            // Expo UI already uses the device font, so only the weight is set.
+            fontWeight: theme.typography.body.fontWeight,
           }}
         >
           {label}

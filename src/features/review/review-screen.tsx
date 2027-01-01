@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'expo-router';
+import { Link, useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Share, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { GradeBadge } from '../../chess/board';
 import type { LinePath } from '../../chess/line-tree';
 import { moveTag, principleLabels } from '../../chess/mistake-layers';
 import { invalidateAccount } from '../../lib/account-queries';
+import { openAnalysis } from '../../lib/analysis-start';
 import type { GameDetail } from '../../lib/api/review-contract';
 import { useSessionScope } from '../../lib/auth/session-boundary';
 import { answerHaptic } from '../../lib/haptics';
@@ -46,7 +47,7 @@ import {
   useSessionEnd,
 } from '../today/today-api';
 import { EvalBar } from './eval-bar';
-import { type LineEval, useLineEval } from './line-eval';
+import { barFor, type LineEval, useLineEval } from './line-eval';
 import {
   DeleteLine,
   type LineActions,
@@ -159,12 +160,6 @@ function useLineActions(session: ReviewSession, state: ReviewState) {
   return { actions, confirm, strip };
 }
 
-/** The eval bar on a side line: the device engine's evaluation, level with
- * "…" while it starts, empty where there is no engine. */
-const barFor = (ev: LineEval) =>
-  ev.status === 'ready'
-    ? { white: ev.white, evalText: ev.text }
-    : { white: 50, evalText: ev.status === 'thinking' ? '…' : '' };
 /** The coach's eval chip on a side line. */
 const chipFor = (ev: LineEval) =>
   ev.status === 'ready' ? ev.text : ev.status === 'thinking' ? '…' : undefined;
@@ -548,19 +543,7 @@ function Lesson({
                     })}
               />
             )}
-            <CoachBubble
-              {...shownCoach}
-              lines={2}
-              tone={
-                inLine
-                  ? 'plain'
-                  : find && state.phase === 'wrong'
-                    ? 'wrong'
-                    : find && state.phase === 'answered'
-                      ? 'right'
-                      : 'plain'
-              }
-            />
+            <CoachBubble {...shownCoach} lines={2} />
           </>
         }
         board={board}
@@ -621,12 +604,16 @@ function AllMoves({
   game,
   onExit,
   load,
+  onAnalyse,
+  covered,
 }: {
   session: ReviewSession;
   state: ReviewState;
   game: GameDetail;
   onExit: () => void;
   load: LoadLines;
+  onAnalyse?: (ply: number) => void;
+  covered: boolean;
 }) {
   const styles = useStyles();
   const lesson = useLessonStyles();
@@ -641,7 +628,11 @@ function AllMoves({
     !state.line
       ? liveEnginePath(state, state.replayIndex)
       : undefined;
-  const engineEval = useLineEval(state.tree, state.line?.path ?? livePath);
+  // Under the analysis board the engine is that board's.
+  const engineEval = useLineEval(
+    state.tree,
+    covered ? undefined : (state.line?.path ?? livePath),
+  );
   const liveShown = !!livePath && engineEval.status === 'ready';
   const insets = useSafeAreaInsets();
   const wide = useWideLesson();
@@ -678,7 +669,7 @@ function AllMoves({
             : undefined,
           list: state.blocked ? undefined : session.lesson,
         },
-    !!replay,
+    !!replay && !covered,
   );
   if (!replay) return null;
   const index = state.replayIndex;
@@ -715,7 +706,13 @@ function AllMoves({
   const coach = aside.request ? (
     <CoachBubble {...asideCoach(aside)} lines={2} />
   ) : (
-    state.blocked && <Notice title={state.blocked} />
+    state.blocked && (
+      <Notice
+        title={state.blocked}
+        action={onAnalyse && 'Analyse'}
+        onAction={onAnalyse && (() => onAnalyse(at))}
+      />
+    )
   );
   // A line you played keeps the card's place, so the board stays put.
   const lineCard = state.line && !aside.request && (
@@ -809,7 +806,12 @@ function AllMoves({
   const header = (
     <LessonHeader
       title={state.blocked ? 'Game review' : 'All moves'}
-      {...(state.blocked ? { onClose: onExit } : { onBack: session.lesson })}
+      {...(state.blocked
+        ? { onClose: onExit }
+        : {
+            onBack: session.lesson,
+            onAnalyse: onAnalyse && (() => onAnalyse(at)),
+          })}
     />
   );
   if (wide)
@@ -949,12 +951,18 @@ export function ReviewLayout({
   loadLines,
   end,
   onKeepWatch,
+  onAnalyse,
+  covered = false,
 }: {
   session: ReviewSession;
   state: ReviewState;
   onExit: () => void;
   /** Opens tonight's watch from the game's screen, while it isn't kept. */
   onKeepWatch?: () => void;
+  /** Opens the analysis board at a move of the game. */
+  onAnalyse?: (ply: number) => void;
+  /** Another screen is on top: keys and the engine are its own. */
+  covered?: boolean;
   loadLines: LoadLines;
   /** What the review changed beyond its marks (from Today's summary). */
   end?: ReviewEnd;
@@ -965,7 +973,7 @@ export function ReviewLayout({
   // On the summary Enter or Space starts the review, F flips the board.
   useReviewKeys(
     { advance: session.begin, flip: session.flip },
-    !!game && state.stage === 'summary' && state.view !== 'replay',
+    !!game && !covered && state.stage === 'summary' && state.view !== 'replay',
   );
   // This visit's review time, from the first lesson step to completion.
   const elapsed = useSessionTime(
@@ -994,6 +1002,8 @@ export function ReviewLayout({
         game={game}
         onExit={onExit}
         load={loadLines}
+        onAnalyse={onAnalyse}
+        covered={covered}
       />
     );
   else if (state.stage === 'summary') {
@@ -1028,6 +1038,7 @@ export function ReviewLayout({
         onStart={session.begin}
         onMoves={(index = 0) => session.browseAt(index)}
         onKeepWatch={onKeepWatch}
+        onAnalyse={onAnalyse && (() => onAnalyse(0))}
       />
     );
   } else if (state.phase === 'complete')
@@ -1111,6 +1122,7 @@ function GameReview({
     state.phase === 'complete' && state.stage === 'review',
   );
   const { scope } = useSessionScope();
+  const focused = useIsFocused();
   // Every move's lines arrive once, in the background, as the review opens;
   // Best and Why then show them at once. A move without stored lines (a game
   // analysed before they were kept) is still fetched on its own, as is every
@@ -1140,6 +1152,20 @@ function GameReview({
       loadLines={loadLines}
       end={end}
       onKeepWatch={watchOpen ? onKeepWatch : undefined}
+      onAnalyse={(ply) => {
+        const game = session.getSnapshot().game;
+        if (!game) return;
+        openAnalysis(scope, {
+          key: `game:${gameId}`,
+          startFen: game.start_fen,
+          san: game.san,
+          ply,
+          color: game.color ?? 'white',
+          game,
+          finds: { unsolved: session.unsolvedFinds, seen: session.answerSeen },
+        });
+      }}
+      covered={!focused}
     />
   );
 }
@@ -1187,11 +1213,10 @@ const useStyles = createStyles((theme) => ({
   },
   card: {
     gap: theme.spacing.xs,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md + 2,
+    paddingVertical: theme.spacing.sm + 2,
     borderRadius: theme.radius.control,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   cardHeader: {
@@ -1202,12 +1227,12 @@ const useStyles = createStyles((theme) => ({
   cardTitle: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body + 2,
   },
   cardEval: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     fontVariant: ['tabular-nums'],
   },

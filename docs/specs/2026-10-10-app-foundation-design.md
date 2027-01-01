@@ -330,28 +330,33 @@ add a piece here, with a story, before a second feature needs it.
   (dot, ring, line and dash swatches), `ProgressBar` (unlock counts and rates;
   lessons keep `LessonTopBar`), `ActionIcon` (the one stroke icon set, including
   up, down and board), `Moon` and `StreakCalendar`, `ToggleGroup` (a segmented
-  track for settings and filters, `variant="pills"` for a page's period), `ListItem` rows, `Button` with its ledge. Every tappable surface shares
-  one press feel from `usePressSquish`: on touch-down the face squashes
-  (wider, shorter) and springs back past rest with one bounce on release.
-  `Button` is the one labelled button: `primary` and `secondary` drop onto
-  their ledge, `text` (quiet alternatives such as "Not now", "See details",
-  "Done") has no ledge or fill, `ghost` is `text` in muted ink, and an optional
+  track for settings and filters, `variant="pills"` for a page's period), `ListItem` rows, `Button` with its soft bevel. Raised controls share
+  `bevel` (`src/theme/bevel.ts`, colours in `theme.bevels`): a top-to-bottom
+  gradient with a 1 pt light top edge and dark base, never a border or a slab
+  under the face. Primary is a deeper green than `brand` so its white 19 pt
+  label stays above 3:1. Cards and panels use `theme.cardShadow`, not an
+  outline. Radii are 8 (inset), 10 (control) and 12 (panel).
+  Controls share one press feel from `usePressSink`: the face sinks 1 pt and
+  darkens in 80 ms, then eases back in 150 ms with no bounce; under reduced
+  motion it only darkens.
+  `Button` is the one labelled button, 52 points tall: `primary`, `gold` and
+  `secondary` are bevelled, `text` (quiet alternatives such as "Not now",
+  "See details", "Done") has no fill, `ghost` is `text` in muted ink, and an optional
   `icon` leads the label, sits over it (`iconPlacement="top"`) or trails it
   (`"end"`, the forward arrow of Continue and Next). An `ActionBar` follows
   Chess.com: side actions (Hint, Explain, Refresh) are ghosts with the icon on
   top, and at most one wide primary sits on the right, shown only when it can
   be pressed, never as a disabled placeholder. `IconButton` is the one
   icon-only button (a lesson's ✕ and list toggle, ‹ › steppers, calendar
-  arrows): the same haptic and `tokens.motion.squash.control` press, a
+  arrows): the same haptic and press, a
   48-point target (`compact` 44), the web focus ring, a required spoken
   label, and `tone`, `iconSize` and `backdrop="surface"` for each call
-  site's look. Never hand-roll a pressable button. ToggleGroup options and the launch retry squash by
-  `tokens.motion.squash.control`, while flat
-  tappable `Card`s and `ListItem` rows use the gentler
-  `tokens.motion.squash.surface` with no drop and keep their pressed tint.
+  site's look. Never hand-roll a pressable button. ToggleGroup options and the launch retry sink
+  the same way, while flat tappable `Card`s and `ListItem` rows stay still and
+  show a pressed tint. Keyboard focus is `focusRing`, drawn outside the control.
   The Pressable keeps layout (a card's or row's `style`, flex sizing) and an
   inner animated face fills it, so the transform never moves neighbours.
-  Touch springs come from `tokens.motion.springs`, not one-off configs.
+  Springs come from `tokens.motion.springs`, not one-off configs.
   Reward moments share one effects kit (`reward-effects`): `FlyTo` (pop, then
   fly to a target), `Burst` (a fading disc), `Sparkles` (a ring of sparks),
   `CountUp` and `Shine` (a light band sweeping a clipped surface).
@@ -409,7 +414,7 @@ add a piece here, with a story, before a second feature needs it.
 ### Sign-in and navigation presentation
 
 Sign-in copies the original Knightly sign-in on web and native: the brand mark
-and Nunito wordmark, the headline "Turn your games into practice", the line
+and Fredoka wordmark, the headline "Turn your games into practice", the line
 "Knightly finds the moves you missed in your own games and brings them back
 until you find them.", then a centered account card (440-point maximum) and a
 muted Privacy link below it. The card preserves connection loading/error/retry.
@@ -417,8 +422,8 @@ On web it is Clerk's prebuilt combined sign-in/sign-up form, whose heading
 "Continue to Knightly" is centered and subtitle hidden; new emails sign up in
 the same flow. Native shows "Continue to Knightly" with hosted authentication:
 Sign in (primary) and Create an account (secondary). Web Clerk controls follow
-Knightly's active semantic theme, typography, 48-point controls and rounded
-button ledge. Recovery/verification instructions remain owned by Clerk.
+Knightly's active semantic theme, typography, 48-point fields and the same
+bevelled primary button. Recovery/verification instructions remain owned by Clerk.
 
 The shell adapts the original Knightly artwork into Expo primitives with one
 screen, the path: its header (or, on the web, its own top bar) carries the

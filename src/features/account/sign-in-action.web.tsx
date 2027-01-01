@@ -1,16 +1,23 @@
 import { SignIn } from '@clerk/expo/web';
 import type { ComponentProps } from 'react';
 import { peekReturnRoute } from '../../lib/auth/return-route';
+import { bevel } from '../../theme/bevel';
 import { useTheme } from '../../theme/theme';
+
+// Clerk renders plain HTML, where React Native's 'System' name means nothing.
+const deviceFont = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
 export function SignInAction() {
   const { theme } = useTheme();
+  const { primary } = theme.bevels;
+  const face = `linear-gradient(180deg, ${primary.top}, ${primary.bottom})`;
   const appearance: ComponentProps<typeof SignIn>['appearance'] = {
     variables: {
       colorPrimary: theme.colors.brandText,
       colorBackground: theme.colors.surface,
       colorForeground: theme.colors.ink,
       colorMutedForeground: theme.colors.inkMuted,
-      fontFamily: `${theme.typography.body}, sans-serif`,
+      fontFamily: deviceFont,
       fontSize: '16px',
       borderRadius: `${theme.radius.control}px`,
     },
@@ -32,7 +39,7 @@ export function SignInAction() {
       },
       // As on the original Knightly sign-in: a centred "Continue to Knightly".
       headerTitle: {
-        fontFamily: theme.typography.bold,
+        ...theme.typography.heading,
         fontSize: '20px',
         color: theme.colors.ink,
         textAlign: 'center',
@@ -41,7 +48,7 @@ export function SignInAction() {
       socialButtonsBlockButton: {
         minHeight: '48px',
         border: `2px solid ${theme.colors.line} !important`,
-        borderRadius: '16px',
+        borderRadius: `${theme.radius.control}px`,
         background: theme.colors.surface,
         color: theme.colors.ink,
         boxShadow: 'none !important',
@@ -52,11 +59,11 @@ export function SignInAction() {
         },
       },
       socialButtonsBlockButtonText: {
-        fontFamily: theme.typography.bold,
+        fontWeight: theme.typography.bold.fontWeight,
         fontSize: '16px',
       },
       formFieldLabel: {
-        fontFamily: theme.typography.bold,
+        fontWeight: theme.typography.bold.fontWeight,
         fontSize: '14px',
         color: theme.colors.ink,
       },
@@ -67,7 +74,7 @@ export function SignInAction() {
         background: theme.colors.page,
         color: theme.colors.ink,
         border: `2px solid ${theme.colors.line} !important`,
-        borderRadius: '16px',
+        borderRadius: `${theme.radius.control}px`,
         boxShadow: 'none !important',
         '&:focus': {
           borderColor: `${theme.colors.focus} !important`,
@@ -77,22 +84,21 @@ export function SignInAction() {
         },
       },
       formButtonPrimary: {
-        minHeight: '48px',
+        minHeight: '52px',
         padding: '10px 24px',
-        marginBottom: '4px',
-        fontFamily: theme.typography.bold,
-        fontSize: '16px',
-        background: theme.colors.brand,
-        backgroundImage: 'none',
-        color: theme.colors.onBrand,
-        border: '2px solid transparent !important',
-        borderRadius: '16px',
-        boxShadow: `0 4px 0 ${theme.colors.brandLedge} !important`,
-        '&:hover': { background: theme.colors.brand, backgroundImage: 'none' },
+        ...theme.typography.heading,
+        fontSize: `${theme.typography.size.button}px`,
+        background: face,
+        color: theme.onPrimary,
+        textShadow: '0 1px 0 rgba(0, 0, 0, 0.25)',
+        border: 'none !important',
+        borderRadius: `${theme.radius.control}px`,
+        boxShadow: `${bevel(primary).boxShadow} !important`,
+        '&:hover': { background: face },
         '&::after': { display: 'none' },
         '&:active': {
-          transform: 'translateY(4px)',
-          boxShadow: 'none !important',
+          transform: 'translateY(1px)',
+          filter: 'brightness(0.84)',
         },
         '&:focus-visible': {
           outline: `2px solid ${theme.colors.focus}`,
@@ -107,7 +113,7 @@ export function SignInAction() {
       },
       footerActionLink: {
         color: theme.colors.brandText,
-        fontFamily: theme.typography.bold,
+        fontWeight: theme.typography.bold.fontWeight,
       },
       dividerLine: { background: theme.colors.line },
       dividerText: { color: theme.colors.inkMuted },

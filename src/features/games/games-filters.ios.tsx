@@ -64,7 +64,8 @@ export function GamesFilters({ value, onApply, onCancel }: GamesFiltersProps) {
                   modifiers={[
                     accessibilityAddTraits(['isHeader']),
                     font({
-                      family: 'Fredoka-SemiBold',
+                      // SwiftUI resolves the embedded PostScript name, not Expo Font’s alias.
+                      family: 'Figtree-ExtraBold',
                       size: 20,
                       textStyle: 'headline',
                     }),

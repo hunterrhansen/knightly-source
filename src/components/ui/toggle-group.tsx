@@ -2,8 +2,9 @@ import { type ReactNode, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { tapHaptic } from '../../lib/haptics';
+import { bevel, focusRing, ownFocusRing } from '../../theme/bevel';
 import { createStyles } from '../../theme/theme';
-import { usePressSquish } from './press-squish';
+import { usePressSink } from './press-sink';
 
 /** One choice from a few. `segmented` (default) is a track for settings and
  * filters; `pills` are separate chips for a page's period (Progress). */
@@ -87,7 +88,7 @@ function ToggleOption({
   onBlur: () => void;
 }) {
   const styles = useStyles();
-  const squish = usePressSquish();
+  const sink = usePressSink();
   return (
     <Pressable
       accessibilityRole="radio"
@@ -97,11 +98,11 @@ function ToggleOption({
       accessibilityState={{ checked, disabled }}
       disabled={disabled}
       onPress={onPress}
-      onPressIn={squish.onPressIn}
-      onPressOut={squish.onPressOut}
+      onPressIn={sink.onPressIn}
+      onPressOut={sink.onPressOut}
       onFocus={onFocus}
       onBlur={onBlur}
-      style={fullWidth && styles.equalTarget}
+      style={[ownFocusRing, fullWidth && styles.equalTarget]}
     >
       <Animated.View
         style={[
@@ -111,7 +112,7 @@ function ToggleOption({
           checked && (pills ? styles.pillSelected : styles.selected),
           focused && styles.focused,
           disabled && styles.disabled,
-          squish.style,
+          sink.style,
         ]}
       >
         {leading && (
@@ -124,9 +125,7 @@ function ToggleOption({
             {leading}
           </View>
         )}
-        <Text style={[styles.label, pills && styles.pillLabel(checked)]}>
-          {label}
-        </Text>
+        <Text style={[styles.label, styles.optionLabel(checked)]}>{label}</Text>
       </Animated.View>
     </Pressable>
   );
@@ -139,26 +138,25 @@ const useStyles = createStyles((theme) => ({
     flexWrap: 'nowrap',
     gap: 4,
     padding: 4,
-    borderRadius: 16,
-    backgroundColor: theme.colors.surfaceMuted,
+    borderRadius: theme.radius.control,
+    backgroundColor: theme.colors.sunken,
+    boxShadow: 'inset 0px 1px 2px rgba(0, 0, 0, 0.5)',
   },
   option: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     justifyContent: 'center',
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: 'transparent',
+    borderRadius: theme.radius.control - 3,
   },
   fullWidth: { alignSelf: 'stretch', width: '100%' },
-  // Layout sits on the press target; the face fills it and squashes.
+  // Layout sits on the press target; the face fills it and sinks.
   equalTarget: { flex: 1, minWidth: 0 },
   equalOption: { minWidth: 0, paddingHorizontal: 4 },
   face: { flexGrow: 1 },
-  selected: { backgroundColor: theme.colors.surface },
+  selected: bevel(theme.bevels.selected),
   pills: {
     alignSelf: 'flex-start',
     maxWidth: '100%',
@@ -171,22 +169,19 @@ const useStyles = createStyles((theme) => ({
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    paddingHorizontal: 16,
+    borderRadius: theme.radius.control,
+    ...bevel(theme.bevels.secondary),
   },
-  pillSelected: {
-    backgroundColor: theme.colors.brandTint,
-    borderColor: theme.colors.brand,
-  },
-  pillLabel: (selected: boolean) => ({
-    color: selected ? theme.colors.brandText : theme.colors.inkMuted,
+  // A ring inside the edge, apart from the focus ring outside it.
+  pillSelected: { boxShadow: `inset 0px 0px 0px 2px ${theme.colors.brand}` },
+  optionLabel: (selected: boolean) => ({
+    color: selected ? theme.colors.ink : theme.colors.inkMuted,
   }),
-  focused: { borderColor: theme.colors.focus },
+  focused: focusRing(theme.colors.focus),
   disabled: { opacity: 0.5 },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 14,
     color: theme.colors.ink,
   },

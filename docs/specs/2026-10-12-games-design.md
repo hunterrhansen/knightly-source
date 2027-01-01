@@ -2,7 +2,7 @@
 
 Approved direction: a native library that is just the list of games; Today's daily
 review recommends what to review, so Games has no "next review" card. Preserve
-Knightly's dark colors, Fredoka headings and Nunito text.
+Knightly's dark colors, Figtree headings and the device font for text.
 Use the existing navigation header/account action; do not duplicate the native title.
 Proposed: a summary card, Slipped/Clean scopes and slip-state row status in
 [The watch story](2026-10-18-watch-story-design.md#games).
@@ -52,7 +52,7 @@ The review toggle fills the content width with equal segments;
 first/last game-row interaction highlights follow the group's rounded corners.
 Dividers sit between rows so focus borders meet them without an inset gap.
 All colors/fonts come from existing theme tokens. Native PostScript
-font names match the already embedded Nunito and Fredoka fonts.
+heading font name matches the embedded Figtree font; other text is the system font.
 
 ## Filters and data
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Platform, Share, Text, View } from 'react-native';
 import type { JourneyStar } from '../../lib/api/journey-contract';
 import type { DailyReview } from '../../lib/api/today-contract';
+import { bevel } from '../../theme/bevel';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import {
@@ -242,7 +243,7 @@ const useStyles = createStyles((theme) => ({
   dimmed: { opacity: 0.45 },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 30,
     lineHeight: 36,
     textAlign: 'center',
@@ -250,7 +251,7 @@ const useStyles = createStyles((theme) => ({
   coachText: {
     flexShrink: 1,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
     textAlign: 'center',
@@ -258,7 +259,7 @@ const useStyles = createStyles((theme) => ({
   centered: { alignItems: 'center', gap: theme.spacing.sm },
   count: {
     color: theme.colors.goldText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 64,
     lineHeight: 72,
     textAlign: 'center',
@@ -271,14 +272,13 @@ const useStyles = createStyles((theme) => ({
   },
   streakText: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 20,
   },
   week: {
-    padding: theme.spacing.md,
+    padding: theme.spacing.md + 2,
     borderRadius: theme.radius.panel,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   memoryBadge: {
@@ -287,8 +287,6 @@ const useStyles = createStyles((theme) => ({
     borderRadius: 52,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.sky,
-    borderBottomWidth: 5,
-    borderColor: theme.colors.skyLedge,
+    ...bevel(theme.bevels.sky),
   },
 }));

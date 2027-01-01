@@ -35,7 +35,7 @@ See the [data move](docs/specs/2026-12-30-supabase-data-move-design.md).
 | `src/features/` | Screens, feature state, API/query hooks, progression and submissions | Contains board-lab, shell, account, Today, practice, review, Progress and Chess.com import/Games; see the [feature map](#feature-map). Reuse another feature through a deliberate public interface, never private files. |
 | `src/chess/` | Pure position/coordinate/move helpers and shared board | Mechanics use chess.js; board receives plain data/callbacks. No feature, auth or backend dependencies. |
 | `src/ui/`, `src/components/ui/`, `src/theme/` | Public UI entry; owned reusable controls; tokens, semantic themes, fonts and visual providers | Features and routes import shared UI only through `src/ui` (SwiftUI pieces through `src/ui/native-settings`); see the [design system](docs/specs/2026-10-10-app-foundation-design.md#shared-design-system). Styling is React Native `StyleSheet` themed through `src/theme/theme.tsx` (`createStyles`/`useTheme`). No feature workflows. |
-| `src/lib/` | Shared config, auth, transport and Query infrastructure | No feature screens; owns configuration, Clerk sessions, transport and API response decoding. Game analysis runs on the backend; `src/lib/engine/` evaluates review side lines on the device (a web worker, and the `modules/stockfish` Expo module on iOS/Android). |
+| `src/lib/` | Shared config, auth, transport and Query infrastructure | No feature screens; owns configuration, Clerk sessions, transport and API response decoding. Game analysis runs on the backend; `src/lib/engine/` evaluates review side lines and the analysis board on the device (a web worker, and the `modules/stockfish` Expo module on iOS/Android). |
 
 Tests and stories live beside the code they exercise. `test/setup.ts` owns Jest
 bridge mocks; `.storybook/` and `.rnstorybook/` configure the shared gallery.
@@ -75,11 +75,12 @@ request and response models in `schemas.py`, and `api.py` only builds the app.
 | Feature | Specs | Public API | Backend modules |
 | --- | --- | --- | --- |
 | `account` | [navigation and settings](docs/specs/2026-10-12-knightly-navigation-design.md) | `account-api.ts` | `routes/account`, `users`, `export`, `schedule`, `update`, `limits`, `welcome` |
+| `analysis` | [line exploration](docs/specs/2026-10-22-line-exploration-design.md#analysis-board) | none (opened through `src/lib/analysis-start.ts`) | none (on the device) |
 | `board-lab` | [chessboard](docs/specs/2026-10-10-universal-chessboard-design.md), [layered board](docs/specs/2026-10-15-layered-board-design.md) | none (development only) | none |
 | `games` | [Games](docs/specs/2026-10-12-games-design.md), [Chess.com import](docs/chesscom-import.md) | `games-api.ts` | `routes/games`, `game_facts`, `lookup`, `jobs`, `sources/`, `update`, `welcome` |
 | `practice` | [daily practice](docs/specs/2026-10-11-daily-practice-design.md), [instant practice](docs/specs/2026-10-15-instant-practice-design.md), [answer feedback](docs/specs/2026-10-14-answer-feedback-design.md), [coaching](docs/specs/2026-10-15-coaching-explanations-design.md), [safety habits](docs/specs/2026-10-16-safety-habit-training-design.md), [blunder causes](docs/specs/2026-10-16-blunder-causes-design.md), [weakness model](docs/specs/2026-10-17-weakness-model-design.md) | `practice-api.ts` | `routes/practice`, `routes/puzzles`, `deck`, `practice_lines`, `practice_grades`, `puzzles`, `drill`, `unannounced`, `causes`, `patterns`, `timing` |
 | `progress` | [Progress](docs/specs/2026-10-11-progress-design.md) | none | `routes/progress`, `game_facts`, `game_trend`, `layers`, `skill_shape`, `time_management`, `patterns` |
-| `review` | [game review](docs/specs/2026-10-11-game-review-design.md), [review deck quality](docs/specs/2026-10-16-review-deck-quality-design.md) | none | `routes/games`, `game_facts`, `lines`, `positions`, `causes`, `layers`, `deck` |
+| `review` | [game review](docs/specs/2026-10-11-game-review-design.md), [review deck quality](docs/specs/2026-10-16-review-deck-quality-design.md) | `review-api.ts` | `routes/games`, `game_facts`, `lines`, `positions`, `causes`, `layers`, `deck` |
 | `shell` | [foundation](docs/specs/2026-10-10-app-foundation-design.md), [navigation](docs/specs/2026-10-12-knightly-navigation-design.md) | none | `routes/account`, `jobs`, `update` (import status) |
 | `today` | [Today daily review](docs/specs/2026-10-13-today-daily-review-design.md), [session-end beats](docs/specs/2026-10-14-session-end-beats-design.md), [learning loop](docs/specs/2026-10-17-learning-loop-design.md) | `today-api.ts` | `routes/home`, `daily`, `deck`, `units`, `game_facts`, `puzzles`, `patterns`, `game_trend` |
 
@@ -104,7 +105,7 @@ imports. Type-only edges count for both boundaries and cycles.
 - A feature may import its own internals. Another feature may import only an
   intentional API file listed in [architecture.config.json](architecture.config.json).
   Routes may compose feature screens directly. Account layout/settings screens,
-  Games import progress, practice sessions and Today screens/reminders have
+  Games import progress, practice sessions, Today screens/reminders and review's tree board have
   explicit public API files; registering a file is an explicit ownership decision, not an automatic
   exemption for everything named `index.ts`.
 - Shared tests/stories may compose feature demos, preserving the existing gallery.

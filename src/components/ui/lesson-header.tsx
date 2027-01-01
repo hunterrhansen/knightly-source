@@ -16,6 +16,7 @@ export function LessonHeader({
   closeLabel = 'Exit review, progress is saved',
   onBack,
   onList,
+  onAnalyse,
   hidden = false,
 }: LessonHeaderProps) {
   const options = useNavigationHeaderOptions();
@@ -26,6 +27,9 @@ export function LessonHeader({
   const start = onBack ?? onClose;
   const startIcon: ActionIconName = onBack ? 'back' : 'close';
   const startLabel = onBack ? 'Back' : closeLabel;
+  const end = onList ?? onAnalyse;
+  const endIcon: ActionIconName = onList ? 'list' : 'review';
+  const endLabel = onList ? 'All moves' : 'Analyse';
   if (Platform.OS !== 'web')
     return (
       <Stack.Screen
@@ -42,13 +46,13 @@ export function LessonHeader({
                 />
               )
             : undefined,
-          headerRight: onList
+          headerRight: end
             ? () => (
                 <IconButton
-                  icon="list"
+                  icon={endIcon}
                   tone="brand"
-                  accessibilityLabel="All moves"
-                  onPress={onList}
+                  accessibilityLabel={endLabel}
+                  onPress={end}
                 />
               )
             : undefined,
@@ -70,11 +74,11 @@ export function LessonHeader({
           : undefined
       }
       endAction={
-        onList
+        end
           ? {
-              label: 'All moves',
-              onPress: onList,
-              content: <HeaderIconContent icon="list" />,
+              label: endLabel,
+              onPress: end,
+              content: <HeaderIconContent icon={endIcon} />,
             }
           : undefined
       }

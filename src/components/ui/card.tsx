@@ -13,11 +13,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { focusRing, ownFocusRing } from '../../theme/bevel';
 import { createStyles } from '../../theme/theme';
-import { tokens } from '../../theme/tokens';
 import { Eyebrow, type EyebrowTone } from './eyebrow';
-import { usePressSquish } from './press-squish';
 
 type CardTone = 'surface' | 'muted' | 'plain';
 
@@ -37,12 +35,12 @@ type CardProps = PropsWithChildren<{
   description?: string;
   footer?: ReactNode;
   footerPlacement?: 'flow' | 'bottom';
-  /** `plain`: no background, border or padding (inside a sheet). */
+  /** `plain`: no background, edge or padding (inside a sheet). */
   tone?: CardTone;
   /** Unpadded cards can contain grouped ListItems or custom full-width content. */
   padding?: 'default' | 'none';
   /** Sizes and places the card (flex, minHeight, margins). On a tappable card
-   * it sits on the press target, outside the face that squashes. */
+   * it sits on the press target, outside the tinted face. */
   style?: StyleProp<ViewStyle>;
   titleStyle?: StyleProp<TextStyle>;
   descriptionStyle?: StyleProp<TextStyle>;
@@ -87,7 +85,6 @@ export function Card({
   const sheetTone = useContext(CardToneContext);
   const tone = ownTone ?? sheetTone ?? 'surface';
   const [focused, setFocused] = useState(false);
-  const squish = usePressSquish({ squash: tokens.motion.squash.surface });
   const content = (
     <>
       {eyebrow || title || description ? (
@@ -139,25 +136,22 @@ export function Card({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      onPressIn={squish.onPressIn}
-      onPressOut={squish.onPressOut}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       style={[styles.target, style]}
     >
       {({ pressed }) => (
-        <Animated.View
+        <View
           style={[
             styles.frame(tone, padding),
             styles.face,
             pressed && styles.pressed,
             focused && styles.focused,
             disabled && styles.disabled,
-            squish.style,
           ]}
         >
           {content}
-        </Animated.View>
+        </View>
       )}
     </Pressable>
   ) : (
@@ -176,13 +170,12 @@ const useStyles = createStyles((theme) => ({
         : tone === 'muted'
           ? theme.colors.surfaceMuted
           : theme.colors.surface,
-    borderWidth: tone === 'plain' ? 0 : 2,
-    borderColor: theme.colors.line,
+    boxShadow: tone === 'plain' ? undefined : theme.cardShadow,
     borderRadius: theme.radius.panel,
     padding: padding === 'none' || tone === 'plain' ? 0 : theme.spacing.lg,
     gap: theme.spacing.md,
   }),
-  target: { width: '100%', minWidth: 0 },
+  target: { ...ownFocusRing, width: '100%', minWidth: 0 },
   // Fills whatever size the caller's style gives the press target.
   face: { flexGrow: 1 },
   header: (compact: boolean) => ({
@@ -198,7 +191,7 @@ const useStyles = createStyles((theme) => ({
   },
   meta: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },
@@ -208,12 +201,12 @@ const useStyles = createStyles((theme) => ({
   }),
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.cardTitle,
   },
   description: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
   footer: (placement: 'flow' | 'bottom') => ({
@@ -221,6 +214,6 @@ const useStyles = createStyles((theme) => ({
     marginTop: placement === 'bottom' ? 'auto' : 0,
   }),
   pressed: { backgroundColor: theme.colors.surfaceMuted },
-  focused: { borderColor: theme.colors.focus },
+  focused: focusRing(theme.colors.focus),
   disabled: { opacity: 0.5 },
 }));

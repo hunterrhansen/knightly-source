@@ -312,5 +312,5 @@ const useStyles = createStyles((theme) => ({
   },
   glint: { backgroundColor: '#ffffff' },
   z: { position: 'absolute' },
-  zText: { color: theme.colors.onBrand, fontFamily: theme.typography.bold },
+  zText: { color: theme.colors.onBrand, ...theme.typography.bold },
 }));

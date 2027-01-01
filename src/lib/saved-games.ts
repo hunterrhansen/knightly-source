@@ -70,6 +70,18 @@ export type GameFacts = {
   stats: GameStats;
 };
 export const isCurrent = (facts: GameFacts) => facts.version === FACTS_VERSION;
+/** Facts from any version, for screens to show until they are worked out
+ * again. What an older one did not count reads as nothing found yet. */
+export const readable = (facts: GameFacts): GameFacts =>
+  isCurrent(facts)
+    ? facts
+    : {
+        ...facts,
+        sides: facts.sides ?? {},
+        phases: facts.phases ?? {},
+        moments: facts.moments ?? { critical: [], calm: [] },
+        stats: facts.stats ?? gameStats({} as SavedGame, () => []),
+      };
 
 const BLUNDER_DROP = 20;
 const WINNING_PCT = 80;

@@ -1,10 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+} from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { pressHaptic } from '../../lib/haptics';
+import { focusRing, ownFocusRing } from '../../theme/bevel';
 import { quadInOut } from '../../theme/css-easing';
 import { createStyles, useTheme } from '../../theme/theme';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
@@ -16,7 +23,7 @@ import {
   moonCutout,
   tileDarkSquares,
 } from './brand-mark-geometry';
-import { usePressSquish } from './press-squish';
+import { usePressSink } from './press-sink';
 
 // Matches `imageWidth` of the native splash in app.config.ts.
 const markSize = 200;
@@ -75,7 +82,8 @@ export function LaunchScreen({
   const animate = useSinceLaunch(animateAfter) && !reducedMotion && !error;
   const connecting = useSinceLaunch(connectingAfter);
   const moonStyle = animate ? moonGlow : undefined;
-  const font = (family: string) => (systemFont ? undefined : family);
+  // The bundled font may be the thing that failed to load.
+  const heading = systemFont ? theme.typography.bold : theme.typography.heading;
   return (
     <View
       style={styles.root}
@@ -134,22 +142,11 @@ export function LaunchScreen({
         <View style={styles.status} accessibilityLiveRegion="polite">
           {error ? (
             <>
-              <Text
-                accessibilityRole="header"
-                style={[
-                  styles.title,
-                  { fontFamily: font(theme.typography.bold) },
-                ]}
-              >
+              <Text accessibilityRole="header" style={[styles.title, heading]}>
                 {error.title}
               </Text>
               {error.message && (
-                <Text
-                  style={[
-                    styles.message,
-                    { fontFamily: font(theme.typography.body) },
-                  ]}
-                >
+                <Text style={[styles.message, theme.typography.body]}>
                   {error.message}
                 </Text>
               )}
@@ -157,18 +154,13 @@ export function LaunchScreen({
                 <RetryButton
                   label={error.action.label}
                   onPress={error.action.onPress}
-                  fontFamily={font(theme.typography.bold)}
+                  font={heading}
                 />
               )}
             </>
           ) : (
             connecting && (
-              <Text
-                style={[
-                  styles.message,
-                  { fontFamily: font(theme.typography.body) },
-                ]}
-              >
+              <Text style={[styles.message, theme.typography.body]}>
                 Connecting…
               </Text>
             )
@@ -192,32 +184,32 @@ export function LaunchScreen({
 function RetryButton({
   label,
   onPress,
-  fontFamily,
+  font,
 }: {
   label: string;
   onPress: () => void;
-  fontFamily: string | undefined;
+  font: TextStyle;
 }) {
   const styles = useStyles();
   const [focused, setFocused] = useState(false);
-  const squish = usePressSquish();
+  const sink = usePressSink();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       onPressIn={() => {
         pressHaptic();
-        squish.onPressIn();
+        sink.onPressIn();
       }}
-      onPressOut={squish.onPressOut}
+      onPressOut={sink.onPressOut}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       style={styles.buttonTarget}
     >
       <Animated.View
-        style={[styles.button, focused && styles.focused, squish.style]}
+        style={[styles.button, focused && styles.focused, sink.style]}
       >
-        <Text style={[styles.buttonLabel, { fontFamily }]}>{label}</Text>
+        <Text style={[styles.buttonLabel, font]}>{label}</Text>
       </Animated.View>
     </Pressable>
   );
@@ -256,7 +248,7 @@ const useStyles = createStyles((theme) => ({
     color: theme.colors.onBrand,
     textAlign: 'center',
   },
-  buttonTarget: { marginTop: theme.spacing.sm },
+  buttonTarget: { ...ownFocusRing, marginTop: theme.spacing.sm },
   button: {
     minHeight: theme.layout.minControl,
     paddingVertical: theme.spacing.sm,
@@ -265,10 +257,8 @@ const useStyles = createStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.onBrand,
-    borderWidth: 2,
-    borderColor: 'transparent',
   },
-  focused: { borderColor: theme.colors.focus },
+  focused: focusRing(theme.colors.focus),
   buttonLabel: {
     fontSize: theme.typography.size.body,
     color: theme.colors.brand,

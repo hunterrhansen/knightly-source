@@ -100,7 +100,7 @@ const useStyles = createStyles((theme) => ({
   focused: { borderColor: theme.colors.focus },
   label: {
     flex: 1,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 16,
     color: theme.colors.ink,
   },

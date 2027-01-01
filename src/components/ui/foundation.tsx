@@ -107,18 +107,18 @@ export const useFoundationStyles = createStyles((theme) => ({
     borderColor: theme.colors.line,
   },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   link: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     minHeight: 44,
     paddingVertical: 12,
   },
@@ -126,12 +126,12 @@ export const useFoundationStyles = createStyles((theme) => ({
 const useStyles = createStyles((theme) => ({
   content: { gap: theme.spacing.lg },
   heading: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   body: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },

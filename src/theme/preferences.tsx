@@ -16,7 +16,21 @@ import { useSetAppearance } from './theme';
 // are dropped (Knightly is dark only).
 const schema = z.object({
   board: z.enum(['sage', 'brown', 'green', 'blue', 'calm']).catch('sage'),
-  pieces: z.enum(['knightly', 'cburnett']).catch('cburnett'),
+  pieces: z
+    .enum([
+      'staunty',
+      'gioco',
+      'cooke',
+      'maestro',
+      'celtic',
+      'spatial',
+      'rhosgfx',
+      'chessnut',
+      'papercut',
+      'cburnett',
+      'knightly',
+    ])
+    .catch('staunty'),
   coordinates: z.enum(['inside', 'outside', 'none']).catch('inside'),
   animation: z
     .enum(['none', 'fast', 'medium', 'slow', 'natural', 'arcade', 'dynamic'])
@@ -27,6 +41,8 @@ const schema = z.object({
   bestMove: z.enum(['on', 'off']).catch('on'),
   // Off by default: the device engine also evaluates the game's own moves.
   liveEngine: z.enum(['on', 'off']).catch('off'),
+  /** The analysis board's own engine switch. */
+  analysisEngine: z.enum(['on', 'off']).catch('on'),
   weekStart: z.enum(['sunday', 'monday']).catch('sunday'),
 });
 export type Preferences = z.infer<typeof schema>;

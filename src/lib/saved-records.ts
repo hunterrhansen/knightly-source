@@ -6,13 +6,14 @@ import {
   type RecordPage,
   type SavedRecord,
 } from './api/record-sync';
-import type { RecordStore } from './record-store-types';
+import type { RecordStore, StoredGame } from './record-store-types';
 import {
   buildLibrary,
   type GameFacts,
   gameFacts,
   isCurrent,
   type Library,
+  readable,
   type SavedGame,
 } from './saved-games';
 
@@ -44,8 +45,11 @@ const PARALLEL = 4;
 const MAX_SENT = 200;
 const GAME_SIZE = 8;
 const FLUSH_MS = 5000;
-/** Games worked out again at once, so the app stays responsive meanwhile. */
+/** Games worked out again between saves, so closing the app loses little. */
 const REWORKED = 20;
+/** One game can take a phone a fifth of a second, so taps and answers get a
+ * turn after each. */
+const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 /** The first edits that fit in one request. */
 function firstBatch(edits: Iterable<RecordChange>) {
@@ -95,31 +99,44 @@ export function createSavedRecords({
   async function load() {
     const stored = await store.open(owner);
     ({ revision, complete } = stored);
-    for (const game of stored.facts) facts.set(game.key, game);
-    const outdated = stored.facts.filter((game) => !isCurrent(game));
-    // Worked out by an older version of the app: do it again from the games,
-    // a few at a time because whole games are large, and keep the result.
-    for (let i = 0; i < outdated.length; i += REWORKED) {
-      const games = await Promise.all(
-        outdated.slice(i, i + REWORKED).map(async ({ key }) => {
-          const game = await store.game(owner, key);
-          return game ? [{ id: key, game, facts: gameFacts(game) }] : [];
-        }),
-      );
-      for (const game of games.flat()) facts.set(game.id, game.facts);
-      guard();
-      await store.save(owner, {
-        games: games.flat(),
-        records: [],
-        revision,
-        complete,
-      });
-    }
+    for (const game of stored.facts) facts.set(game.key, readable(game));
     for (const record of stored.records) records.set(keyOf(record), record);
     for (const change of stored.changes) {
       unsent.set(keyOf(change), change);
       // An unsent game is stored with the others already.
       if (change.kind !== 'game') records.set(keyOf(change), change);
+    }
+    // Worked out by an older version of the app. Screens show that meanwhile:
+    // working out hundreds of games again takes a phone minutes.
+    const outdated = [...facts.values()].filter((game) => !isCurrent(game));
+    if (!outdated.length) return;
+    rework(outdated)
+      .then(() => {
+        guard();
+        for (const listener of listeners) listener();
+      })
+      // What is left is worked out when the app next opens.
+      .catch(() => {});
+  }
+  /** Works these games' facts out again and keeps the result. */
+  async function rework(outdated: GameFacts[]) {
+    for (let i = 0; i < outdated.length; i += REWORKED) {
+      const done: [GameFacts, GameFacts][] = [];
+      for (const old of outdated.slice(i, i + REWORKED)) {
+        await pause();
+        guard();
+        const game = await store.game(owner, old.key);
+        if (game) done.push([old, gameFacts(game)]);
+      }
+      guard();
+      await store.rework(
+        owner,
+        done.map(([, game]) => game),
+      );
+      // A game that arrived meanwhile already has newer facts.
+      for (const [old, game] of done)
+        if (facts.get(old.key) === old) facts.set(old.key, game);
+      library = undefined;
     }
   }
   function open() {
@@ -170,9 +187,16 @@ export function createSavedRecords({
           const waiting = unsent.get(keyOf(record));
           return !!waiting && !sent.includes(waiting);
         };
-        const games = page.records
-          .filter((record) => record.kind === 'game' && !isEdited(record))
-          .map(storedGame);
+        const arrived: [SavedRecord, StoredGame][] = [];
+        for (const record of page.records)
+          if (record.kind === 'game') {
+            await pause();
+            arrived.push([record, storedGame(record)]);
+          }
+        guard();
+        const games = arrived.flatMap(([record, game]) =>
+          isEdited(record) ? [] : [game],
+        );
         const rest = page.records.filter((record) => record.kind !== 'game');
         const finished = complete || !page.more;
         if (page.records.length || sent.length || finished !== complete)

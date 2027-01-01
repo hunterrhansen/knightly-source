@@ -47,7 +47,7 @@ export function GamesControls({
       <VStack
         spacing={12}
         modifiers={[
-          font({ family: 'Nunito-SemiBold', size: 16, textStyle: 'body' }),
+          font({ weight: 'medium', size: 16, textStyle: 'body' }),
           foregroundStyle(theme.colors.ink),
         ]}
       >

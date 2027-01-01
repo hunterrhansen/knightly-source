@@ -114,7 +114,7 @@ const useStyles = createStyles((theme) => ({
   completeBody: {
     textAlign: 'center',
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
   marks: { gap: theme.spacing.xs },
@@ -127,12 +127,12 @@ const useStyles = createStyles((theme) => ({
   markMove: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   markLabel: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
   },
 }));

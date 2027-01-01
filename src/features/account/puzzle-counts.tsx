@@ -95,7 +95,7 @@ export function PuzzleCounts(props: PuzzleCountsProps) {
 const useStyles = createStyles((theme) => ({
   form: { gap: 12, paddingTop: 12 },
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     padding: 16,
     color: theme.colors.dangerText,

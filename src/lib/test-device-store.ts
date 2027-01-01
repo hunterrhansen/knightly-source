@@ -50,6 +50,15 @@ export function deviceStore(): RecordStore {
       saved.revision = page.revision;
       saved.complete = page.complete;
     },
+    async rework(owner, facts) {
+      const saved = account(owner);
+      saved.facts = saved.facts.map(
+        (old) =>
+          facts.find(
+            ({ key, version }) => key === old.key && old.version < version,
+          ) ?? old,
+      );
+    },
     game: async (owner, id) => account(owner).games.get(id),
     async change(owner, changes, games) {
       const saved = account(owner);

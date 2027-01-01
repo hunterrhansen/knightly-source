@@ -15,6 +15,11 @@ import { createStyles, useTheme } from '../../theme/theme';
 import { ActionBar, ActionButton, IconButton } from '../../ui';
 import { gradeOf } from './review-moments';
 
+/** The moves a list shows: a game's, or a puzzle's solution. */
+export type MoveListGame = Pick<
+  GameDetail,
+  'san' | 'start_fen' | 'analysed' | 'plies'
+>;
 type Move = { index: number; number: number; san: string; grade?: MoveGrade };
 // Badges only on moves worth a look, as on Chess.com's move list.
 const badged = new Set<MoveGrade>([
@@ -26,19 +31,23 @@ const badged = new Set<MoveGrade>([
   'blunder',
   'miss',
 ]);
-function movesOf(game: GameDetail, first: 'w' | 'b'): Move[] {
+/** The first move's number: a puzzle starts partway through a game. */
+const startNumber = (game: MoveListGame) =>
+  Number(game.start_fen?.split(' ')[5]) || 1;
+function movesOf(game: MoveListGame, first: 'w' | 'b'): Move[] {
+  const base = startNumber(game);
   return game.san.map((san, i) => {
     const grade = game.analysed ? gradeOf(game.plies[i]) : undefined;
     const offset = first === 'b' ? 1 : 0;
     return {
       index: i + 1,
-      number: Math.floor((i + offset) / 2) + 1,
+      number: Math.floor((i + offset) / 2) + base,
       san,
       grade: grade && badged.has(grade) ? grade : undefined,
     };
   });
 }
-const firstMover = (game: GameDetail) =>
+const firstMover = (game: MoveListGame) =>
   game.start_fen?.split(' ')[1] === 'b' ? 'b' : 'w';
 const label = (m: Move, first: 'w' | 'b') =>
   `${m.number}${(m.index % 2 === 1) === (first === 'w') ? '.' : '…'} ${m.san}`;
@@ -175,7 +184,8 @@ function gameBranches(tree: LineTree | undefined) {
   let ply = 0;
   while (node) {
     const at = [...path];
-    const others = node.children.slice(1);
+    // After the game's last move every line is a side line, the first too.
+    const others = node.children.filter((c) => c.source !== 'game');
     if (others.length)
       branches.set(
         ply,
@@ -222,7 +232,7 @@ export function MoveArrows({
   current,
   onSelect,
 }: {
-  game: GameDetail;
+  game: MoveListGame;
   current: number;
   onSelect: (index: number) => void;
 }) {
@@ -252,17 +262,33 @@ export function MoveStepper({
   current,
   onSelect,
   lines,
+  arrows = true,
 }: {
-  game: GameDetail;
+  game: MoveListGame;
   current: number;
   onSelect: (index: number) => void;
   /** Side lines show as outlined chips after the game move they replace. */
   lines?: LineActions;
+  /** ‹ › at the ends, unless the screen's own bar has them. */
+  arrows?: boolean;
 }) {
   const styles = useStyles();
   const first = firstMover(game);
   const moves = movesOf(game, first);
   const branches = gameBranches(lines?.tree);
+  const chips = (after: number) =>
+    lines &&
+    branches
+      .get(after)
+      ?.map((b) => (
+        <LineCell
+          key={pathKey(b.path)}
+          item={b}
+          chip
+          selected={false}
+          actions={lines}
+        />
+      ));
   const scroll = useRef<ScrollView>(null);
   const offsets = useRef(new Map<number, number>());
   useEffect(() => {
@@ -272,12 +298,14 @@ export function MoveStepper({
   }, [current]);
   return (
     <View style={styles.stepper}>
-      <MoveArrow
-        delta={-1}
-        current={current}
-        last={moves.length}
-        onSelect={onSelect}
-      />
+      {arrows && (
+        <MoveArrow
+          delta={-1}
+          current={current}
+          last={moves.length}
+          onSelect={onSelect}
+        />
+      )}
       <ScrollView
         ref={scroll}
         horizontal
@@ -306,27 +334,19 @@ export function MoveStepper({
               selected={m.index === current}
               onSelect={onSelect}
             />
-            {lines &&
-              branches
-                .get(m.index - 1)
-                ?.map((b) => (
-                  <LineCell
-                    key={pathKey(b.path)}
-                    item={b}
-                    chip
-                    selected={false}
-                    actions={lines}
-                  />
-                ))}
+            {chips(m.index - 1)}
           </View>
         ))}
+        {chips(moves.length)}
       </ScrollView>
-      <MoveArrow
-        delta={1}
-        current={current}
-        last={moves.length}
-        onSelect={onSelect}
-      />
+      {arrows && (
+        <MoveArrow
+          delta={1}
+          current={current}
+          last={moves.length}
+          onSelect={onSelect}
+        />
+      )}
     </View>
   );
 }
@@ -339,7 +359,7 @@ export function MoveTable({
   onSelect,
   lines,
 }: {
-  game: GameDetail;
+  game: MoveListGame;
   current: number;
   onSelect: (index: number) => void;
   /** Side lines split the table under the game move they replace. */
@@ -386,14 +406,16 @@ export function MoveTable({
   }
   // Lines after the last move (none of the game's to replace).
   const tail = blocksAfter(moves.length);
-  if (tail.length)
-    rows.push({ key: 'l-end', number: moves.length + 1, blocks: tail });
+  if (tail.length) rows.push({ key: 'l-end', number: -1, blocks: tail });
   const shown = lines?.path ? pathKey(lines.path) : undefined;
   const scroll = useRef<ScrollView>(null);
   const tops = useRef(new Map<number, number>());
   const height = useRef(0);
+  const base = startNumber(game);
   const row = (index: number) =>
-    first === 'w' ? Math.ceil(index / 2) : Math.floor(index / 2) + 1;
+    base -
+    1 +
+    (first === 'w' ? Math.ceil(index / 2) : Math.floor(index / 2) + 1);
   // The current row stays a row below the top, so the moves before it show.
   const reveal = (animated: boolean) => {
     const y = tops.current.get(row(current));
@@ -403,12 +425,14 @@ export function MoveTable({
         animated,
       });
   };
-  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the current move only
-  useEffect(() => reveal(true), [current]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the move on the board only
+  useEffect(() => reveal(true), [current, shown]);
   return (
     <ScrollView
       ref={scroll}
       style={styles.table}
+      // A new side line makes room to scroll to it.
+      onContentSizeChange={() => shown && reveal(true)}
       onLayout={(e) => {
         height.current = e.nativeEvent.layout.height;
       }}
@@ -577,7 +601,7 @@ const useStyles = createStyles((theme) => ({
   confirmText: {
     flex: 1,
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
   danger: { borderWidth: 2, borderColor: theme.colors.dangerText },
@@ -586,7 +610,7 @@ const useStyles = createStyles((theme) => ({
   stripItem: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   number: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     marginLeft: theme.spacing.xs,
   },
@@ -616,7 +640,7 @@ const useStyles = createStyles((theme) => ({
   notation: { flexDirection: 'row', alignItems: 'center', gap: 1 },
   san: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
 }));

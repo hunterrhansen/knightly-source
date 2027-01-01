@@ -142,9 +142,6 @@ SYZYGY = __import__("os").environ.get(
 )
 
 
-@pytest.mark.skipif(
-    not __import__("os").path.exists(f"{SYZYGY}/KRPvKR.rtbw"), reason="Syzygy tables not on this machine"
-)
 def only_mate(board):
     mates = []
     for m in board.legal_moves:
@@ -155,6 +152,9 @@ def only_mate(board):
     return mates[0] if len(mates) == 1 else None
 
 
+@pytest.mark.skipif(
+    not __import__("os").path.exists(f"{SYZYGY}/KRPvKR.rtbw"), reason="Syzygy tables not on this machine"
+)
 def test_every_tablebase_drill_move_is_the_only_one_that_keeps_your_result():
     import chess.syzygy
 

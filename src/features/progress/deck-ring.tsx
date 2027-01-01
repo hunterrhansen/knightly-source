@@ -82,13 +82,13 @@ const useStyles = createStyles((theme) => ({
   },
   count: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
     lineHeight: 28,
   },
   label: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 11,
   },
 }));

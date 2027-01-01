@@ -62,6 +62,7 @@ export function ReviewSummary({
   onExit,
   onStart,
   onMoves,
+  onAnalyse,
   reviewed,
   onKeepWatch,
   today = localDay(new Date()),
@@ -72,6 +73,8 @@ export function ReviewSummary({
   onExit: () => void;
   onStart: () => void;
   onMoves: (index?: number) => void;
+  /** Opens the analysis board at the start of the game. */
+  onAnalyse?: () => void;
   reviewed: boolean;
   /** Opens tonight's watch; absent once it's kept (or outside the app's watch). */
   onKeepWatch?: () => void;
@@ -169,6 +172,11 @@ export function ReviewSummary({
       )}
     </>
   );
+  const analyse = onAnalyse && (
+    <Button variant="secondary" icon="review" onPress={onAnalyse}>
+      Analyse
+    </Button>
+  );
   const actions = slips ? (
     <>
       {onKeepWatch && (
@@ -177,11 +185,15 @@ export function ReviewSummary({
       <Button variant={onKeepWatch ? 'secondary' : 'primary'} onPress={onStart}>
         Replay the game
       </Button>
+      {analyse}
     </>
   ) : (
-    <Button onPress={onStart}>
-      {reviewed ? 'Review again' : 'Start review'}
-    </Button>
+    <>
+      <Button onPress={onStart}>
+        {reviewed ? 'Review again' : 'Start review'}
+      </Button>
+      {analyse}
+    </>
   );
   if (side)
     return (
@@ -314,7 +326,7 @@ const useStyles = createStyles((theme) => ({
   rowLabel: {
     width: '40%',
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   player: { width: '30%', alignItems: 'center', gap: 4 },
@@ -328,14 +340,14 @@ const useStyles = createStyles((theme) => ({
   },
   initial: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 22,
   },
   onDark: { color: '#f2f1ec' },
   name: {
     maxWidth: '100%',
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 13,
   },
   tile: {
@@ -345,7 +357,7 @@ const useStyles = createStyles((theme) => ({
     borderRadius: 14,
     paddingVertical: theme.spacing.sm,
     textAlign: 'center',
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 26,
     fontVariant: ['tabular-nums'],
   },
@@ -362,37 +374,35 @@ const useStyles = createStyles((theme) => ({
   blankTile: { height: 52 },
   blankCard: { gap: theme.spacing.md },
   card: {
-    padding: theme.spacing.md,
+    padding: theme.spacing.md + 2,
     borderRadius: theme.radius.panel,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   slips: { gap: theme.spacing.sm },
   heading: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.body + 2,
   },
   slipRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: theme.spacing.sm,
-    padding: theme.spacing.md,
+    padding: theme.spacing.md + 2,
     borderRadius: theme.radius.panel,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   slipText: { flex: 1, minWidth: 0, gap: 4 },
   slipTitle: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   slipReason: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   track: { flexDirection: 'row', gap: 4, paddingTop: 4 },

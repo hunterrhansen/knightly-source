@@ -28,7 +28,7 @@ function Playground() {
   } as const;
   const label = {
     color: theme.colors.onGold,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 30,
   } as const;
   return (

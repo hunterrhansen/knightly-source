@@ -44,7 +44,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Each choice squashes on press, like every tappable surface. */
+/** Each choice sinks on press, like every tappable surface. */
 export const Segmented: Story = {};
 
 /** Full-width options share the track equally. */

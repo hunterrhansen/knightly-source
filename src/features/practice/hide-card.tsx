@@ -114,7 +114,7 @@ const useStyles = createStyles((theme) => ({
   },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     lineHeight: theme.typography.lineHeight.body,
     textAlign: 'center',
@@ -122,7 +122,7 @@ const useStyles = createStyles((theme) => ({
   note: {
     flexShrink: 1,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
     textAlign: 'center',

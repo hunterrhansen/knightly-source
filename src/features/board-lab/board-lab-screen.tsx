@@ -239,18 +239,18 @@ const useStyles = createStyles((theme) => ({
   intro: { gap: theme.spacing.sm },
   eyebrow: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     letterSpacing: 1,
   },
   body: (scale: number) => ({
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body * scale,
   }),
   sectionHeading: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.title,
   },
   columns: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.xl },

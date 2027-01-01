@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { bevel, focusRing } from '../../theme/bevel';
 import { createStyles } from '../../theme/theme';
 
-/** RNR-inspired circular fallback: the brand disc on its ledge; its containing control supplies the accessible name.
- * With `uri` the player's own picture covers the disc, which stays behind it while it
+/** RNR-inspired fallback: the initial on a bevelled brand tile; its containing control supplies the accessible name.
+ * With `uri` the player's own picture covers the tile, which stays behind it while it
  * loads and returns if it never does. */
 export function Avatar({
   name,
@@ -25,7 +26,12 @@ export function Avatar({
     <View
       style={[
         styles.avatar,
-        { width: size, height: size, borderRadius: size / 2 },
+        {
+          width: size,
+          height: size,
+          // A small avatar keeps its square look.
+          borderRadius: Math.min(8, size / 4),
+        },
         focused && styles.focused,
         pressed && styles.pressed,
       ]}
@@ -53,18 +59,16 @@ const useStyles = createStyles((theme) => ({
     width: 36,
     height: 36,
     flexShrink: 0,
-    borderRadius: 18,
-    backgroundColor: theme.colors.brand,
-    boxShadow: `inset 0 -3px 0 ${theme.colors.brandLedge}`,
+    ...bevel(theme.bevels.primary),
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  focused: { borderWidth: 2, borderColor: theme.colors.focus },
+  focused: focusRing(theme.colors.focus),
   pressed: { opacity: 0.7 },
   initial: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 20,
-    color: theme.colors.onBrand,
+    color: theme.onPrimary,
   },
 }));

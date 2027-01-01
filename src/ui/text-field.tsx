@@ -155,10 +155,8 @@ export const TextField = forwardRef<TextInputRef, TextFieldProps>(
                 ...(Platform.OS === 'web' ? { boxShadow: 'none' } : {}),
               }}
               textStyle={{
-                fontFamily:
-                  Platform.OS === 'ios'
-                    ? 'Nunito-SemiBold'
-                    : theme.typography.body,
+                // Expo UI already uses the device font, so only the weight is set.
+                fontWeight: theme.typography.body.fontWeight,
                 color: theme.colors.ink,
                 ...textStyle,
                 fontSize,
@@ -296,17 +294,17 @@ const useStyles = createStyles((theme) => ({
     justifyContent: 'center',
   },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   help: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },
   error: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.dangerText,
   },

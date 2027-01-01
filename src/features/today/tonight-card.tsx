@@ -213,13 +213,13 @@ const useStyles = createStyles((theme) => ({
   head: { gap: theme.spacing.xs },
   headline: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
     lineHeight: 30,
   },
   coach: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
   },
@@ -228,13 +228,13 @@ const useStyles = createStyles((theme) => ({
   rowText: { flex: 1, minWidth: 0, gap: 2 },
   rowTitle: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 15,
     lineHeight: 20,
   },
   quiet: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: 20,
   },
@@ -250,7 +250,7 @@ const useStyles = createStyles((theme) => ({
   chipHeld: { backgroundColor: `${theme.colors.brand}29` },
   chipText: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 11,
     lineHeight: 14,
     letterSpacing: 0.6,
@@ -266,7 +266,7 @@ const useStyles = createStyles((theme) => ({
   again: { borderWidth: 2, borderColor: theme.colors.sky },
   markText: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 14,
   },
 }));

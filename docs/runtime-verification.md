@@ -32,15 +32,11 @@ of them fails, is cancelled or is skipped; successful runs on `main` trigger
 staging deployment. To stay within GitHub Free's private-repository minutes it
 runs only on pushes to `main` and manual dispatch, not on pull requests.
 
-**Current state (November 5, 2026): GitHub Actions runs again.** On UI release
-`503ea1c`, frontend verification, all seven browser smoke tests and the server
-image build passed. Backend CI failed on its missing Syzygy tablebase directory
-and positional-drill engine validation (`kp113dd65343`, margin 36 versus minimum
-40). These backend files are unchanged by the UI release. Resolve those failures
-before a backend deploy; do not weaken the assertions or mark Quality green.
-The frontend-only web exports were verified and deployed manually, retaining
-the existing `sha-b262a7c` backend. Use local verification when Actions cannot run,
-and the [deployment guide](deploy.md#9-deploying) for the staging-first procedure.
+CI has no Syzygy tables, so the tablebase check of the endgame drills is skipped there;
+it runs on a machine with them in `~/Library/Caches/knightly-syzygy` (or `KNIGHTLY_SYZYGY`).
+Run the backend suite there after changing those drills. Frontend-only web exports can
+be deployed manually when Actions cannot run; see the
+[deployment guide](deploy.md#9-deploying) for the staging-first procedure.
 
 Pushes are checked locally instead. Enable the pre-push hook once per clone with
 `npm run hooks:install` (it sets `core.hooksPath` to `.githooks`). Every push then

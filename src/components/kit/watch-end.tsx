@@ -213,7 +213,7 @@ const useStyles = createStyles((theme) => ({
   count: {
     // Over the night sky.
     color: theme.colors.gold,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 44,
     lineHeight: 48,
     fontVariant: ['tabular-nums'],
@@ -223,7 +223,7 @@ const useStyles = createStyles((theme) => ({
   },
   words: {
     color: c.moonlight,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 16,
     lineHeight: 22,
     textShadowColor: 'rgba(15, 14, 13, 0.9)',

@@ -239,7 +239,7 @@ const useStyles = createStyles((theme) => ({
   board: { width: '100%', maxWidth: 480, aspectRatio: 1 },
   result: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 12,
   },
 }));

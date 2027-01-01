@@ -18,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Actions below a board; each squashes on press, the next step in brand. */
+/** Actions below a board; each sinks on press, the next step in brand. */
 export const Default: Story = {
   render: () => (
     <ActionBar>

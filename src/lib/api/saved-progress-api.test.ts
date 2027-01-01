@@ -62,6 +62,7 @@ function open(records: SavedRecord[]) {
       }),
       game: async () => played,
       save: async () => {},
+      rework: async () => {},
       change: async () => {},
       clear: async () => {},
     },

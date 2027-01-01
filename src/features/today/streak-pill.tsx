@@ -2,7 +2,7 @@ import { Pressable, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { DailyReview } from '../../lib/api/today-contract';
 import { createStyles } from '../../theme/theme';
-import { MoonPhase, moonPhaseForNight, usePressSquish } from '../../ui';
+import { MoonPhase, moonPhaseForNight, usePressSink } from '../../ui';
 
 const freezeCount = (count: number) =>
   `${count || 'no'} ${count === 1 ? 'freeze' : 'freezes'}`;
@@ -21,19 +21,19 @@ export function StreakPill({
   onPress: () => void;
 }) {
   const styles = useStyles();
-  const squish = usePressSquish();
+  const sink = usePressSink();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={streakLabel(streak)}
       accessibilityHint="Shows your week, best streak and freezes"
       onPress={onPress}
-      onPressIn={squish.onPressIn}
-      onPressOut={squish.onPressOut}
+      onPressIn={sink.onPressIn}
+      onPressOut={sink.onPressOut}
       hitSlop={4}
     >
       <Animated.View
-        style={[styles.pill, !streak.safe_today && styles.open, squish.style]}
+        style={[styles.pill, !streak.safe_today && styles.open, sink.style]}
       >
         <MoonPhase size={24} day={moonPhaseForNight(streak.count)} />
         <Text style={styles.count}>{streak.count}</Text>
@@ -49,15 +49,15 @@ const useStyles = createStyles((theme) => ({
     gap: 6,
     minHeight: 36,
     paddingHorizontal: 12,
-    borderRadius: 999,
-    borderWidth: 2,
+    borderRadius: theme.radius.control,
+    borderWidth: 1,
     borderColor: theme.colors.line,
     backgroundColor: theme.colors.surface,
   },
   open: { borderStyle: 'dashed', borderColor: theme.colors.goldLedge },
   count: {
     color: theme.colors.goldText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 18,
   },
 }));

@@ -160,7 +160,7 @@ const useStyles = createStyles((theme) => ({
   },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: theme.typography.size.title,
     textAlign: 'center',
   },
@@ -168,7 +168,7 @@ const useStyles = createStyles((theme) => ({
   barTitle: { fontSize: 20 },
   subtitle: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     textAlign: 'center',
   },
@@ -185,7 +185,7 @@ const useStyles = createStyles((theme) => ({
   },
   actionLabel: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     textAlign: 'center',
   },

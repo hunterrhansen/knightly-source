@@ -127,7 +127,7 @@ const useStyles = createStyles((theme) => ({
   },
   filterFocused: { borderColor: theme.colors.focus },
   filterLabel: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     color: theme.colors.brandText,
   },

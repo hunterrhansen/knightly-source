@@ -6,7 +6,7 @@ import { parsePreferences } from './preferences';
 
 const defaults = {
   board: 'sage',
-  pieces: 'cburnett',
+  pieces: 'staunty',
   coordinates: 'inside',
   animation: 'medium',
   legalMoves: 'on',
@@ -14,6 +14,7 @@ const defaults = {
   sounds: 'on',
   bestMove: 'on',
   liveEngine: 'off',
+  analysisEngine: 'on',
   weekStart: 'sunday',
 };
 

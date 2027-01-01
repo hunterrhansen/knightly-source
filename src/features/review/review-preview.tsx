@@ -1,7 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Chess } from 'chess.js';
 import { router } from 'expo-router';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  type ComponentProps,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { moveFromUci, playUci } from '../../chess/move';
 import type { CardFeedback, Deck } from '../../lib/api/practice-contract';
 import type { EngineLines, GameDetail } from '../../lib/api/review-contract';
@@ -232,7 +237,9 @@ const previewQueries = new QueryClient({
 let session = createPreviewSession();
 export function ReviewPreview({
   loadDelay,
-}: {
+  onAnalyse,
+  covered,
+}: Pick<ComponentProps<typeof ReviewLayout>, 'onAnalyse' | 'covered'> & {
   /** Holds the game this long (ms), to show the loading frame. */
   loadDelay?: number;
 }) {
@@ -254,6 +261,8 @@ export function ReviewPreview({
         session={shown}
         state={state}
         loadLines={loadLines}
+        onAnalyse={onAnalyse}
+        covered={covered}
         // The preview has no watch to open; the button shows as it would.
         onKeepWatch={() => undefined}
         onExit={() => {

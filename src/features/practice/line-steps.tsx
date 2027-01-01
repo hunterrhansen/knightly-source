@@ -1,17 +1,20 @@
 import { Text, View } from 'react-native';
 import { createStyles } from '../../theme/theme';
-import { IconButton } from '../../ui';
+import { Button, IconButton } from '../../ui';
 
 /** ‹ › through a solution line, with the move on the board named between. */
 export function LineSteps({
   view,
   san,
   onStep,
+  onAnalyse,
 }: {
   /** Plies shown, 0 (the start) to `san.length`. */
   view: number;
   san: readonly string[];
   onStep: (delta: -1 | 1) => void;
+  /** Opens the analysis board, once the position is answered. */
+  onAnalyse?: () => void;
 }) {
   const styles = useStyles();
   const atStart = view <= 0;
@@ -35,7 +38,17 @@ export function LineSteps({
         {label}
       </Text>
       {button(1, atEnd)}
+      {onAnalyse && <AnalyseButton onPress={onAnalyse} />}
     </View>
+  );
+}
+
+/** Opens the analysis board on the answered position. */
+export function AnalyseButton({ onPress }: { onPress: () => void }) {
+  return (
+    <Button variant="secondary" icon="review" onPress={onPress}>
+      Analyse
+    </Button>
   );
 }
 
@@ -49,7 +62,7 @@ const useStyles = createStyles((theme) => ({
     flex: 1,
     textAlign: 'center',
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
 }));

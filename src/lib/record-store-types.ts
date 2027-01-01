@@ -26,6 +26,9 @@ export type RecordStore = {
   open: (owner: string) => Promise<StoredAccount>;
   /** Saves a page and its revision together, so neither is ever ahead. */
   save: (owner: string, page: StoredPage) => Promise<void>;
+  /** Replaces the facts of games still holding an older version of them.
+   * Games themselves, and facts saved meanwhile, stay as they are. */
+  rework: (owner: string, facts: readonly GameFacts[]) => Promise<void>;
   game: (owner: string, id: string) => Promise<SavedGame | undefined>;
   /** Keeps edits on this device until the server has them. The games among
    * them are `games`, which are also readable at once. */

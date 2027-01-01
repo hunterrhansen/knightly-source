@@ -147,7 +147,7 @@ const useStyles = createStyles((theme) => ({
   root: { gap: theme.spacing.sm },
   label: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
   },
 }));

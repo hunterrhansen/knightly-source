@@ -284,7 +284,7 @@ const useStyles = createStyles((theme) => ({
   },
   count: {
     color: theme.colors.goldText,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 17,
     fontVariant: ['tabular-nums'],
   },

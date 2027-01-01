@@ -136,12 +136,12 @@ export function BoardLineDemo({
 const useStyles = createStyles((theme) => ({
   content: { paddingHorizontal: theme.spacing.lg, gap: theme.spacing.lg },
   heading: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 28,
     color: theme.colors.ink,
   },
   body: (scale: number) => ({
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 16 * scale,
     color: theme.colors.ink,
   }),

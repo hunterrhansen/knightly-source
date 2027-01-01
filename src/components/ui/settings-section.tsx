@@ -47,12 +47,12 @@ export function SettingsSection({
 const useStyles = createStyles((theme) => ({
   section: { gap: theme.spacing.sm },
   heading: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 14,
     color: theme.colors.inkMuted,
   },
   description: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     lineHeight: 21,
     color: theme.colors.inkMuted,

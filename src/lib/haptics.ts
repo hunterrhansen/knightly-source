@@ -6,8 +6,8 @@ const quietly = (run: () => Promise<void>) => {
 };
 
 /**
- * A raised button pressed down: a soft tap on touch-down, as the face drops
- * onto its ledge, like the press feel in Duolingo and Chess.com.
+ * A raised button pressed down: a soft tap on touch-down, as the face sinks,
+ * like the press feel in Chess.com.
  */
 export function pressHaptic() {
   quietly(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft));

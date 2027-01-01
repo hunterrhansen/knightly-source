@@ -1,4 +1,7 @@
-import type { PieceSymbol } from 'chess.js';
+import type { Color, PieceSymbol } from 'chess.js';
+
+/** One set's twelve pieces as SVG markup. */
+export type PieceArt = Record<Color, Record<PieceSymbol, string>>;
 
 // Owned Knightly geometry, migrated as data so every platform renders the same art.
 // Source and MIT notice: assets/licenses/README.md.

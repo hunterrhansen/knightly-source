@@ -18,12 +18,12 @@ const useStyles = createStyles((theme) => ({
   icon: {
     color: theme.colors.brandText,
     fontSize: theme.typography.size.title,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
   },
   accessory: {
     color: theme.colors.inkMuted,
     fontSize: theme.typography.size.small,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     textAlign: 'right',
   },
   badge: {
@@ -31,7 +31,7 @@ const useStyles = createStyles((theme) => ({
     backgroundColor: theme.colors.surfaceMuted,
     padding: theme.spacing.sm,
     borderRadius: theme.radius.control,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     textAlign: 'center',
   },

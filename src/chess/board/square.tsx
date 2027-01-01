@@ -276,7 +276,7 @@ const useStyles = createStyles((theme) => ({
   },
   coordinate: {
     position: 'absolute',
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 10,
     lineHeight: 12,
   },

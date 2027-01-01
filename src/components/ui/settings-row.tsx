@@ -65,18 +65,18 @@ const useStyles = createStyles((theme) => ({
   },
   text: { flex: 1, minWidth: 100, gap: theme.spacing.xs },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   description: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },
   value: {
     flexShrink: 1,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },

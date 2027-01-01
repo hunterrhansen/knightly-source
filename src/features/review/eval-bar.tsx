@@ -105,7 +105,7 @@ const useStyles = createStyles((theme) => ({
     left: 0,
     right: 0,
     textAlign: 'center',
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 10,
     fontVariant: ['tabular-nums'],
   },
@@ -116,7 +116,7 @@ const useStyles = createStyles((theme) => ({
   whiteVertical: { backgroundColor: tokens.evaluation.white },
   text: {
     position: 'absolute',
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small - 1,
     fontVariant: ['tabular-nums'],
   },

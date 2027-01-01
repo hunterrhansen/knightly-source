@@ -5,6 +5,7 @@ import { ReviewPreview } from './review-preview';
 const meta = {
   title: 'Review/Game review',
   component: ReviewPreview,
+  args: { onAnalyse: () => {} },
   decorators: [
     (Story) => (
       <View style={{ minHeight: 900, width: '100%' }}>

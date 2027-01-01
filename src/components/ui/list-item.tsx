@@ -7,10 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { focusRing, ownFocusRing } from '../../theme/bevel';
 import { createStyles } from '../../theme/theme';
-import { tokens } from '../../theme/tokens';
-import { usePressSquish } from './press-squish';
 
 type ListItemProps = {
   label: string;
@@ -52,7 +50,6 @@ export function ListItem({
 }: ListItemProps) {
   const styles = useStyles();
   const [focused, setFocused] = useState(false);
-  const squish = usePressSquish({ squash: tokens.motion.squash.surface });
   const content = (
     <>
       {leading != null && (
@@ -91,14 +88,12 @@ export function ListItem({
           accessibilityState={{ disabled }}
           disabled={disabled}
           onPress={onPress}
-          onPressIn={squish.onPressIn}
-          onPressOut={squish.onPressOut}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={[styles.target, style]}
         >
           {({ pressed }) => (
-            <Animated.View
+            <View
               style={[
                 styles.row,
                 styles.corners(groupPosition),
@@ -106,11 +101,10 @@ export function ListItem({
                 pressed && styles.pressed,
                 focused && styles.focused,
                 disabled && styles.disabled,
-                squish.style,
               ]}
             >
               {content}
-            </Animated.View>
+            </View>
           )}
         </Pressable>
       ) : (
@@ -130,7 +124,7 @@ const useStyles = createStyles((theme) => ({
     borderBottomWidth: bottom ? 1 : 0,
     borderColor: theme.colors.line,
   }),
-  target: { width: '100%', minWidth: 0 },
+  target: { ...ownFocusRing, width: '100%', minWidth: 0 },
   // Fills whatever size the caller's style gives the press target.
   face: { flexGrow: 1 },
   row: {
@@ -140,10 +134,8 @@ const useStyles = createStyles((theme) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: 16,
-    borderWidth: 2,
-    borderColor: 'transparent',
+    paddingVertical: theme.spacing.sm + 2,
+    paddingHorizontal: 18,
   },
   corners: (position?: 'only' | 'first' | 'middle' | 'last') => ({
     borderTopLeftRadius:
@@ -176,15 +168,15 @@ const useStyles = createStyles((theme) => ({
   trailing: { maxWidth: '30%', flexShrink: 1, minWidth: 0 },
   label: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
   },
   description: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   pressed: { backgroundColor: theme.colors.surfaceMuted },
-  focused: { borderColor: theme.colors.focus },
+  focused: { ...focusRing(theme.colors.focus), outlineOffset: -2 },
   disabled: { opacity: 0.5 },
 }));

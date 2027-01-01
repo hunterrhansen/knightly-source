@@ -53,14 +53,14 @@ const useStyles = createStyles((theme) => ({
           : { width: 10, height: 10, borderRadius: 5, backgroundColor: color },
   label: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },
   fill: { flex: 1 },
   count: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small + 1,
     fontVariant: ['tabular-nums'],
   },

@@ -144,8 +144,8 @@ export function pointsStat(total: number): BeatStat {
   };
 }
 
-/** A coloured header band with a caps label over a surface panel with the
- * icon and value, bordered in the band's colour. A shine sweeps across it once
+/** A raised card: a quiet label over the icon and value in the stat's colour.
+ * A shine sweeps across it once
  * it lands at `landAt` ms; a counting card sparkles and shines again with the
  * reward cue when its count finishes. */
 function StatCard({ stat, landAt }: { stat: BeatStat; landAt: number }) {
@@ -157,19 +157,16 @@ function StatCard({ stat, landAt }: { stat: BeatStat; landAt: number }) {
   const icon = {
     brand: theme.colors.brandText,
     gold: theme.colors.goldText,
-    sky: theme.colors.skyLedge,
+    sky: theme.colors.sky,
   }[stat.tone];
   return (
     <View>
       <View
         accessible
         accessibilityLabel={`${stat.label}: ${stat.spoken ?? stat.value}`}
-        style={[styles.card, styles.cardTone(stat.tone)]}
+        style={styles.card}
       >
-        <Text
-          style={[styles.band, styles.bandTone(stat.tone)]}
-          numberOfLines={1}
-        >
+        <Text style={styles.cardLabel} numberOfLines={1}>
           {stat.label}
         </Text>
         <View style={styles.panel}>
@@ -178,7 +175,11 @@ function StatCard({ stat, landAt }: { stat: BeatStat; landAt: number }) {
           ) : (
             <ActionIcon name={stat.icon} color={icon} size={20} />
           )}
-          <Text style={styles.value} numberOfLines={1} adjustsFontSizeToFit>
+          <Text
+            style={[styles.value, { color: icon }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
             {stat.countTo === undefined ? (
               stat.value
             ) : (
@@ -361,11 +362,6 @@ export const markLabels: Record<ReviewMark['mark'], string> = {
   seen: 'Seen',
 };
 
-const toneColor = (
-  theme: { colors: Record<'brand' | 'gold' | 'sky', string> },
-  tone: StatTone,
-) => theme.colors[tone];
-
 const useStyles = createStyles((theme) => ({
   frame: { flex: 1, backgroundColor: theme.colors.page },
   fill: { flex: 1 },
@@ -385,13 +381,13 @@ const useStyles = createStyles((theme) => ({
     alignSelf: 'center',
   },
   actions: { gap: theme.spacing.xs },
-  slot: { height: theme.layout.minControl + theme.layout.ledge },
+  slot: { height: theme.layout.buttonMin },
   slotTall: {
-    height: theme.layout.minControl * 2 + theme.layout.ledge + theme.spacing.xs,
+    height: theme.layout.buttonMin + theme.layout.minControl + theme.spacing.xs,
   },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 30,
     lineHeight: 36,
     textAlign: 'center',
@@ -406,7 +402,7 @@ const useStyles = createStyles((theme) => ({
   coachText: {
     flexShrink: 1,
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
     textAlign: 'center',
@@ -415,77 +411,61 @@ const useStyles = createStyles((theme) => ({
   cardSlot: { flex: 1, minWidth: 0 },
   breakdown: {
     gap: 6,
-    padding: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: theme.colors.line,
+    padding: 13,
+    borderRadius: theme.radius.control,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   breakdownRow: { flexDirection: 'row', justifyContent: 'space-between' },
   note: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
     textAlign: 'center',
   },
   breakdownLabel: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
   },
   breakdownValue: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     fontVariant: ['tabular-nums'],
   },
   card: {
     overflow: 'hidden',
+    gap: 4,
+    paddingVertical: 12,
+    paddingHorizontal: 6,
     borderRadius: theme.radius.control,
-    borderWidth: 2,
+    backgroundColor: theme.colors.raised,
+    boxShadow: theme.cardShadow,
   },
-  cardTone: (tone: StatTone) => ({ borderColor: toneColor(theme, tone) }),
-  band: {
-    paddingVertical: 4,
-    paddingHorizontal: 2,
+  cardLabel: {
     textAlign: 'center',
-    fontFamily: theme.typography.bold,
-    fontSize: 11,
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
+    color: theme.colors.inkMuted,
+    ...theme.typography.bold,
+    fontSize: theme.typography.size.eyebrow,
   },
-  bandTone: (tone: StatTone) => ({
-    backgroundColor: toneColor(theme, tone),
-    color: {
-      brand: theme.colors.onBrand,
-      gold: theme.colors.onGold,
-      sky: theme.colors.onSky,
-    }[tone],
-  }),
   panel: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    margin: 2,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: 4,
-    borderRadius: theme.radius.control - 4,
-    backgroundColor: theme.colors.surface,
   },
   value: {
     flexShrink: 1,
-    color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
-    fontSize: 22,
+    ...theme.typography.heading,
+    fontSize: 24,
     fontVariant: ['tabular-nums'],
   },
   details: {
-    padding: theme.spacing.md,
+    padding: theme.spacing.md + 2,
     borderRadius: theme.radius.panel,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
 }));

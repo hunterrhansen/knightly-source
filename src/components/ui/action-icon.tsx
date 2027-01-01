@@ -111,7 +111,7 @@ const needsOutline = (color: string) => {
 
 /**
  * Decorative icons in the glyphs' chunky cel: each stroke in `color` over a
- * warm outline that drops to the lower right, like the ledge under a control.
+ * warm outline that drops to the lower right.
  * Dark ink draws plain, since it already reads as the outline.
  * `size` is the glyph's box; the outline overhangs it without moving layout.
  * The owning control carries the accessible name.
@@ -121,17 +121,20 @@ export function ActionIcon({
   color,
   size = 24,
   strokeWidth = 2,
+  plain = false,
 }: {
   name: ActionIconName;
   color: string;
   size?: number;
   /** Heavier strokes for small inline marks (2.6 at 18 points). */
   strokeWidth?: number;
+  /** No outline: on a bevelled button, whose label has none either. */
+  plain?: boolean;
 }) {
   const box = (size * GRID) / 24;
   const overhang = (size * PAD) / 24;
   const glyph = glyphs[name];
-  const outlined = needsOutline(color);
+  const outlined = !plain && needsOutline(color);
   return (
     <Svg
       width={box}

@@ -441,12 +441,12 @@ export function GamesView({
 const useStyles = createStyles((theme) => ({
   content: { gap: theme.spacing.md },
   body: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   quiet: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },
@@ -460,7 +460,7 @@ const useStyles = createStyles((theme) => ({
     backgroundColor: theme.colors.surfaceMuted,
   },
   chipLabel: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.ink,
   },
@@ -472,7 +472,7 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.sm,
   },
   syncText: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
     flexShrink: 1,
@@ -483,7 +483,7 @@ const useStyles = createStyles((theme) => ({
     paddingVertical: theme.spacing.sm,
   },
   link: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     color: theme.colors.brandText,
   },
@@ -496,7 +496,7 @@ const useStyles = createStyles((theme) => ({
   dayGroup: { gap: 0 },
   // Like an iOS plain list: a quiet section title over a full-width line.
   groupTitle: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
     paddingTop: theme.spacing.sm,
@@ -539,7 +539,7 @@ const useStyles = createStyles((theme) => ({
       outcome === 'win' ? theme.colors.brand : theme.colors.surfaceMuted,
   }),
   badgeText: (outcome: string | null) => ({
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 11,
     color:
       outcome === 'win'
@@ -550,17 +550,17 @@ const useStyles = createStyles((theme) => ({
   }),
   gameMain: { flex: 1, minWidth: 0, gap: 2 },
   player: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     color: theme.colors.ink,
   },
   rating: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },
   details: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
   },
@@ -571,14 +571,14 @@ const useStyles = createStyles((theme) => ({
     gap: theme.spacing.sm,
   },
   reviewAction: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 13,
     letterSpacing: 0.8,
     textTransform: 'uppercase',
     color: theme.colors.brandText,
   },
   reviewed: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.small,
     color: theme.colors.inkMuted,
     fontVariant: ['tabular-nums'],

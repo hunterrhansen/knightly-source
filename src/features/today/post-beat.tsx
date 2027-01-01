@@ -1,4 +1,5 @@
 import { Text, View } from 'react-native';
+import { bevel } from '../../theme/bevel';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import {
@@ -85,7 +86,7 @@ export function PostBeat({
               <SpriteView sprite={emblem} size={96} />
             ) : (
               <View style={styles.badge}>
-                <Check size={48} color={theme.colors.onBrand} />
+                <Check size={48} color={theme.onPrimary} />
               </View>
             )}
           </PopIn>
@@ -142,13 +143,11 @@ const useStyles = createStyles((theme) => ({
     borderRadius: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.brand,
-    borderBottomWidth: 5,
-    borderColor: theme.colors.brandLedge,
+    ...bevel(theme.bevels.primary),
   },
   eyebrow: {
     color: theme.colors.brandText,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.eyebrow,
     letterSpacing: 1,
     textTransform: 'uppercase',
@@ -157,21 +156,21 @@ const useStyles = createStyles((theme) => ({
   gold: { color: theme.colors.goldText },
   title: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 28,
     lineHeight: 34,
     textAlign: 'center',
   },
   rank: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 32,
     lineHeight: 38,
     textAlign: 'center',
   },
   coach: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.body,
     lineHeight: 22,
     textAlign: 'center',
@@ -180,28 +179,27 @@ const useStyles = createStyles((theme) => ({
     alignSelf: 'stretch',
     alignItems: 'center',
     gap: theme.spacing.xs,
-    padding: theme.spacing.md,
+    padding: theme.spacing.md + 2,
     borderRadius: theme.radius.panel,
-    borderWidth: 2,
-    borderColor: theme.colors.line,
+    boxShadow: theme.cardShadow,
     backgroundColor: theme.colors.surface,
   },
   ward: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: theme.typography.size.body,
     textAlign: 'center',
   },
   nextPlace: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 22,
     lineHeight: 28,
     textAlign: 'center',
   },
   line: {
     color: theme.colors.ink,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontStyle: 'italic',
     fontSize: theme.typography.size.body,
     lineHeight: 22,

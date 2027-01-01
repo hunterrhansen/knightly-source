@@ -9,6 +9,7 @@ export function LessonHeader({
   closeLabel = 'Exit review, progress is saved',
   onBack,
   onList,
+  onAnalyse,
   hidden = false,
 }: LessonHeaderProps) {
   const options = useNavigationHeaderOptions();
@@ -26,12 +27,12 @@ export function LessonHeader({
           />
         </Stack.Toolbar>
       )}
-      {onList && (
+      {(onList || onAnalyse) && (
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button
-            icon="list.bullet"
-            accessibilityLabel="All moves"
-            onPress={onList}
+            icon={onList ? 'list.bullet' : 'magnifyingglass'}
+            accessibilityLabel={onList ? 'All moves' : 'Analyse'}
+            onPress={onList ?? onAnalyse}
           />
         </Stack.Toolbar>
       )}

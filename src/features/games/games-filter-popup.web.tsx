@@ -112,12 +112,12 @@ const useStyles = createStyles((theme) => ({
   },
   heading: { flex: 1, minWidth: 0, gap: theme.spacing.xs },
   title: {
-    fontFamily: theme.typography.heading,
+    ...theme.typography.heading,
     fontSize: 24,
     color: theme.colors.ink,
   },
   description: {
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: 14,
     color: theme.colors.inkMuted,
   },
@@ -131,7 +131,7 @@ const useStyles = createStyles((theme) => ({
     borderColor: 'transparent',
   },
   cancelText: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 14,
     color: theme.colors.brandText,
   },

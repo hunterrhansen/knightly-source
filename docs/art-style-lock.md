@@ -170,7 +170,7 @@ Score each candidate in the gallery. It wins only if it passes every line:
 - [ ] **Outline.** The outline is one warm dark weight, thick at 18 pt, with
       no hairlines.
 - [ ] **Light direction.** The highlight is top-left and the shade lower-right,
-      matching the board pieces and the 4 dp ledge.
+      matching the board pieces.
 - [ ] **Palette.** Every colour is a theme role plus one shade and one
       highlight; there's no neon or grey.
 - [ ] **Smallest size.** At 18 pt in the points counter it reads as a star, not

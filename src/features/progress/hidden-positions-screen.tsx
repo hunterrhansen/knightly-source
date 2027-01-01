@@ -88,7 +88,7 @@ export function HiddenPositionsScreen() {
 const useStyles = createStyles((theme) => ({
   note: {
     color: theme.colors.inkMuted,
-    fontFamily: theme.typography.body,
+    ...theme.typography.body,
     fontSize: theme.typography.size.small,
     lineHeight: theme.typography.lineHeight.small,
   },

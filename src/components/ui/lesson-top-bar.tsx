@@ -336,15 +336,7 @@ function Segment({
           ]}
         />
       )}
-      <View
-        style={[
-          styles.segment,
-          current && styles.current,
-          current && {
-            borderColor: glow ? theme.colors.gold : theme.colors.line,
-          },
-        ]}
-      >
+      <View style={[styles.segment, current && styles.current]}>
         <Animated.View style={[motionStyles.fill, filled]} />
         {sweeps > 0 && <Sweep key={sweeps} reduced={reduced} />}
       </View>
@@ -467,19 +459,19 @@ const useStyles = createStyles((theme) => ({
   track: { flex: 1, justifyContent: 'center' },
   segments: { flexDirection: 'row' },
   segment: {
-    height: 12,
+    height: 8,
     borderRadius: 999,
     overflow: 'hidden',
-    backgroundColor: theme.colors.surfaceMuted,
+    backgroundColor: theme.colors.track,
   },
-  current: { borderWidth: 2 },
+  current: { backgroundColor: theme.colors.trackCurrent },
   sweepClip: {
     ...StyleSheet.absoluteFill,
     overflow: 'hidden',
     borderRadius: 999,
   },
   label: {
-    fontFamily: theme.typography.bold,
+    ...theme.typography.bold,
     fontSize: 11,
     letterSpacing: 0.8,
   },
@@ -531,7 +523,7 @@ const motionStyles = NativeStyleSheet.create({
   labelSlot: {
     position: 'absolute',
     left: 0,
-    bottom: 14,
+    bottom: 12,
     transformOrigin: 'left center',
   },
 });

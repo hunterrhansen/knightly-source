@@ -47,7 +47,22 @@ one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
-## Points (unreleased)
+## New look (unreleased)
+
+Buttons and panels have a soft bevel, headings use Figtree, other text the device's own
+font, and the app icon is a green knight on a dark board. Look at these on a phone: the
+button gradient (an experimental React Native style), the account avatar, the Maestro and
+Papercut pieces, and the icon.
+
+## Analysis board (unreleased)
+
+Analyse opens a free board on any game or answered puzzle
+([behavior](specs/2026-10-22-line-exploration-design.md#analysis-board)). Checked with
+sample data in a browser at phone and desktop width. Check on a phone: engine speed and
+heat with three lines, that it stops in the background, touch and long-press delete, large
+text, VoiceOver, and opening it from a signed-in game and daily session.
+
+## Points (staging build 82)
 
 Answers earn 20 to 90 points plus streak and speed bonuses, saved with each answer
 and synced; Progress shows lifetime points, puzzles solved and mistakes fixed.
@@ -57,7 +72,7 @@ Lichess (counted after sign-in) are in Linked accounts. Lichess results inform
 practice, and linked accounts' ratings are saved daily but not shown yet; a full Lichess sign-in is
 not yet tried on a phone or the web.
 
-## Puzzle labels and settings (unreleased)
+## Puzzle labels and settings (staging build 82)
 
 Every puzzle says Your game or Lichess, Settings → Puzzles sets the mix and Lichess
 difficulty, and extra practice can keep to one theme, one opening or the openings
@@ -70,7 +85,9 @@ text and VoiceOver.
 
 Your mistakes say "Missed a fork" or "Allowed a fork", and saved games are renamed when the
 app next opens ([rules and scores](specs/2026-10-18-tactic-recognition-design.md#as-built-on-the-device)).
-Check on a phone with the real account: how long that first open takes, how many older games
+In build 82 that first open kept Today on "Loading your practice…" on an iPad. Renaming now
+runs in the background, which no build has yet. Check on a phone with the real account:
+that Today opens at once and how many older games
 have no saved lines, and whether the names look right.
 
 ## Web controller input (unreleased)
@@ -109,12 +126,13 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **81** (0.1.0), from `b9438f3` (the `staging` profile), was built by EAS
+Standalone build **82** (0.1.0), from `82e91ee` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-81](https://github.com/hunterrhansen/knightly-source/tree/ios-build-81).
-It adds mistake labels to build 80's daily session, saved games from Supabase staging,
-import and analysis of new games, practice with puzzles, and settings
+[ios-build-82](https://github.com/hunterrhansen/knightly-source/tree/ios-build-82).
+It adds puzzle labels and settings, lifetime points and puzzle counts from other sites to
+build 81's mistake labels, daily session, saved games from Supabase staging, import and
+analysis of new games, practice with puzzles, and settings
 ([what works](specs/2026-12-30-supabase-data-move-design.md#what-data-alone-does-not-restore)).
 It shares its app ID with the beta, so it replaces earlier builds on a phone. The web
 staging site still runs build 80's code (`9c682ae`). Import, analysis, puzzles, settings
@@ -337,7 +355,7 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
   clock and openings, over 30 days, 90 days or all time.
 - **Board** ([spec](specs/2026-10-10-universal-chessboard-design.md)): tap, drag
   and keyboard input, promotion, drawings, reduced motion, board/piece/sound
-  preferences (Classic cburnett pieces by default). The
+  preferences (Staunty pieces by default; nine Lichess sets, Classic and Knightly). The
   [layered native renderer](specs/2026-10-15-layered-board-design.md) draws
   native pieces (stage 4).
   [Board feel](specs/2026-10-10-universal-chessboard-design.md#board-feel)
@@ -510,7 +528,7 @@ Earlier user-reported accessibility passes do not certify later changes.
 - Progress: real-account sections, ranges, and filtered Games opening over
   the path from Progress's rows on a phone; native chart scrub versus page scroll; large text.
 - Board: layered renderer release check on a phone (first-frame draw on mount,
-  drag feeling immediate, VoiceOver, both piece sets, large text);
+  drag feeling immediate, VoiceOver, the piece sets, large text);
   board feel on a phone (Calm, Knightly black pieces on
   Calm, the 1.18 lift on edge squares, sound variety); held arrow-drag and arrow visuals; native sound and
   silent-switch behavior; frame rate and input latency.
