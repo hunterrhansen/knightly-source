@@ -1,12 +1,13 @@
 import { fireEvent, render } from '@testing-library/react-native';
 import type { GameSummary } from '../../lib/api/import-contract';
-import { GamesView, type GamesViewProps } from './games-view';
+import { GamesView } from './games-view';
+import type { GamesViewProps } from './games-view-types';
 
 jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useRouter: () => ({ canGoBack: () => true }),
 }));
-jest.mock('./games-controls', () => jest.requireActual('./games-controls.tsx'));
+jest.mock('./games-view', () => jest.requireActual('./games-view.tsx'));
 
 const game: GameSummary = {
   id: 4,

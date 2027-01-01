@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { Dispatch, SetStateAction } from 'react';
 import { SessionBoundary } from '../../lib/auth/session-boundary';
 import { GamesScreen } from './games-screen';
-import type { GamesViewProps } from './games-view';
+import type { GamesViewProps } from './games-view-types';
 
 let mockApplyRoute: Dispatch<
   SetStateAction<Record<string, string | undefined>>

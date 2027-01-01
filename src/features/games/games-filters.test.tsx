@@ -2,7 +2,6 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { GamesFilters } from './games-filters';
 
 // Verify the owned dialog workflow here; SwiftUI presentation is checked on iOS.
-jest.mock('./games-filters', () => jest.requireActual('./games-filters.tsx'));
 jest.mock('../../components/ui/settings-confirmation', () =>
   jest.requireActual('../../components/ui/settings-confirmation.tsx'),
 );

@@ -36,11 +36,15 @@ stay unchanged when focus moves into the field.
 Each entire row opens review/replay and shows labeled result, opponent/rating,
 opening, speed/time control/color, accuracy when known and saved review status.
 Unknown metadata is omitted or labeled unavailable, never shown as zero.
-Load older games appends a server page. Refresh and page failures retain rows.
+Load older games (automatic on iPhone and iPad) appends a server page. Refresh and page failures retain rows.
 Navigation back retains search/filters and the mounted library's scroll position.
 
-iOS uses SwiftUI search, segmented/menu picker and a native sheet with menu
-pickers. Large text switches the review scope to a menu; text and rows grow.
+iPhone and iPad show only a list. The navigation bar holds the native search, always
+visible under the title, and a filter menu (All / Slipped / Clean, each filter, Clear
+filters, Accounts & sync). A menu choice applies at once. Day titles stay at the top while
+their games scroll, rows run edge to edge, and older games load as the end comes near. One
+line names the active filters with Clear; the week card and sync row are not shown.
+UIKit owns the search text: the app writes to it only when the search changed elsewhere.
 Web/Android use the same workflow with owned accessible inputs, scope choices and
 filter dialog. Web presents a centered, rounded dialog using the Games theme,
 with white/dark filter cards, disclosure arrows, a scrollable choice area and
@@ -56,9 +60,9 @@ heading font name matches the embedded Figtree font; other text is the system fo
 
 ## Filters and data
 
-Filters edit draft speed, result, color, period and learning focus. Apply commits
+On web and Android, filters edit draft speed, result, color, period and learning focus. Apply commits
 the draft and restarts paging; Cancel/swipe dismissal discards it. Reset changes
-only the draft. Active filter chips are individually removable. Search is
+only the draft. Active filter chips are individually removable there. Search is
 debounced; requests and caches remain isolated by account/session and filter scope.
 Progress deep links preserve their rated-game scope, period, opening and KPI;
 normal library browsing/search includes unrated games. Clear filters returns to

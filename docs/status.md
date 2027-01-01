@@ -117,7 +117,14 @@ opponent replies after a pause ([behavior](opening-repertoires.md#learning)). Pl
 in a browser at phone, iPad and desktop sizes. Check on a phone: whether the pause feels
 right, a wrong move going back, and VoiceOver.
 
-## Options in the lesson bar (unreleased)
+## Native Games list and search (unreleased)
+
+On iPhone and iPad, Games is one list with the search and a filter menu in the navigation
+bar. Covered by component tests only: the native bar is not drawn in a browser. Check on a
+device: typing and Cancel, a menu filter, day titles while scrolling, older games loading,
+and a game opened from Progress filters.
+
+## Options in the lesson bar (staging build 87)
 
 Master study's board fills the width, and its bar is Options, Back and Next; openings have
 the same Options. Measured in a browser at five iPhone and two iPad sizes. Check on a phone:
@@ -159,12 +166,12 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **86** (0.1.0), from `9cf5471` (the `staging` profile), was built by EAS
+Standalone build **87** (0.1.0), from `156b420` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-86](https://github.com/hunterrhansen/knightly-source/tree/ios-build-86).
-New in this build: openings that play on by themselves, with every move played in Learn
-too. It keeps master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
+[ios-build-87](https://github.com/hunterrhansen/knightly-source/tree/ios-build-87).
+New in this build: a full-width board in master study, and Options in its bar and the
+openings'. It keeps openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and
@@ -577,9 +584,8 @@ Earlier user-reported accessibility passes do not certify later changes.
 - Caching: real-account cold relaunch, foreground refresh and sign-out cache
   removal on a phone.
 - Games: live-account library and review return; the Slipped/Clean scope and
-  summary card against a deployed backend; the iOS segmented scope picker, the
-  Review status row in the native Filters sheet, and the game screen's two
-  pinned buttons on a 320 pt phone and with large text.
+  summary card against a deployed backend; the native filter menu,
+  and the game screen's two pinned buttons on a 320 pt phone and with large text.
 - Shared layout components (Screen, ScreenContent, ScreenHeader, ListItem,
   Card): native keyboard, safe area, orientation and system large text.
 - Native hardware keyboards.

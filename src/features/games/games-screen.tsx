@@ -117,6 +117,7 @@ export function GamesScreen({
             : 'Could not refresh games. Please try again.'
           : undefined
       }
+      olderError={games.isFetchNextPageError}
       filterError={!parsed.success}
       onRetry={() => {
         if (games.isFetchNextPageError) void games.fetchNextPage();
