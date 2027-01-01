@@ -217,7 +217,7 @@ export function GamesPreview({
         }
         hasMore={limit < visible.length}
         onLoadMore={() => setLimit(all.length)}
-        onRefresh={() => {}}
+        onRefresh={async () => {}}
         onRetry={() => {}}
       />
     </View>

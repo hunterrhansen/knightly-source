@@ -5,7 +5,6 @@ import type {
   SkillAxisKey,
   TrendSkillKey,
 } from '../../lib/api/progress-contract';
-import { addDays, type StreakDayState, type StreakDays } from '../../ui';
 
 export const rangeNames: Record<ProgressRange, string> = {
   '30d': '30 days',
@@ -17,61 +16,6 @@ export const rangeNames: Record<ProgressRange, string> = {
 export const MIN_RATED_GAMES = 5;
 /** Analysed games before the skill shape can show, as the backend's minimum. */
 export const MIN_SHAPE_GAMES = 10;
-
-// ---- Last 4 weeks ---------------------------------------------------------
-
-export const HABIT_DAYS = 28;
-
-/** The last four weeks ending today, oldest first, each day's streak state
- * as the calendar shows it (unknown days blank, never missed). */
-export function lastFourWeeks(days: StreakDays | undefined, today: string) {
-  return Array.from({ length: HABIT_DAYS }, (_, index) => {
-    const id = addDays(today, index - (HABIT_DAYS - 1));
-    const state: StreakDayState =
-      days?.[id] ?? (id === today ? 'today' : 'none');
-    return { id, state };
-  });
-}
-
-/** The device's calendar day as `YYYY-MM-DD`; the backend keeps streak days
- * in the same user-local time zone (Today syncs it). */
-export function localToday(now = new Date()) {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
-/** Nights in a row up to today: practiced or frozen days, not breaking on
- * today while it is still open. */
-export function currentRun(cells: { state: StreakDayState }[]) {
-  let run = 0;
-  for (let i = cells.length - 1; i >= 0; i--) {
-    const state = cells[i]?.state;
-    if (state === 'done' || state === 'frozen') run++;
-    else if (!(i === cells.length - 1 && state === 'today')) break;
-  }
-  return run;
-}
-
-/** "Down 25% from the 30 days before", from the two periods' blunder rates;
- * null without both or with no earlier blunders to compare against. */
-export function blunderTrend(
-  now: number | null | undefined,
-  before: number | null | undefined,
-) {
-  if (now == null || before == null || before === 0) return null;
-  const change = Math.round(((now - before) / before) * 100);
-  if (change === 0)
-    return { better: false, text: 'Blunders are level with the month before.' };
-  return change < 0
-    ? {
-        better: true,
-        text: `Blunders are down ${-change}% from the 30 days before.`,
-      }
-    : {
-        better: false,
-        text: `Blunders are up ${change}% from the 30 days before. Nightly practice brings them back down.`,
-      };
-}
 
 // ---- Your game ------------------------------------------------------------
 
@@ -264,19 +208,4 @@ export function focusFor(
       };
     }
   }
-}
-
-/** The proof row: blunders per game this period against the one before. */
-export function blunderProof(
-  now: number | null | undefined,
-  before: number | null | undefined,
-) {
-  if (now == null) return null;
-  return {
-    text:
-      before == null
-        ? now.toFixed(1)
-        : `${before.toFixed(1)} → ${now.toFixed(1)}`,
-    better: before == null ? null : now < before,
-  };
 }

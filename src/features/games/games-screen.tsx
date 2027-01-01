@@ -123,11 +123,9 @@ export function GamesScreen({
         if (games.isFetchNextPageError) void games.fetchNextPage();
         else void games.refetch();
       }}
-      onRefresh={() => {
-        void games.refetch();
-        void progress.refetch();
-        void status.refetch();
-      }}
+      onRefresh={() =>
+        Promise.all([games.refetch(), progress.refetch(), status.refetch()])
+      }
       onLoadMore={() => {
         if (!games.isFetching) void games.fetchNextPage();
       }}

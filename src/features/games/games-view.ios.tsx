@@ -1,24 +1,51 @@
-import { useMemo } from 'react';
 import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  SectionList,
+  Button,
+  Host,
+  HStack,
+  List,
+  ProgressView,
+  Section,
+  Spacer,
   Text,
-  View,
-} from 'react-native';
+  VStack,
+} from '@expo/ui/swift-ui';
+import {
+  accessibilityLabel,
+  background,
+  buttonStyle,
+  font,
+  foregroundStyle,
+  frame,
+  listRowBackground,
+  listRowSeparator,
+  listStyle,
+  multilineTextAlignment,
+  onAppear,
+  padding,
+  refreshable,
+  scrollContentBackground,
+  scrollDismissesKeyboard,
+} from '@expo/ui/swift-ui/modifiers';
+import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import type { GameFilters } from '../../lib/api/progress-contract';
-import { createStyles, useTheme } from '../../theme/theme';
-import { ListItem } from '../../ui';
-import { GameRow } from './game-row';
+import { useTheme } from '../../theme/theme';
 import { scopeOptions } from './games-controls-types';
-import { GamesEmpty } from './games-empty';
 import { GamesHeader } from './games-header';
-import { filterKeys, filterLabel, groupGames } from './games-presentation';
+import {
+  connectText,
+  emptyText,
+  filterKeys,
+  filterLabel,
+  groupGames,
+} from './games-presentation';
 import type { GamesViewProps } from './games-view-types';
+import { NativeGameRow } from './native-game-row';
 
-/** Games on iPhone and iPad: one list under the navigation bar, which holds
- * the search and the filters. Older games load as the end comes near. */
+/** Older games load when a row this close to the end comes on screen. */
+const ahead = 10;
+
+/** Games on iPhone and iPad: a SwiftUI List, a section a day, under the
+ * navigation bar that holds the search and the filters. */
 export function GamesView({
   games,
   page,
@@ -41,17 +68,9 @@ export function GamesView({
   onRefresh,
   onLoadMore,
 }: GamesViewProps) {
-  const styles = useStyles();
   const { theme } = useTheme();
-  const sections = useMemo(
-    () =>
-      groupGames(games).map((group) => ({
-        key: group.key,
-        title: group.title,
-        data: group.games,
-      })),
-    [games],
-  );
+  const { colors } = theme;
+  const days = useMemo(() => groupGames(games), [games]);
   const activeKeys = filterKeys.filter(
     (key) => filters[key] && !(key === 'range' && filters[key] === 'all'),
   );
@@ -63,111 +82,165 @@ export function GamesView({
   ];
   const q = search.trim() || undefined;
   const clear = () => onFilters({ q, rated: 'all' });
+
+  const loadOlder = () => {
+    if (hasMore && !loadingMore && !refreshing && !error) onLoadMore();
+  };
+  // The rows keep one pair of callbacks for life and read the latest here.
+  const latest = useRef({ games, loadOlder, onOpenGame });
+  useLayoutEffect(() => {
+    latest.current = { games, loadOlder, onOpenGame };
+  });
+  const open = useCallback((id: number) => latest.current.onOpenGame(id), []);
+  const shown = useCallback((id: number) => {
+    const { games: all, loadOlder: load } = latest.current;
+    if (all.slice(-ahead).some((game) => game.id === id)) load();
+  }, []);
+
+  const plain = [listRowBackground(colors.page), listRowSeparator('hidden')];
+  const note = [
+    font({ size: 14, textStyle: 'footnote', weight: 'medium' }),
+    foregroundStyle(colors.inkMuted),
+  ];
+  const action = (label: string, onPress: () => void) => (
+    <Button
+      label={label}
+      onPress={onPress}
+      modifiers={[buttonStyle('borderless'), foregroundStyle(colors.brandText)]}
+    />
+  );
   const problem = error && (
-    <View style={styles.notice}>
-      <Text accessibilityRole="alert" style={styles.body}>
-        {error}
-      </Text>
-      <ListItem label="Retry games" onPress={onRetry} />
-    </View>
+    <VStack alignment="leading" spacing={8} modifiers={plain}>
+      <Text modifiers={[foregroundStyle(colors.ink)]}>{error}</Text>
+      {action('Retry games', onRetry)}
+    </VStack>
+  );
+  const connect = connected === false && activeKeys.length === 0 && !q;
+  const filtered = activeKeys.length > 0 || !!q;
+  const [title, description] = connect
+    ? connectText
+    : emptyText(filtered, filters.slips);
+  const spinner = (label: string, key: string, onShown?: () => void) => (
+    <ProgressView
+      key={key}
+      modifiers={[
+        accessibilityLabel(label),
+        frame({ maxWidth: Number.POSITIVE_INFINITY }),
+        padding({ vertical: 12 }),
+        ...plain,
+        ...(onShown ? [onAppear(onShown)] : []),
+      ]}
+    />
   );
   return (
     <>
       {/* First, so the navigation and tab bars follow its scrolling. */}
-      <SectionList
-        style={styles.list}
-        contentInsetAdjustmentBehavior="automatic"
-        automaticallyAdjustKeyboardInsets
-        keyboardDismissMode="on-drag"
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-        stickySectionHeadersEnabled
-        sections={sections}
-        keyExtractor={(game) => String(game.id)}
-        renderItem={({ item }) => (
-          <GameRow game={item} onPress={() => onOpenGame(item.id)} />
-        )}
-        renderSectionHeader={({ section }) => (
-          <Text accessibilityRole="header" style={styles.section}>
-            {section.title}
-          </Text>
-        )}
-        ItemSeparatorComponent={Divider}
-        refreshControl={
-          <RefreshControl
-            refreshing={!!refreshing && !loadingMore && !loading}
-            onRefresh={onRefresh}
-            tintColor={theme.colors.brandText}
-          />
-        }
-        onEndReachedThreshold={0.5}
-        onEndReached={() => {
-          if (hasMore && !loadingMore && !refreshing && !error) onLoadMore();
-        }}
-        ListHeaderComponent={
-          <>
-            {filterError && (
-              <Text accessibilityRole="alert" style={styles.status}>
-                Invalid game filters. Showing all games.
-              </Text>
-            )}
-            {active.length > 0 && (
-              <View style={styles.active}>
-                <Text style={styles.activeText}>{active.join(' · ')}</Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Clear filters"
-                  onPress={clear}
-                  style={styles.clear}
-                >
-                  <Text style={styles.link}>Clear</Text>
-                </Pressable>
-              </View>
-            )}
-            {importMessage && (
-              <Text style={styles.status}>{importMessage}</Text>
-            )}
-            {!olderError && problem}
-          </>
-        }
-        ListEmptyComponent={
-          loading ? (
-            <ActivityIndicator
-              style={styles.loading}
-              color={theme.colors.brandText}
-              accessibilityLabel="Loading games"
-            />
-          ) : page ? (
-            <View style={styles.notice}>
-              <GamesEmpty
-                connected={connected}
-                filtered={activeKeys.length > 0 || !!q}
-                slips={filters.slips}
-                onAccounts={onAccounts}
-                onViewAll={() => {
-                  onSearch('');
-                  onFilters({ rated: 'all' });
-                }}
-              />
-            </View>
-          ) : null
-        }
-        ListFooterComponent={
-          olderError && problem ? (
-            problem
-          ) : loadingMore ? (
-            <ActivityIndicator
-              style={styles.loading}
-              color={theme.colors.brandText}
-              accessibilityLabel="Loading older games"
-            />
-          ) : games.length > 0 && !hasMore && page ? (
-            <Text style={styles.count}>
-              {`${page.total.toLocaleString()} ${page.total === 1 ? 'game' : 'games'}`}
+      <Host
+        style={{ flex: 1, backgroundColor: colors.page }}
+        colorScheme="dark"
+        seedColor={colors.brandText}
+      >
+        <List
+          modifiers={[
+            listStyle('plain'),
+            scrollContentBackground('hidden'),
+            background(colors.page),
+            scrollDismissesKeyboard('immediately'),
+            refreshable(async () => {
+              await onRefresh();
+            }),
+          ]}
+        >
+          {filterError && (
+            <Text modifiers={[...note, ...plain]}>
+              Invalid game filters. Showing all games.
             </Text>
-          ) : null
-        }
-      />
+          )}
+          {active.length > 0 && (
+            <HStack modifiers={plain}>
+              <Text modifiers={note}>{active.join(' · ')}</Text>
+              <Spacer />
+              <Button
+                label="Clear"
+                onPress={clear}
+                modifiers={[
+                  buttonStyle('borderless'),
+                  foregroundStyle(colors.brandText),
+                  accessibilityLabel('Clear filters'),
+                ]}
+              />
+            </HStack>
+          )}
+          {importMessage && (
+            <Text modifiers={[...note, ...plain]}>{importMessage}</Text>
+          )}
+          {!olderError && problem}
+          {loading && spinner('Loading games', 'loading')}
+          {!loading && page && games.length === 0 && (
+            <VStack
+              spacing={8}
+              modifiers={[
+                frame({ maxWidth: Number.POSITIVE_INFINITY }),
+                padding({ vertical: 32 }),
+                multilineTextAlignment('center'),
+                ...plain,
+              ]}
+            >
+              <Text
+                modifiers={[
+                  font({ size: 20, textStyle: 'title3', weight: 'bold' }),
+                  foregroundStyle(colors.ink),
+                ]}
+              >
+                {title}
+              </Text>
+              <Text modifiers={note}>{description}</Text>
+              {connect
+                ? action('Connect account', onAccounts)
+                : (filtered || filters.slips) &&
+                  action('View all games', () => {
+                    onSearch('');
+                    onFilters({ rated: 'all' });
+                  })}
+            </VStack>
+          )}
+          {days.map((day) => (
+            <Section key={day.key} title={day.title}>
+              {day.games.map((game) => (
+                <NativeGameRow
+                  key={game.id}
+                  game={game}
+                  onOpen={open}
+                  onShown={shown}
+                />
+              ))}
+            </Section>
+          ))}
+          {olderError && problem
+            ? problem
+            : games.length > 0 && hasMore && !error
+              ? // A new row after each page or refresh, so it asks again if the
+                // list still ends on screen.
+                spinner(
+                  'Loading older games',
+                  `older-${games.length}-${!!refreshing && !loadingMore}`,
+                  loadOlder,
+                )
+              : games.length > 0 &&
+                !hasMore &&
+                page && (
+                  <Text
+                    modifiers={[
+                      ...note,
+                      frame({ maxWidth: Number.POSITIVE_INFINITY }),
+                      ...plain,
+                    ]}
+                  >
+                    {`${page.total.toLocaleString()} ${page.total === 1 ? 'game' : 'games'}`}
+                  </Text>
+                )}
+        </List>
+      </Host>
       <GamesHeader
         search={search}
         onSearch={onSearch}
@@ -183,60 +256,3 @@ export function GamesView({
     </>
   );
 }
-
-function Divider() {
-  const styles = useStyles();
-  return <View pointerEvents="none" style={styles.divider} />;
-}
-
-const useStyles = createStyles((theme) => {
-  const small = {
-    ...theme.typography.body,
-    fontSize: theme.typography.size.small,
-    color: theme.colors.inkMuted,
-  };
-  const row = {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-  };
-  return {
-    list: { flex: 1, backgroundColor: theme.colors.page },
-    section: {
-      ...small,
-      ...theme.typography.bold,
-      ...row,
-      // Opaque: rows pass beneath it while it is held at the top.
-      backgroundColor: theme.colors.page,
-      borderBottomWidth: 1,
-      borderBottomColor: theme.colors.line,
-    },
-    // Starts after the avatar, as in Contacts.
-    divider: {
-      height: 1,
-      marginLeft: theme.spacing.md + 40 + 12,
-      backgroundColor: theme.colors.line,
-    },
-    status: { ...small, ...row },
-    count: { ...small, ...row, textAlign: 'center' as const },
-    active: {
-      flexDirection: 'row' as const,
-      alignItems: 'center' as const,
-      gap: theme.spacing.sm,
-      paddingHorizontal: theme.spacing.md,
-    },
-    activeText: { ...small, flex: 1 },
-    clear: { minHeight: 44, justifyContent: 'center' as const },
-    link: {
-      ...theme.typography.bold,
-      fontSize: theme.typography.size.small,
-      color: theme.colors.brandText,
-    },
-    notice: { padding: theme.spacing.md, gap: theme.spacing.sm },
-    body: {
-      ...theme.typography.body,
-      fontSize: theme.typography.size.body,
-      color: theme.colors.ink,
-    },
-    loading: { padding: theme.spacing.lg },
-  };
-});

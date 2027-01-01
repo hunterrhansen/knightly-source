@@ -27,7 +27,7 @@ export const darkTheme = {
     brandSquare: '#5eb22f',
     onBrand: '#13200c',
     brandText: '#8ad850',
-    /** Brand-tinted rows (Callout) under ink text. */
+    /** Brand-tinted rows under ink text. */
     brandTint: 'rgba(108,194,58,0.12)',
     dangerText: '#ff8f85',
     /** The one weakest item in a chart or list, always with its word. */

@@ -19,25 +19,15 @@ import {
   LegendItem,
   ListItem,
   ProgressBar,
-  type StreakDays,
-  type StreakNights,
 } from '../../ui';
 import { DeckRing } from './deck-ring';
-import { HabitCard } from './habit-card';
 import {
   MIN_ATTEMPTS,
   type PatternRow,
   patternRows,
   weakSpots,
 } from './pattern-strength';
-import {
-  blunderProof,
-  blunderTrend,
-  rangeNames,
-  TREND_MIN_GAMES,
-  trendRows,
-} from './progress-model';
-import { RatingHero } from './rating-hero';
+import { rangeNames, TREND_MIN_GAMES, trendRows } from './progress-model';
 import { type ProgressResource, SectionState } from './section-state';
 import { SkillShape } from './skill-shape';
 
@@ -353,15 +343,6 @@ export type ProgressSectionsProps = {
   range: ProgressRange;
   onRange: (range: ProgressRange) => void;
   overview: ProgressResource<Overview>;
-  /** Last 4 weeks: the streak days of the four weeks ending today and the
-   * last 30 days' blunders, whatever the range. */
-  habit: {
-    today: string;
-    days: StreakDays | undefined;
-    /** Each done day's night, for its moon phase. */
-    nights?: StreakNights;
-    recent: ProgressResource<Overview>;
-  };
   patterns: ProgressResource<Patterns>;
   /** The deck by memory stage, for the hidden positions' count and, from an
    * older server without `moves`, the ring. */
@@ -392,80 +373,6 @@ function Group({
       </View>
       {children}
     </View>
-  );
-}
-
-/** "Is it working?": blunders per game against the 30 days before, the
- * rating with its range chips, and the last four weeks of nights. */
-export function IsItWorking({
-  range,
-  onRange,
-  overview,
-  habit,
-}: Pick<ProgressSectionsProps, 'range' | 'onRange' | 'overview' | 'habit'>) {
-  const styles = useStyles();
-  const data = overview.data;
-  const recent = habit.recent.data;
-  const proof = blunderProof(
-    recent?.kpis.blunders_per_game,
-    recent?.previous_kpis?.blunders_per_game,
-  );
-  const falling =
-    blunderTrend(
-      recent?.kpis.blunders_per_game,
-      recent?.previous_kpis?.blunders_per_game,
-    )?.better ?? false;
-  return (
-    <Group title="Is it working?">
-      <SectionState
-        resource={habit.recent}
-        name="your blunders"
-        eyebrow="Proof"
-      />
-      {recent && (
-        <View
-          accessible
-          accessibilityLabel={
-            proof
-              ? `Blunders per game, ${proof.text.replace('→', 'to')}`
-              : 'Blunders per game, not enough analyzed games yet'
-          }
-          style={styles.proofRow}
-        >
-          <View style={styles.proofText}>
-            <Text style={styles.proofLabel}>Blunders per game</Text>
-            <Text style={styles.muted}>Last 30 days vs the 30 before</Text>
-          </View>
-          <Text
-            style={[styles.proofValue, proof?.better === true && styles.better]}
-          >
-            {proof?.text ?? '—'}
-          </Text>
-        </View>
-      )}
-      <SectionState resource={overview} name="your rating" eyebrow="Rating" />
-      {data && (
-        <RatingHero
-          overview={data}
-          range={range}
-          onRange={onRange}
-          blundersFalling={falling}
-        />
-      )}
-      <SectionState
-        resource={habit.recent}
-        name="the last 4 weeks"
-        eyebrow="Last 4 weeks"
-      />
-      {recent && (
-        <HabitCard
-          days={habit.days}
-          nights={habit.nights}
-          today={habit.today}
-          recent={recent}
-        />
-      )}
-    </Group>
   );
 }
 
@@ -685,29 +592,6 @@ const useStyles = createStyles((theme) => ({
     fontSize: 22,
     lineHeight: 28,
   },
-  proofRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.sm,
-    minHeight: theme.layout.listItemMin,
-    padding: theme.spacing.md + 2,
-    borderRadius: theme.radius.panel,
-    boxShadow: theme.cardShadow,
-    backgroundColor: theme.colors.surface,
-  },
-  proofText: { flex: 1, minWidth: 0, gap: 2 },
-  proofLabel: {
-    color: theme.colors.ink,
-    ...theme.typography.bold,
-    fontSize: theme.typography.size.body,
-  },
-  proofValue: {
-    color: theme.colors.ink,
-    ...theme.typography.heading,
-    fontSize: 18,
-    fontVariant: ['tabular-nums'],
-  },
-  better: { color: theme.colors.brandText },
   value: { alignItems: 'flex-end', gap: 2 },
   number: {
     color: theme.colors.ink,

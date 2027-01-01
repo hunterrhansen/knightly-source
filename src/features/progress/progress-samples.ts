@@ -1,9 +1,7 @@
 // Development samples only: Storybook data, no backend reads or writes.
 import type { Overview, Patterns } from '../../lib/api/progress-contract';
-import type { StreakDays, StreakNights } from '../../ui';
-import { addDays } from '../../ui';
 
-export const sampleToday = '2026-10-16';
+const sampleToday = '2026-10-16';
 
 /** A rating walking from `from` to `to` over `games`, one game every
  * `spacing` days ending on the sample today. */
@@ -58,7 +56,7 @@ const axis = (
   },
 });
 
-export const improving: Overview = {
+const improving: Overview = {
   range: '90d',
   rating: { current: 929, change: 49, best: 941 },
   games_played: 60,
@@ -188,6 +186,26 @@ export const improving: Overview = {
   ],
 };
 
+/** Plays on both sites: two ratings, never one line. */
+export const bothSites: Overview = {
+  ...improving,
+  site_ratings: [
+    { source: 'chesscom', current: 1060, change: 48, best: 1071 },
+    { source: 'lichess', current: 1700, change: 22, best: 1712 },
+  ],
+  rating_series: [
+    ...series(40, 1012, 1060, 2).map((game) => ({
+      ...game,
+      source: 'chesscom',
+    })),
+    ...series(12, 1678, 1700, 6).map((game) => ({
+      ...game,
+      id: game.id + 100,
+      source: 'lichess',
+    })),
+  ],
+};
+
 export const dip: Overview = {
   ...improving,
   range: '30d',
@@ -230,33 +248,6 @@ export const manyGames: Overview = {
   range: 'all',
   rating_series: series(2000, 666, 929, 0.2),
 };
-
-export const recentImproving = {
-  kpis,
-  previous_kpis: { ...kpis, blunders_per_game: 2.4 },
-};
-export const recentDip = {
-  kpis: { ...kpis, blunders_per_game: 2 },
-  previous_kpis: { ...kpis, blunders_per_game: 2.3 },
-};
-
-/** Four weeks of moons from a pattern: d practiced, f frozen, x missed. Done
- * days are numbered oldest first, as the backend numbers their nights. */
-export function sampleHabit(pattern: string): {
-  days: StreakDays;
-  nights: StreakNights;
-} {
-  const days: Record<string, 'done' | 'frozen' | 'missed'> = {};
-  const nights: Record<string, number> = {};
-  let night = 0;
-  [...pattern].forEach((c, i) => {
-    const id = addDays(sampleToday, i - pattern.length);
-    days[id] = c === 'd' ? 'done' : c === 'f' ? 'frozen' : 'missed';
-    if (c === 'd') nights[id] = ++night;
-    else if (c === 'x') night = 0;
-  });
-  return { days, nights };
-}
 
 export const samplePatterns: Patterns = {
   range: '90d',

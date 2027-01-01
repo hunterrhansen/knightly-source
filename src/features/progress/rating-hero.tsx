@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Overview, ProgressRange } from '../../lib/api/progress-contract';
+import { siteNames } from '../../lib/chess-sites';
 import { createStyles } from '../../theme/theme';
 import { Delta, Eyebrow, IconButton, ToggleGroup } from '../../ui';
 import { ChartPanel } from './chart-panel';
 import { ChartSurface } from './chart-surface';
 import { MIN_RATED_GAMES, rangeNames } from './progress-model';
 import { ratingPoints } from './rating-points';
+
+type Site = NonNullable<Overview['site_ratings']>[number]['source'];
 
 const ranges = [
   { value: '30d', label: '30D' },
@@ -21,41 +24,59 @@ const dateLabel = (timestamp: number) =>
     timeZone: 'UTC',
   });
 
-/** The page's headline: the latest rating, its change over the period and
- * the line behind it, with the period chips that drive the page. */
+/** The page's headline: the latest rating on one site (Lichess numbers run
+ * hundreds above Chess.com's, so the two are never mixed), its change over the
+ * period and the line behind it, with the period chips that drive the page. */
 export function RatingHero({
   overview,
   range,
   onRange,
-  blundersFalling,
 }: {
   overview: Overview;
   range: ProgressRange;
   onRange: (range: ProgressRange) => void;
-  /** A falling rating reads differently while the habit still works. */
-  blundersFalling: boolean;
 }) {
   const styles = useStyles();
+  const [chosen, setChosen] = useState<Site>();
+  const sites = overview.site_ratings ?? [];
+  // Chess.com leads when you play on both.
+  const site = sites.find(({ source }) => source === chosen) ?? sites[0];
+  const source = site?.source;
+  const rating = site ?? overview.rating;
   const points = useMemo(
-    () => ratingPoints(overview.rating_series),
-    [overview.rating_series],
+    () =>
+      ratingPoints(
+        overview.rating_series.filter(
+          (game) => !source || game.source === source,
+        ),
+      ),
+    [overview.rating_series, source],
   );
   const games = points.length;
   const trend = games >= MIN_RATED_GAMES;
-  const change = trend ? overview.rating.change : null;
+  const change = trend ? rating.change : null;
   const note = !trend
     ? 'Your trend fills in as you play rated games.'
-    : change != null && change < 0 && blundersFalling
-      ? 'Ratings swing week to week. Your blunders are still falling.'
-      : 'Rated games, all time controls.';
+    : 'Rated games, all time controls.';
   return (
     <View style={styles.hero}>
-      <Eyebrow tone="muted">Rating</Eyebrow>
+      <Eyebrow tone="muted">
+        {source ? `${siteNames[source]} rating` : 'Rating'}
+      </Eyebrow>
+      {source && sites.length > 1 && (
+        <ToggleGroup
+          label="Rating site"
+          value={source}
+          options={sites.map((each) => ({
+            value: each.source,
+            label: siteNames[each.source],
+          }))}
+          onChange={setChosen}
+        />
+      )}
       <View style={styles.numberRow}>
         <Text style={styles.number}>
-          {overview.rating.current == null
-            ? '—'
-            : String(Math.round(overview.rating.current))}
+          {rating.current == null ? '—' : String(Math.round(rating.current))}
         </Text>
         {trend ? (
           <Delta change={change} suffix={`· ${rangeNames[range]}`} />
@@ -67,7 +88,7 @@ export function RatingHero({
       </View>
       <Text style={styles.quiet}>{note}</Text>
       {trend ? (
-        <RatingLine key={range} points={points} />
+        <RatingLine key={`${source}-${range}`} points={points} />
       ) : (
         <View style={styles.placeholder} aria-hidden />
       )}

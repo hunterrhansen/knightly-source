@@ -12,6 +12,5 @@ export { TimezoneSync } from './timezone-sync';
 export { sampleSession, todaySamples } from './today-samples';
 export { type TodayActions, TodayScreen } from './today-screen';
 export { TodayStreakBadge } from './today-streak-badge';
-export { useStreakHistory } from './today-streak-calendar';
 export { useDailyReview, useJourney } from './use-daily-review';
 export { type PostMoment, taughtAt } from './ward-path';

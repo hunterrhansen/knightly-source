@@ -135,6 +135,18 @@ export const overviewSchema = z.object({
   // Optional while the retained backend is deployed independently of the app.
   time_management: timingSchema.optional(),
   rating: z.object({ current: metric, change: metric, best: metric }),
+  // Each site's own rating: their scales differ, so they are never one line.
+  // Absent, with each game's `source`, from the retained backend.
+  site_ratings: z
+    .array(
+      z.object({
+        source: z.enum(['chesscom', 'lichess']),
+        current: metric,
+        change: metric,
+        best: metric,
+      }),
+    )
+    .optional(),
   games_played: count,
   games_per_week: z.number().nonnegative(),
   games_analysed: count,
@@ -150,6 +162,7 @@ export const overviewSchema = z.object({
       rating: z.number().nonnegative(),
       opponent: z.string().nullable(),
       outcome: z.string().nullable(),
+      source: z.string().optional(),
     }),
   ),
   kpis: kpisSchema,

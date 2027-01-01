@@ -11,7 +11,7 @@ import type { ProgressRange } from '../../lib/api/progress-contract';
 import { SessionBoundary } from '../../lib/auth/session-boundary';
 import { Button } from '../../ui';
 import { useImportProgress } from '../games/games-api';
-import { useHabit, useProgressRange } from './use-progress';
+import { useProgressRange } from './use-progress';
 
 function ImportProbe() {
   useImportProgress();
@@ -20,7 +20,6 @@ function ImportProbe() {
 function Probe() {
   const [range, setRange] = useState<ProgressRange>('90d');
   const { overview, patterns } = useProgressRange(range);
-  const { recent } = useHabit();
   return (
     <>
       <Text>
@@ -31,7 +30,6 @@ function Probe() {
           ? 'Tactics unavailable'
           : `Tactics: ${patterns.data?.pending ?? 'Loading'}`}
       </Text>
-      <Text>Last 30 days: {recent.data?.rating.current ?? 'Loading'}</Text>
       <Button onPress={() => setRange('30d')}>30 days</Button>
       <Button onPress={() => void patterns.refetch()}>Retry tactics</Button>
     </>
@@ -92,7 +90,7 @@ afterEach(() => {
   jest.useRealTimers();
   jest.restoreAllMocks();
 });
-test('a late old-period response cannot replace the selected period; tactics retry preserves loaded ratings and the last 30 days', async () => {
+test('a late old-period response cannot replace the selected period; tactics retry preserves loaded ratings', async () => {
   let oldResponse!: (value: Response) => void;
   let failPatterns = true;
   jest.spyOn(global, 'fetch').mockImplementation(async (input) => {
@@ -117,7 +115,6 @@ test('a late old-period response cannot replace the selected period; tactics ret
     return new Response(JSON.stringify({ days: [] }));
   });
   const view = render(<Page />);
-  await screen.findByText('Last 30 days: 920');
   await screen.findByText('Tactics unavailable');
   fireEvent.press(screen.getByRole('button', { name: '30 days' }));
   await screen.findByText('30d: 920');
@@ -127,7 +124,6 @@ test('a late old-period response cannot replace the selected period; tactics ret
   fireEvent.press(screen.getByRole('button', { name: 'Retry tactics' }));
   await screen.findByText('Tactics: 2');
   expect(screen.getByText('30d: 920')).toBeTruthy();
-  expect(screen.getByText('Last 30 days: 920')).toBeTruthy();
   view.unmount();
 });
 test('replacing an account hides its loaded progress and rejects its late summary', async () => {
@@ -137,7 +133,6 @@ test('replacing an account hides its loaded progress and rejects its late summar
     const request = new Request(input);
     const url = new URL(request.url);
     if (url.pathname === '/api/overview') {
-      if (url.searchParams.get('range') === '30d') return response('30d', 0);
       requests++;
       if (request.headers.get('Authorization') === 'Bearer a')
         return new Promise((resolve) => {

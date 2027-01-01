@@ -1,38 +1,5 @@
 import type { GameTrend } from '../../lib/api/progress-contract';
-import {
-  blunderTrend,
-  currentRun,
-  focusFor,
-  lastFourWeeks,
-  localToday,
-  skillAxes,
-  trendRows,
-  weakestAxis,
-} from './progress-model';
-
-test('the four weeks end today, oldest first; unknown days stay blank and today stays open', () => {
-  const cells = lastFourWeeks({ '2026-10-15': 'done' }, '2026-10-16');
-  expect(cells).toHaveLength(28);
-  expect(cells[0]).toEqual({ id: '2026-09-19', state: 'none' });
-  expect(cells[26]).toEqual({ id: '2026-10-15', state: 'done' });
-  expect(cells[27]).toEqual({ id: '2026-10-16', state: 'today' });
-});
-
-test('the run counts practiced and frozen nights, not breaking on an open today', () => {
-  const states = ['done', 'missed', 'done', 'frozen', 'done', 'today'] as const;
-  expect(currentRun(states.map((state) => ({ state })))).toBe(3);
-  expect(currentRun([{ state: 'done' }, { state: 'missed' }])).toBe(0);
-});
-
-test('fewer blunders is good news; more, or no earlier month, is not', () => {
-  expect(blunderTrend(1.8, 2.4)).toEqual({
-    better: true,
-    text: 'Blunders are down 25% from the 30 days before.',
-  });
-  expect(blunderTrend(2.4, 2)?.better).toBe(false);
-  expect(blunderTrend(1.8, null)).toBeNull();
-  expect(blunderTrend(1.8, 0)).toBeNull();
-});
+import { focusFor, skillAxes, trendRows, weakestAxis } from './progress-model';
 
 test('an older server without a skill shape gives five unscored axes and no weakest', () => {
   const axes = skillAxes(undefined);
@@ -53,10 +20,6 @@ test('the weakest axis is the lowest score, ignoring unscored axes; ties keep th
     score: [null, 40, 40, 70, 55][index] ?? null,
   }));
   expect(weakestAxis(axes)?.key).toBe('tactics');
-});
-
-test('the local day is the device calendar date', () => {
-  expect(localToday(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
 });
 
 const trend = (

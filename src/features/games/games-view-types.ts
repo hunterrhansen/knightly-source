@@ -21,7 +21,8 @@ export type GamesViewProps = {
   olderError?: boolean;
   filterError?: boolean;
   onRetry: () => void;
-  onRefresh: () => void;
+  /** Settles when the refresh has, which ends the native pull. */
+  onRefresh: () => Promise<unknown>;
   onLoadMore: () => void;
   /** The web's Back, which closes Games; native modals draw their own close. */
   onClose?: () => void;

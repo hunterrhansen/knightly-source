@@ -79,11 +79,6 @@ const shaped: Overview = {
 };
 
 const resource = { error: null, isFetching: false, refetch: jest.fn() };
-const recent: Overview = {
-  ...overview,
-  kpis: { ...overview.kpis, blunders_per_game: 1.4 },
-  previous_kpis: { ...overview.kpis, blunders_per_game: 2.1 },
-};
 const onOpen = jest.fn();
 const props = (over: Partial<ProgressViewProps> = {}): ProgressViewProps => ({
   journey: { ...resource, data: firstNights },
@@ -91,11 +86,6 @@ const props = (over: Partial<ProgressViewProps> = {}): ProgressViewProps => ({
   onRange: jest.fn(),
   overview: { ...resource, data: overview },
   patterns: resource,
-  habit: {
-    today: '2026-10-16',
-    days: {},
-    recent: { ...resource, data: recent },
-  },
   onTheirWay: 14,
   onOpen,
   ...over,
@@ -104,13 +94,12 @@ const props = (over: Partial<ProgressViewProps> = {}): ProgressViewProps => ({
 const stats = (data: Overview, over: Partial<ProgressViewProps> = {}) =>
   props({
     overview: { ...resource, data },
-    habit: { today: '2026-10-16', days: {}, recent: { ...resource, data } },
     ...over,
   });
 
 beforeEach(() => onOpen.mockReset());
 
-test('Progress keeps improvement, consistency and learning summaries without ranks', () => {
+test('Progress leads with the rating and keeps consistency and learning summaries without ranks', () => {
   render(
     <ProgressView
       {...props({
@@ -149,19 +138,14 @@ test('Progress keeps improvement, consistency and learning summaries without ran
     .getAllByRole('header')
     .map((node) => node.props.children)
     .filter((text) =>
-      [
-        'Is it working?',
-        'Practice consistency',
-        'Your game',
-        'Your memory',
-      ].includes(text),
+      ['Practice consistency', 'Your game', 'Your memory'].includes(text),
     );
   expect(headings).toEqual([
-    'Is it working?',
     'Practice consistency',
     'Your game',
     'Your memory',
   ]);
+  expect(screen.getByText('929')).toBeTruthy();
   expect(screen.queryByText('Your rank')).toBeNull();
   // Nights: all time, in a row, the best run and freezes.
   expect(screen.getByLabelText('13 practice days')).toBeTruthy();
@@ -175,12 +159,6 @@ test('Progress keeps improvement, consistency and learning summaries without ran
   expect(screen.getByText('Coming up')).toBeTruthy();
   // All stats is folded in: no separate page to open.
   expect(screen.queryByText(/Opens All stats/)).toBeNull();
-});
-
-test('the proof row compares blunders per game with the 30 days before', () => {
-  render(<ProgressView {...props()} />);
-  expect(screen.getByText('2.1 → 1.4')).toBeTruthy();
-  expect(screen.getByLabelText('Blunders per game, 2.1 to 1.4')).toBeTruthy();
 });
 
 test('loaded ratings stay visible during a background refresh; a failed refresh offers a retry without losing them', () => {
@@ -241,23 +219,31 @@ test('without enough analysed games the shape is locked with a count, never a ze
   expect(screen.queryByText(/weakest/)).toBeNull();
 });
 
-test('a falling rating is explained by the habit when blunders still fall', () => {
+test('each site keeps its own rating and games: Chess.com first, Lichess one press away', () => {
   render(
     <ProgressView
       {...stats({
         ...overview,
-        rating: { current: 902, change: -27, best: 941 },
+        rating: { current: 1700, change: 640, best: 1700 },
+        site_ratings: [
+          { source: 'chesscom', current: 1060, change: 12, best: 1071 },
+          { source: 'lichess', current: 1700, change: -8, best: 1724 },
+        ],
+        rating_series: [
+          ...series.map((game) => ({ ...game, source: 'chesscom' })),
+          ...series
+            .slice(0, 2)
+            .map((game) => ({ ...game, id: game.id + 50, source: 'lichess' })),
+        ],
       })}
     />,
   );
-  expect(
-    screen.getByText(
-      'Ratings swing week to week. Your blunders are still falling.',
-    ),
-  ).toBeTruthy();
-  expect(
-    screen.getByText('Blunders are down 25% from the 30 days before.'),
-  ).toBeTruthy();
+  expect(screen.getByText('1060')).toBeTruthy();
+  expect(screen.queryByText('1700')).toBeNull();
+  fireEvent.press(screen.getByRole('radio', { name: /Lichess/ }));
+  expect(screen.getByText('1700')).toBeTruthy();
+  expect(screen.getByText('2 rated games')).toBeTruthy();
+  expect(screen.queryByText('1060')).toBeNull();
 });
 
 test('with fewer than five rated games the rating shows a count instead of a change', () => {

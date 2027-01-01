@@ -4,15 +4,11 @@ import { View } from 'react-native';
 import type { ProgressRange } from '../../lib/api/progress-contract';
 import { climbing, firstNights, noNights, scheduled } from '../today/today-api';
 import {
+  bothSites,
   dip,
-  improving,
   manyGames,
   newPlayer,
-  recentDip,
-  recentImproving,
-  sampleHabit,
   samplePatterns,
-  sampleToday,
 } from './progress-samples';
 import { ProgressView, type ProgressViewProps } from './progress-view';
 
@@ -49,12 +45,7 @@ const props: ProgressViewProps = {
   onTheirWay: 14,
   range: '90d',
   onRange: () => {},
-  overview: ready(improving),
-  habit: {
-    today: sampleToday,
-    ...sampleHabit('dxddddddxdddxdddddddddddddd'),
-    recent: ready({ ...improving, ...recentImproving }),
-  },
+  overview: ready(bothSites),
   patterns: ready(samplePatterns),
   deck: ready({ total: 142, mastered: 61, learning: 54, new: 27 }),
   onOpen: () => {},
@@ -107,24 +98,18 @@ export const FirstNight: Story = {
     ...props,
     journey: ready(noNights),
     overview: ready(newPlayer),
-    habit: { ...props.habit, ...sampleHabit('dd'), recent: ready(newPlayer) },
     patterns: ready({ range: '90d', patterns: [], pending: 0 }),
     deck: ready({ total: 4, mastered: 0, learning: 0, new: 4 }),
     onTheirWay: 0,
   },
 };
 
-/** Rating down this month while blunders keep falling. */
+/** Rating down this month. */
 export const RatingDip: Story = {
   args: {
     ...props,
     range: '30d',
     overview: ready(dip),
-    habit: {
-      ...props.habit,
-      ...sampleHabit('ddxdddddddxddddxddddddddddd'),
-      recent: ready({ ...dip, ...recentDip }),
-    },
   },
 };
 
@@ -138,7 +123,6 @@ export const Loading: Story = {
     journey: waiting,
     overview: waiting,
     patterns: waiting,
-    habit: { ...props.habit, recent: waiting },
   },
 };
 
@@ -155,7 +139,7 @@ export const RankUnavailable: Story = {
   },
 };
 
-/** The rating's request failed; the last four weeks still show. */
+/** The rating's request failed; the rest still shows. */
 export const PartialFailure: Story = {
   args: {
     ...props,

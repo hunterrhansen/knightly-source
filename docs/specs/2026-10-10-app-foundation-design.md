@@ -323,8 +323,7 @@ add a piece here, with a story, before a second feature needs it.
   `control` 16, `panel` 24. `brandTint` backs good-news rows; `weak` marks the one
   weakest item, always next to its word (`weakTint` behind its icon). Features do not hard-code sizes or colours.
 - **Pieces.** `Card` (with `eyebrow`/`meta` for the compact header used on Today
-  and Progress; card titles use `cardTitle`), `Eyebrow`, `Callout` and
-  `CalloutStrong` (a tinted sentence saying what changed), `StatTile`, `Delta`
+  and Progress; card titles use `cardTitle`), `Eyebrow`, `StatTile`, `Delta`
   (signed change; green only when it moved the good way, with `better="down"` for
   numbers like blunders; a worse number is muted, never red), `LegendItem`
   (dot, ring, line and dash swatches), `ProgressBar` (unlock counts and rates;

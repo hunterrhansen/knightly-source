@@ -17,11 +17,20 @@ import {
 } from '@expo/ui/swift-ui/modifiers';
 import { useTheme } from '../../theme/theme';
 /** Decorative SwiftUI counterpart of Avatar (a shaded brand tile), for native forms and toolbar content. */
-export function NativeAvatar({ name }: { name: string }) {
+export function NativeAvatar({
+  name,
+  size = 36,
+}: {
+  name: string;
+  size?: number;
+}) {
   const { theme } = useTheme();
   return (
     <ZStack
-      modifiers={[frame({ width: 36, height: 36 }), accessibilityHidden(true)]}
+      modifiers={[
+        frame({ width: size, height: size }),
+        accessibilityHidden(true),
+      ]}
     >
       <RoundedRectangle
         cornerRadius={theme.radius.inset}

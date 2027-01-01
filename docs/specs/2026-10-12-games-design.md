@@ -39,11 +39,13 @@ Unknown metadata is omitted or labeled unavailable, never shown as zero.
 Load older games (automatic on iPhone and iPad) appends a server page. Refresh and page failures retain rows.
 Navigation back retains search/filters and the mounted library's scroll position.
 
-iPhone and iPad show only a list. The navigation bar holds the native search, always
-visible under the title, and a filter menu (All / Slipped / Clean, each filter, Clear
-filters, Accounts & sync). A menu choice applies at once. Day titles stay at the top while
-their games scroll, rows run edge to edge, and older games load as the end comes near. One
-line names the active filters with Clear; the week card and sync row are not shown.
+iPhone and iPad show only a list: a SwiftUI `List` (Expo UI) with a section a day, the
+system's row press, separators and pull to refresh. The navigation bar holds the native
+search, a magnifying glass at the top right that opens into the field (before iOS 26, the
+field itself), and a filter menu (All / Slipped / Clean, each filter, Clear filters,
+Accounts & sync). A menu choice applies at once. Older games load as the end comes near.
+One line names the active filters with Clear; the week card and sync row are not shown.
+An opponent's own picture is the app's `Avatar` hosted in the row; initials are SwiftUI.
 UIKit owns the search text: the app writes to it only when the search changed elsewhere.
 Web/Android use the same workflow with owned accessible inputs, scope choices and
 filter dialog. Web presents a centered, rounded dialog using the Games theme,

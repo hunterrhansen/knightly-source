@@ -2,8 +2,10 @@
 
 ## Current presentation
 
-Show chess improvement, practice consistency (streak, total practice days,
-best run, freezes), game skills and saved memory summaries. Remove the rank
+Lead with the rating chart, then points, practice consistency (streak, total practice
+days, best run, freezes), game skills and saved memory summaries. The "Is it working?"
+section (blunders proof row and the Last 4 weeks card) was removed on 2027-01-01; blunders
+per game is a row under Skill by skill. Remove the rank
 header, next-rank targets, first-star progression card and post/castle references.
 The reward star and points in lesson results remain separate from this removed
 progression UI. Existing backend responses and saved history remain valid.
@@ -19,12 +21,10 @@ static and browser checks pass. The skill shape scores (below) are implemented
 in the backend; hosted Progress shows them once that backend is deployed. Phone
 runtime verification remains a completion gate.
 Its map of nights moved to the home path.
-Sections 1 to 3 below now lead All stats, in that order, with the range chips;
-Progress links to All stats from its blunders proof row.
 
 ## Goal and design
 
-Progress answers two questions, in this order: **is my practice working?** and
+Progress answers two questions, in this order: **how is my rating moving?** and
 **what should I train next?** It should read like Robinhood, not Fidelity: one
 number per section, one chart per question, and one action. Detailed stats live
 one tap away on All stats, never on the main page.
@@ -45,20 +45,14 @@ nights, at the top of All stats). Each is its own
 component in `src/features/progress/`, built from shared UI (see the
 [foundation spec's design system](2026-10-10-app-foundation-design.md#shared-design-system)).
 
-1. **Rating** (`RatingHero`): the eyebrow, the latest rating in the display
+1. **Rating** (`RatingHero`): the site's name, its latest rating in the display
    size, its signed change over the period, one line of context and the rating
    line, with 30D / 90D / All pill chips (`ToggleGroup variant="pills"`). A rise is brand green; a
-   fall is muted, never red ("Ratings swing week to week" when the habit card
-   still improves). There are no axes or trailing average on the page. With
+   fall is muted, never red. There are no axes or trailing average on the page. With
    fewer than five rated games it shows the count and a dotted line instead of a
-   trend. The label stays "Rating" over the combined series (see Data).
-2. **Last 4 weeks** (`HabitCard`): two stat tiles, nights practiced out of 28
-   and blunders per game with its change (lower is better), then a 28-day moon
-   grid made of the streak calendar's day cells (`StreakDay`), then one callout
-   linking habit to outcome ("Blunders are down 25% from the 30 days before").
-   Missed nights are plain muted cells: no red and no broken-streak message. The
-   moons and blunders ignore the range; the card says "Last 4 weeks".
-3. **Your game** (`SkillShape`): a five-axis radar in a fixed order (Safety,
+   trend. Chess.com and Lichess are separate ratings with a switch, Chess.com first
+   (see Data).
+2. **Your game** (`SkillShape`): a five-axis radar in a fixed order (Safety,
    Tactics, Calculation, Converting, Defending, scored 0–100), with the
    previous period of the same length as a dashed outline (hidden on All time).
    The weakest axis gets a coral dot and the word "Weakest", never colour alone.
@@ -72,7 +66,7 @@ component in `src/features/progress/`, built from shared UI (see the
    tonight's lesson instead.
    It never shows zeros. With ten analysed games but no scores from the server
    yet, it says the shape is on its way.
-4. **All stats** (`/progress/stats`, `AllStatsScreen`), after sections 1 to 3: game skills as
+3. **All stats** (folded into the same page): game skills as
    list rows with value and change (blunders per game, accuracy, converting,
    defending, punishing, opening and endgame accuracy); **In your games** (the
    learning loop trend per skill, ignoring the range); tactics as a sorted
@@ -89,11 +83,10 @@ skills, tactics, clock, openings) or already lives on Today (the deck).
 ## Components
 
 `src/features/progress/`: `progress-screen.tsx` (both routes' data),
-`progress-view.tsx`, `rating-hero.tsx`, `habit-card.tsx`, `skill-shape.tsx`,
+`progress-view.tsx`, `rating-hero.tsx`, `skill-shape.tsx`,
 `all-stats-view.tsx` and `section-state.tsx` (per-section loading and retry).
-Pure rules live in `progress-model.ts` (four-week cells, current run, blunder
-trend, axes, weakest axis and its advice) and `pattern-strength.ts`, tested
-there. `use-progress.ts` holds the range queries and the habit queries.
+Pure rules live in `progress-model.ts` (axes, weakest axis and its advice) and `pattern-strength.ts`, tested
+there. `use-progress.ts` holds the range queries.
 Sections compose shared primitives only; anything a second feature could use
 goes in shared UI first, with a story.
 
@@ -124,11 +117,8 @@ and [Expo SDK 57 Skia guidance](https://docs.expo.dev/versions/v57.0.0/sdk/skia/
 
 ## Metric definitions
 
-- **Blunders per game** (Last 4 weeks): `/api/overview?range=30d`'s value
-  against its `previous_kpis` (the 30 days before; each needs ten games).
-- **Nights practiced**: practiced days among the last 28 from the streak-days
-  endpoint Today's calendar uses; freezes show as freezes and count toward the
-  run, not the nights. Unknown days stay blank, never missed.
+- **Blunders per game**: the period's value against its `previous_kpis` (the period
+  before; each needs ten games).
 - **Phase accuracy** is `/api/overview`'s optional `phase_accuracy`: the mean
   per-move accuracy of your moves in rated games by `moves.phase` (opening is
   the first ten moves unless already an endgame; endgame once both sides have
@@ -179,10 +169,14 @@ One session observer invalidates summaries when live import data changes;
 Progress reads run no polling timers of their own. Background refreshes keep
 loaded content visible without transient updating messages.
 
-The range drives Rating, Your game and All stats; Last 4 weeks ignores it and
-says so. The default range is 90 days. Rating is labelled "Rating" over all
-rated games, because overview collects rated games without a speed filter;
-separating time controls needs a backend contract change first.
+The range drives Rating and Your game. The default range is 90 days.
+
+**Ratings are per site.** The two sites start players at different numbers and rate
+different pools, so Lichess runs hundreds of points above Chess.com at this level. A
+conversion would be a guess that varies by time control, so none is shown. The app's
+overview sends `site_ratings` and each game's `source`; the change is against that site's
+last rating before the period. The retained backend sends neither, and its combined series
+keeps the plain "Rating" label. Time controls on one site still share its line.
 
 `/progress/stats` is a pushed screen inside the Progress tab with the shared
 navigation header ("All stats") and the same range. Games consumes validated

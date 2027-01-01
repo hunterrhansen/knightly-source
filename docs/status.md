@@ -119,10 +119,17 @@ right, a wrong move going back, and VoiceOver.
 
 ## Native Games list and search (unreleased)
 
-On iPhone and iPad, Games is one list with the search and a filter menu in the navigation
-bar. Covered by component tests only: the native bar is not drawn in a browser. Check on a
-device: typing and Cancel, a menu filter, day titles while scrolling, older games loading,
-and a game opened from Progress filters.
+On iPhone and iPad, Games is a SwiftUI list with a magnifying-glass search and a filter menu
+in the navigation bar; staging build 88 has the earlier React Native list and always-visible
+field. Covered by component tests only: none of this is drawn in a browser. Check on a
+device before release: scrolling with several hundred games loaded, tapping a row on the
+opponent's picture, day titles over the rows, opening and cancelling the search, a menu
+filter, pull to refresh, older games loading, and large text.
+
+## Ratings by site (unreleased)
+
+Progress opens on the rating chart, with Chess.com and Lichess as separate ratings; the "Is
+it working?" section is gone. Check on a device: the site switch and scrubbing the line.
 
 ## Options in the lesson bar (staging build 87)
 
@@ -166,12 +173,12 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **87** (0.1.0), from `156b420` (the `staging` profile), was built by EAS
+Standalone build **88** (0.1.0), from `86dc455` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-87](https://github.com/hunterrhansen/knightly-source/tree/ios-build-87).
-New in this build: a full-width board in master study, and Options in its bar and the
-openings'. It keeps openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
+[ios-build-88](https://github.com/hunterrhansen/knightly-source/tree/ios-build-88).
+New in this build: Games as a native list, with search and filters in the navigation bar.
+It keeps the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and
@@ -391,9 +398,8 @@ the original frontend on October 20, 2026, which still runs unrouted for rollbac
 - **Session-end beats** ([spec](specs/2026-10-14-session-end-beats-design.md)):
   results, streak acknowledgement and learning/reminder follow-ups. No wall,
   raid, rank or post-completion celebration is part of the app.
-- **Progress's sections** ([spec](specs/2026-10-11-progress-design.md)): the
-  rating line with its change, the last four weeks (nights practiced, blunders
-  per game and the moon grid), a five-axis skill shape with one training action
+- **Progress's sections** ([spec](specs/2026-10-11-progress-design.md)): each site's
+  rating line with its change, a five-axis skill shape with one training action
   (locked until the backend sends `skill_shape`), then game skills, tactic bars,
   clock and openings, over 30 days, 90 days or all time.
 - **Board** ([spec](specs/2026-10-10-universal-chessboard-design.md)): tap, drag

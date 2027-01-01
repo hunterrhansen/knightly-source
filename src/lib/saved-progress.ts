@@ -504,6 +504,20 @@ const ratedBetween = (
     )
     .reverse();
 
+/** The latest rating, its change over the period and the best in it. Without a
+ * game in the period, the last one known. */
+function ratingOf(current: GameFacts[], earlier: GameFacts[]) {
+  const ratings = current.flatMap(({ stats }) => stats.rating ?? []);
+  const before = earlier.findLast(({ stats }) => stats.rating)?.stats.rating;
+  const latest = ratings.at(-1) ?? null;
+  const baseline = before ?? ratings[0];
+  return {
+    current: latest ?? before ?? null,
+    change: latest && baseline ? latest - baseline : null,
+    best: ratings.length ? Math.max(...ratings) : null,
+  };
+}
+
 export function overviewOf(
   library: Library,
   records: Records,
@@ -514,10 +528,7 @@ export function overviewOf(
   const { start, previous: from } = period;
   const current = ratedBetween(library, start, null);
   const previous = start && from ? ratedBetween(library, from, start) : null;
-  const ratings = current.flatMap(({ stats }) => stats.rating ?? []);
-  const latest = ratings.at(-1) ?? null;
-  const before = start ? ratedBetween(library, null, start).at(-1) : undefined;
-  const baseline = before ? before.stats.rating : ratings[0];
+  const earlier = start ? ratedBetween(library, null, start) : [];
   const day = (game: GameFacts | undefined) =>
     Date.parse((game?.played_at ?? '').slice(0, 10)) || 0;
   const days =
@@ -525,11 +536,12 @@ export function overviewOf(
   return {
     range,
     time_management: clockOf(current),
-    rating: {
-      current: latest,
-      change: latest && baseline ? latest - baseline : null,
-      best: ratings.length ? Math.max(...ratings) : null,
-    },
+    rating: ratingOf(current, earlier),
+    site_ratings: (['chesscom', 'lichess'] as const).flatMap((source) => {
+      const own = (game: GameFacts) => game.source === source;
+      const rating = ratingOf(current.filter(own), earlier.filter(own));
+      return rating.current === null ? [] : [{ source, ...rating }];
+    }),
     games_played: current.length,
     games_per_week: current.length / Math.max(1, days / 7),
     games_analysed: current.filter((game) => game.analysed).length,
@@ -541,6 +553,7 @@ export function overviewOf(
             rating: game.stats.rating,
             opponent: game.opponent,
             outcome: game.outcome,
+            source: game.source,
           }
         : [],
     ),

@@ -1,25 +1,13 @@
 import { useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import type { GameSummary } from '../../lib/api/import-contract';
 import { createStyles } from '../../theme/theme';
 import { Avatar } from '../../ui';
-import {
-  gameMetadata,
-  resultLabel,
-  reviewLabel,
-  slipStatus,
-} from './games-presentation';
+import { gameRowText } from './games-presentation';
 import { SlipChip } from './slip-chip';
 
-const native = Platform.OS === 'ios';
-
-/** An iOS-style list row: result badge, opponent, one line of details, status. */
+/** The web's and Android's row: result badge, opponent, one line of details,
+ * status. iPhone and iPad draw theirs in SwiftUI (native-game-row.tsx). */
 export function GameRow({
   game,
   onPress,
@@ -30,48 +18,13 @@ export function GameRow({
   const styles = useStyles();
   const { fontScale } = useWindowDimensions();
   const [focused, setFocused] = useState(false);
-  const result = resultLabel(game);
-  const review = reviewLabel(game);
-  const slip = slipStatus(game);
-  const accuracy =
-    game.accuracy == null ? undefined : `Accuracy ${game.accuracy.toFixed(1)}`;
-  const metadata = gameMetadata(game);
-  const date = game.played_at ? new Date(game.played_at) : null;
-  const time =
-    date && Number.isFinite(date.getTime())
-      ? date.toLocaleTimeString(undefined, {
-          hour: 'numeric',
-          minute: '2-digit',
-        })
-      : null;
-  const speed = game.speed
-    ? game.speed[0]?.toUpperCase() + game.speed.slice(1)
-    : null;
+  const { label, hint, letter, details, slip, status } = gameRowText(game);
   const lines = fontScale >= 1.4 ? undefined : 1;
-  const status = game.reviewed_at
-    ? 'reviewed'
-    : review === 'To review'
-      ? 'review'
-      : 'replay';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[
-        result,
-        `vs ${game.opponent ?? 'Unknown opponent'}`,
-        game.opponent_rating == null ? null : `Rating ${game.opponent_rating}`,
-        game.opening,
-        metadata,
-        time,
-        accuracy,
-        slip?.label,
-        review,
-      ]
-        .filter(Boolean)
-        .join(', ')}
-      accessibilityHint={
-        game.analysed ? 'Opens game review and replay' : 'Opens game replay'
-      }
+      accessibilityLabel={label}
+      accessibilityHint={hint}
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
@@ -97,13 +50,7 @@ export function GameRow({
         />
         <View style={styles.badge(game.outcome)}>
           <Text allowFontScaling={false} style={styles.badgeText(game.outcome)}>
-            {game.outcome === 'draw'
-              ? 'D'
-              : game.outcome === 'win'
-                ? 'W'
-                : game.outcome === 'loss'
-                  ? 'L'
-                  : '—'}
+            {letter}
           </Text>
         </View>
       </View>
@@ -115,7 +62,7 @@ export function GameRow({
           )}
         </Text>
         <Text numberOfLines={lines} style={styles.details}>
-          {[result, speed, time].filter(Boolean).join(' · ')}
+          {details}
         </Text>
       </View>
       <View style={styles.trailing}>
@@ -143,9 +90,8 @@ const useStyles = createStyles((theme) => ({
     gap: 12,
     minHeight: 60,
     paddingVertical: theme.spacing.sm,
-    // A native list's rows run edge to edge.
-    paddingHorizontal: native ? theme.spacing.md : theme.spacing.xs,
-    borderRadius: native ? 0 : 12,
+    paddingHorizontal: theme.spacing.xs,
+    borderRadius: 12,
     borderWidth: 2,
     borderColor: 'transparent',
   },

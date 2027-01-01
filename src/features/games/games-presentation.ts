@@ -78,7 +78,7 @@ export function filterLabel(key: (typeof filterKeys)[number], value: string) {
       ?.label ?? value
   );
 }
-export function resultLabel(game: GameSummary) {
+function resultLabel(game: GameSummary) {
   return game.outcome === 'win'
     ? 'Win'
     : game.outcome === 'loss'
@@ -87,7 +87,7 @@ export function resultLabel(game: GameSummary) {
         ? 'Draw'
         : 'Result unavailable';
 }
-export function reviewLabel(game: GameSummary) {
+function reviewLabel(game: GameSummary) {
   if (game.reviewed_at) return 'Reviewed';
   if (!game.analysed) return 'Awaiting analysis · Replay available';
   if (!game.color) return 'Replay available';
@@ -145,7 +145,7 @@ function timeControl(value?: string | null) {
   const base = seconds % 60 === 0 ? `${seconds / 60} min` : `${seconds} sec`;
   return match[2] && Number(match[2]) > 0 ? `${base} + ${match[2]} sec` : base;
 }
-export function gameMetadata(game: GameSummary) {
+function gameMetadata(game: GameSummary) {
   return [
     game.speed ? game.speed[0]?.toUpperCase() + game.speed.slice(1) : null,
     timeControl(game.time_control),
@@ -154,6 +154,80 @@ export function gameMetadata(game: GameSummary) {
     .filter(Boolean)
     .join(' · ');
 }
+/** What a row says, drawn or spoken, whichever way the platform draws it. */
+export function gameRowText(game: GameSummary) {
+  const result = resultLabel(game);
+  const review = reviewLabel(game);
+  const slip = slipStatus(game);
+  const opponent = game.opponent ?? 'Unknown opponent';
+  const date = game.played_at ? new Date(game.played_at) : null;
+  const time =
+    date && Number.isFinite(date.getTime())
+      ? date.toLocaleTimeString(undefined, {
+          hour: 'numeric',
+          minute: '2-digit',
+        })
+      : null;
+  const speed = game.speed
+    ? game.speed[0]?.toUpperCase() + game.speed.slice(1)
+    : null;
+  const status: 'reviewed' | 'review' | 'replay' = game.reviewed_at
+    ? 'reviewed'
+    : review === 'To review'
+      ? 'review'
+      : 'replay';
+  return {
+    opponent,
+    letter:
+      game.outcome === 'draw'
+        ? 'D'
+        : game.outcome === 'win'
+          ? 'W'
+          : game.outcome === 'loss'
+            ? 'L'
+            : '—',
+    details: [result, speed, time].filter(Boolean).join(' · '),
+    slip,
+    status,
+    label: [
+      result,
+      `vs ${opponent}`,
+      game.opponent_rating == null ? null : `Rating ${game.opponent_rating}`,
+      game.opening,
+      gameMetadata(game),
+      time,
+      game.accuracy == null ? null : `Accuracy ${game.accuracy.toFixed(1)}`,
+      slip?.label,
+      review,
+    ]
+      .filter(Boolean)
+      .join(', '),
+    hint: game.analysed ? 'Opens game review and replay' : 'Opens game replay',
+  };
+}
+/** What the list says when it has no games. */
+export function emptyText(filtered: boolean, slips: GameFilters['slips']) {
+  return filtered
+    ? ['No games match', 'Try another search or clear your filters.']
+    : slips === 'slipped'
+      ? [
+          'Nothing slipped past you',
+          'No analysed game here has a move that slipped past you.',
+        ]
+      : slips === 'clean'
+        ? [
+            'No clean games yet',
+            'Analysed games where nothing slipped past you land here.',
+          ]
+        : [
+            'No games here yet',
+            'Imported games will appear here as they arrive.',
+          ];
+}
+export const connectText = [
+  'Bring your games to Knightly',
+  'Connect Chess.com or Lichess to start learning from your games.',
+];
 function localDay(date: Date) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }

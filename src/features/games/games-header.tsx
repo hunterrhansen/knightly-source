@@ -36,8 +36,11 @@ export function GamesHeader({
         ref={field.ref}
         placeholder="Opponent or opening"
         autoCapitalize="none"
-        // Under the title and always there, like the list's own first row.
-        placement="stacked"
+        // A magnifying glass at the bar's end that opens into the field (iOS 26;
+        // earlier versions show the field there). Never in a bottom toolbar: the
+        // tab bar is there.
+        placement="integratedButton"
+        allowToolbarIntegration={false}
         hideWhenScrolling={false}
         obscureBackground={false}
         tintColor={theme.colors.brandText}

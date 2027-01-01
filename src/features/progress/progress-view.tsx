@@ -4,12 +4,12 @@ import type { DailyReview } from '../../lib/api/today-contract';
 import { createStyles } from '../../theme/theme';
 import { Button, Card, Page, StarShard, StatTile } from '../../ui';
 import {
-  IsItWorking,
   type ProgressSectionsProps,
   YourGame,
   YourMemory,
 } from './progress-sections';
-import type { ProgressResource } from './section-state';
+import { RatingHero } from './rating-hero';
+import { type ProgressResource, SectionState } from './section-state';
 
 export type ProgressViewProps = ProgressSectionsProps & {
   journey: ProgressResource<JourneyMap>;
@@ -42,7 +42,18 @@ export function ProgressView({
           finish.
         </Text>
       )}
-      <IsItWorking {...sections} />
+      <SectionState
+        resource={sections.overview}
+        name="your rating"
+        eyebrow="Rating"
+      />
+      {sections.overview.data && (
+        <RatingHero
+          overview={sections.overview.data}
+          range={sections.range}
+          onRange={sections.onRange}
+        />
+      )}
       {earned && (
         <View style={styles.group}>
           <Text accessibilityRole="header" style={styles.heading}>

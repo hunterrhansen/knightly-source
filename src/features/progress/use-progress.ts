@@ -2,9 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { invalidateAccount } from '../../lib/account-queries';
 import type { ProgressRange } from '../../lib/api/progress-contract';
 import { useSessionScope } from '../../lib/auth/session-boundary';
-import { addDays } from '../../ui';
-import { useStreakHistory } from '../today/today-api';
-import { HABIT_DAYS, localToday } from './progress-model';
 
 const overviewQuery = (range: ProgressRange) => ['overview', range] as const;
 
@@ -20,22 +17,6 @@ export function useProgressRange(range: ProgressRange) {
     queryFn: ({ signal }) => scope.api.patterns(range, signal),
   });
   return { overview, patterns };
-}
-
-/** Last 4 weeks ignores the range: the last 30 days' blunders and the
- * streak days of the four weeks ending today. */
-export function useHabit() {
-  const { scope } = useSessionScope();
-  const today = localToday();
-  const recent = useQuery({
-    queryKey: [...scope.meKey, ...overviewQuery('30d')],
-    queryFn: ({ signal }) => scope.api.overview('30d', signal),
-  });
-  const history = useStreakHistory({
-    from: addDays(today, 1 - HABIT_DAYS),
-    to: today,
-  });
-  return { today, recent, days: history?.days, nights: history?.nights };
 }
 
 /** The deck's size for Progress's Your moves (hidden positions); the same cache entry daily

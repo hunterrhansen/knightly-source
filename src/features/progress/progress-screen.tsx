@@ -4,7 +4,7 @@ import type { ProgressRange } from '../../lib/api/progress-contract';
 import { useImportProgress } from '../games/games-api';
 import { useDailyReview, useJourney } from '../today/today-api';
 import { ProgressView } from './progress-view';
-import { useDeckSummary, useHabit, useProgressRange } from './use-progress';
+import { useDeckSummary, useProgressRange } from './use-progress';
 
 /** Progress is a main tab; training and game review open above the tabs. */
 export function ProgressScreen() {
@@ -26,7 +26,6 @@ export function ProgressScreen() {
       range={range}
       onRange={setRange}
       {...useProgressRange(range)}
-      habit={useHabit()}
       deck={useDeckSummary()}
       onOpen={(href) => router.push(href)}
     />

@@ -25,7 +25,6 @@ export { ActionIcon, type ActionIconName } from '../components/ui/action-icon';
 export { Avatar } from '../components/ui/avatar';
 export { BrandMark } from '../components/ui/brand-mark';
 export { Button } from '../components/ui/button';
-export { Callout } from '../components/ui/callout';
 export { Card, CardTone } from '../components/ui/card';
 export {
   FadeIn,
@@ -109,13 +108,11 @@ export { StreakCalendar } from '../components/ui/streak-calendar';
 export {
   addDays,
   dayNights,
-  type StreakDayState,
   type StreakDays,
   type StreakNights,
   todayOf,
   weekDays,
 } from '../components/ui/streak-calendar-model';
-export { StreakDay } from '../components/ui/streak-day';
 export { ToggleGroup } from '../components/ui/toggle-group';
 export { useShortcut } from '../components/ui/use-shortcut';
 export { praiseFor, VerdictSheet } from '../components/ui/verdict-sheet';
