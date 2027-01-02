@@ -10,8 +10,9 @@ const BOARD_MAX = 480;
 const MARKER = tablet ? 36 : 28;
 /** Fewer ranks than this say nothing about a position, so none are shown. */
 const MIN_RANKS = 2;
-/** An iPhone SE's height: the finished day tightens to fit it. */
-const SHORT = 700;
+/** Shorter than this at the chosen text size, the finished day tightens: an
+ * iPhone SE, or a larger phone with text two steps up. */
+const SHORT = 740;
 
 /** Today's practice: the position it starts from, its steps and one button. In
  * one column the board shows as many whole ranks as there is room for, and the
@@ -268,7 +269,8 @@ export function SessionDone({
   streak?: { count: number; safe_today: boolean };
 }) {
   const styles = useStyles();
-  const short = useWindowDimensions().height < SHORT;
+  const { height, fontScale } = useWindowDimensions();
+  const short = height / fontScale < SHORT;
   const { score, returning } = session;
   const lines = [
     score &&

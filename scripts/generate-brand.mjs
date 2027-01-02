@@ -34,18 +34,14 @@ import {
 } from '../src/components/ui/brand-mark-geometry.ts';
 import { glyphArt, glyphSvg } from '../src/components/ui/glyph-art.ts';
 
-// darkTheme.colors brand / brandTileLedge / brandSquare / onBrand and
-// boardAnnotations.hintGold.
+// darkTheme.colors brand and boardAnnotations.hintGold.
 const brand = '#6cc23a';
-const brandLedge = '#4a9620';
-const brandSquare = '#5eb22f';
-const onBrand = '#13200c';
 const gold = '#ffc233';
-// The app icon's night board: darkTheme.colors line and surfaceMuted.
+// The night board: darkTheme.colors line, surfaceMuted and brandShadow.
 const iconLight = '#3b3834';
 const iconDark = '#302d29';
 const iconShadow = '#1f1d1a';
-// The knight's side away from the light.
+// The knight's side away from the light: darkTheme.colors brandShade.
 const brandShade = '#4fa028';
 const size = 1024;
 // Android masks the adaptive foreground to its centre, so the mark shrinks.
@@ -82,8 +78,8 @@ function render(file, draw, { px = size, units = 100 } = {}) {
     },
     tile: () => {
       for (const [top, color] of [
-        [8, brandLedge],
-        [4, brand],
+        [8, iconShadow],
+        [4, iconLight],
       ]) {
         fill(color);
         canvas.drawRRect(
@@ -110,14 +106,6 @@ function render(file, draw, { px = size, units = 100 } = {}) {
   writeFileSync(file, png);
 }
 
-/** The splash's knight and moon; the cutout takes the colour behind it. */
-function mark(d) {
-  d.circle(moon, gold);
-  d.circle(moonCutout, brandSquare);
-  d.knight(onBrand);
-  d.circle(knightEye, brand);
-}
-
 /** The icon's dark 2×2 board, split at (x, y). */
 function board(d, x, y) {
   d.rect(0, 0, 100, 100, iconLight);
@@ -125,7 +113,7 @@ function board(d, x, y) {
   d.rect(0, y, x, 100, iconDark);
 }
 
-/** The icon's knight and moon, lit from the top left, with a flat shadow. */
+/** The knight and moon, lit from the top left, with a flat shadow. */
 function litMark(d) {
   const { canvas } = d;
   const clipped = (path, op, draw) => {
@@ -181,11 +169,11 @@ render('assets/app-icon/adaptive-foreground.png', (d) => {
   litMark(d);
 });
 
-// Native splash: the board tile, as in BrandMark, over the launch screen's green.
+// Native splash: the board tile, as in BrandMark, over the launch screen's dark page.
 render('assets/splash/launch-mark.png', (d) => {
   d.tile();
-  for (const square of tileDarkSquares) d.path(square, brandSquare);
-  mark(d);
+  for (const square of tileDarkSquares) d.path(square, iconDark);
+  litMark(d);
 });
 
 /** Art layers ({d, fill, stroke, strokeWidth}) with round joins and caps;

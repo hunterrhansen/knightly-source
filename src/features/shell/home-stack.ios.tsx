@@ -18,7 +18,7 @@ export function HomeStack() {
       <Stack screenOptions={options}>
         <Stack.Screen name="index">
           <Stack.Toolbar placement="left">
-            <Stack.Toolbar.View hidesSharedBackground>
+            <Stack.Toolbar.View>
               <TodayStreakBadge />
             </Stack.Toolbar.View>
           </Stack.Toolbar>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import type { DailyReview } from '../../lib/api/today-contract';
 import { Button, todayOf } from '../../ui';
 import { useSelectedDay } from './selected-day';
@@ -10,7 +10,14 @@ import { useDailyReview } from './use-daily-review';
 
 /** The streak pill, which opens the streak as a popover under it: the page
  * stays put behind it. */
-export function StreakButton({ streak }: { streak: DailyReview['streak'] }) {
+export function StreakButton({
+  streak,
+  plain,
+}: {
+  streak: DailyReview['streak'];
+  /** In the native header's glass, without a shape of its own. */
+  plain?: boolean;
+}) {
   const pill = useRef<View>(null);
   const [anchor, setAnchor] = useState<PopoverAnchor | null>(null);
   const open = () =>
@@ -20,7 +27,7 @@ export function StreakButton({ streak }: { streak: DailyReview['streak'] }) {
   return (
     // One view, so a header toolbar item hosts the pill and the popover together.
     <View ref={pill} collapsable={false}>
-      <StreakPill streak={streak} onPress={open} />
+      <StreakPill streak={streak} plain={plain} onPress={open} />
       {anchor && (
         <StreakPopover
           streak={streak}
@@ -46,7 +53,7 @@ export function TodayStreakBadge() {
     );
   return streak ? (
     <LiveStreakHistory>
-      <StreakButton streak={streak} />
+      <StreakButton streak={streak} plain={Platform.OS === 'ios'} />
     </LiveStreakHistory>
   ) : null;
 }

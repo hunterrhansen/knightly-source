@@ -25,7 +25,7 @@ export function MainTabStack({
         <Stack.Screen name="index">
           {brand && !preview && (
             <Stack.Toolbar placement="left">
-              <Stack.Toolbar.View hidesSharedBackground>
+              <Stack.Toolbar.View>
                 <TodayStreakBadge />
               </Stack.Toolbar.View>
             </Stack.Toolbar>

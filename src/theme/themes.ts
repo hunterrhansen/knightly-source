@@ -19,12 +19,10 @@ export const darkTheme = {
     ink: '#f2f1ec',
     inkMuted: '#aba89f',
     brand: '#6cc23a',
-    /** The brand mark's and mascot's darker green. */
-    brandLedge: '#3f8a18',
-    /** The splash tile's ledge (scripts/generate-brand.mjs). */
-    brandTileLedge: '#4a9620',
-    /** The brand tile's darker board squares. */
-    brandSquare: '#5eb22f',
+    /** The brand mark's knight away from the light, and its flat shadow
+     * (scripts/generate-brand.mjs draws the app icon in the same colours). */
+    brandShade: '#4fa028',
+    brandShadow: '#1f1d1a',
     onBrand: '#13200c',
     brandText: '#8ad850',
     /** Brand-tinted rows under ink text. */

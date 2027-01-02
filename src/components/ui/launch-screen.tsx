@@ -9,20 +9,13 @@ import {
 } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg from 'react-native-svg';
 import { pressHaptic } from '../../lib/haptics';
 import { focusRing, ownFocusRing } from '../../theme/bevel';
 import { quadInOut } from '../../theme/css-easing';
 import { createStyles, useTheme } from '../../theme/theme';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
-import {
-  knightEye,
-  knightPath,
-  knightTransform,
-  moon,
-  moonCutout,
-  tileDarkSquares,
-} from './brand-mark-geometry';
+import { BrandBoard, BrandKnight, BrandMoon } from './brand-mark';
 import { usePressSink } from './press-sink';
 
 // Matches `imageWidth` of the native splash in app.config.ts.
@@ -58,7 +51,7 @@ const moonGlow = {
 
 /**
  * The full-screen brand hold shown while Knightly starts: the native splash's
- * board tile on brand green, then a connection problem with its recovery action.
+ * board tile on the app's dark page, then a connection problem with its recovery action.
  */
 export function LaunchScreen({
   error,
@@ -91,7 +84,7 @@ export function LaunchScreen({
       accessibilityRole={error ? undefined : 'progressbar'}
       accessibilityLabel={error ? undefined : 'Loading Knightly'}
     >
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <View style={styles.group}>
         <View style={styles.mark}>
           <Svg
@@ -100,32 +93,8 @@ export function LaunchScreen({
             viewBox="0 0 100 100"
             aria-hidden
           >
-            {/* The same tile colours as the native splash and app icon. */}
-            <Rect
-              x="4"
-              y="8"
-              width="92"
-              height="88"
-              rx="22"
-              fill={theme.colors.brandTileLedge}
-            />
-            <Rect
-              x="4"
-              y="4"
-              width="92"
-              height="88"
-              rx="22"
-              fill={theme.colors.brand}
-            />
-            {tileDarkSquares.map((d) => (
-              <Path key={d} d={d} fill={theme.colors.brandSquare} />
-            ))}
-            <Path
-              d={knightPath}
-              transform={`translate(${knightTransform.x} ${knightTransform.y}) scale(${knightTransform.scale})`}
-              fill={theme.colors.onBrand}
-            />
-            <Circle {...knightEye} fill={theme.colors.brand} />
+            <BrandBoard />
+            <BrandKnight eye />
           </Svg>
           <Animated.View style={[styles.moon, moonStyle]}>
             <Svg
@@ -134,8 +103,7 @@ export function LaunchScreen({
               viewBox="0 0 100 100"
               aria-hidden
             >
-              <Circle {...moon} fill={theme.boardAnnotations.hintGold} />
-              <Circle {...moonCutout} fill={theme.colors.brandSquare} />
+              <BrandMoon />
             </Svg>
           </Animated.View>
         </View>
@@ -216,10 +184,10 @@ function RetryButton({
 }
 
 const useStyles = createStyles((theme) => ({
-  // Brand green, like the native splash.
+  // The page colour, like the native splash.
   root: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: theme.colors.brand,
+    backgroundColor: theme.colors.page,
   },
   // The mark and its status centre together on the full screen, so the mark
   // sits above the native splash's position once status text shows.
@@ -238,14 +206,14 @@ const useStyles = createStyles((theme) => ({
   },
   title: {
     fontSize: 20,
-    color: theme.colors.onBrand,
+    color: theme.colors.ink,
     textAlign: 'center',
   },
   message: {
     maxWidth: 360,
     fontSize: theme.typography.size.body,
     lineHeight: 23,
-    color: theme.colors.onBrand,
+    color: theme.colors.inkMuted,
     textAlign: 'center',
   },
   buttonTarget: { ...ownFocusRing, marginTop: theme.spacing.sm },
@@ -256,12 +224,12 @@ const useStyles = createStyles((theme) => ({
     borderRadius: theme.radius.control,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.onBrand,
+    backgroundColor: theme.colors.brand,
   },
   focused: focusRing(theme.colors.focus),
   buttonLabel: {
     fontSize: theme.typography.size.body,
-    color: theme.colors.brand,
+    color: theme.colors.onBrand,
     textAlign: 'center',
   },
   footer: {

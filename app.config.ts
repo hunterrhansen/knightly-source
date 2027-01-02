@@ -50,10 +50,10 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        // The board tile on brand green, matching the in-app launch
+        // The board tile on the dark page colour, matching the in-app launch
         // screen (src/components/ui/launch-screen.tsx); regenerate with
         // `npm run brand:generate`.
-        backgroundColor: '#6cc23a',
+        backgroundColor: '#161513',
         image: './assets/splash/launch-mark.png',
         imageWidth: 200,
         resizeMode: 'contain',

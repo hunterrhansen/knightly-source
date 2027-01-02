@@ -187,7 +187,7 @@ const useStyles = createStyles((theme) => ({
     paddingVertical: 12,
   },
   launchLink: {
-    color: theme.colors.onBrand,
+    color: theme.colors.brandText,
     ...theme.typography.bold,
     minHeight: 44,
     paddingVertical: 12,

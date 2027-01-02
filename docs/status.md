@@ -55,13 +55,22 @@ data in Chromium at phone and desktop width. Check on a phone and iPad: swipe, p
 the month, scrolling the page from the strip, the header's Today button, real history,
 large text and VoiceOver.
 
-## Today on one screen (not in a build)
+## Today on one screen (staging build 91)
 
 Today fits between the header and the tab bar without scrolling, and Account is a native
 header button on iPhone and iPad ([layout](specs/2026-10-19-path-home-design.md#layout-and-scope)).
 Checked with sample data in Chromium at phone, iPad and desktop sizes. Check on a phone and
 iPad: nothing scrolls at the default text size, large text does, Start clears the tab bar,
-the month opening over the card, and how the Account button looks beside the streak.
+and the month opening over the card.
+
+## Header glass, dark launch screen and logo (not in a build)
+
+Build 91 still scrolled: Today measured its room without the header. It now reads the
+navigation screen's own insets. The streak shares the Account button's native glass, and the
+launch screen and in-app logos use the app icon's dark board. Checked with sample data on an
+iPhone 17 simulator (iOS 27) at three text sizes. Check on a phone and iPad: the native
+splash handing over to the launch screen, and Today at rest. In the simulator the streak
+popover stays on screen after Done until the next touch, as it did before this change.
 
 ## New look (staging build 83)
 
@@ -194,13 +203,12 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **90** (0.1.0), from `bd8c49a`, merged as `bd52135` (the `staging` profile), was built by EAS
+Standalone build **91** (0.1.0), from `ca5aa39` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-90](https://github.com/hunterrhansen/knightly-source/tree/ios-build-90).
-New in this build: the week strip on Today, mate in one on the shared puzzle layout, and
-Games without the account picture.
-It keeps the SwiftUI Games list and search, separate Chess.com and Lichess ratings, the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
+[ios-build-91](https://github.com/hunterrhansen/knightly-source/tree/ios-build-91).
+New in this build: Today on one screen, and a native Account button on Today and Progress.
+It keeps the week strip on Today, mate in one on the shared puzzle layout, Games without the account picture, the SwiftUI Games list and search, separate Chess.com and Lichess ratings, the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and

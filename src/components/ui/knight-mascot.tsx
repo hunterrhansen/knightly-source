@@ -11,17 +11,11 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg from 'react-native-svg';
 import { createStyles, useTheme } from '../../theme/theme';
 import { tokens } from '../../theme/tokens';
 import { useSystemReducedMotion } from '../../theme/use-reduced-motion';
-import {
-  knightPath,
-  knightTransform,
-  moon,
-  moonCutout,
-  tileDarkSquares,
-} from './brand-mark-geometry';
+import { BrandBoard, BrandKnight, BrandMoon } from './brand-mark';
 import { decorative, Sparkles } from './reward-effects';
 
 /** The knight's moods: the same states the commissioned animated mascot will
@@ -189,35 +183,12 @@ export function KnightMascot({
   return (
     <View {...decorative} style={{ width: size, height: size }}>
       <Svg width={size} height={size} viewBox="0 0 100 100">
-        <Rect
-          x="4"
-          y="8"
-          width="92"
-          height="88"
-          rx="22"
-          fill={theme.colors.brandLedge}
-        />
-        <Rect
-          x="4"
-          y="4"
-          width="92"
-          height="88"
-          rx="22"
-          fill={theme.colors.brand}
-        />
-        {tileDarkSquares.map((d) => (
-          <Path key={d} d={d} fill={theme.colors.brandSquare} />
-        ))}
-        <Circle {...moon} fill={theme.boardAnnotations.hintGold} />
-        <Circle {...moonCutout} fill={theme.colors.brandSquare} />
+        <BrandBoard />
+        <BrandMoon />
       </Svg>
       <Animated.View style={[styles.layer, body]}>
         <Svg width={size} height={size} viewBox="0 0 100 100">
-          <Path
-            d={knightPath}
-            transform={`translate(${knightTransform.x} ${knightTransform.y}) scale(${knightTransform.scale})`}
-            fill={theme.colors.onBrand}
-          />
+          <BrandKnight />
         </Svg>
         <View
           style={[
@@ -296,7 +267,7 @@ const useStyles = createStyles((theme) => ({
   brow: {
     position: 'absolute',
     borderRadius: 999,
-    backgroundColor: theme.colors.brandText,
+    backgroundColor: theme.colors.onBrand,
   },
   eye: {
     position: 'absolute',
@@ -312,5 +283,5 @@ const useStyles = createStyles((theme) => ({
   },
   glint: { backgroundColor: '#ffffff' },
   z: { position: 'absolute' },
-  zText: { color: theme.colors.onBrand, ...theme.typography.bold },
+  zText: { color: theme.colors.ink, ...theme.typography.bold },
 }));

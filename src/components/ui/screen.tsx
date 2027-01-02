@@ -1,4 +1,4 @@
-import { type PropsWithChildren, useEffect, useState } from 'react';
+import { type PropsWithChildren, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,13 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
-import {
-  type Edge,
-  SafeAreaProvider,
-  SafeAreaView,
-  useSafeAreaFrame,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView as BarSafeAreaView } from 'react-native-screens/experimental';
 import { createStyles } from '../../theme/theme';
 
 type BaseProps = PropsWithChildren<{
@@ -106,28 +101,30 @@ export function Screen({
         )}
       </KeyboardAvoidingView>
       {fill && Platform.OS !== 'web' && (
-        // Its own provider: the app's knows nothing of the header and tab bar.
+        // The navigation screen's own insets: a nested SafeAreaProvider can miss
+        // the header's when it mounts under a bar that is already there.
         // Last, so the system still finds the scroll view first.
-        <SafeAreaProvider style={styles.measure} pointerEvents="none">
-          <MeasureRoom onChange={setRoom} />
-        </SafeAreaProvider>
+        <View style={styles.measure} pointerEvents="none">
+          <BarSafeAreaView
+            edges={Platform.OS === 'ios' ? { top: true, bottom: true } : {}}
+          >
+            <View
+              style={styles.fill}
+              onLayout={(event) =>
+                setRoom(Math.floor(event.nativeEvent.layout.height))
+              }
+            />
+          </BarSafeAreaView>
+        </View>
       )}
     </SafeAreaView>
   );
-}
-
-function MeasureRoom({ onChange }: { onChange: (height: number) => void }) {
-  const { height } = useSafeAreaFrame();
-  const { top, bottom } = useSafeAreaInsets();
-  const room = Math.max(0, Math.floor(height - top - bottom));
-  useEffect(() => onChange(room), [room, onChange]);
-  return null;
 }
 
 const useStyles = createStyles((theme) => ({
   frame: { flex: 1, minWidth: 0, backgroundColor: theme.colors.page },
   fill: { flex: 1, minWidth: 0 },
   scrollContent: { flexGrow: 1 },
-  // The provider fills its parent by default; here it must not take room.
+  // Over the page, taking no room in it.
   measure: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 }));
