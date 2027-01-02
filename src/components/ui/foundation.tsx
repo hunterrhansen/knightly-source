@@ -17,7 +17,7 @@ export function Page({
   children,
   safeArea = false,
   avoidKeyboard = false,
-  bounces = true,
+  fill = false,
   width,
   onBack,
 }: PropsWithChildren<{
@@ -26,8 +26,9 @@ export function Page({
   width?: 'reading' | 'wide';
   safeArea?: boolean;
   avoidKeyboard?: boolean;
-  /** false: no iOS bounce when the content already fits on screen. */
-  bounces?: boolean;
+  /** One screen: the last block takes the height left, and the page scrolls
+   * only when its content cannot fit. */
+  fill?: boolean;
   /** A pushed page's back action on web; native stacks draw their own. */
   onBack?: () => void;
 }>) {
@@ -35,15 +36,17 @@ export function Page({
   const { theme } = useTheme();
   return (
     <Screen
+      fill={fill}
       safeAreaEdges={
         safeArea ? (Platform.OS === 'web' ? ['top', 'bottom'] : ['bottom']) : []
       }
       avoidKeyboard={avoidKeyboard}
       scrollViewProps={{
         contentInsetAdjustmentBehavior:
-          Platform.OS !== 'web' ? 'automatic' : 'never',
+          // Automatic skips the insets of a page that cannot scroll.
+          Platform.OS === 'web' ? 'never' : fill ? 'always' : 'automatic',
         keyboardDismissMode: 'interactive',
-        alwaysBounceVertical: bounces,
+        alwaysBounceVertical: !fill,
       }}
     >
       {Platform.OS === 'web' ? (
@@ -64,8 +67,8 @@ export function Page({
       ) : (
         <NavigationHeader title={title} />
       )}
-      <ScreenContent width={width} style={styles.content}>
-        <PageEntrance>{children}</PageEntrance>
+      <ScreenContent width={width} fill={fill} style={styles.content}>
+        <PageEntrance fill={fill}>{children}</PageEntrance>
       </ScreenContent>
     </Screen>
   );

@@ -1,8 +1,5 @@
 // SwiftUI content: import only from iOS adapters, inside NativeSettingsForm/Host.
-export {
-  NativeAvatar,
-  NativeAvatarButton,
-} from '../components/ui/native-avatar';
+export { NativeAvatar } from '../components/ui/native-avatar';
 export {
   NativeSettingsActionRow,
   NativeSettingsForm,

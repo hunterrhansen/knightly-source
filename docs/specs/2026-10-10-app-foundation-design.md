@@ -313,7 +313,7 @@ Accepted Oct 17, 2026: one coherent kit for every screen, following the
 add a piece here, with a story, before a second feature needs it.
 
 - **One entry point.** Features and routes import shared UI from `src/ui`;
-  SwiftUI-only pieces (native settings, native avatar) from `src/ui/native-settings`
+  SwiftUI-only pieces (native settings, the native avatar in lists) from `src/ui/native-settings`
   in iOS adapters. Implementations live in `src/components/ui/`, which features
   never import directly; `npm run architecture:check` enforces it. A barrel export
   is added when a feature first uses it (Knip rejects unused exports).
@@ -454,9 +454,8 @@ SettingsPageFrame uses the Expo native stack header on iOS, with compact inline
 titles and system title typography, platform back navigation and interactive
 swipe-back. NavigationHeader
 and shared header options configure the system navigation bar for app and settings
-pages. iOS uses native Stack.Toolbar buttons for fallback Back, and a SwiftUI
-NativeAvatarButton hosted in Stack.Toolbar.View for the account action. The avatar
-has a 44-point hit region, native press feedback and no shared glass background.
+pages. iOS uses native Stack.Toolbar buttons for fallback Back and for Account (the
+`person.fill` symbol), so they share the system's shape, glass and press feedback.
 The existing development preview uses the same control. The navigation bar remains
 Apple-native UIKit, preserving Router history and native back behavior; no second
 SwiftUI NavigationStack is introduced. Web keeps a fixed
@@ -523,10 +522,9 @@ Cancellation or account changes during verification prevent the purge. Real nati
 export and disposable-account deletion remain runtime verification gates.
 
 The path uses a native stack with Knightly colors, a compact native header and
-an account avatar in it; Games and Progress are modals with their own native
-stacks. The avatar is a flat circular fallback inspired by React Native Reusables,
-with no raised border or iOS shared glass background around its header item.
-Press feedback stays on the avatar; the transparent control retains its tap target.
+an account button in it; Games and Progress are modals with their own native
+stacks. On iOS the button is the system's own; elsewhere it is a flat circular avatar
+inspired by React Native Reusables, with press feedback on the avatar itself.
 
 Only validated settings sections and appearance choices are restored after
 sign-in. Back uses history with Account fallback. Server administration, Mac

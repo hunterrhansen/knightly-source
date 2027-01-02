@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { tablet } from '../../theme/tablet';
 import { createStyles, useTheme } from '../../theme/theme';
 import { Button, Check, KnightlyGlyph, PositionThumbnail } from '../../ui';
@@ -8,10 +8,14 @@ import { type DayDetail, dayHeading, daySummary } from './day-log';
 
 const BOARD_MAX = 480;
 const MARKER = tablet ? 36 : 28;
-/** Ranks shown between the week and the list, so Start stays on screen. */
-const CROPPED_RANKS = tablet ? 5 : 4;
+/** Fewer ranks than this say nothing about a position, so none are shown. */
+const MIN_RANKS = 2;
+/** An iPhone SE's height: the finished day tightens to fit it. */
+const SHORT = 700;
 
-/** Today's practice: the position it starts from, its steps and one button. */
+/** Today's practice: the position it starts from, its steps and one button. In
+ * one column the board shows as many whole ranks as there is room for, and the
+ * steps share what is left over, so the card ends where the screen does. */
 export function SessionCard({
   session,
   wide,
@@ -27,12 +31,18 @@ export function SessionCard({
 }) {
   const styles = useStyles();
   const { active, steps, started, minutes } = session;
+  const [spare, setSpare] = useState(0);
   const preview =
     active?.preview ?? steps.find((step) => step.preview)?.preview;
   return (
-    <View style={wide ? styles.split : styles.card}>
-      {preview && <Board preview={preview} whole={wide} />}
-      <View style={wide ? styles.side : styles.body}>
+    <View style={wide ? styles.split : [styles.card, preview && styles.fill]}>
+      {preview &&
+        (wide ? (
+          <Board preview={preview} />
+        ) : (
+          <CroppedBoard preview={preview} onSpare={setSpare} />
+        ))}
+      <View style={wide ? styles.side : [styles.body, { marginTop: -spare }]}>
         <View style={styles.heading}>
           <Text
             accessibilityRole="header"
@@ -51,13 +61,14 @@ export function SessionCard({
               step={step}
               number={index + 1}
               active={step === active}
+              extra={wide ? 0 : spare / steps.length}
               onOpen={onOpen}
             />
           ))}
         </View>
         {urgent && (
           <Text style={styles.quiet}>
-            There’s still time to extend your streak today.
+            Practice today to extend your streak.
           </Text>
         )}
         {active && (
@@ -73,14 +84,14 @@ export function SessionCard({
   );
 }
 
-function Board({ preview, whole }: { preview: Preview; whole: boolean }) {
+function Board({ preview }: { preview: Preview }) {
   const styles = useStyles();
   const [width, setWidth] = useState(0);
   // Whole pixels per square, so no seams show between them.
   const size = Math.ceil(width / 8) * 8;
   return (
     <View
-      style={whole ? styles.wholeBoard : styles.croppedBoard}
+      style={styles.wholeBoard}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       {size > 0 && (
@@ -90,15 +101,54 @@ function Board({ preview, whole }: { preview: Preview; whole: boolean }) {
   );
 }
 
+/** The ranks that fit the height left over by the rest of the card. */
+function CroppedBoard({
+  preview,
+  onSpare,
+}: {
+  preview: Preview;
+  /** The height left under the last whole rank. */
+  onSpare: (height: number) => void;
+}) {
+  const styles = useStyles();
+  const [box, setBox] = useState({ size: 0, height: 0 });
+  return (
+    <View
+      style={styles.boardRoom}
+      onLayout={({ nativeEvent: { layout } }) => {
+        // Whole pixels per square, so no seams show between them.
+        const square = Math.ceil(layout.width / 8);
+        const fits = Math.min(8, Math.floor(layout.height / square));
+        const height = fits < MIN_RANKS ? 0 : fits * square;
+        setBox({ size: square * 8, height });
+        onSpare(Math.floor(layout.height - height));
+      }}
+    >
+      {box.height > 0 && (
+        <View style={[styles.ranks, { height: box.height }]}>
+          <PositionThumbnail
+            fen={preview.fen}
+            from={preview.side}
+            size={box.size}
+          />
+        </View>
+      )}
+    </View>
+  );
+}
+
 function Step({
   step,
   number,
   active,
+  extra,
   onOpen,
 }: {
   step: SessionStep;
   number: number;
   active: boolean;
+  /** Height beyond the step's own. */
+  extra: number;
   onOpen: (step: SessionStep) => void;
 }) {
   const styles = useStyles();
@@ -122,6 +172,7 @@ function Step({
       onBlur={() => setFocused(false)}
       style={({ pressed }) => [
         styles.step,
+        { paddingVertical: theme.spacing.sm + extra / 2 },
         pressed && styles.pressed,
         focused && styles.focused,
       ]}
@@ -217,6 +268,7 @@ export function SessionDone({
   streak?: { count: number; safe_today: boolean };
 }) {
   const styles = useStyles();
+  const short = useWindowDimensions().height < SHORT;
   const { score, returning } = session;
   const lines = [
     score &&
@@ -228,7 +280,10 @@ export function SessionDone({
   return (
     <>
       <View style={styles.finish}>
-        <Text accessibilityRole="header" style={styles.finishTitle}>
+        <Text
+          accessibilityRole="header"
+          style={[styles.finishTitle, short && styles.shortTitle]}
+        >
           Done for today
         </Text>
         <Text style={styles.finishText}>
@@ -241,7 +296,10 @@ export function SessionDone({
             When you’ll see these again
           </Text>
           {returning.map(({ when, what }) => (
-            <View key={`${when} ${what}`} style={styles.return}>
+            <View
+              key={`${when} ${what}`}
+              style={[styles.return, short && styles.shortReturn]}
+            >
               <Text style={[styles.name, styles.when]}>{when}</Text>
               <Text style={styles.what}>{what}</Text>
             </View>
@@ -281,9 +339,14 @@ const useStyles = createStyles((theme) => {
       gap: theme.spacing.xxl,
     },
     side: { flex: 1, minWidth: 0, gap: 20 },
-    croppedBoard: {
-      width: '100%',
-      aspectRatio: 8 / CROPPED_RANKS,
+    fill: { flexGrow: 1 },
+    boardRoom: { flexGrow: 1, flexBasis: 0 },
+    // Out of the flow: the board fits the room, and never makes it.
+    ranks: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
       overflow: 'hidden',
     },
     wholeBoard: {
@@ -352,6 +415,7 @@ const useStyles = createStyles((theme) => {
     invitation: { color: theme.colors.brandText },
     finish: { gap: 6, paddingHorizontal: 4 },
     finishTitle: heading(36, 42),
+    shortTitle: { fontSize: 28, lineHeight: 34 },
     finishText: text(17, 24),
     returning: { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 8 },
     returningTitle: { ...heading(20, 26), marginBottom: 12 },
@@ -362,6 +426,7 @@ const useStyles = createStyles((theme) => {
       borderTopWidth: 1,
       borderColor: theme.colors.line,
     },
+    shortReturn: { paddingVertical: 8 },
     when: { width: tablet ? 128 : 92 },
     what: { ...text(16, 22), flex: 1 },
   };

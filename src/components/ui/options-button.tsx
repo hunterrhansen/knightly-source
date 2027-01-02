@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { columnMax } from '../../theme/tablet';
@@ -17,9 +17,16 @@ type Option = {
   onPress: () => void;
 };
 
-/** The lesson bar's Options: what is used now and then, in a sheet, so the
- * bar keeps its room for the moves. Choosing one closes the sheet. */
-export function OptionsButton({ options }: { options: readonly Option[] }) {
+/** Options: what is used now and then, in a sheet, so the screen keeps its room
+ * for the rest. Choosing one of `options` closes the sheet; `children` are
+ * settings, which stay open. */
+export function OptionsButton({
+  options = [],
+  children,
+}: {
+  options?: readonly Option[];
+  children?: ReactNode;
+}) {
   const styles = useStyles();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
@@ -33,6 +40,7 @@ export function OptionsButton({ options }: { options: readonly Option[] }) {
           <View style={styles.root}>
             <BackdropFade style={styles.dim} />
             <Pressable
+              accessibilityRole="button"
               accessibilityLabel="Close options"
               style={styles.root}
               onPress={close}
@@ -46,6 +54,7 @@ export function OptionsButton({ options }: { options: readonly Option[] }) {
                 style={[styles.sheet, { paddingBottom: insets.bottom + 8 }]}
               >
                 <View style={styles.rows}>
+                  {children}
                   {options.map((option) => (
                     <ListItem
                       key={option.label}

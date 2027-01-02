@@ -5,6 +5,10 @@ import { sampleDay, sampleSession, todaySamples } from './today-samples';
 import { TodayScreen } from './today-screen';
 import type { TodayState } from './today-state';
 
+jest.mock(
+  'react-native-safe-area-context',
+  () => jest.requireActual('react-native-safe-area-context/jest/mock').default,
+);
 jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useRouter: () => ({ canGoBack: () => true }),
@@ -48,7 +52,12 @@ test('another day is there to read, and Today comes back to the practice', () =>
       <DayCard detail={sampleDay(date, today)} today={today} />
     ),
   });
+  // Choosing from the whole month folds it back over the day.
+  press(/Show the whole month/);
   press(/^Tuesday, October 13/);
+  expect(
+    screen.getByRole('button', { name: /Show the whole month/ }),
+  ).toBeTruthy();
   expect(screen.getByText('Night 12 of your streak')).toBeTruthy();
   expect(
     screen.getByLabelText('Your mistakes. 8 of 10 right. Done'),
@@ -146,13 +155,17 @@ test('extra practice can keep to one theme once the lesson is finished', () => {
     ...done,
     gamePly: gameLength,
   });
+  press('Options');
   fireEvent(screen.getByLabelText('Puzzle theme'), 'valueChange', 'fork');
+  press('Close options');
   press('Practice: Forks');
   expect(actions.open).toHaveBeenLastCalledWith(
     '/practice?mode=extra&theme=fork',
   );
   // Choosing an opening takes the theme's place.
+  press('Options');
   fireEvent(screen.getByLabelText('Opening'), 'valueChange', 'caro-kann-black');
+  press('Close options');
   press('Practice: Caro-Kann Defense');
   expect(actions.open).toHaveBeenLastCalledWith(
     '/practice?mode=extra&theme=caro-kann-black',
@@ -168,11 +181,13 @@ test('the openings you study can be practiced together', () => {
       studying: ['london-white', 'modern-black'],
     },
   });
+  press('Options');
   fireEvent(
     screen.getByLabelText('Opening'),
     'valueChange',
     'london-white,modern-black',
   );
+  press('Close options');
   press('Practice: Your openings');
   expect(actions.open).toHaveBeenLastCalledWith(
     '/practice?mode=extra&theme=london-white,modern-black',

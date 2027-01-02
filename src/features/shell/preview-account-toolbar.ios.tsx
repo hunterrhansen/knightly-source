@@ -1,6 +1,5 @@
 import { Stack } from 'expo-router';
-import { NativeAvatarButton } from '../../ui/native-settings';
-/** Preview the production native avatar control without an authenticated account. */
+/** Preview the production native account button without an authenticated account. */
 export function PreviewAccountToolbar({
   onOpenAccount,
 }: {
@@ -8,13 +7,11 @@ export function PreviewAccountToolbar({
 }) {
   return (
     <Stack.Toolbar placement="right">
-      <Stack.Toolbar.View hidesSharedBackground>
-        <NativeAvatarButton
-          name="Alex Morgan"
-          label="Account & settings"
-          onPress={onOpenAccount}
-        />
-      </Stack.Toolbar.View>
+      <Stack.Toolbar.Button
+        icon="person.fill"
+        accessibilityLabel="Account & settings"
+        onPress={onOpenAccount}
+      />
     </Stack.Toolbar>
   );
 }

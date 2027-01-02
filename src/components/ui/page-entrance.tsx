@@ -27,8 +27,17 @@ import { tokens } from '../../theme/tokens';
  * Fragments are opened so each card enters on its own. Keys follow each
  * child's slot (empty conditionals included), so a block appearing above
  * another never remounts or replays the one below.
+ *
+ * With `fill` the last block takes the height left, and a block may open over
+ * the ones below it, as the week strip's month does.
  */
-export function PageEntrance({ children }: { children: ReactNode }) {
+export function PageEntrance({
+  children,
+  fill = false,
+}: {
+  children: ReactNode;
+  fill?: boolean;
+}) {
   const blocks: { key: string; node: ReactElement }[] = [];
   const collect = (nodes: ReactNode, path: string) => {
     // toArray's keys keep list keys and positions apart, so they never collide.
@@ -48,8 +57,17 @@ export function PageEntrance({ children }: { children: ReactNode }) {
   const entering = opened.current
     ? FadeIn.duration(tokens.motion.springs.settle.duration)
     : undefined;
-  return blocks.map(({ key, node }) => (
-    <Animated.View key={key} entering={entering}>
+  return blocks.map(({ key, node }, index) => (
+    <Animated.View
+      key={key}
+      entering={entering}
+      style={
+        fill && {
+          zIndex: blocks.length - index,
+          flexGrow: index === blocks.length - 1 ? 1 : 0,
+        }
+      }
+    >
       {node}
     </Animated.View>
   ));

@@ -1,4 +1,4 @@
-import { type PropsWithChildren, useState } from 'react';
+import { type PropsWithChildren, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -8,7 +8,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
-import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
+import {
+  type Edge,
+  SafeAreaProvider,
+  SafeAreaView,
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import { createStyles } from '../../theme/theme';
 
 type BaseProps = PropsWithChildren<{
@@ -23,6 +29,9 @@ type BaseProps = PropsWithChildren<{
 
 type ScreenProps = BaseProps & {
   preset?: 'fixed' | 'scroll' | 'auto';
+  /** The content is at least as tall as the room between the bars, so a child
+   * that grows fills the screen and only longer content scrolls. */
+  fill?: boolean;
   /** Applies only to scroll/auto presets. */
   scrollViewProps?: Omit<
     ScrollViewProps,
@@ -34,6 +43,7 @@ type ScreenProps = BaseProps & {
 export function Screen({
   children,
   preset = 'scroll',
+  fill = false,
   safeAreaEdges = [],
   avoidKeyboard = false,
   keyboardOffset = 0,
@@ -44,6 +54,7 @@ export function Screen({
   const styles = useStyles();
   const [viewportHeight, setViewportHeight] = useState<number | null>(null);
   const [contentHeight, setContentHeight] = useState<number | null>(null);
+  const [room, setRoom] = useState(0);
   const scrollEnabled =
     preset !== 'auto' ||
     viewportHeight === null ||
@@ -68,7 +79,11 @@ export function Screen({
             showsVerticalScrollIndicator={false}
             {...scrollViewProps}
             style={styles.fill}
-            contentContainerStyle={styles.scrollContent}
+            contentContainerStyle={
+              fill && Platform.OS !== 'web'
+                ? { minHeight: room }
+                : styles.scrollContent
+            }
             scrollEnabled={scrollEnabled}
             onLayout={(event) => {
               if (preset === 'auto') {
@@ -78,7 +93,7 @@ export function Screen({
             }}
           >
             <View
-              style={contentContainerStyle}
+              style={[fill && styles.scrollContent, contentContainerStyle]}
               onLayout={(event) => {
                 if (preset === 'auto') {
                   setContentHeight(event.nativeEvent.layout.height);
@@ -90,12 +105,29 @@ export function Screen({
           </ScrollView>
         )}
       </KeyboardAvoidingView>
+      {fill && Platform.OS !== 'web' && (
+        // Its own provider: the app's knows nothing of the header and tab bar.
+        // Last, so the system still finds the scroll view first.
+        <SafeAreaProvider style={styles.measure} pointerEvents="none">
+          <MeasureRoom onChange={setRoom} />
+        </SafeAreaProvider>
+      )}
     </SafeAreaView>
   );
+}
+
+function MeasureRoom({ onChange }: { onChange: (height: number) => void }) {
+  const { height } = useSafeAreaFrame();
+  const { top, bottom } = useSafeAreaInsets();
+  const room = Math.max(0, Math.floor(height - top - bottom));
+  useEffect(() => onChange(room), [room, onChange]);
+  return null;
 }
 
 const useStyles = createStyles((theme) => ({
   frame: { flex: 1, minWidth: 0, backgroundColor: theme.colors.page },
   fill: { flex: 1, minWidth: 0 },
   scrollContent: { flexGrow: 1 },
+  // The provider fills its parent by default; here it must not take room.
+  measure: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
 }));

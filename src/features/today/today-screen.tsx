@@ -12,9 +12,9 @@ import {
   addDays,
   Button,
   Notice,
+  OptionsButton,
   Page,
   SettingsPicker,
-  SettingsSection,
   todayOf,
 } from '../../ui';
 import type { OpeningsToday } from '../openings/opening-progress';
@@ -36,7 +36,8 @@ const WIDE = 1000;
 const AHEAD_DAYS = 7;
 
 /** The day's practice as one session: one list, one button, then when it all
- * comes back. The week above it opens any other day to read. */
+ * comes back. The week above it opens any other day to read. It is one screen:
+ * it scrolls only when large text or a small phone leaves no room. */
 export function TodayScreen({
   state,
   actions,
@@ -76,7 +77,7 @@ export function TodayScreen({
     else if (action) actions.open(action.href);
   };
   return (
-    <Page title={dayTitle(date, today)} width="wide">
+    <Page title={dayTitle(date, today)} width="wide" fill>
       {Platform.OS === 'web' && streak && (
         <View style={styles.bar}>
           {away && (
@@ -120,7 +121,7 @@ export function TodayScreen({
       ) : !session ? (
         <Notice title="Loading your practice…" />
       ) : session.active ? (
-        <View style={!wide && styles.column}>
+        <View style={!wide && [styles.column, styles.fill]}>
           <SessionCard
             session={session}
             wide={wide}
@@ -170,55 +171,59 @@ function KeepPracticing({
   // Extra practice opens once the day's lesson is finished.
   const lesson = 'review' in state ? state.review.lesson : undefined;
   const extra = !!lesson?.total && lesson.done >= lesson.total;
+  const choices = extra && (
+    <OptionsButton>
+      <SettingsPicker
+        label="Puzzle theme"
+        value={chosen && !chosen.openings ? choice : 'any'}
+        onChange={setChoice}
+        options={[{ value: 'any', label: 'Automatic' }, ...puzzleThemes]}
+      />
+      <SettingsPicker
+        label="Opening"
+        value={chosen?.openings ? choice : 'any'}
+        onChange={setChoice}
+        options={[
+          { value: 'any', label: 'Any' },
+          ...(studied.length > 1
+            ? [
+                {
+                  value: studied.map(({ value }) => value).join(','),
+                  label: 'Your openings',
+                },
+              ]
+            : []),
+          ...studied,
+          ...puzzleOpenings.filter((other) => !studied.includes(other)),
+        ]}
+      />
+    </OptionsButton>
+  );
   return (
     <>
-      {extra && (
-        <SettingsSection>
-          <SettingsPicker
-            label="Puzzle theme"
-            value={chosen && !chosen.openings ? choice : 'any'}
-            onChange={setChoice}
-            options={[{ value: 'any', label: 'Automatic' }, ...puzzleThemes]}
-          />
-          <SettingsPicker
-            label="Opening"
-            value={chosen?.openings ? choice : 'any'}
-            onChange={setChoice}
-            options={[
-              { value: 'any', label: 'Any' },
-              ...(studied.length > 1
-                ? [
-                    {
-                      value: studied.map(({ value }) => value).join(','),
-                      label: 'Your openings',
-                    },
-                  ]
-                : []),
-              ...studied,
-              ...puzzleOpenings.filter((other) => !studied.includes(other)),
-            ]}
-          />
-        </SettingsSection>
-      )}
-      <Button
-        variant="secondary"
-        disabled={more?.busy}
-        onPress={() =>
-          chosen
-            ? actions.open(themeHref(chosen.value))
+      <View style={styles.more}>
+        {choices && <View style={styles.choices}>{choices}</View>}
+        <Button
+          variant="secondary"
+          style={styles.next}
+          disabled={more?.busy}
+          onPress={() =>
+            chosen
+              ? actions.open(themeHref(chosen.value))
+              : game?.kind === 'game'
+                ? actions.open(game.href)
+                : more
+                  ? more.onPress()
+                  : actions.open('/offline-study')
+          }
+        >
+          {chosen
+            ? `Practice: ${chosen.label}`
             : game?.kind === 'game'
-              ? actions.open(game.href)
-              : more
-                ? more.onPress()
-                : actions.open('/offline-study')
-        }
-      >
-        {chosen
-          ? `Practice: ${chosen.label}`
-          : game?.kind === 'game'
-            ? 'Review your latest game'
-            : 'Keep practicing'}
-      </Button>
+              ? 'Review your latest game'
+              : 'Keep practicing'}
+        </Button>
+      </View>
       {more?.error && <Text style={styles.error}>{more.error}</Text>}
     </>
   );
@@ -232,7 +237,16 @@ const useStyles = createStyles((theme) => ({
   // Close under the header and over the card it belongs to.
   week: { marginTop: -theme.spacing.md, marginBottom: -theme.spacing.md },
   column: { width: '100%', maxWidth: columnMax(480), alignSelf: 'center' },
+  fill: { flexGrow: 1, flexShrink: 1 },
   done: { gap: theme.spacing.lg },
+  // Room for the word Options; the button takes the rest of the row.
+  choices: { minWidth: 80 },
+  next: { flexGrow: 1, flexShrink: 1 },
+  more: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.sm,
+  },
   error: {
     ...theme.typography.body,
     fontSize: theme.typography.size.body,

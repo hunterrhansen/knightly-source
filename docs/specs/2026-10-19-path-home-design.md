@@ -29,7 +29,8 @@ while games are being analyzed, not connected or failing to load.
 A week strip (`StreakCalendar` with `selection`) sits above the card. Each day shows its
 date over the streak's mark: the night's moon, a dashed blue ring for a freeze, a dash
 for a missed day, today's dashed ring, or a dot for a day to come. Swiping or the arrows
-change the week; the month's name or a downward pull opens the month. Browsing never
+change the week; the month's name or a downward pull opens the month over the card, and
+choosing a day folds it. Browsing never
 changes the chosen day. The page title names the day and **Today** returns to it: in
 the header's streak place on native, in the page on web. A new day starts on itself.
 
@@ -45,14 +46,16 @@ is stored per device, so a past day's openings show only where they were answere
 ## Finished
 
 "Done for today" shows how many positions were right, the streak, and when each
-answer comes back. One quiet button continues: a game waiting for review, more new
+answer comes back. Options holds the puzzle theme and opening. One quiet button continues: a game waiting for review, more new
 positions, or mate-in-one puzzles. The streak itself still follows the lesson alone.
 
 ## Layout and scope
 
-Below 1000 px the card is one column, at most 480 px wide, with the top four ranks
-of the board (five on an iPad), so Start stays above the tab bar. Wider, the whole board sits beside the list. Native uses the shared
-page header with the streak and account in its toolbar; web shows the streak in the
+Today is one screen (`Page` with `fill`): it scrolls only when its content cannot fit,
+as with large text. Below 1000 px the card is one column, at most 480 px wide, and ends
+where the screen does. The board shows as many whole ranks as fit and none below two;
+the steps share what is left over. Wider, the whole board sits beside the list. Native
+uses the shared page header with the streak and account in its toolbar; web shows the streak in the
 page. Games, Progress and reminder settings live in their own places, not on Today.
 
 No journey map, castles, posts, ranks, locks, character or landscape is part of

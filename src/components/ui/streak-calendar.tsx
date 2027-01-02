@@ -98,7 +98,8 @@ function title(
  * and its moon drops in after `delay` ms. Done days show their night's moon
  * phase, like the streak hero's medal; today is its empty dashed socket. Weeks start on the day chosen in
  * Appearance. With `selection` its days are buttons that choose the day a page
- * shows, and it reaches as far ahead as `selection.last`.
+ * shows, and it reaches as far ahead as `selection.last`; its month opens over
+ * what is below, which stays where it is, and choosing a day folds it again.
  */
 export function StreakCalendar({
   today,
@@ -295,6 +296,13 @@ export function StreakCalendar({
   const viewport = useAnimatedStyle(() => ({
     height: interpolate(progress.get(), [0, 1], [ROW, rows.get() * ROW]),
   }));
+  const over = useAnimatedStyle(() => ({
+    marginBottom: interpolate(
+      progress.get(),
+      [0, 1],
+      [0, ROW - rows.get() * ROW],
+    ),
+  }));
   const grid = useAnimatedStyle(() => ({
     transform: [
       { translateX: slide.get() },
@@ -325,8 +333,12 @@ export function StreakCalendar({
   const monthTitle = monthName.format(fromDateId(month));
 
   return (
-    <View
-      style={[styles.root, selection && styles.choosing]}
+    <Animated.View
+      style={[
+        styles.root,
+        selection && [styles.choosing, over],
+        selection && expanded && styles.open,
+      ]}
       accessibilityLabel={selection ? 'Choose a day' : 'Streak calendar'}
     >
       {navigable && (
@@ -420,7 +432,12 @@ export function StreakCalendar({
                       disabled={day.id > last}
                       hidden={!expanded && index !== focusRow}
                       onPress={() => {
-                        if (!dragging.get()) selection.onSelect(day.id);
+                        if (dragging.get()) return;
+                        selection.onSelect(day.id);
+                        if (!expanded) return;
+                        setExpanded(false);
+                        setFocus(day.id);
+                        progress.set(settle(0, 0));
                       }}
                     />
                   ) : (
@@ -468,7 +485,7 @@ export function StreakCalendar({
           </Pressable>
         </GestureDetector>
       )}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -497,7 +514,12 @@ function ArrowButton({
 
 const useStyles = createStyles((theme) => ({
   root: { gap: theme.spacing.sm },
-  choosing: { gap: 2 },
+  choosing: { gap: 2, backgroundColor: theme.colors.page },
+  open: {
+    borderBottomLeftRadius: theme.radius.panel,
+    borderBottomRightRadius: theme.radius.panel,
+    boxShadow: '0 16px 24px rgba(0, 0, 0, 0.5)',
+  },
   month: {
     flex: 1,
     minHeight: 44,

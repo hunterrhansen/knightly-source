@@ -47,13 +47,21 @@ one button, then when each answer comes back ([spec](specs/2026-10-19-path-home-
 Puzzles join once the app serves them again. Checked with sample data in a browser at
 phone and desktop width. Check the signed-in day on a phone, large text and VoiceOver.
 
-## Week strip on Today (not in a build)
+## Week strip on Today (staging build 90)
 
 Today has a week to swipe and choose a day from; past days are a log and coming days a
 preview ([behavior](specs/2026-10-19-path-home-design.md#other-days)). Checked with sample
 data in Chromium at phone and desktop width. Check on a phone and iPad: swipe, pull to
 the month, scrolling the page from the strip, the header's Today button, real history,
 large text and VoiceOver.
+
+## Today on one screen (not in a build)
+
+Today fits between the header and the tab bar without scrolling, and Account is a native
+header button on iPhone and iPad ([layout](specs/2026-10-19-path-home-design.md#layout-and-scope)).
+Checked with sample data in Chromium at phone, iPad and desktop sizes. Check on a phone and
+iPad: nothing scrolls at the default text size, large text does, Start clears the tab bar,
+the month opening over the card, and how the Account button looks beside the streak.
 
 ## New look (staging build 83)
 
@@ -125,7 +133,7 @@ opponent replies after a pause ([behavior](opening-repertoires.md#learning)). Pl
 in a browser at phone, iPad and desktop sizes. Check on a phone: whether the pause feels
 right, a wrong move going back, and VoiceOver.
 
-## Mate in one on the puzzle layout (not in a build)
+## Mate in one on the puzzle layout (staging build 90)
 
 The timed mate-in-one puzzles ("Keep practicing", offline study) use the same screen as every
 other puzzle; Pause is in Options. Played through in a browser at phone, iPad and desktop
@@ -186,13 +194,13 @@ still unconfirmed.
 
 ## Staging iOS build
 
-Standalone build **89** (0.1.0), from `d10f0bf` (the `staging` profile), was built by EAS
+Standalone build **90** (0.1.0), from `bd8c49a`, merged as `bd52135` (the `staging` profile), was built by EAS
 cloud and uploaded to App Store Connect; TestFlight availability is not confirmed. Its
 source is published as
-[ios-build-89](https://github.com/hunterrhansen/knightly-source/tree/ios-build-89).
-New in this build: Games as a SwiftUI list with a magnifying-glass search, and separate
-Chess.com and Lichess ratings at the top of Progress.
-It keeps the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
+[ios-build-90](https://github.com/hunterrhansen/knightly-source/tree/ios-build-90).
+New in this build: the week strip on Today, mate in one on the shared puzzle layout, and
+Games without the account picture.
+It keeps the SwiftUI Games list and search, separate Chess.com and Lichess ratings, the full-width board in master study, Options in its bar and the openings', openings that play on by themselves, master study and openings on the shared lesson layout, the iPad tab bar and full-width layout,
 Today opening before a first download's games are named, "Your move" positions asked
 correctly, the analysis board, the new look and icon, puzzle labels and settings, lifetime
 points, mistake labels, the daily session, saved games from Supabase staging, import and
